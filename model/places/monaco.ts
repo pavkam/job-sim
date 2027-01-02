@@ -1,5 +1,6 @@
 import { placeOnMap } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
+import { words } from '../kit/number';
 import * as method from '../methods';
 import * as by from '../series';
 import * as table from '../tables';
@@ -104,8 +105,22 @@ export const monaco = placeOnMap({
 
   industries: {
     valueAdded: withRest(
-      by.industries.valueAdded.unAmaBranches.of({ agri: 0, construction: 0.095778 }, 2024),
-      estimatedBy(method.sectorUn),
+      by.industries.valueAdded.undataAccounts.of(
+        {
+          construction: 0.07551248409367935,
+          info_comms: 0.0319756740069278,
+          real_estate: 0.04667281038551036,
+        },
+        2024,
+        {
+          at: words(
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 100, 2024, ISIC Rev. 4 ',
+            { construction: 'F', info_comms: 'J', real_estate: 'L' },
+            ' over B.1*g.',
+          ),
+        },
+      ),
+      estimatedBy(method.industryAccounts),
     ),
   },
 

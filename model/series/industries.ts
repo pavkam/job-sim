@@ -34,7 +34,7 @@ export const valueAdded = {
       { agri: 'A-B,', construction: 'F,' },
       ' over GDP, {year}',
     ),
-    { error: noneKnown, note: note.sectorValueAdded4 },
+    { error: noneKnown, note: note.sectorValueAdded5 },
   ),
 };
 export const buildsFor = measures(

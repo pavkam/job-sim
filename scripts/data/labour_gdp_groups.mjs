@@ -62,4 +62,9 @@ const CH = ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'secon
 writeFileSync('data/checks/labour_contribution.csv', CH.join(',') + '\n' + chk.map((c) => [c.iso3, c.indicator, '', c.check, '', c.second_value, c.diff, c.result, 'researcher-1', '2026-12-29', quote(c.note)].map(quote).join(',')).join('\n') + '\n');
 const us = out.filter((r) => r.iso3 === 'USA'); const g = (i, c) => us.find((r) => r.indicator === i && r.category === c)?.value;
 console.warn('countries with GDP split', nG, '| USA employment vs pay vs GDP: ' + GROUPS.map((x) => x + ' ' + (empG.get('USA|' + x) * 100).toFixed(0) + '/' + (g('pay_share_by_group', x) * 100).toFixed(0) + '/' + (g('gdp_share_by_group', x) * 100).toFixed(0)).join(', '));
-await save();
+if (process.argv.includes('--refresh') || process.argv.includes('--review')) {
+  const { refreshGroups } = await import('./lib/refresh-groups.mjs');
+  await refreshGroups(out);
+} else {
+  await save();
+}

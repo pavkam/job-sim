@@ -468,17 +468,23 @@ export const paraguay = countryModel({
   industries: {
     valueAdded: withRest(
       by.industries.valueAdded.undataAccounts.of(
-        { agri: 0.11948, construction: 0.064722, info_comms: 0.022752, real_estate: 0.055248 },
+        {
+          utilities: 0.0611569604559495,
+          construction: 0.06472219196583011,
+          info_comms: 0.022752109899922653,
+          real_estate: 0.05524817793613548,
+        },
         2025,
         {
           at: words(
-            'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
-            { agri: 'A', construction: 'F', info_comms: 'J', real_estate: 'L' },
-            ' over B.1*g, 2025',
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 ',
+            { utilities: 'D', construction: 'F', info_comms: 'J', real_estate: 'L' },
+            ' over B.1*g.',
           ),
+          note: { utilities: 'Electricity and gas include water and waste.', rest: '' },
         },
       ),
-      estimatedBy(method.sectorAccounts, method.foodFactories),
+      estimatedBy(method.industryAccounts),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(

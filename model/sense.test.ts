@@ -85,7 +85,10 @@ const FAR_APART: Readonly<
     groups: ['farming'],
     why: 'One in four works on a farm, and farming adds 2% of GDP in the national accounts.',
   },
-  ZWE: { groups: ['executive'], why: POOR },
+  ZWE: {
+    groups: ['office', 'knowledge', 'executive'],
+    why: `${POOR} In 2025 banks and insurers added 6.31% with 0.40% of workers. All workers in banking are assigned to office or professional jobs.`,
+  },
   ZMB: {
     groups: ['farming', 'office', 'knowledge'],
     why: 'Six in ten work on farms, and farming adds 2% of GDP in the national accounts.',

@@ -523,7 +523,7 @@ export const angola = countryModel({
       table.industries.workForThemselves.AGO,
       estimatedBy(method.kindPayGroup),
     ),
-    workers: estimatedBy(method.sectorSplitOwn),
+    workers: estimatedBy(method.sectorSplitOwn, method.missingIndustryWorkers),
     soldToHouseholds: estimatedBy(method.fillMedian),
     soldAbroad: withRest(table.industries.soldAbroad.AGO, estimatedBy(method.miningExportShare)),
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),

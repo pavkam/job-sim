@@ -929,151 +929,185 @@ export const wholeWorld: World = {
   industries: {
     valueAdded: joined(
       estimated(
-        ofGdp({ agri: 0.040872, construction: 0.055319 }),
+        ofGdp({ agri: 0.04087172667465978, construction: 0.05531939965328005 }),
         method.worldOfAccounts,
         from.unAmaBranches.at(
           words(
-            'UNdata, National Accounts Estimates of Main Aggregates, value added by economic activity, US dollars: ISIC rev. 3 ',
-            { agri: 'A-B,', construction: 'F,' },
-            ' over GDP, 2024',
+            'UNdata main aggregates, tables 101 and 201, current US dollars, 2024, ISIC Rev. 3 ',
+            { agri: 'A-B.', construction: 'F.' },
           ),
           2024,
-          'The world is the sum of the countries that the UN lists.',
+          words(
+            'The UN figures put ',
+            {
+              agri: 'farming, forestry and fishing at 4.0872% of world GDP. Agriculture has 208 observations. All 211 economies count in',
+              construction: 'construction at 5.5319% of world',
+            },
+            ' GDP.',
+          ),
         ),
       ),
       estimated(
         ofGdp(
           row(columns2)([
-            0.02642, 0.025633, 0.022821, 0.035953, 0.038542, 0.025299, 0.026261, 0.054251, 0.062124,
-            0.026402, 0.019579, 0.0055366, 0.01607, 0.04763, 0.040552, 0.0069356, 0.096662,
-            0.011757, 0.043473, 0.033446, 0.060406, 0.050693, 0.045785, 0.010324, 0.012011,
-            0.013465,
+            0.029894518626729722, 0.020211211777140085, 0.025965239707118216, 0.03716459262675516,
+            0.033002523111579196, 0.031904637687588645, 0.022786605129379533, 0.04045633940843061,
+            0.07251836600046782, 0.030202426962122917, 0.014649209883206227, 0.005764372651973423,
+            0.019243207813845416, 0.04875925817103335, 0.049626720093798614, 0.010149557846020353,
+            0.09465219394549372, 0.013699896778439921, 0.039037079298134415, 0.033784241918910454,
+            0.060356308967278616, 0.044318812274050906, 0.0412964554912472, 0.013459618299246565,
+            0.00906704527777868, 0.01606329560303803,
           ]),
         ),
-        method.sectorUn,
+        method.industriesWorld,
         from.unAmaBranches.at(
           words(
-            'UNdata, National Accounts Estimates of Main Aggregates, value added by economic activity, US dollars: ISIC rev. 3 ',
+            'UNdata main aggregates, tables 101 and 201, current US dollars, 2024, ISIC Rev. 3 ',
             {
-              'mining utilities': 'C-E less D,',
-              'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh': 'D,',
-              'wholesale retail hotels food_service': 'G-H,',
-              'transport logistics info_comms': 'I,',
-              rest: 'J-P,',
+              'mining utilities': 'C-E less D.',
+              'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh': 'D.',
+              'wholesale retail hotels food_service': 'G-H.',
+              'transport logistics info_comms': 'I.',
+              rest: 'J-P.',
             },
-            ' over GDP, 2024',
           ),
           2024,
-          words('The world is the sum of the countries that the UN lists. ', {
-            'mining utilities':
-              'Mining and utilities together are 5.3% of GDP. What the ground earns is 2.1% of GDP (World Bank, mean of 2019 to 2021); utilities of this size would usually add 2.6%.',
-            'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh':
-              'The branch, manufacturing, is 15.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-            'wholesale retail hotels food_service':
-              'The branch, trade, hotels and restaurants, is 13.8% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-            'transport logistics info_comms':
-              'The branch, transport and communication, is 9.3% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-            legal_account:
-              'The branch, all other services, is 42.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Nobody counted the workers, so it counts as 1.06% of GDP, the middle of 33 countries',
-            prof_other:
-              'The branch, all other services, is 42.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Nobody counted the workers, so it counts as 3.91% of GDP, the middle of 33 countries',
-            rest: 'The branch, all other services, is 42.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          }),
+          words(
+            'The UN figures put ',
+            {
+              mining: 'mining and utilities at 5.2681% of world GDP. This industry takes 56.7462%',
+              mfg_food: 'manufacturing at 14.8248% of world GDP. This industry takes 13.6334%',
+              mfg_light: 'manufacturing at 14.8248% of world GDP. This industry takes 17.5147%',
+              mfg_process: 'manufacturing at 14.8248% of world GDP. This industry takes 25.0692%',
+              mfg_metal: 'manufacturing at 14.8248% of world GDP. This industry takes 22.2617%',
+              mfg_elec_veh: 'manufacturing at 14.8248% of world GDP. This industry takes 21.5211%',
+              utilities:
+                'mining and utilities at 5.2681% of world GDP. This industry takes 43.2538%',
+              wholesale:
+                'trade, hotels and restaurants at 13.7982% of world GDP. This industry takes 29.3200%',
+              retail:
+                'trade, hotels and restaurants at 13.7982% of world GDP. This industry takes 52.5563%',
+              transport:
+                'transport and communication at 9.3611% of world GDP. This industry takes 32.2638%',
+              logistics:
+                'transport and communication at 9.3611% of world GDP. This industry takes 15.6490%',
+              hotels:
+                'trade, hotels and restaurants at 13.7982% of world GDP. This industry takes 4.1776%',
+              food_service:
+                'trade, hotels and restaurants at 13.7982% of world GDP. This industry takes 13.9461%',
+              info_comms:
+                'transport and communication at 9.3611% of world GDP. This industry takes 52.0872%',
+              banking: 'all other services at 42.5511% of world GDP. This industry takes 11.6628%',
+              insurance: 'all other services at 42.5511% of world GDP. This industry takes 2.3853%',
+              real_estate:
+                'all other services at 42.5511% of world GDP. This industry takes 22.2443%',
+              legal_account:
+                'all other services at 42.5511% of world GDP. This industry takes 3.2196%',
+              prof_other:
+                'all other services at 42.5511% of world GDP. This industry takes 9.1742%',
+              admin_support:
+                'all other services at 42.5511% of world GDP. This industry takes 7.9397%',
+              public_admin:
+                'all other services at 42.5511% of world GDP. This industry takes 14.1844%',
+              education:
+                'all other services at 42.5511% of world GDP. This industry takes 10.4154%',
+              health: 'all other services at 42.5511% of world GDP. This industry takes 9.7051%',
+              social_care:
+                'all other services at 42.5511% of world GDP. This industry takes 3.1632%',
+              arts_sport:
+                'all other services at 42.5511% of world GDP. This industry takes 2.1309%',
+              personal_household:
+                'all other services at 42.5511% of world GDP. This industry takes 3.7751%',
+            },
+            ' of that branch, using the composition in 209 economies with all 28 industries. Their combined GDP is 99.7957% of the separate 2025 world GDP figure. GDP years span 2019–2025 and industry years 2018–2025. In 62 economies they match across all industries. Only 2 match the UN branch year as well.',
+          ),
         ),
+      ).between(
+        {
+          mining: { low: 0, high: 0.05268112375610926 },
+          mfg_food: { low: 0, high: 0.14824820491018129 },
+          mfg_light: { low: 0, high: 0.14824820491018129 },
+          mfg_process: { low: 0, high: 0.14824820491018129 },
+          mfg_metal: { low: 0, high: 0.14824820491018129 },
+          mfg_elec_veh: { low: 0, high: 0.14824820491018129 },
+          utilities: { low: 0, high: 0.05268112375610926 },
+          wholesale: { low: 0, high: 0.13798228587471728 },
+          retail: { low: 0, high: 0.13798228587471728 },
+          transport: { low: 0, high: 0.0936108950163625 },
+          logistics: { low: 0, high: 0.0936108950163625 },
+          hotels: { low: 0, high: 0.13798228587471728 },
+          food_service: { low: 0, high: 0.13798228587471728 },
+          info_comms: { low: 0, high: 0.0936108950163625 },
+          banking: { low: 0, high: 0.4255112257934375 },
+          insurance: { low: 0, high: 0.4255112257934375 },
+          real_estate: { low: 0, high: 0.4255112257934375 },
+          legal_account: { low: 0, high: 0.4255112257934375 },
+          prof_other: { low: 0, high: 0.4255112257934375 },
+          admin_support: { low: 0, high: 0.4255112257934375 },
+          public_admin: { low: 0, high: 0.4255112257934375 },
+          education: { low: 0, high: 0.4255112257934375 },
+          health: { low: 0, high: 0.4255112257934375 },
+          social_care: { low: 0, high: 0.4255112257934375 },
+          arts_sport: { low: 0, high: 0.4255112257934375 },
+          personal_household: { low: 0, high: 0.4255112257934375 },
+        },
+        'Possible shares of GDP with the UN branch fixed and the allocation inside it unknown.',
       ),
     ),
     paysEmployees: estimated(
       ratio(
         row(INDUSTRIES)([
-          0.1637, 0.1682, 0.402, 0.3995, 0.343, 0.4572, 0.4487, 0.3104, 0.5502, 0.4741, 0.4509,
-          0.4253, 0.5671, 0.4973, 0.5757, 0.4883, 0.4493, 0.3918, 0.05277, 0.556, 0.6447, 0.5944,
-          0.7591, 0.8338, 0.7581, 0.8705, 0.5423, 0.6405,
+          0.1639, 0.1681, 0.4021, 0.3995, 0.343, 0.4573, 0.4487, 0.3102, 0.5503, 0.4743, 0.4511,
+          0.4254, 0.5673, 0.4968, 0.5756, 0.4884, 0.449, 0.3917, 0.05275, 0.5561, 0.6449, 0.5947,
+          0.7592, 0.8338, 0.7582, 0.8705, 0.5427, 0.6415,
         ]),
       ),
       method.kindPayWorld,
       from.oursKindSum.at(
         words(
-          'All ',
+          'Dollar value added in this industry. Weighted average of ',
           {
-            utilities: '189',
-            'mining admin_support': '190',
-            rest: '191',
-            personal_household: '192',
+            mining: '181',
+            utilities: '184',
+            'agri admin_support arts_sport': '185',
+            rest: '186',
+            personal_household: '187',
           },
-          ' countries together',
+          ' economies with a figure and positive weight.',
         ),
         2026,
+        'Countries missing a ratio or its weight do not enter either sum.',
       ),
     ),
     workForThemselves: estimated(
       share(
         row(INDUSTRIES)([
-          0.8679, 0.2227, 0.3973, 0.417, 0.1979, 0.26, 0.114, 0.1076, 0.1902, 0.3559, 0.5873,
-          0.4878, 0.138, 0.1233, 0.4543, 0.125, 0.07575, 0.07161, 0.3322, 0.2827, 0.2629, 0.1661,
-          0.007835, 0.05383, 0.08933, 0.06115, 0.2614, 0.3877,
+          0.8679, 0.2227, 0.3972, 0.417, 0.198, 0.26, 0.1142, 0.1076, 0.1902, 0.3559, 0.5873,
+          0.4877, 0.1387, 0.1234, 0.4543, 0.125, 0.07566, 0.07188, 0.3322, 0.2827, 0.2629, 0.1661,
+          0.007835, 0.05383, 0.08931, 0.06118, 0.2614, 0.3877,
         ]),
       ),
       method.kindPayWorld,
       from.oursKindSum.at(
-        words('', {
-          'mining real_estate': 'All 190 countries together',
-          'utilities arts_sport': 'All 191 countries together',
-          'construction public_admin':
-            'Workers in 180 countries with both industry employment and total workforce',
-          rest: 'All 192 countries together',
-        }),
+        'Workforce times the employment share of this industry. Weighted average of 180 economies with a figure and positive weight.',
         2026,
+        'Countries missing a ratio or its weight do not enter either sum.',
       ),
     ),
     workers: estimated(
       share(
         row(INDUSTRIES)([
-          0.254819, 0.00624898, 0.0212115, 0.0464195, 0.0206067, 0.023887, 0.020127, 0.00959509,
-          0.0862998, 0.0217609, 0.122696, 0.0376857, 0.0136589, 0.00547131, 0.0360339, 0.0148228,
-          0.0135995, 0.00244941, 0.00600954, 0.00696808, 0.0142258, 0.0241694, 0.0445876, 0.0507982,
-          0.031424, 0.0115383, 0.00833237, 0.0445538,
+          0.254819, 0.00624898, 0.0212066, 0.0464145, 0.0206093, 0.0238859, 0.0201353, 0.00959509,
+          0.0862998, 0.0217609, 0.122696, 0.0376697, 0.0136749, 0.00547225, 0.0360329, 0.0148228,
+          0.0135917, 0.00245724, 0.00600954, 0.00696956, 0.0142243, 0.0241694, 0.0445876, 0.0507982,
+          0.031417, 0.0115453, 0.00833237, 0.0445538,
         ]),
       ),
       method.worldWeightedMean,
       from.workSurveys.at(
-        words(
-          'mean of 180 countries weighted by employment ',
-          {
-            'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh wholesale retail transport logistics hotels food_service':
-              '(0',
-            'construction info_comms real_estate admin_support': '(2',
-            rest: '(1',
-          },
-          ' of them published, the rest our estimates)',
-        ),
+        'Total employment where available, otherwise workforce. Weighted average of 180 economies with a figure and positive weight.',
         2026,
-        words('The average of 180 countries, with 99.2% of the world’s people at ', {
-          mining:
-            'work. Before 2026-12-31 it was 0.0061242, the mean of 180 countries weighted by employment',
-          mfg_food:
-            'work. Before 2026-12-31 it was 0.021037, the mean of 180 countries weighted by employment',
-          wholesale:
-            'work. Before 2026-12-31 it was 0.0216309, the mean of 180 countries weighted by employment',
-          retail:
-            'work. Before 2026-12-31 it was 0.121463, the mean of 180 countries weighted by employment',
-          transport:
-            'work. Before 2026-12-31 it was 0.0385047, the mean of 180 countries weighted by employment',
-          logistics:
-            'work. Before 2026-12-31 it was 0.0137621, the mean of 180 countries weighted by employment',
-          hotels:
-            'work. Before 2026-12-31 it was 0.00554627, the mean of 180 countries weighted by employment',
-          info_comms:
-            'work. Before 2026-12-31 it was 0.0150105, the mean of 180 countries weighted by employment',
-          insurance:
-            'work. Before 2026-12-31 it was 0.00247111, the mean of 180 countries weighted by employment',
-          prof_other:
-            'work. Before 2026-12-31 it was 0.0144951, the mean of 180 countries weighted by employment',
-          education:
-            'work. Before 2026-12-31 it was 0.0503813, the mean of 180 countries weighted by employment',
-          arts_sport:
-            'work. Before 2026-12-31 it was 0.00873062, the mean of 180 countries weighted by employment',
-          rest: 'work',
-        }),
+        'These economies cover 99.1787% of world employment.',
       ),
     ),
     buysFrom: worldSupply,

@@ -529,7 +529,7 @@ export const kingdomOfESwatini = countryModel({
       table.industries.workForThemselves.SWZ,
       estimatedBy(method.kindPayGroup),
     ),
-    workers: estimatedBy(method.sectorSplitOwn),
+    workers: estimatedBy(method.sectorSplitOwn, method.missingIndustryWorkers),
     soldToHouseholds: estimatedBy(method.fillMedian),
     soldAbroad: estimatedBy(method.fillMedian),
     groups: estimatedBy(method.groupBySectorCluster),

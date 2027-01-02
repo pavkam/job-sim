@@ -254,18 +254,20 @@ export const sanMarino = placeOnMap({
     valueAdded: withRest(
       by.industries.valueAdded.undataAccounts.of(
         {
-          agri: 0.00014432,
-          construction: 0.036171,
-          info_comms: 0.050854,
-          real_estate: 0.054506,
-          admin_support: 0.022289,
-          public_admin: 0.11597,
-          education: 0.0047799,
+          agri: 0.00014431695812679485,
+          construction: 0.03617135778844427,
+          info_comms: 0.05085385755904353,
+          real_estate: 0.054506472885124106,
+          admin_support: 0.022288573032572884,
+          public_admin: 0.11596910155593668,
+          education: 0.004779866852289366,
+          arts_sport: 0.014153506923712547,
+          personal_household: 0.009193881791243976,
         },
         2024,
         {
           at: words(
-            'UNdata, National Accounts Official Country Data, Table 2.4, series 100, ISIC rev. 4 ',
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 100, 2024, ISIC Rev. 4 ',
             {
               agri: 'A',
               construction: 'F',
@@ -274,12 +276,15 @@ export const sanMarino = placeOnMap({
               admin_support: 'N',
               public_admin: 'O',
               education: 'P',
+              arts_sport: 'R',
+              personal_household: 'S',
             },
-            ' over B.1*g, 2024',
+            ' over B.1*g.',
           ),
+          note: { personal_household: 'Household work has no separate line.', rest: '' },
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.industryAccounts),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(

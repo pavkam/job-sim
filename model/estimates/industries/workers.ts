@@ -18,11 +18,7 @@ const columns = [
   'hotels',
   'food_service',
   'info_comms',
-  'banking',
-  'insurance',
   'real_estate',
-  'legal_account',
-  'prof_other',
   'admin_support',
   'public_admin',
   'education',
@@ -39,8 +35,247 @@ const columns2 = [
   'mfg_elec_veh',
   'transport',
   'logistics',
+  'banking',
+  'insurance',
+  'legal_account',
+  'prof_other',
 ] as const;
 const columns3 = [
+  'agri',
+  'mining',
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'utilities',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'public_admin',
+  'education',
+  'health',
+  'social_care',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns4 = [
+  'agri',
+  'mining',
+  'utilities',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'banking',
+  'insurance',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'public_admin',
+  'education',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns5 = [
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'health',
+  'social_care',
+] as const;
+const columns6 = [
+  'agri',
+  'mining',
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'utilities',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'banking',
+  'insurance',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'public_admin',
+  'education',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns7 = [
+  'agri',
+  'mining',
+  'utilities',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'banking',
+  'insurance',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'public_admin',
+  'education',
+  'health',
+  'social_care',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns8 = [
+  'agri',
+  'mining',
+  'utilities',
+  'construction',
+  'wholesale',
+  'retail',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'banking',
+  'insurance',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'public_admin',
+  'education',
+  'health',
+  'social_care',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns9 = [
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'transport',
+  'logistics',
+] as const;
+const columns10 = [
+  'agri',
+  'mining',
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'utilities',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'info_comms',
+  'banking',
+  'insurance',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'public_admin',
+  'education',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns11 = [
+  'agri',
+  'mining',
+  'utilities',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'public_admin',
+  'education',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns12 = [
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'banking',
+  'insurance',
+  'health',
+  'social_care',
+] as const;
+const columns13 = [
+  'agri',
+  'mining',
+  'utilities',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'public_admin',
+  'education',
+  'health',
+  'social_care',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns14 = [
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'banking',
+  'insurance',
+] as const;
+const columns15 = [
   'agri',
   'mining',
   'mfg_food',
@@ -64,7 +299,7 @@ const columns3 = [
   'arts_sport',
   'personal_household',
 ] as const;
-const columns4 = [
+const columns16 = [
   'wholesale',
   'retail',
   'banking',
@@ -72,7 +307,39 @@ const columns4 = [
   'legal_account',
   'prof_other',
 ] as const;
-const columns5 = [
+const columns17 = [
+  'agri',
+  'mining',
+  'utilities',
+  'construction',
+  'wholesale',
+  'retail',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'banking',
+  'insurance',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'public_admin',
+  'education',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns18 = [
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'transport',
+  'logistics',
+  'health',
+  'social_care',
+] as const;
+const columns19 = [
   'mfg_food',
   'mfg_light',
   'mfg_process',
@@ -85,7 +352,93 @@ const columns5 = [
   'hotels',
   'food_service',
 ] as const;
-const columns6 = [
+const columns20 = [
+  'agri',
+  'mining',
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'utilities',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'info_comms',
+  'banking',
+  'insurance',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'public_admin',
+  'education',
+  'health',
+  'social_care',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns21 = [
+  'agri',
+  'mining',
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'utilities',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'public_admin',
+  'education',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns22 = [
+  'agri',
+  'mining',
+  'utilities',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'info_comms',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'public_admin',
+  'education',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns23 = [
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'hotels',
+  'food_service',
+  'banking',
+  'insurance',
+  'health',
+  'social_care',
+] as const;
+const columns24 = [
   'agri',
   'mining',
   'mfg_food',
@@ -111,17 +464,111 @@ const columns6 = [
   'arts_sport',
   'personal_household',
 ] as const;
+const columns25 = [
+  'agri',
+  'mining',
+  'utilities',
+  'construction',
+  'wholesale',
+  'retail',
+  'info_comms',
+  'real_estate',
+  'admin_support',
+  'public_admin',
+  'education',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns26 = [
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'banking',
+  'insurance',
+  'legal_account',
+  'prof_other',
+  'health',
+  'social_care',
+] as const;
+const columns27 = [
+  'agri',
+  'mining',
+  'utilities',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'real_estate',
+  'admin_support',
+  'public_admin',
+  'education',
+  'health',
+  'social_care',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns28 = [
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'banking',
+  'insurance',
+  'legal_account',
+  'prof_other',
+] as const;
 const listWorkSurveys = guesses(
   'share',
   from.workSurveys,
   'EMP_TEMP_SEX_EC2_NB_A (survey BB:6361, {year}) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
   { error: noneKnown, note: note.employmentBySector, method: method.sectorSplitOwn },
 );
+const listWorkSurveysMissingIndustryWorkers = guesses(
+  'share',
+  from.workSurveys,
+  'EMP_TEMP_SEX_EC2_NB_A (survey BB:6361, {year}) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+  {
+    error: noneKnown,
+    note: words(
+      '',
+      {
+        mfg_elec_veh:
+          'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.00895% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 6.58730%',
+        transport:
+          'We reserved 0.59845% of all jobs for the missing counts in Warehousing, post and delivery. This industry keeps its proportion of the remaining jobs. The whole section still represents 5.32800%',
+        logistics:
+          'The survey has no row for these activities. Only one survey is available. The split uses the median in countries with similar incomes. This gives an estimated 0.59845% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 5.32800%',
+        banking:
+          'We reserved 0.00169% of all jobs for the missing counts in Insurance and pensions. This industry keeps its proportion of the remaining jobs. The whole section still represents 0.06480%',
+        insurance:
+          'The survey has no row for these activities. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.00169% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 0.06480%',
+        legal_account:
+          'The survey has no row for these activities. Only one survey is available. The split uses the median in countries with similar incomes. This gives an estimated 0.06298% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 0.19910%',
+        prof_other:
+          'We reserved 0.06298% of all jobs for the missing counts in Legal and accounting firms. This industry keeps its proportion of the remaining jobs. The whole section still represents 0.19910%',
+        rest: 'We reserved 0.00895% of all jobs for the missing counts in Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs. The whole section still represents 6.58730%',
+      },
+      ' of employment.',
+    ),
+    method: method.missingIndustryWorkers,
+  },
+);
 const listIloModel = guesses(
   'share',
   from.iloModel,
   'split by cluster medians of EMP_TEMP_SEX_EC2_NB_A; EMP_2EMP_SEX_ECO_NB_A for the sections',
-  { error: noneKnown, note: note.employmentBySector6, method: method.sectorSplitCluster },
+  { error: noneKnown, note: note.employmentBySector5, method: method.sectorSplitCluster },
 );
 const listOecdTim2025 = guesses(
   'share',
@@ -149,42 +596,62 @@ const listOecdTim2025 = guesses(
 );
 
 export const workers = {
-  AFG: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.502318, 0.00389, 0.007296, 0.056623, 0.000179, 0.001775, 0, 0.0037, 0.122704, 0.002234,
-      0.117345, 0.05328, 0, 0.001057, 0.005316, 0.002555, 0.000648, 0, 0.001058, 0, 0.001991,
-      0.005743, 0.054451, 0.03235, 0.008063, 0.000253, 0.00021, 0.014964,
-    ]),
-    2017,
-    {
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  AFG: joined(
+    listWorkSurveys.of(
+      row(columns)([
+        0.502318, 0.00389, 0.0037, 0.122704, 0.002234, 0.117345, 0.001057, 0.005316, 0.002555,
+        0.001058, 0.005743, 0.054451, 0.03235, 0.008063, 0.000253, 0.00021, 0.014964,
+      ]),
+      2017,
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
+        row(columns2)([
+          0.007286087, 0.056546068, 0.000178757, 0.001772588, 0.0000895, 0.047295533, 0.005984467,
+          0.000631144, 0.000016856, 0.000629817, 0.001361183,
+        ]),
+        2017,
+      )
+      .between(
         {
-          'mfg_elec_veh logistics insurance legal_account':
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          mfg_elec_veh: { low: 0, high: 0.065873 },
+          logistics: { low: 0, high: 0.05328 },
+          insurance: { low: 0, high: 0.000648 },
+          legal_account: { low: 0, high: 0.001991 },
         },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
-  AGO: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.468377, 0.013649, 0.018821, 0.008426, 0.005134, 0.007326, 0.000112, 0.003945, 0.0349,
-      0.006692, 0.205359, 0.033503, 0.006885, 0.003549, 0.006999, 0.004425, 0.004517, 0, 0.000731,
-      0.001623, 0.001675, 0.026264, 0.041271, 0.029283, 0.009723, 0.001553, 0.001583, 0.053673,
-    ]),
-    2025,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:13951, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
-        {
-          insurance:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
-        },
+  AGO: joined(
+    listWorkSurveys.of(
+      row(columns3)([
+        0.468377, 0.013649, 0.018821, 0.008426, 0.005134, 0.007326, 0.000112, 0.003945, 0.0349,
+        0.006692, 0.205359, 0.033503, 0.006885, 0.003549, 0.006999, 0.004425, 0.000731, 0.001623,
+        0.001675, 0.026264, 0.041271, 0.029283, 0.009723, 0.001553, 0.001583, 0.053673,
+      ]),
+      2025,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:13951, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of({ banking: 0.004334058, insurance: 0.000182942 }, 2025, {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:13951, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+        note: words(
+          '',
+          {
+            banking:
+              'We reserved 0.01829% of all jobs for the missing counts in Insurance and pensions. This industry keeps its proportion of the remaining jobs.',
+            insurance:
+              'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2025, 2024, 2023, 2022, 2021. This gives an estimated 0.01829% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+          },
+          ' The whole section still represents 0.45170% of employment.',
+        ),
+      })
+      .between(
+        { insurance: { low: 0, high: 0.004517 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   ALB: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -222,24 +689,45 @@ export const workers = {
       at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:150, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
     },
   ),
-  ARM: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.271389, 0.010193, 0.043757, 0.029382, 0.006002, 0.009602, 0, 0.02137, 0.090664, 0.006515,
-      0.1297, 0.036541, 0.003875, 0.006858, 0.026477, 0.023567, 0.013601, 0.000951, 0.002172,
-      0.00403, 0.006374, 0.004435, 0.063912, 0.088693, 0.045148, 0, 0.019909, 0.034884,
-    ]),
-    2023,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:173, 2023) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  ARM: joined(
+    listWorkSurveys.of(
+      row(columns4)([
+        0.271389, 0.010193, 0.02137, 0.090664, 0.006515, 0.1297, 0.036541, 0.003875, 0.006858,
+        0.026477, 0.023567, 0.013601, 0.000951, 0.002172, 0.00403, 0.006374, 0.004435, 0.063912,
+        0.088693, 0.019909, 0.034884,
+      ]),
+      2023,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:173, 2023) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
+        row(columns5)([
+          0.043623447, 0.029292321, 0.005983681, 0.009572693, 0.000270858, 0.044431286, 0.000716714,
+        ]),
+        2023,
         {
-          'mfg_elec_veh social_care':
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:173, 2023) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_elec_veh:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2023, 2022, 2021, 2020, 2019. This gives an estimated 0.02709% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 8.87430%',
+              health:
+                'We reserved 0.07167% of all jobs for the missing counts in Care homes and social work. This industry keeps its proportion of the remaining jobs. The whole section still represents 4.51480%',
+              social_care:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2023, 2022, 2021, 2020, 2019. This gives an estimated 0.07167% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 4.51480%',
+              rest: 'We reserved 0.02709% of all jobs for the missing counts in Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs. The whole section still represents 8.87430%',
+            },
+            ' of employment.',
+          ),
         },
+      )
+      .between(
+        { mfg_elec_veh: { low: 0, high: 0.088743 }, social_care: { low: 0, high: 0.045148 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   AUS: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -273,26 +761,38 @@ export const workers = {
       0.044069,
     ]),
     2025,
-    { note: note.employmentBySector7 },
+    { note: note.employmentBySector6 },
   ),
-  BDI: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.851675, 0.007775, 0.002543, 0.00612, 0.000921, 0.001105, 0.000396, 0.000933, 0.011619,
-      0.0035, 0.034173, 0.012414, 0.000359, 0.000378, 0.002921, 0.000954, 0.001264, 0.00018,
-      0.000109, 0.000832, 0.001174, 0.003773, 0.003056, 0.016412, 0.003888, 0, 0.000523, 0.031002,
-    ]),
-    2020,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:7040, 2020) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
-        {
-          social_care:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
-        },
+  BDI: joined(
+    listWorkSurveys.of(
+      row(columns6)([
+        0.851675, 0.007775, 0.002543, 0.00612, 0.000921, 0.001105, 0.000396, 0.000933, 0.011619,
+        0.0035, 0.034173, 0.012414, 0.000359, 0.000378, 0.002921, 0.000954, 0.001264, 0.00018,
+        0.000109, 0.000832, 0.001174, 0.003773, 0.003056, 0.016412, 0.000523, 0.031002,
+      ]),
+      2020,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:7040, 2020) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of({ health: 0.0038335, social_care: 0.0000545 }, 2020, {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:7040, 2020) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+        note: words(
+          '',
+          {
+            health:
+              'We reserved 0.00545% of all jobs for the missing counts in Care homes and social work. This industry keeps its proportion of the remaining jobs.',
+            social_care:
+              'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.00545% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+          },
+          ' The whole section still represents 0.38880% of employment.',
+        ),
+      })
+      .between(
+        { social_care: { low: 0, high: 0.003888 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   BEL: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -306,43 +806,76 @@ export const workers = {
       at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:2257, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
     },
   ),
-  BEN: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.407496, 0.003706, 0.054673, 0.073527, 0.003516, 0.009194, 0, 0.003644, 0.03651, 0.011384,
-      0.166095, 0.044329, 0.00229, 0.000652, 0.044044, 0.003871, 0.005005, 0.000751, 0.001248,
-      0.002061, 0.005515, 0.005181, 0.004515, 0.017954, 0.009788, 0.001019, 0.004766, 0.077268,
-    ]),
-    2022,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:426, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  BEN: joined(
+    listWorkSurveys.of(
+      row(columns7)([
+        0.407496, 0.003706, 0.003644, 0.03651, 0.011384, 0.166095, 0.044329, 0.00229, 0.000652,
+        0.044044, 0.003871, 0.005005, 0.000751, 0.001248, 0.002061, 0.005515, 0.005181, 0.004515,
+        0.017954, 0.009788, 0.001019, 0.004766, 0.077268,
+      ]),
+      2022,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:426, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
         {
-          mfg_elec_veh:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          mfg_food: 0.054546512,
+          mfg_light: 0.073356893,
+          mfg_process: 0.003507866,
+          mfg_metal: 0.009172729,
+          mfg_elec_veh: 0.000326,
         },
+        2022,
+        {
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:426, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_elec_veh:
+                'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.03260% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+              rest: 'We reserved 0.03260% of all jobs for the missing counts in Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs.',
+            },
+            ' The whole section still represents 14.09100% of employment.',
+          ),
+        },
+      )
+      .between(
+        { mfg_elec_veh: { low: 0, high: 0.14091 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
-  BFA: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.519351, 0.044413, 0.046212, 0.025347, 0.009478, 0.00519, 0.001176, 0.003497, 0.031139,
-      0.03088, 0.128615, 0.014769, 0.001802, 0.000166, 0.01605, 0.001509, 0.003219, 0.001123,
-      0.001987, 0.002035, 0.002766, 0.004486, 0.008159, 0.020438, 0.008587, 0, 0.003469, 0.064139,
-    ]),
-    2023,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:15678, 2023) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
-        {
-          social_care:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
-        },
+  BFA: joined(
+    listWorkSurveys.of(
+      row(columns6)([
+        0.519351, 0.044413, 0.046212, 0.025347, 0.009478, 0.00519, 0.001176, 0.003497, 0.031139,
+        0.03088, 0.128615, 0.014769, 0.001802, 0.000166, 0.01605, 0.001509, 0.003219, 0.001123,
+        0.001987, 0.002035, 0.002766, 0.004486, 0.008159, 0.020438, 0.003469, 0.064139,
+      ]),
+      2023,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:15678, 2023) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of({ health: 0.008504, social_care: 0.000083 }, 2023, {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:15678, 2023) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+        note: words(
+          '',
+          {
+            health:
+              'We reserved 0.00830% of all jobs for the missing counts in Care homes and social work. This industry keeps its proportion of the remaining jobs.',
+            social_care:
+              'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.00830% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+          },
+          ' The whole section still represents 0.85870% of employment.',
+        ),
+      })
+      .between(
+        { social_care: { low: 0, high: 0.008587 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   BGD: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -376,26 +909,47 @@ export const workers = {
       0.020247,
     ]),
     2025,
-    { note: note.employmentBySector5 },
+    { note: note.employmentBySector4 },
   ),
-  BHS: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.012491, 0.005748, 0.01268, 0.011138, 0.000602, 0.010439, 0, 0.010403, 0.083394, 0.013058,
-      0.112441, 0.034026, 0.026596, 0.102497, 0.090918, 0.017557, 0.020883, 0.00874, 0.006434,
-      0.011097, 0.010315, 0.061634, 0.14758, 0.048557, 0.038344, 0.003274, 0.03208, 0.067074,
-    ]),
-    2024,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:17, 2024) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  BHS: joined(
+    listWorkSurveys.of(
+      row(columns7)([
+        0.012491, 0.005748, 0.010403, 0.083394, 0.013058, 0.112441, 0.034026, 0.026596, 0.102497,
+        0.090918, 0.017557, 0.020883, 0.00874, 0.006434, 0.011097, 0.010315, 0.061634, 0.14758,
+        0.048557, 0.038344, 0.003274, 0.03208, 0.067074,
+      ]),
+      2024,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:17, 2024) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
         {
-          mfg_elec_veh:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          mfg_food: 0.012570511,
+          mfg_light: 0.011041826,
+          mfg_process: 0.000596802,
+          mfg_metal: 0.010348861,
+          mfg_elec_veh: 0.000301,
         },
+        2024,
+        {
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:17, 2024) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_elec_veh:
+                'The survey has no row for these activities. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.03010% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+              rest: 'We reserved 0.03010% of all jobs for the missing counts in Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs.',
+            },
+            ' The whole section still represents 3.48590% of employment.',
+          ),
+        },
+      )
+      .between(
+        { mfg_elec_veh: { low: 0, high: 0.034859 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   BIH: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -429,7 +983,7 @@ export const workers = {
       0.071026,
     ]),
     2025,
-    { note: note.employmentBySector3 },
+    { note: note.employmentBySector2 },
   ),
   BOL: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -455,62 +1009,125 @@ export const workers = {
       at: 'EMP_TEMP_SEX_EC2_NB_A (survey BX:6355, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
     },
   ),
-  BRB: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.019763, 0.002262, 0.03656, 0.019651, 0.009793, 0.009142, 0, 0.021076, 0.082586, 0.018036,
-      0.127785, 0.027385, 0.018377, 0.073668, 0.05292, 0.015169, 0.038706, 0.004526, 0.009448,
-      0.016154, 0.014294, 0.073309, 0.110655, 0.066639, 0.036878, 0.021509, 0.016655, 0.057053,
-    ]),
-    2024,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:338, 2024) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  BRB: joined(
+    listWorkSurveys.of(
+      row(columns7)([
+        0.019763, 0.002262, 0.021076, 0.082586, 0.018036, 0.127785, 0.027385, 0.018377, 0.073668,
+        0.05292, 0.015169, 0.038706, 0.004526, 0.009448, 0.016154, 0.014294, 0.073309, 0.110655,
+        0.066639, 0.036878, 0.021509, 0.016655, 0.057053,
+      ]),
+      2024,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:338, 2024) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
         {
-          mfg_elec_veh:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          mfg_food: 0.036288989,
+          mfg_light: 0.019505332,
+          mfg_process: 0.009720407,
+          mfg_metal: 0.009074233,
+          mfg_elec_veh: 0.000557039,
         },
+        2024,
+        {
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:338, 2024) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_elec_veh:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2024, 2023, 2022, 2019, 2018. This gives an estimated 0.05570% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+              rest: 'We reserved 0.05570% of all jobs for the missing counts in Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs.',
+            },
+            ' The whole section still represents 7.51460% of employment.',
+          ),
+        },
+      )
+      .between(
+        { mfg_elec_veh: { low: 0, high: 0.075146 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
-  BRN: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.010194, 0.036764, 0.02161, 0.021237, 0.015284, 0.008963, 0, 0.015349, 0.112182, 0.034473,
-      0.094623, 0.012691, 0.014896, 0.008799, 0.083785, 0.022477, 0.017402, 0.004315, 0.004662,
-      0.003824, 0.017454, 0.047852, 0.19187, 0.089936, 0.037048, 0.001467, 0.01027, 0.060571,
-    ]),
-    2025,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:8230, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  BRN: joined(
+    listWorkSurveys.of(
+      row(columns7)([
+        0.010194, 0.036764, 0.015349, 0.112182, 0.034473, 0.094623, 0.012691, 0.014896, 0.008799,
+        0.083785, 0.022477, 0.017402, 0.004315, 0.004662, 0.003824, 0.017454, 0.047852, 0.19187,
+        0.089936, 0.037048, 0.001467, 0.01027, 0.060571,
+      ]),
+      2025,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:8230, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
         {
-          mfg_elec_veh:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          mfg_food: 0.021460137,
+          mfg_light: 0.021089725,
+          mfg_process: 0.015178008,
+          mfg_metal: 0.008900843,
+          mfg_elec_veh: 0.000465287,
         },
+        2025,
+        {
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:8230, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_elec_veh:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2025, 2024, 2023, 2022, 2021. This gives an estimated 0.04653% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+              rest: 'We reserved 0.04653% of all jobs for the missing counts in Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs.',
+            },
+            ' The whole section still represents 6.70940% of employment.',
+          ),
+        },
+      )
+      .between(
+        { mfg_elec_veh: { low: 0, high: 0.067094 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
-  BTN: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.436168, 0.004368, 0.007455, 0.037163, 0.010855, 0.009108, 0, 0.017232, 0.057036, 0.010462,
-      0.0815, 0.043143, 0.003386, 0.019162, 0.029465, 0.007626, 0.009898, 0.001835, 0.002031,
-      0.000921, 0.002825, 0.014665, 0.087298, 0.061019, 0.019194, 0.000804, 0.006223, 0.019159,
-    ]),
-    2025,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:625, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  BTN: joined(
+    listWorkSurveys.of(
+      row(columns7)([
+        0.436168, 0.004368, 0.017232, 0.057036, 0.010462, 0.0815, 0.043143, 0.003386, 0.019162,
+        0.029465, 0.007626, 0.009898, 0.001835, 0.002031, 0.000921, 0.002825, 0.014665, 0.087298,
+        0.061019, 0.019194, 0.000804, 0.006223, 0.019159,
+      ]),
+      2025,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:625, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
         {
-          mfg_elec_veh:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          mfg_food: 0.007408595,
+          mfg_light: 0.03693167,
+          mfg_process: 0.01078743,
+          mfg_metal: 0.009051305,
+          mfg_elec_veh: 0.000402,
         },
+        2025,
+        {
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:625, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_elec_veh:
+                'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.04020% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+              rest: 'We reserved 0.04020% of all jobs for the missing counts in Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs.',
+            },
+            ' The whole section still represents 6.45810% of employment.',
+          ),
+        },
+      )
+      .between(
+        { mfg_elec_veh: { low: 0, high: 0.064581 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   BWA: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -526,7 +1143,7 @@ export const workers = {
   ),
   CAN: joined(
     listIloModel.of(
-      row(columns)([
+      row(columns8)([
         0.010866, 0.012039, 0.011805, 0.077684, 0.01892, 0.122186, 0.011009, 0.043273, 0.039144,
         0.038929, 0.011011, 0.013138, 0.024636, 0.026533, 0.035713, 0.075875, 0.093632, 0.111803,
         0.033478, 0.022735, 0.032311,
@@ -537,7 +1154,7 @@ export const workers = {
       },
     ),
     listOecdTim2025.of(
-      row(columns2)([0.016148, 0.023412, 0.013614, 0.020087, 0.014575, 0.026108, 0.019338]),
+      row(columns9)([0.016148, 0.023412, 0.013614, 0.020087, 0.014575, 0.026108, 0.019338]),
       2022,
     ),
   ),
@@ -555,7 +1172,7 @@ export const workers = {
   ),
   CHL: joined(
     listIloModel.of(
-      row(columns)([
+      row(columns8)([
         0.06062, 0.032418, 0.012949, 0.07679, 0.024927, 0.160986, 0.009877, 0.038823, 0.024039,
         0.01703, 0.004817, 0.010257, 0.018415, 0.019834, 0.033822, 0.057849, 0.085448, 0.059326,
         0.017764, 0.011973, 0.063169,
@@ -566,7 +1183,7 @@ export const workers = {
       },
     ),
     listOecdTim2025.of(
-      row(columns2)([0.0217, 0.015001, 0.014647, 0.037111, 0.0073402, 0.045483, 0.017585]),
+      row(columns9)([0.0217, 0.015001, 0.014647, 0.037111, 0.0073402, 0.045483, 0.017585]),
       2022,
       {
         at: words('OECD TiM 2025 edition, DF_TIM_2025, EMPN (persons engaged), ACTIVITY ', {
@@ -587,7 +1204,7 @@ export const workers = {
   ),
   CHN: joined(
     listIloModel.of(
-      row(columns)([
+      row(columns8)([
         0.216801, 0.005173, 0.012148, 0.112284, 0.019898, 0.114509, 0.007261, 0.030207, 0.008203,
         0.013485, 0.00155, 0.004308, 0.004288, 0.008177, 0.025711, 0.069384, 0.046959, 0.022554,
         0.00182, 0.008509, 0.035808,
@@ -598,7 +1215,7 @@ export const workers = {
       },
     ),
     listOecdTim2025.of(
-      row(columns2)([0.015563, 0.046735, 0.036439, 0.040088, 0.046321, 0.026654, 0.019164]),
+      row(columns9)([0.015563, 0.046735, 0.036439, 0.040088, 0.046321, 0.026654, 0.019164]),
       2022,
       {
         at: words('OECD TiM 2025 edition, DF_TIM_2025, EMPN (persons engaged), ACTIVITY ', {
@@ -617,24 +1234,45 @@ export const workers = {
       },
     ),
   ),
-  CIV: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.457485, 0.00578, 0.022943, 0.058927, 0.010025, 0.006396, 0, 0.002809, 0.034939, 0.0119,
-      0.155778, 0.04245, 0.000534, 0.000871, 0.030737, 0.006768, 0.0058, 0.000658, 0.006027,
-      0.001395, 0.001981, 0.005015, 0.022677, 0.023404, 0.017452, 0, 0.004197, 0.063054,
-    ]),
-    2019,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:7345, 2019) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  CIV: joined(
+    listWorkSurveys.of(
+      row(columns4)([
+        0.457485, 0.00578, 0.002809, 0.034939, 0.0119, 0.155778, 0.04245, 0.000534, 0.000871,
+        0.030737, 0.006768, 0.0058, 0.000658, 0.006027, 0.001395, 0.001981, 0.005015, 0.022677,
+        0.023404, 0.004197, 0.063054,
+      ]),
+      2019,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:7345, 2019) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
+        row(columns5)([
+          0.022880677, 0.058766929, 0.009997768, 0.006378626, 0.000267, 0.017111126, 0.000340874,
+        ]),
+        2019,
         {
-          'mfg_elec_veh social_care':
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:7345, 2019) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_elec_veh:
+                'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.02670% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 9.82910%',
+              health:
+                'We reserved 0.03409% of all jobs for the missing counts in Care homes and social work. This industry keeps its proportion of the remaining jobs. The whole section still represents 1.74520%',
+              social_care:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2019, 2017. This gives an estimated 0.03409% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 1.74520%',
+              rest: 'We reserved 0.02670% of all jobs for the missing counts in Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs. The whole section still represents 9.82910%',
+            },
+            ' of employment.',
+          ),
         },
+      )
+      .between(
+        { mfg_elec_veh: { low: 0, high: 0.098291 }, social_care: { low: 0, high: 0.017452 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   CMR: listIloModel.of(
     row(INDUSTRIES)([
@@ -644,7 +1282,7 @@ export const workers = {
       0.049141,
     ]),
     2025,
-    { note: note.employmentBySector4 },
+    { note: note.employmentBySector3 },
   ),
   COD: estimated(
     share(
@@ -688,7 +1326,7 @@ export const workers = {
       0.041502,
     ]),
     2025,
-    { note: note.employmentBySector4 },
+    { note: note.employmentBySector3 },
   ),
   COL: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -702,24 +1340,49 @@ export const workers = {
       at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:358, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
     },
   ),
-  COM: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.337274, 0.007712, 0.007476, 0.040264, 0.000505, 0.005696, 0.000599, 0.01253, 0.074327,
-      0.013336, 0.057174, 0.03518, 0.001866, 0, 0.010823, 0.004258, 0.01565, 0.001704, 0.004635,
-      0.001213, 0.001403, 0.033524, 0.07032, 0.065814, 0.018596, 0, 0.00438, 0.173743,
-    ]),
-    2014,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:14125, 2014) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  COM: joined(
+    listWorkSurveys.of(
+      row(columns10)([
+        0.337274, 0.007712, 0.007476, 0.040264, 0.000505, 0.005696, 0.000599, 0.01253, 0.074327,
+        0.013336, 0.057174, 0.03518, 0.001866, 0.004258, 0.01565, 0.001704, 0.004635, 0.001213,
+        0.001403, 0.033524, 0.07032, 0.065814, 0.00438, 0.173743,
+      ]),
+      2014,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:14125, 2014) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
         {
-          'hotels social_care':
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          hotels: 0.001158975,
+          food_service: 0.009664025,
+          health: 0.0183435,
+          social_care: 0.0002525,
         },
+        2014,
+        {
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:14125, 2014) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              hotels:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Only one survey is available. The split uses the median in countries with similar incomes. This gives an estimated 0.11590% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 1.08230%',
+              food_service:
+                'We reserved 0.11590% of all jobs for the missing counts in Hotels and accommodation. This industry keeps its proportion of the remaining jobs. The whole section still represents 1.08230%',
+              health:
+                'We reserved 0.02525% of all jobs for the missing counts in Care homes and social work. This industry keeps its proportion of the remaining jobs. The whole section still represents 1.85960%',
+              social_care:
+                'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.02525% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 1.85960%',
+            },
+            ' of employment.',
+          ),
+        },
+      )
+      .between(
+        { hotels: { low: 0, high: 0.010823 }, social_care: { low: 0, high: 0.018596 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   CPV: listIloModel.of(
     row(INDUSTRIES)([
@@ -753,7 +1416,7 @@ export const workers = {
       0.055716,
     ]),
     2025,
-    { note: note.employmentBySector3 },
+    { note: note.employmentBySector2 },
   ),
   CYP: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -799,7 +1462,7 @@ export const workers = {
       0.032321,
     ]),
     2025,
-    { note: note.employmentBySector4 },
+    { note: note.employmentBySector3 },
   ),
   DNK: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -873,24 +1536,36 @@ export const workers = {
       at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:2244, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
     },
   ),
-  EST: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.028133, 0.003054, 0.022038, 0.052274, 0.018753, 0.034066, 0.026891, 0.015659, 0.083085,
-      0.033678, 0.102157, 0.045856, 0.029034, 0.010025, 0.031799, 0.057522, 0.023031, 0, 0.0184,
-      0.013715, 0.036651, 0.037333, 0.056437, 0.09439, 0.051725, 0.019153, 0.026224, 0.028917,
-    ]),
-    2025,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:42, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
-        {
-          insurance:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
-        },
+  EST: joined(
+    listWorkSurveys.of(
+      row(columns3)([
+        0.028133, 0.003054, 0.022038, 0.052274, 0.018753, 0.034066, 0.026891, 0.015659, 0.083085,
+        0.033678, 0.102157, 0.045856, 0.029034, 0.010025, 0.031799, 0.057522, 0.0184, 0.013715,
+        0.036651, 0.037333, 0.056437, 0.09439, 0.051725, 0.019153, 0.026224, 0.028917,
+      ]),
+      2025,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:42, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of({ banking: 0.021765311, insurance: 0.001265689 }, 2025, {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:42, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+        note: words(
+          '',
+          {
+            banking:
+              'We reserved 0.12657% of all jobs for the missing counts in Insurance and pensions. This industry keeps its proportion of the remaining jobs.',
+            insurance:
+              'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2025, 2024, 2023, 2022, 2021. This gives an estimated 0.12657% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+          },
+          ' The whole section still represents 2.30310% of employment.',
+        ),
+      })
+      .between(
+        { insurance: { low: 0, high: 0.023031 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   ETH: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -916,24 +1591,45 @@ export const workers = {
       at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:2486, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
     },
   ),
-  FJI: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.248087, 0.006357, 0.029368, 0.023943, 0.006381, 0.002725, 0, 0.010228, 0.062392, 0.023203,
-      0.171313, 0.048511, 0.006198, 0.052145, 0.020483, 0.010909, 0.015739, 0.003753, 0.005012,
-      0.008253, 0.002421, 0.020927, 0.057527, 0.057911, 0.023546, 0.001221, 0.006696, 0.07475,
-    ]),
-    2024,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:1135, 2024) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  FJI: joined(
+    listWorkSurveys.of(
+      row(columns7)([
+        0.248087, 0.006357, 0.010228, 0.062392, 0.023203, 0.171313, 0.048511, 0.006198, 0.052145,
+        0.020483, 0.010909, 0.015739, 0.003753, 0.005012, 0.008253, 0.002421, 0.020927, 0.057527,
+        0.057911, 0.023546, 0.001221, 0.006696, 0.07475,
+      ]),
+      2024,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:1135, 2024) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
         {
-          mfg_elec_veh:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          mfg_food: 0.029080751,
+          mfg_light: 0.023708814,
+          mfg_process: 0.006318588,
+          mfg_metal: 0.002698347,
+          mfg_elec_veh: 0.0006105,
         },
+        2024,
+        {
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:1135, 2024) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_elec_veh:
+                'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.06105% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+              rest: 'We reserved 0.06105% of all jobs for the missing counts in Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs.',
+            },
+            ' The whole section still represents 6.24170% of employment.',
+          ),
+        },
+      )
+      .between(
+        { mfg_elec_veh: { low: 0, high: 0.062417 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   FRA: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -947,24 +1643,57 @@ export const workers = {
       at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:148, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
     },
   ),
-  GAB: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.142973, 0.023558, 0.041939, 0.034488, 0, 0.008811, 0, 0.008093, 0.072982, 0.007033,
-      0.145573, 0.03905, 0.011975, 0.00941, 0.071649, 0.011724, 0.002486, 0, 0.001524, 0.003106,
-      0.007752, 0.032145, 0.127401, 0.077756, 0.037213, 0, 0.006081, 0.07528,
-    ]),
-    2024,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:583, 2024) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  GAB: joined(
+    listWorkSurveys.of(
+      row(columns11)([
+        0.142973, 0.023558, 0.008093, 0.072982, 0.007033, 0.145573, 0.03905, 0.011975, 0.00941,
+        0.071649, 0.011724, 0.001524, 0.003106, 0.007752, 0.032145, 0.127401, 0.077756, 0.006081,
+        0.07528,
+      ]),
+      2024,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:583, 2024) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
+        row(columns12)([
+          0.03527012, 0.029003933, 0.010381535, 0.00740993, 0.003172482, 0.002158388, 0.000327612,
+          0.032655483, 0.004557517,
+        ]),
+        2024,
         {
-          'mfg_process mfg_elec_veh insurance social_care':
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:583, 2024) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_process:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Only one survey is available. The split uses the median in countries with similar incomes. This gives an estimated 1.03815% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 8.52380%',
+              mfg_elec_veh:
+                'The survey has no row for these activities. Only one survey is available. The split uses the median in countries with similar incomes. This gives an estimated 0.31725% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 8.52380%',
+              banking:
+                'We reserved 0.03276% of all jobs for the missing counts in Insurance and pensions. This industry keeps its proportion of the remaining jobs. The whole section still represents 0.24860%',
+              insurance:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Only one survey is available. The split uses the median in countries with similar incomes. This gives an estimated 0.03276% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 0.24860%',
+              health:
+                'We reserved 0.45575% of all jobs for the missing counts in Care homes and social work. This industry keeps its proportion of the remaining jobs. The whole section still represents 3.72130%',
+              social_care:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Only one survey is available. The split uses the median in countries with similar incomes. This gives an estimated 0.45575% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 3.72130%',
+              rest: 'We reserved 1.35540% of all jobs for the missing counts in Chemicals, plastics and building materials, Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs. The whole section still represents 8.52380%',
+            },
+            ' of employment.',
+          ),
         },
+      )
+      .between(
+        {
+          mfg_process: { low: 0, high: 0.085238 },
+          mfg_elec_veh: { low: 0, high: 0.085238 },
+          insurance: { low: 0, high: 0.002486 },
+          social_care: { low: 0, high: 0.037213 },
+        },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   GBR: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -990,24 +1719,45 @@ export const workers = {
       at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:13950, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
     },
   ),
-  GHA: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.377159, 0.0163, 0.042301, 0.06239, 0.006467, 0.007607, 0, 0.003499, 0.043891, 0.012802,
-      0.189973, 0.027867, 0.005061, 0.002718, 0.053034, 0.003146, 0.007585, 0.001185, 0.000948,
-      0.000673, 0.004882, 0.005902, 0.011242, 0.03966, 0.012219, 0.001041, 0.00495, 0.055499,
-    ]),
-    2025,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:1163, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  GHA: joined(
+    listWorkSurveys.of(
+      row(columns7)([
+        0.377159, 0.0163, 0.003499, 0.043891, 0.012802, 0.189973, 0.027867, 0.005061, 0.002718,
+        0.053034, 0.003146, 0.007585, 0.001185, 0.000948, 0.000673, 0.004882, 0.005902, 0.011242,
+        0.03966, 0.012219, 0.001041, 0.00495, 0.055499,
+      ]),
+      2025,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:1163, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
         {
-          mfg_elec_veh:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          mfg_food: 0.042273554,
+          mfg_light: 0.062349521,
+          mfg_process: 0.006462804,
+          mfg_metal: 0.007602064,
+          mfg_elec_veh: 0.000077057,
         },
+        2025,
+        {
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:1163, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_elec_veh:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2025, 2017, 2015, 2013. This gives an estimated 0.00771% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+              rest: 'We reserved 0.00771% of all jobs for the missing counts in Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs.',
+            },
+            ' The whole section still represents 11.87650% of employment.',
+          ),
+        },
+      )
+      .between(
+        { mfg_elec_veh: { low: 0, high: 0.118765 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   GIN: listIloModel.of(
     row(INDUSTRIES)([
@@ -1017,45 +1767,87 @@ export const workers = {
       0.033979,
     ]),
     2025,
-    { note: note.employmentBySector4 },
+    { note: note.employmentBySector3 },
   ),
-  GMB: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.252702, 0.00301, 0.015556, 0.040945, 0.008415, 0.015519, 0, 0.005493, 0.098943, 0.013128,
-      0.264303, 0.05023, 0.008516, 0.003591, 0.037304, 0.005826, 0.011199, 0.000412, 0.002703,
-      0.000622, 0.003767, 0.013491, 0.031988, 0.057306, 0.013562, 0.001823, 0.006251, 0.033397,
-    ]),
-    2026,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:7014, 2026) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  GMB: joined(
+    listWorkSurveys.of(
+      row(columns7)([
+        0.252702, 0.00301, 0.005493, 0.098943, 0.013128, 0.264303, 0.05023, 0.008516, 0.003591,
+        0.037304, 0.005826, 0.011199, 0.000412, 0.002703, 0.000622, 0.003767, 0.013491, 0.031988,
+        0.057306, 0.013562, 0.001823, 0.006251, 0.033397,
+      ]),
+      2026,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:7014, 2026) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
         {
-          mfg_elec_veh:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          mfg_food: 0.015522553,
+          mfg_light: 0.040856964,
+          mfg_process: 0.008396907,
+          mfg_metal: 0.015485632,
+          mfg_elec_veh: 0.000172944,
         },
+        2026,
+        {
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:7014, 2026) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_elec_veh:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2026, 2025, 2023. This gives an estimated 0.01729% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+              rest: 'We reserved 0.01729% of all jobs for the missing counts in Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs.',
+            },
+            ' The whole section still represents 8.04350% of employment.',
+          ),
+        },
+      )
+      .between(
+        { mfg_elec_veh: { low: 0, high: 0.080435 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
-  GNB: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.614162, 0.005479, 0.027336, 0.018906, 0.001867, 0.002534, 0, 0.005392, 0.037213, 0.004528,
-      0.11341, 0.02074, 0.001635, 0.001178, 0.015253, 0.003491, 0.001594, 0, 0.005296, 0.001831,
-      0.001156, 0.005963, 0.027632, 0.031438, 0.010128, 0.000683, 0.00336, 0.037796,
-    ]),
-    2022,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:15952, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  GNB: joined(
+    listWorkSurveys.of(
+      row(columns13)([
+        0.614162, 0.005479, 0.005392, 0.037213, 0.004528, 0.11341, 0.02074, 0.001635, 0.001178,
+        0.015253, 0.003491, 0.005296, 0.001831, 0.001156, 0.005963, 0.027632, 0.031438, 0.010128,
+        0.000683, 0.00336, 0.037796,
+      ]),
+      2022,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:15952, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
+        row(columns14)([
+          0.027258878, 0.018852661, 0.001861733, 0.002526851, 0.000142877, 0.001552537, 0.000041463,
+        ]),
+        2022,
         {
-          'mfg_elec_veh insurance':
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:15952, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_elec_veh:
+                'The survey has no row for these activities. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.01429% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 5.06430%',
+              banking:
+                'We reserved 0.00415% of all jobs for the missing counts in Insurance and pensions. This industry keeps its proportion of the remaining jobs. The whole section still represents 0.15940%',
+              insurance:
+                'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.00415% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 0.15940%',
+              rest: 'We reserved 0.01429% of all jobs for the missing counts in Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs. The whole section still represents 5.06430%',
+            },
+            ' of employment.',
+          ),
         },
+      )
+      .between(
+        { mfg_elec_veh: { low: 0, high: 0.050643 }, insurance: { low: 0, high: 0.001594 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   GRC: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -1219,24 +2011,45 @@ export const workers = {
       at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:16073, 2021) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
     },
   ),
-  ISL: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.041854, 0.000803, 0.039738, 0.006535, 0.011278, 0.032593, 0, 0.01496, 0.07973, 0.036374,
-      0.076869, 0.042475, 0.020709, 0.019164, 0.039839, 0.043303, 0.025877, 0.004204, 0.008101,
-      0.009494, 0.038602, 0.041129, 0.057964, 0.122225, 0.061603, 0.064559, 0.036642, 0.023375,
-    ]),
-    2025,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:2255, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  ISL: joined(
+    listWorkSurveys.of(
+      row(columns7)([
+        0.041854, 0.000803, 0.01496, 0.07973, 0.036374, 0.076869, 0.042475, 0.020709, 0.019164,
+        0.039839, 0.043303, 0.025877, 0.004204, 0.008101, 0.009494, 0.038602, 0.041129, 0.057964,
+        0.122225, 0.061603, 0.064559, 0.036642, 0.023375,
+      ]),
+      2025,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:2255, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
         {
-          mfg_elec_veh:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          mfg_food: 0.039465936,
+          mfg_light: 0.006490259,
+          mfg_process: 0.011200786,
+          mfg_metal: 0.032369854,
+          mfg_elec_veh: 0.000617165,
         },
+        2025,
+        {
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:2255, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_elec_veh:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2025, 2024, 2023, 2022, 2021. This gives an estimated 0.06172% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+              rest: 'We reserved 0.06172% of all jobs for the missing counts in Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs.',
+            },
+            ' The whole section still represents 9.01440% of employment.',
+          ),
+        },
+      )
+      .between(
+        { mfg_elec_veh: { low: 0, high: 0.090144 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   ISR: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -1288,7 +2101,7 @@ export const workers = {
   ),
   JPN: joined(
     listWorkSurveys.of(
-      row(columns3)([
+      row(columns15)([
         0.027856, 0.000258, 0.023372, 0.026601, 0.026935, 0.04228, 0.034693, 0.004956, 0.071205,
         0.03549, 0.012366, 0.007839, 0.045637, 0.051947, 0.014729, 0.048589, 0.064944, 0.060184,
         0.080101, 0.082397, 0.021333, 0.036043,
@@ -1299,7 +2112,7 @@ export const workers = {
       },
     ),
     estimated(
-      share(row(columns4)([0.043263, 0.095832, 0.013213, 0.006965, 0.002986, 0.017986])),
+      share(row(columns16)([0.043263, 0.095832, 0.013213, 0.006965, 0.002986, 0.017986])),
       method.jobsJapanSplit,
       from.japanEconomicCensus2021.at(
         words(
@@ -1333,16 +2146,16 @@ export const workers = {
   ),
   KAZ: joined(
     listIloModel.of(
-      row(columns)([
+      row(columns8)([
         0.112818, 0.030327, 0.025718, 0.077778, 0.021168, 0.145179, 0.004718, 0.018217, 0.018912,
         0.017624, 0.003224, 0.02074, 0.011829, 0.018709, 0.033958, 0.054801, 0.124341, 0.053309,
         0.009402, 0.015107, 0.039989,
       ]),
       2025,
-      { note: note.employmentBySector7 },
+      { note: note.employmentBySector6 },
     ),
     listOecdTim2025.of(
-      row(columns2)([0.020106, 0.016919, 0.0098665, 0.01745, 0.0050406, 0.045048, 0.027703]),
+      row(columns9)([0.020106, 0.016919, 0.0098665, 0.01745, 0.0050406, 0.045048, 0.027703]),
       2022,
       {
         at: words('OECD TiM 2025 edition, DF_TIM_2025, EMPN (persons engaged), ACTIVITY ', {
@@ -1373,24 +2186,36 @@ export const workers = {
       at: 'EMP_TEMP_SEX_EC2_NB_A (survey BX:3465, 2021) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
     },
   ),
-  KGZ: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.153752, 0.005885, 0.025002, 0.054288, 0.014936, 0.016287, 0.001544, 0.019207, 0.135958,
-      0.026997, 0.133198, 0.077256, 0.006412, 0.006908, 0.065578, 0.01422, 0.018909, 0, 0.001851,
-      0.003454, 0.005494, 0.008504, 0.038426, 0.096164, 0.039082, 0.00492, 0.005039, 0.020728,
-    ]),
-    2023,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:496, 2023) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
-        {
-          insurance:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
-        },
+  KGZ: joined(
+    listWorkSurveys.of(
+      row(columns3)([
+        0.153752, 0.005885, 0.025002, 0.054288, 0.014936, 0.016287, 0.001544, 0.019207, 0.135958,
+        0.026997, 0.133198, 0.077256, 0.006412, 0.006908, 0.065578, 0.01422, 0.001851, 0.003454,
+        0.005494, 0.008504, 0.038426, 0.096164, 0.039082, 0.00492, 0.005039, 0.020728,
+      ]),
+      2023,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:496, 2023) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of({ banking: 0.018855977, insurance: 0.000053023 }, 2023, {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:496, 2023) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+        note: words(
+          '',
+          {
+            banking:
+              'We reserved 0.00530% of all jobs for the missing counts in Insurance and pensions. This industry keeps its proportion of the remaining jobs.',
+            insurance:
+              'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2023, 2022, 2021, 2020, 2019. This gives an estimated 0.00530% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+          },
+          ' The whole section still represents 1.89090% of employment.',
+        ),
+      })
+      .between(
+        { insurance: { low: 0, high: 0.018909 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   KHM: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -1424,26 +2249,56 @@ export const workers = {
       0.244393,
     ]),
     2025,
-    { note: note.employmentBySector5 },
+    { note: note.employmentBySector4 },
   ),
-  LAO: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.390404, 0.0026, 0.002739, 0.0179, 0.00251, 0.00055, 0, 0.000919, 0.036459, 0.002671,
-      0.086519, 0.017812, 0, 0.001715, 0.000959, 0.001493, 0.007202, 0.000473, 0.000544, 0.001194,
-      0.016166, 0.005454, 0.358004, 0.023146, 0.004318, 0, 0.002173, 0.016075,
-    ]),
-    2022,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:6651, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  LAO: joined(
+    listWorkSurveys.of(
+      row(columns17)([
+        0.390404, 0.0026, 0.000919, 0.036459, 0.002671, 0.086519, 0.001715, 0.000959, 0.001493,
+        0.007202, 0.000473, 0.000544, 0.001194, 0.016166, 0.005454, 0.358004, 0.023146, 0.002173,
+        0.016075,
+      ]),
+      2022,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:6651, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
+        row(columns18)([
+          0.0026731, 0.017469327, 0.002449609, 0.000536767, 0.000570197, 0.016193914, 0.001618086,
+          0.004020142, 0.000297858,
+        ]),
+        2022,
         {
-          'mfg_elec_veh logistics social_care':
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:6651, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_elec_veh:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2022, 2015, 2010. This gives an estimated 0.05702% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 2.36990%',
+              transport:
+                'We reserved 0.16181% of all jobs for the missing counts in Warehousing, post and delivery. This industry keeps its proportion of the remaining jobs. The whole section still represents 1.78120%',
+              logistics:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2022, 2015, 2010. This gives an estimated 0.16181% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 1.78120%',
+              health:
+                'We reserved 0.02979% of all jobs for the missing counts in Care homes and social work. This industry keeps its proportion of the remaining jobs. The whole section still represents 0.43180%',
+              social_care:
+                'The survey has no row for these activities. Earlier counts are available. We used the section shares in the surveys for 2022, 2015, 2010. This gives an estimated 0.02979% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 0.43180%',
+              rest: 'We reserved 0.05702% of all jobs for the missing counts in Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs. The whole section still represents 2.36990%',
+            },
+            ' of employment.',
+          ),
         },
+      )
+      .between(
+        {
+          mfg_elec_veh: { low: 0, high: 0.023699 },
+          logistics: { low: 0, high: 0.017812 },
+          social_care: { low: 0, high: 0.004318 },
+        },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   LBN: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -1489,7 +2344,7 @@ export const workers = {
       0.058435,
     ]),
     2025,
-    { note: note.employmentBySector3 },
+    { note: note.employmentBySector2 },
   ),
   LKA: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -1528,7 +2383,7 @@ export const workers = {
   ),
   LUX: estimated(
     share(
-      row(columns5)([
+      row(columns19)([
         0.007685, 0.004395, 0.018339, 0.026911, 0.004557, 0.031739, 0.072051, 0.05669, 0.004258,
         0.013032, 0.033891,
       ]),
@@ -1586,7 +2441,7 @@ export const workers = {
       0.024562,
     ]),
     2025,
-    { note: note.employmentBySector4 },
+    { note: note.employmentBySector3 },
   ),
   MDA: listIloModel.of(
     row(INDUSTRIES)([
@@ -1596,45 +2451,69 @@ export const workers = {
       0.014526,
     ]),
     2025,
-    { note: note.employmentBySector7 },
+    { note: note.employmentBySector6 },
   ),
-  MDG: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.69325, 0.027564, 0.010523, 0.035656, 0.003368, 0.003497, 0.000301, 0.001459, 0.017388,
-      0.00627, 0.068765, 0.017258, 0.007591, 0.001112, 0.019906, 0.002312, 0.001565, 0, 0.000385,
-      0.000403, 0.001391, 0.005398, 0.007693, 0.026525, 0.005332, 0.000781, 0.000689, 0.033619,
-    ]),
-    2022,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BX:220, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
-        {
-          insurance:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
-        },
+  MDG: joined(
+    listWorkSurveys.of(
+      row(columns3)([
+        0.69325, 0.027564, 0.010523, 0.035656, 0.003368, 0.003497, 0.000301, 0.001459, 0.017388,
+        0.00627, 0.068765, 0.017258, 0.007591, 0.001112, 0.019906, 0.002312, 0.000385, 0.000403,
+        0.001391, 0.005398, 0.007693, 0.026525, 0.005332, 0.000781, 0.000689, 0.033619,
+      ]),
+      2022,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BX:220, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of({ banking: 0.001488932, insurance: 0.000076068 }, 2022, {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BX:220, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+        note: words(
+          '',
+          {
+            banking:
+              'We reserved 0.00761% of all jobs for the missing counts in Insurance and pensions. This industry keeps its proportion of the remaining jobs.',
+            insurance:
+              'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2022, 2015, 2012. This gives an estimated 0.00761% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+          },
+          ' The whole section still represents 0.15650% of employment.',
+        ),
+      })
+      .between(
+        { insurance: { low: 0, high: 0.001565 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
-  MDV: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.111195, 0.002079, 0.060361, 0.021767, 0.003361, 0.009809, 0.003805, 0.03335, 0.036764,
-      0.034968, 0.071163, 0.03771, 0.051143, 0.017856, 0.051538, 0.008019, 0.011984, 0.001819,
-      0.005037, 0.00265, 0.022281, 0.01702, 0.157619, 0.120699, 0.06502, 0, 0.010159, 0.030823,
-    ]),
-    2025,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:17293, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
-        {
-          social_care:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
-        },
+  MDV: joined(
+    listWorkSurveys.of(
+      row(columns6)([
+        0.111195, 0.002079, 0.060361, 0.021767, 0.003361, 0.009809, 0.003805, 0.03335, 0.036764,
+        0.034968, 0.071163, 0.03771, 0.051143, 0.017856, 0.051538, 0.008019, 0.011984, 0.001819,
+        0.005037, 0.00265, 0.022281, 0.01702, 0.157619, 0.120699, 0.010159, 0.030823,
+      ]),
+      2025,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:17293, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of({ health: 0.062340094, social_care: 0.002679906 }, 2025, {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:17293, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+        note: words(
+          '',
+          {
+            health:
+              'We reserved 0.26799% of all jobs for the missing counts in Care homes and social work. This industry keeps its proportion of the remaining jobs.',
+            social_care:
+              'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2025, 2019, 2016, 2014. This gives an estimated 0.26799% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+          },
+          ' The whole section still represents 6.50200% of employment.',
+        ),
+      })
+      .between(
+        { social_care: { low: 0, high: 0.06502 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   MEX: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -1660,24 +2539,36 @@ export const workers = {
       at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:501, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
     },
   ),
-  MLI: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.551299, 0.015868, 0.016582, 0.034579, 0.006416, 0.008206, 0.00197, 0.002827, 0.025028,
-      0.028561, 0.187226, 0.023605, 0.000524, 0, 0.00238, 0.00188, 0.001036, 0.000083, 0.000499,
-      0.002354, 0.001574, 0.012048, 0.009377, 0.023412, 0.009, 0.000244, 0.001826, 0.031595,
-    ]),
-    2024,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:219, 2024) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
-        {
-          hotels:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
-        },
+  MLI: joined(
+    listWorkSurveys.of(
+      row(columns20)([
+        0.551299, 0.015868, 0.016582, 0.034579, 0.006416, 0.008206, 0.00197, 0.002827, 0.025028,
+        0.028561, 0.187226, 0.023605, 0.000524, 0.00188, 0.001036, 0.000083, 0.000499, 0.002354,
+        0.001574, 0.012048, 0.009377, 0.023412, 0.009, 0.000244, 0.001826, 0.031595,
+      ]),
+      2024,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:219, 2024) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of({ hotels: 0.0000415, food_service: 0.0023385 }, 2024, {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:219, 2024) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+        note: words(
+          '',
+          {
+            hotels:
+              'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.00415% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+            food_service:
+              'We reserved 0.00415% of all jobs for the missing counts in Hotels and accommodation. This industry keeps its proportion of the remaining jobs.',
+          },
+          ' The whole section still represents 0.23800% of employment.',
+        ),
+      })
+      .between(
+        { hotels: { low: 0, high: 0.00238 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   MLT: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -1691,24 +2582,44 @@ export const workers = {
       at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:341, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
     },
   ),
-  MMR: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.483409, 0.006684, 0.015031, 0.060824, 0.019331, 0.011324, 0.000358, 0.002774, 0.05466,
-      0.01842, 0.165428, 0.048507, 0.003655, 0.002893, 0.014016, 0.001708, 0.006018, 0, 0.000397,
-      0.000505, 0.000383, 0.010096, 0.007813, 0.027182, 0.005352, 0, 0.001146, 0.032086,
-    ]),
-    2020,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:7009, 2020) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  MMR: joined(
+    listWorkSurveys.of(
+      row(columns21)([
+        0.483409, 0.006684, 0.015031, 0.060824, 0.019331, 0.011324, 0.000358, 0.002774, 0.05466,
+        0.01842, 0.165428, 0.048507, 0.003655, 0.002893, 0.014016, 0.001708, 0.000397, 0.000505,
+        0.000383, 0.010096, 0.007813, 0.027182, 0.001146, 0.032086,
+      ]),
+      2020,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:7009, 2020) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
+        { banking: 0.005839, insurance: 0.000179, health: 0.005042063, social_care: 0.000309937 },
+        2020,
         {
-          'insurance social_care':
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:7009, 2020) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              banking:
+                'We reserved 0.01790% of all jobs for the missing counts in Insurance and pensions. This industry keeps its proportion of the remaining jobs. The whole section still represents 0.60180%',
+              insurance:
+                'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.01790% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 0.60180%',
+              health:
+                'We reserved 0.03099% of all jobs for the missing counts in Care homes and social work. This industry keeps its proportion of the remaining jobs. The whole section still represents 0.53520%',
+              social_care:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2020, 2019, 2018, 2017, 2015. This gives an estimated 0.03099% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 0.53520%',
+            },
+            ' of employment.',
+          ),
         },
+      )
+      .between(
+        { insurance: { low: 0, high: 0.006018 }, social_care: { low: 0, high: 0.005352 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   MNE: listIloModel.of(
     row(INDUSTRIES)([
@@ -1718,7 +2629,7 @@ export const workers = {
       0.040912,
     ]),
     2025,
-    { note: note.employmentBySector7 },
+    { note: note.employmentBySector6 },
   ),
   MNG: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -1732,43 +2643,85 @@ export const workers = {
       at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:702, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
     },
   ),
-  MOZ: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.730033, 0.008136, 0.008581, 0.012364, 0.002675, 0.003759, 0, 0.002252, 0.027375, 0.000837,
-      0.093032, 0.014242, 0.001867, 0.001126, 0.002299, 0.001482, 0.001743, 0.000121, 0.00034,
-      0.000709, 0.000984, 0.012793, 0.013348, 0.022046, 0.008496, 0.000677, 0.000959, 0.027725,
-    ]),
-    2022,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:8363, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  MOZ: joined(
+    listWorkSurveys.of(
+      row(columns7)([
+        0.730033, 0.008136, 0.002252, 0.027375, 0.000837, 0.093032, 0.014242, 0.001867, 0.001126,
+        0.002299, 0.001482, 0.001743, 0.000121, 0.00034, 0.000709, 0.000984, 0.012793, 0.013348,
+        0.022046, 0.008496, 0.000677, 0.000959, 0.027725,
+      ]),
+      2022,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:8363, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
         {
-          mfg_elec_veh:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          mfg_food: 0.008562038,
+          mfg_light: 0.012336679,
+          mfg_process: 0.002669089,
+          mfg_metal: 0.003750694,
+          mfg_elec_veh: 0.0000605,
         },
+        2022,
+        {
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:8363, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_elec_veh:
+                'The survey has no row for these activities. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.00605% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+              rest: 'We reserved 0.00605% of all jobs for the missing counts in Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs.',
+            },
+            ' The whole section still represents 2.73790% of employment.',
+          ),
+        },
+      )
+      .between(
+        { mfg_elec_veh: { low: 0, high: 0.027379 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
-  MRT: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.318327, 0.012355, 0.026187, 0.027159, 0.000665, 0.010456, 0, 0.007834, 0.065233, 0.040325,
-      0.195706, 0.03725, 0.005892, 0.001443, 0.007925, 0.004109, 0.006149, 0, 0.002522, 0.000638,
-      0.009802, 0.0075, 0.03331, 0.041263, 0.012126, 0.002566, 0.001255, 0.122005,
-    ]),
-    2019,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:16077, 2019) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  MRT: joined(
+    listWorkSurveys.of(
+      row(columns13)([
+        0.318327, 0.012355, 0.007834, 0.065233, 0.040325, 0.195706, 0.03725, 0.005892, 0.001443,
+        0.007925, 0.004109, 0.002522, 0.000638, 0.009802, 0.0075, 0.03331, 0.041263, 0.012126,
+        0.002566, 0.001255, 0.122005,
+      ]),
+      2019,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:16077, 2019) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
+        row(columns14)([
+          0.026016627, 0.026982303, 0.000660673, 0.010387973, 0.000419424, 0.005883503, 0.000265497,
+        ]),
+        2019,
         {
-          'mfg_elec_veh insurance':
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:16077, 2019) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_elec_veh:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2019, 2017. This gives an estimated 0.04194% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 6.44670%',
+              banking:
+                'We reserved 0.02655% of all jobs for the missing counts in Insurance and pensions. This industry keeps its proportion of the remaining jobs. The whole section still represents 0.61490%',
+              insurance:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2019, 2017. This gives an estimated 0.02655% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 0.61490%',
+              rest: 'We reserved 0.04194% of all jobs for the missing counts in Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs. The whole section still represents 6.44670%',
+            },
+            ' of employment.',
+          ),
         },
+      )
+      .between(
+        { mfg_elec_veh: { low: 0, high: 0.064467 }, insurance: { low: 0, high: 0.006149 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   MUS: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -1796,7 +2749,7 @@ export const workers = {
   ),
   MYS: joined(
     listIloModel.of(
-      row(columns)([
+      row(columns8)([
         0.091839, 0.005313, 0.01089, 0.080489, 0.027863, 0.160348, 0.02007, 0.083495, 0.015623,
         0.023622, 0.002715, 0.006059, 0.008844, 0.016863, 0.059902, 0.048039, 0.060947, 0.036789,
         0.002968, 0.004105, 0.023026,
@@ -1807,7 +2760,7 @@ export const workers = {
       },
     ),
     listOecdTim2025.of(
-      row(columns2)([0.020945, 0.034659, 0.037808, 0.02315, 0.046577, 0.028395, 0.01866]),
+      row(columns9)([0.020945, 0.034659, 0.037808, 0.02315, 0.046577, 0.028395, 0.01866]),
       2022,
       {
         at: words('OECD TiM 2025 edition, DF_TIM_2025, EMPN (persons engaged), ACTIVITY ', {
@@ -1847,43 +2800,89 @@ export const workers = {
     ]),
     2025,
   ),
-  NER: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.730725, 0.003299, 0.036972, 0.030967, 0.00379, 0.004497, 0, 0.001396, 0.012744, 0.019587,
-      0.058845, 0.017255, 0.00324, 0, 0.010417, 0.001641, 0.000725, 0, 0.001531, 0.000781, 0.000715,
-      0.005143, 0.006678, 0.012179, 0.003526, 0, 0.000276, 0.033069,
-    ]),
-    2017,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:14071, 2017) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  NER: joined(
+    listWorkSurveys.of(
+      row(columns22)([
+        0.730725, 0.003299, 0.001396, 0.012744, 0.019587, 0.058845, 0.017255, 0.00324, 0.001641,
+        0.001531, 0.000781, 0.000715, 0.005143, 0.006678, 0.012179, 0.000276, 0.033069,
+      ]),
+      2017,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:14071, 2017) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
+        row(columns23)([
+          0.036905065, 0.030910937, 0.003783139, 0.004488859, 0.000138, 0.000138, 0.010279,
+          0.000550204, 0.000174796, 0.003388, 0.000138,
+        ]),
+        2017,
         {
-          'mfg_elec_veh hotels insurance social_care':
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:14071, 2017) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_elec_veh:
+                'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.01380% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 7.62260%',
+              hotels:
+                'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.01380% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 1.04170%',
+              food_service:
+                'We reserved 0.01380% of all jobs for the missing counts in Hotels and accommodation. This industry keeps its proportion of the remaining jobs. The whole section still represents 1.04170%',
+              banking:
+                'We reserved 0.01748% of all jobs for the missing counts in Insurance and pensions. This industry keeps its proportion of the remaining jobs. The whole section still represents 0.07250%',
+              insurance:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2017, 2012. This gives an estimated 0.01748% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 0.07250%',
+              health:
+                'We reserved 0.01380% of all jobs for the missing counts in Care homes and social work. This industry keeps its proportion of the remaining jobs. The whole section still represents 0.35260%',
+              social_care:
+                'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.01380% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 0.35260%',
+              rest: 'We reserved 0.01380% of all jobs for the missing counts in Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs. The whole section still represents 7.62260%',
+            },
+            ' of employment.',
+          ),
         },
+      )
+      .between(
+        {
+          mfg_elec_veh: { low: 0, high: 0.076226 },
+          hotels: { low: 0, high: 0.010417 },
+          insurance: { low: 0, high: 0.000725 },
+          social_care: { low: 0, high: 0.003526 },
+        },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
-  NGA: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.390782, 0.002396, 0.031414, 0.067932, 0.004289, 0.010344, 0.000312, 0.001717, 0.028762,
-      0.019417, 0.221139, 0.036635, 0.001241, 0.001083, 0.068114, 0.002315, 0.004561, 0, 0.001758,
-      0.001972, 0.003094, 0.007831, 0.00986, 0.031924, 0.01, 0.000579, 0.002592, 0.037937,
-    ]),
-    2025,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:8313, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
-        {
-          insurance:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
-        },
+  NGA: joined(
+    listWorkSurveys.of(
+      row(columns3)([
+        0.390782, 0.002396, 0.031414, 0.067932, 0.004289, 0.010344, 0.000312, 0.001717, 0.028762,
+        0.019417, 0.221139, 0.036635, 0.001241, 0.001083, 0.068114, 0.002315, 0.001758, 0.001972,
+        0.003094, 0.007831, 0.00986, 0.031924, 0.01, 0.000579, 0.002592, 0.037937,
+      ]),
+      2025,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:8313, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of({ banking: 0.004514269, insurance: 0.000046731 }, 2025, {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:8313, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+        note: words(
+          '',
+          {
+            banking:
+              'We reserved 0.00467% of all jobs for the missing counts in Insurance and pensions. This industry keeps its proportion of the remaining jobs.',
+            insurance:
+              'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2025, 2023, 2022, 2019. This gives an estimated 0.00467% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+          },
+          ' The whole section still represents 0.45610% of employment.',
+        ),
+      })
+      .between(
+        { insurance: { low: 0, high: 0.004561 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   NIC: listIloModel.of(
     row(INDUSTRIES)([
@@ -1935,7 +2934,7 @@ export const workers = {
   ),
   NZL: joined(
     listIloModel.of(
-      row(columns)([
+      row(columns8)([
         0.055398, 0.00311, 0.011496, 0.102304, 0.022197, 0.110477, 0.007361, 0.046873, 0.034755,
         0.03079, 0.003408, 0.016425, 0.010151, 0.055956, 0.039952, 0.063366, 0.085427, 0.090145,
         0.027751, 0.023429, 0.030269,
@@ -1943,7 +2942,7 @@ export const workers = {
       2025,
     ),
     listOecdTim2025.of(
-      row(columns2)([0.0306, 0.024854, 0.0077503, 0.016503, 0.006982, 0.0276, 0.014668]),
+      row(columns9)([0.0306, 0.024854, 0.0077503, 0.016503, 0.006982, 0.0276, 0.014668]),
       2022,
       {
         at: words('OECD TiM 2025 edition, DF_TIM_2025, EMPN (persons engaged), ACTIVITY ', {
@@ -1970,7 +2969,7 @@ export const workers = {
       0.127728,
     ]),
     2025,
-    { note: note.employmentBySector5 },
+    { note: note.employmentBySector4 },
   ),
   PAK: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -1984,24 +2983,45 @@ export const workers = {
       at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:538, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
     },
   ),
-  PAN: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.129456, 0.001489, 0.029014, 0.029368, 0.005374, 0.011599, 0, 0.013185, 0.077414, 0.028984,
-      0.14941, 0.054167, 0.024559, 0.01241, 0.04878, 0.008725, 0.022305, 0.003032, 0.009033,
-      0.01324, 0.013829, 0.041031, 0.06391, 0.06201, 0.036124, 0.010817, 0.011526, 0.089208,
-    ]),
-    2025,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:511, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  PAN: joined(
+    listWorkSurveys.of(
+      row(columns7)([
+        0.129456, 0.001489, 0.013185, 0.077414, 0.028984, 0.14941, 0.054167, 0.024559, 0.01241,
+        0.04878, 0.008725, 0.022305, 0.003032, 0.009033, 0.01324, 0.013829, 0.041031, 0.06391,
+        0.06201, 0.036124, 0.010817, 0.011526, 0.089208,
+      ]),
+      2025,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:511, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
         {
-          mfg_elec_veh:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          mfg_food: 0.02890809,
+          mfg_light: 0.029260797,
+          mfg_process: 0.005354383,
+          mfg_metal: 0.01155666,
+          mfg_elec_veh: 0.00027507,
         },
+        2025,
+        {
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:511, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_elec_veh:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2025, 2024, 2023, 2014, 2013. This gives an estimated 0.02751% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+              rest: 'We reserved 0.02751% of all jobs for the missing counts in Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs.',
+            },
+            ' The whole section still represents 7.53550% of employment.',
+          ),
+        },
+      )
+      .between(
+        { mfg_elec_veh: { low: 0, high: 0.075355 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   PER: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -2027,24 +3047,57 @@ export const workers = {
       at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:629, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
     },
   ),
-  PNG: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.375813, 0.022822, 0.006726, 0.002872, 0, 0.002585, 0, 0.002621, 0.041419, 0.005806,
-      0.329755, 0.021618, 0.003059, 0.003956, 0.001501, 0.002289, 0.005619, 0, 0.003204, 0.004133,
-      0.001438, 0.025461, 0.023703, 0.071344, 0.0187, 0, 0.00267, 0.020887,
-    ]),
-    2022,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BX:16221, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  PNG: joined(
+    listWorkSurveys.of(
+      row(columns11)([
+        0.375813, 0.022822, 0.002621, 0.041419, 0.005806, 0.329755, 0.021618, 0.003059, 0.003956,
+        0.001501, 0.002289, 0.003204, 0.004133, 0.001438, 0.025461, 0.023703, 0.071344, 0.00267,
+        0.020887,
+      ]),
+      2022,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BX:16221, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
+        row(columns12)([
+          0.006100378, 0.00260486, 0.001039491, 0.002344555, 0.000093716, 0.005093707, 0.000525293,
+          0.017981, 0.000719,
+        ]),
+        2022,
         {
-          'mfg_process mfg_elec_veh insurance social_care':
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BX:16221, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_process:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Only one survey is available. The split uses the median in countries with similar incomes. This gives an estimated 0.10395% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 1.21830%',
+              mfg_elec_veh:
+                'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.00937% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 1.21830%',
+              banking:
+                'We reserved 0.05253% of all jobs for the missing counts in Insurance and pensions. This industry keeps its proportion of the remaining jobs. The whole section still represents 0.56190%',
+              insurance:
+                'The survey has no row for these activities. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.05253% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 0.56190%',
+              health:
+                'We reserved 0.07190% of all jobs for the missing counts in Care homes and social work. This industry keeps its proportion of the remaining jobs. The whole section still represents 1.87000%',
+              social_care:
+                'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.07190% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 1.87000%',
+              rest: 'We reserved 0.11332% of all jobs for the missing counts in Chemicals, plastics and building materials, Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs. The whole section still represents 1.21830%',
+            },
+            ' of employment.',
+          ),
         },
+      )
+      .between(
+        {
+          mfg_process: { low: 0, high: 0.012183 },
+          mfg_elec_veh: { low: 0, high: 0.012183 },
+          insurance: { low: 0, high: 0.005619 },
+          social_care: { low: 0, high: 0.0187 },
+        },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   POL: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -2090,7 +3143,7 @@ export const workers = {
       0.088255,
     ]),
     2025,
-    { note: note.employmentBySector3 },
+    { note: note.employmentBySector2 },
   ),
   PSE: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -2121,7 +3174,7 @@ export const workers = {
       0.082822,
     ]),
     2025,
-    { note: note.employmentBySector5 },
+    { note: note.employmentBySector4 },
   ),
   ROU: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -2137,7 +3190,7 @@ export const workers = {
   ),
   RUS: joined(
     listIloModel.of(
-      row(columns)([
+      row(columns8)([
         0.05334, 0.02313, 0.030767, 0.065671, 0.038969, 0.104884, 0.007168, 0.020374, 0.021478,
         0.016936, 0.004091, 0.015953, 0.012205, 0.029147, 0.02513, 0.068135, 0.096973, 0.047787,
         0.033321, 0.021666, 0.031505,
@@ -2148,7 +3201,7 @@ export const workers = {
       },
     ),
     listOecdTim2025.of(
-      row(columns2)([0.02272, 0.017875, 0.02608, 0.036091, 0.040019, 0.044741, 0.043843]),
+      row(columns9)([0.02272, 0.017875, 0.02608, 0.036091, 0.040019, 0.044741, 0.043843]),
       2022,
       {
         at: words('OECD TiM 2025 edition, DF_TIM_2025, EMPN (persons engaged), ACTIVITY ', {
@@ -2167,37 +3220,58 @@ export const workers = {
       },
     ),
   ),
-  RWA: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.542772, 0.013358, 0.012149, 0.020867, 0.005694, 0.003149, 0, 0.002165, 0.066195, 0.016562,
-      0.095703, 0.036693, 0.015774, 0.002664, 0.026387, 0.002726, 0.006336, 0.000174, 0.001519,
-      0.000961, 0.004592, 0.016228, 0.013235, 0.031613, 0.005864, 0.001729, 0.001612, 0.053279,
-    ]),
-    2025,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:1590, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  RWA: joined(
+    listWorkSurveys.of(
+      row(columns7)([
+        0.542772, 0.013358, 0.002165, 0.066195, 0.016562, 0.095703, 0.036693, 0.015774, 0.002664,
+        0.026387, 0.002726, 0.006336, 0.000174, 0.001519, 0.000961, 0.004592, 0.016228, 0.013235,
+        0.031613, 0.005864, 0.001729, 0.001612, 0.053279,
+      ]),
+      2025,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:1590, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
         {
-          mfg_elec_veh:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          mfg_food: 0.012132119,
+          mfg_light: 0.020838005,
+          mfg_process: 0.005686088,
+          mfg_metal: 0.003144624,
+          mfg_elec_veh: 0.000058164,
         },
+        2025,
+        {
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:1590, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_elec_veh:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2025, 2024, 2023, 2022, 2021. This gives an estimated 0.00582% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+              rest: 'We reserved 0.00582% of all jobs for the missing counts in Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs.',
+            },
+            ' The whole section still represents 4.18590% of employment.',
+          ),
+        },
+      )
+      .between(
+        { mfg_elec_veh: { low: 0, high: 0.041859 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   SAU: joined(
     listIloModel.of(
-      row(columns)([
+      row(columns8)([
         0.02521, 0.008945, 0.008521, 0.119817, 0.038702, 0.117399, 0.014535, 0.045339, 0.011649,
         0.009301, 0.00222, 0.007946, 0.007936, 0.017744, 0.034586, 0.106894, 0.06366, 0.029113,
         0.016964, 0.003054, 0.179153,
       ]),
       2025,
-      { note: note.employmentBySector5 },
+      { note: note.employmentBySector4 },
     ),
     listOecdTim2025.of(
-      row(columns2)([0.013479, 0.028615, 0.025845, 0.019736, 0.0033883, 0.022899, 0.01735]),
+      row(columns9)([0.013479, 0.028615, 0.025845, 0.019736, 0.0033883, 0.022899, 0.01735]),
       2022,
       {
         at: words('OECD TiM 2025 edition, DF_TIM_2025, EMPN (persons engaged), ACTIVITY ', {
@@ -2242,7 +3316,7 @@ export const workers = {
   ),
   SGP: estimated(
     share(
-      row(columns6)([
+      row(columns24)([
         0.000367, 0.000228, 0.012661, 0.016827, 0.019437, 0.027962, 0.043203, 0.005842, 0.074279,
         0.035221, 0.035977, 0.029558, 0.00822, 0.057606, 0.050779, 0.007833, 0.010471, 0.058926,
         0.04348, 0.041886, 0.033473, 0.016544, 0.010221, 0.097806,
@@ -2283,7 +3357,7 @@ export const workers = {
       0.173496,
     ]),
     2025,
-    { note: note.employmentBySector3 },
+    { note: note.employmentBySector2 },
   ),
   SLE: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -2309,24 +3383,36 @@ export const workers = {
       at: 'EMP_TEMP_SEX_EC2_NB_A (survey BX:461, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
     },
   ),
-  SOM: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.276532, 0.02503, 0.026767, 0.040122, 0.006302, 0.013945, 0.015149, 0.01241, 0.031911,
-      0.004767, 0.033287, 0.013882, 0.005791, 0.002929, 0.037239, 0.015531, 0.008339, 0, 0.008953,
-      0.002669, 0.008394, 0.042115, 0.058992, 0.049438, 0.0452, 0.014852, 0.007151, 0.192302,
-    ]),
-    2019,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:15656, 2019) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
-        {
-          insurance:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
-        },
+  SOM: joined(
+    listWorkSurveys.of(
+      row(columns3)([
+        0.276532, 0.02503, 0.026767, 0.040122, 0.006302, 0.013945, 0.015149, 0.01241, 0.031911,
+        0.004767, 0.033287, 0.013882, 0.005791, 0.002929, 0.037239, 0.015531, 0.008953, 0.002669,
+        0.008394, 0.042115, 0.058992, 0.049438, 0.0452, 0.014852, 0.007151, 0.192302,
+      ]),
+      2019,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:15656, 2019) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of({ banking: 0.008122086, insurance: 0.000216914 }, 2019, {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:15656, 2019) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+        note: words(
+          '',
+          {
+            banking:
+              'We reserved 0.02169% of all jobs for the missing counts in Insurance and pensions. This industry keeps its proportion of the remaining jobs.',
+            insurance:
+              'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.02169% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+          },
+          ' The whole section still represents 0.83390% of employment.',
+        ),
+      })
+      .between(
+        { insurance: { low: 0, high: 0.008339 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   SRB: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -2348,26 +3434,38 @@ export const workers = {
       0.225267,
     ]),
     2025,
-    { note: note.employmentBySector4 },
+    { note: note.employmentBySector3 },
   ),
-  SUR: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.07721, 0.025376, 0.050246, 0.021133, 0.018541, 0.01956, 0.008138, 0.010401, 0.083123,
-      0.023106, 0.074079, 0.04447, 0.020104, 0.003013, 0.018822, 0.025095, 0.031566, 0, 0.006814,
-      0.008892, 0.0161, 0.112515, 0.089722, 0.100172, 0.040896, 0.019418, 0.018297, 0.033194,
-    ]),
-    2016,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:15691, 2016) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
-        {
-          insurance:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
-        },
+  SUR: joined(
+    listWorkSurveys.of(
+      row(columns3)([
+        0.07721, 0.025376, 0.050246, 0.021133, 0.018541, 0.01956, 0.008138, 0.010401, 0.083123,
+        0.023106, 0.074079, 0.04447, 0.020104, 0.003013, 0.018822, 0.025095, 0.006814, 0.008892,
+        0.0161, 0.112515, 0.089722, 0.100172, 0.040896, 0.019418, 0.018297, 0.033194,
+      ]),
+      2016,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:15691, 2016) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of({ banking: 0.02740614, insurance: 0.00415986 }, 2016, {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:15691, 2016) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+        note: words(
+          '',
+          {
+            banking:
+              'We reserved 0.41599% of all jobs for the missing counts in Insurance and pensions. This industry keeps its proportion of the remaining jobs.',
+            insurance:
+              'The survey leaves the count blank with the ILO flag U for unreliable. Only one survey is available. The split uses the median in countries with similar incomes. This gives an estimated 0.41599% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+          },
+          ' The whole section still represents 3.15660% of employment.',
+        ),
+      })
+      .between(
+        { insurance: { low: 0, high: 0.031566 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   SVK: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -2405,62 +3503,138 @@ export const workers = {
       at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:2519, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
     },
   ),
-  SWZ: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.125008, 0.001566, 0.059255, 0.084849, 0, 0.007875, 0, 0.008878, 0.062357, 0.007292,
-      0.161574, 0.036233, 0.003203, 0.00374, 0.012175, 0.015081, 0.02477, 0.00244, 0.003803,
-      0.003636, 0.009146, 0.033504, 0.044424, 0.099163, 0.036363, 0.006296, 0.00223, 0.14514,
-    ]),
-    2021,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:1672, 2021) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  SWZ: joined(
+    listWorkSurveys.of(
+      row(columns7)([
+        0.125008, 0.001566, 0.008878, 0.062357, 0.007292, 0.161574, 0.036233, 0.003203, 0.00374,
+        0.012175, 0.015081, 0.02477, 0.00244, 0.003803, 0.003636, 0.009146, 0.033504, 0.044424,
+        0.099163, 0.036363, 0.006296, 0.00223, 0.14514,
+      ]),
+      2021,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:1672, 2021) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
         {
-          'mfg_process mfg_elec_veh':
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          mfg_food: 0.058644433,
+          mfg_light: 0.083974711,
+          mfg_process: 0.000783,
+          mfg_metal: 0.007793856,
+          mfg_elec_veh: 0.000783,
         },
+        2021,
+        {
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:1672, 2021) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              'mfg_process mfg_elec_veh':
+                'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.07830% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+              rest: 'We reserved 0.15660% of all jobs for the missing counts in Chemicals, plastics and building materials, Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs.',
+            },
+            ' The whole section still represents 15.19790% of employment.',
+          ),
+        },
+      )
+      .between(
+        { mfg_process: { low: 0, high: 0.151979 }, mfg_elec_veh: { low: 0, high: 0.151979 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
-  TCD: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.64515, 0.002772, 0.057704, 0.011436, 0.002755, 0.003693, 0, 0.00145, 0.018403, 0.008343,
-      0.127538, 0.022015, 0.001192, 0, 0.008606, 0.001349, 0.000924, 0, 0.000685, 0.000564,
-      0.003248, 0.0032, 0.016688, 0.013898, 0.008184, 0, 0.00162, 0.038581,
-    ]),
-    2022,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:15712, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  TCD: joined(
+    listWorkSurveys.of(
+      row(columns22)([
+        0.64515, 0.002772, 0.00145, 0.018403, 0.008343, 0.127538, 0.022015, 0.001192, 0.001349,
+        0.000685, 0.000564, 0.003248, 0.0032, 0.016688, 0.013898, 0.00162, 0.038581,
+      ]),
+      2022,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:15712, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
+        row(columns23)([
+          0.057541203, 0.011403736, 0.002747227, 0.003682581, 0.000213253, 0.00015987, 0.00844613,
+          0.000899965, 0.000024035, 0.007902, 0.000282,
+        ]),
+        2022,
         {
-          'mfg_elec_veh hotels insurance social_care':
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:15712, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_elec_veh:
+                'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.02133% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 7.55880%',
+              hotels:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2022, 2018. This gives an estimated 0.01599% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 0.86060%',
+              food_service:
+                'We reserved 0.01599% of all jobs for the missing counts in Hotels and accommodation. This industry keeps its proportion of the remaining jobs. The whole section still represents 0.86060%',
+              banking:
+                'We reserved 0.00240% of all jobs for the missing counts in Insurance and pensions. This industry keeps its proportion of the remaining jobs. The whole section still represents 0.09240%',
+              insurance:
+                'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.00240% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 0.09240%',
+              health:
+                'We reserved 0.02820% of all jobs for the missing counts in Care homes and social work. This industry keeps its proportion of the remaining jobs. The whole section still represents 0.81840%',
+              social_care:
+                'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.02820% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 0.81840%',
+              rest: 'We reserved 0.02133% of all jobs for the missing counts in Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs. The whole section still represents 7.55880%',
+            },
+            ' of employment.',
+          ),
         },
+      )
+      .between(
+        {
+          mfg_elec_veh: { low: 0, high: 0.075588 },
+          hotels: { low: 0, high: 0.008606 },
+          insurance: { low: 0, high: 0.000924 },
+          social_care: { low: 0, high: 0.008184 },
+        },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
-  TGO: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.378892, 0.002475, 0.073567, 0.054671, 0.005741, 0.007495, 0, 0.005953, 0.033046, 0.01542,
-      0.174496, 0.036343, 0.001785, 0.001229, 0.020259, 0.006059, 0.007036, 0, 0.001708, 0.000824,
-      0.009102, 0.007544, 0.007941, 0.02316, 0.007975, 0.001916, 0.002483, 0.112878,
-    ]),
-    2022,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:16196, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  TGO: joined(
+    listWorkSurveys.of(
+      row(columns13)([
+        0.378892, 0.002475, 0.005953, 0.033046, 0.01542, 0.174496, 0.036343, 0.001785, 0.001229,
+        0.020259, 0.006059, 0.001708, 0.000824, 0.009102, 0.007544, 0.007941, 0.02316, 0.007975,
+        0.001916, 0.002483, 0.112878,
+      ]),
+      2022,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:16196, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
+        row(columns14)([
+          0.072734887, 0.05405262, 0.005676064, 0.007410225, 0.001600204, 0.006624, 0.000412,
+        ]),
+        2022,
         {
-          'mfg_elec_veh insurance':
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:16196, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_elec_veh:
+                'The survey has no row for these activities. Earlier counts are available. We used the section shares in the surveys for 2022, 2017. This gives an estimated 0.16002% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 14.14740%',
+              banking:
+                'We reserved 0.04120% of all jobs for the missing counts in Insurance and pensions. This industry keeps its proportion of the remaining jobs. The whole section still represents 0.70360%',
+              insurance:
+                'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.04120% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 0.70360%',
+              rest: 'We reserved 0.16002% of all jobs for the missing counts in Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs. The whole section still represents 14.14740%',
+            },
+            ' of employment.',
+          ),
         },
+      )
+      .between(
+        { mfg_elec_veh: { low: 0, high: 0.141474 }, insurance: { low: 0, high: 0.007036 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   THA: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -2473,24 +3647,45 @@ export const workers = {
       at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:741, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
     },
   ),
-  TJK: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.419552, 0.004592, 0.014196, 0.023761, 0.008722, 0.006714, 0, 0.009927, 0.112077, 0.008657,
-      0.109192, 0.039688, 0.011432, 0.00096, 0.015116, 0.005953, 0.013416, 0, 0.001015, 0.001774,
-      0.005612, 0.002717, 0.043995, 0.077556, 0.042096, 0.002543, 0.005703, 0.013033,
-    ]),
-    2016,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:498, 2016) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  TJK: joined(
+    listWorkSurveys.of(
+      row(columns13)([
+        0.419552, 0.004592, 0.009927, 0.112077, 0.008657, 0.109192, 0.039688, 0.011432, 0.00096,
+        0.015116, 0.005953, 0.001015, 0.001774, 0.005612, 0.002717, 0.043995, 0.077556, 0.042096,
+        0.002543, 0.005703, 0.013033,
+      ]),
+      2016,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:498, 2016) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
+        row(columns14)([
+          0.0140868, 0.023578222, 0.008654908, 0.006662354, 0.000410716, 0.012936, 0.00048,
+        ]),
+        2016,
         {
-          'mfg_elec_veh insurance':
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:498, 2016) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_elec_veh:
+                'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.04107% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 5.33930%',
+              banking:
+                'We reserved 0.04800% of all jobs for the missing counts in Insurance and pensions. This industry keeps its proportion of the remaining jobs. The whole section still represents 1.34160%',
+              insurance:
+                'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.04800% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 1.34160%',
+              rest: 'We reserved 0.04107% of all jobs for the missing counts in Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs. The whole section still represents 5.33930%',
+            },
+            ' of employment.',
+          ),
         },
+      )
+      .between(
+        { mfg_elec_veh: { low: 0, high: 0.053393 }, insurance: { low: 0, high: 0.013416 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   TKM: listIloModel.of(
     row(INDUSTRIES)([
@@ -2500,45 +3695,120 @@ export const workers = {
       0.027894,
     ]),
     2025,
-    { note: note.employmentBySector7 },
+    { note: note.employmentBySector6 },
   ),
-  TLS: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.511283, 0.000797, 0.005675, 0.005147, 0, 0.000625, 0.000089, 0.000345, 0.017188, 0.000599,
-      0.172503, 0.020503, 0, 0, 0.003864, 0.00123, 0.003357, 0, 0.003736, 0, 0.001505, 0.096114,
-      0.104831, 0.027599, 0.010358, 0, 0.002268, 0.010386,
-    ]),
-    2021,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:3050, 2021) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  TLS: joined(
+    listWorkSurveys.of(
+      row(columns25)([
+        0.511283, 0.000797, 0.000345, 0.017188, 0.000599, 0.172503, 0.00123, 0.003736, 0.096114,
+        0.104831, 0.027599, 0.002268, 0.010386,
+      ]),
+      2021,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:3050, 2021) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
+        row(columns26)([
+          0.005233022, 0.004746143, 0.000898442, 0.000576324, 0.000082069, 0.013357086, 0.007145914,
+          0.000393619, 0.003470381, 0.002915289, 0.000441711, 0.00029316, 0.00121184, 0.009800967,
+          0.000557033,
+        ]),
+        2021,
         {
-          'mfg_process logistics hotels insurance legal_account social_care':
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:3050, 2021) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_process:
+                'The survey has no row for these activities. Earlier counts are available. We used the section shares in the surveys for 2021, 2016, 2015, 2013, 2010. This gives an estimated 0.08984% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 1.15360%',
+              transport:
+                'We reserved 0.71459% of all jobs for the missing counts in Warehousing, post and delivery. This industry keeps its proportion of the remaining jobs. The whole section still represents 2.05030%',
+              logistics:
+                'The survey has no row for these activities. Earlier counts are available. We used the section shares in the surveys for 2021, 2016, 2015, 2013, 2010. This gives an estimated 0.71459% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 2.05030%',
+              hotels:
+                'The survey has no row for these activities. Earlier counts are available. We used the section shares in the surveys for 2021, 2015, 2013, 2010. This gives an estimated 0.03936% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 0.38640%',
+              food_service:
+                'We reserved 0.03936% of all jobs for the missing counts in Hotels and accommodation. This industry keeps its proportion of the remaining jobs. The whole section still represents 0.38640%',
+              banking:
+                'We reserved 0.04417% of all jobs for the missing counts in Insurance and pensions. This industry keeps its proportion of the remaining jobs. The whole section still represents 0.33570%',
+              insurance:
+                'The survey has no row for these activities. Earlier counts are available. We used the section shares in the surveys for 2021, 2016, 2015, 2013. This gives an estimated 0.04417% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 0.33570%',
+              legal_account:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2021, 2016, 2015, 2013, 2010. This gives an estimated 0.02932% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 0.15050%',
+              prof_other:
+                'We reserved 0.02932% of all jobs for the missing counts in Legal and accounting firms. This industry keeps its proportion of the remaining jobs. The whole section still represents 0.15050%',
+              health:
+                'We reserved 0.05570% of all jobs for the missing counts in Care homes and social work. This industry keeps its proportion of the remaining jobs. The whole section still represents 1.03580%',
+              social_care:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2021, 2013, 2010. This gives an estimated 0.05570% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 1.03580%',
+              rest: 'We reserved 0.08984% of all jobs for the missing counts in Chemicals, plastics and building materials. This industry keeps its proportion of the remaining jobs. The whole section still represents 1.15360%',
+            },
+            ' of employment.',
+          ),
         },
+      )
+      .between(
+        {
+          mfg_process: { low: 0, high: 0.011536 },
+          logistics: { low: 0, high: 0.020503 },
+          hotels: { low: 0, high: 0.003864 },
+          insurance: { low: 0, high: 0.003357 },
+          legal_account: { low: 0, high: 0.001505 },
+          social_care: { low: 0, high: 0.010358 },
+        },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
-  TON: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.219963, 0.004313, 0.012584, 0.116073, 0, 0.003491, 0.000938, 0.014435, 0.087844, 0.012434,
-      0.093337, 0.016489, 0.010299, 0.005947, 0.024742, 0.01423, 0.024851, 0, 0.001614, 0, 0.007218,
-      0.020127, 0.144119, 0.095414, 0.017189, 0.004054, 0.001995, 0.046299,
-    ]),
-    2025,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:16119, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  TON: joined(
+    listWorkSurveys.of(
+      row(columns27)([
+        0.219963, 0.004313, 0.014435, 0.087844, 0.012434, 0.093337, 0.016489, 0.010299, 0.005947,
+        0.024742, 0.01423, 0.001614, 0.020127, 0.144119, 0.095414, 0.017189, 0.004054, 0.001995,
+        0.046299,
+      ]),
+      2025,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:16119, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
+        row(columns28)([
+          0.012468808, 0.11501048, 0.001218254, 0.003459044, 0.000929414, 0.024382, 0.000469,
+          0.001491989, 0.005726011,
+        ]),
+        2025,
         {
-          'mfg_process insurance legal_account':
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BB:16119, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_process:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2025, 2023, 2021, 2018, 2016. This gives an estimated 0.12183% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 13.30860%',
+              banking:
+                'We reserved 0.04690% of all jobs for the missing counts in Insurance and pensions. This industry keeps its proportion of the remaining jobs. The whole section still represents 2.48510%',
+              insurance:
+                'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.04690% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 2.48510%',
+              legal_account:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2025, 2023, 2021, 2018, 2016. This gives an estimated 0.14920% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 0.72180%',
+              prof_other:
+                'We reserved 0.14920% of all jobs for the missing counts in Legal and accounting firms. This industry keeps its proportion of the remaining jobs. The whole section still represents 0.72180%',
+              rest: 'We reserved 0.12183% of all jobs for the missing counts in Chemicals, plastics and building materials. This industry keeps its proportion of the remaining jobs. The whole section still represents 13.30860%',
+            },
+            ' of employment.',
+          ),
         },
+      )
+      .between(
+        {
+          mfg_process: { low: 0, high: 0.133086 },
+          insurance: { low: 0, high: 0.024851 },
+          legal_account: { low: 0, high: 0.007218 },
+        },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   TTO: listIloModel.of(
     row(INDUSTRIES)([
@@ -2578,7 +3848,7 @@ export const workers = {
   ),
   TWN: joined(
     listIloModel.of(
-      row(columns)([
+      row(columns8)([
         0.043268, 0.000272, 0.010249, 0.080172, 0.027789, 0.138305, 0.01054, 0.067116, 0.0264,
         0.034664, 0.003837, 0.010809, 0.006096, 0.033604, 0.028087, 0.034782, 0.05042, 0.028496,
         0.008773, 0.008662, 0.04627,
@@ -2586,7 +3856,7 @@ export const workers = {
       2025,
     ),
     listOecdTim2025.of(
-      row(columns2)([0.013754, 0.040509, 0.038334, 0.063667, 0.10493, 0.021949, 0.018243]),
+      row(columns9)([0.013754, 0.040509, 0.038334, 0.063667, 0.10493, 0.021949, 0.018243]),
       2022,
       {
         at: words('OECD TiM 2025 edition, DF_TIM_2025, EMPN (persons engaged), ACTIVITY ', {
@@ -2605,43 +3875,76 @@ export const workers = {
       },
     ),
   ),
-  TZA: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.589805, 0.01052, 0.008025, 0.029322, 0.002728, 0.004699, 0.00645, 0.00258, 0.027206,
-      0.012498, 0.130813, 0.034171, 0.004844, 0.002419, 0.037482, 0.001535, 0.004264, 0, 0.000527,
-      0.000728, 0.001236, 0.027404, 0.00504, 0.016651, 0.005368, 0.000908, 0.001717, 0.031063,
-    ]),
-    2025,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:1743, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
-        {
-          insurance:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
-        },
+  TZA: joined(
+    listWorkSurveys.of(
+      row(columns3)([
+        0.589805, 0.01052, 0.008025, 0.029322, 0.002728, 0.004699, 0.00645, 0.00258, 0.027206,
+        0.012498, 0.130813, 0.034171, 0.004844, 0.002419, 0.037482, 0.001535, 0.000527, 0.000728,
+        0.001236, 0.027404, 0.00504, 0.016651, 0.005368, 0.000908, 0.001717, 0.031063,
+      ]),
+      2025,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:1743, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of({ banking: 0.004185321, insurance: 0.000078679 }, 2025, {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:1743, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+        note: words(
+          '',
+          {
+            banking:
+              'We reserved 0.00787% of all jobs for the missing counts in Insurance and pensions. This industry keeps its proportion of the remaining jobs.',
+            insurance:
+              'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2025, 2024, 2020, 2014. This gives an estimated 0.00787% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+          },
+          ' The whole section still represents 0.42640% of employment.',
+        ),
+      })
+      .between(
+        { insurance: { low: 0, high: 0.004264 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
-  UGA: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.629266, 0.003846, 0.016222, 0.015422, 0.008416, 0.004555, 0, 0.001068, 0.027492, 0.010802,
-      0.111119, 0.03943, 0.000271, 0.002388, 0.021868, 0.002134, 0.002137, 0, 0.00173, 0.001282,
-      0.003221, 0.017059, 0.008496, 0.023174, 0.01202, 0.002334, 0.00148, 0.032768,
-    ]),
-    2021,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:13047, 2021) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  UGA: joined(
+    listWorkSurveys.of(
+      row(columns13)([
+        0.629266, 0.003846, 0.001068, 0.027492, 0.010802, 0.111119, 0.03943, 0.000271, 0.002388,
+        0.021868, 0.002134, 0.00173, 0.001282, 0.003221, 0.017059, 0.008496, 0.023174, 0.01202,
+        0.002334, 0.00148, 0.032768,
+      ]),
+      2021,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:13047, 2021) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
+        row(columns14)([
+          0.016176234, 0.015378491, 0.008392256, 0.004542149, 0.00012587, 0.002076668, 0.000060332,
+        ]),
+        2021,
         {
-          'mfg_elec_veh insurance':
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:13047, 2021) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_elec_veh:
+                'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.01259% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 4.46150%',
+              banking:
+                'We reserved 0.00603% of all jobs for the missing counts in Insurance and pensions. This industry keeps its proportion of the remaining jobs. The whole section still represents 0.21370%',
+              insurance:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2021, 2019, 2017, 2014, 2012. This gives an estimated 0.00603% of all jobs. The range allows any division of the section. It is not a confidence interval. The whole section still represents 0.21370%',
+              rest: 'We reserved 0.01259% of all jobs for the missing counts in Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs. The whole section still represents 4.46150%',
+            },
+            ' of employment.',
+          ),
         },
+      )
+      .between(
+        { mfg_elec_veh: { low: 0, high: 0.044615 }, insurance: { low: 0, high: 0.002137 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   UKR: listWorkSurveys.of(
     row(INDUSTRIES)([
@@ -2699,7 +4002,7 @@ export const workers = {
       0.093273,
     ]),
     2025,
-    { note: note.employmentBySector3 },
+    { note: note.employmentBySector2 },
   ),
   VEN: listIloModel.of(
     row(INDUSTRIES)([
@@ -2725,43 +4028,85 @@ export const workers = {
       at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:1788, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
     },
   ),
-  VUT: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.469624, 0.000674, 0.019168, 0.029991, 0.000656, 0.001189, 0, 0.006528, 0.052855, 0.064103,
-      0.086551, 0.029212, 0.003605, 0.021837, 0.042414, 0.005854, 0.007797, 0.001094, 0.002044,
-      0.00216, 0.006908, 0.013652, 0.027027, 0.044546, 0.011675, 0.001097, 0.009189, 0.038551,
-    ]),
-    2025,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:16938, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  VUT: joined(
+    listWorkSurveys.of(
+      row(columns7)([
+        0.469624, 0.000674, 0.006528, 0.052855, 0.064103, 0.086551, 0.029212, 0.003605, 0.021837,
+        0.042414, 0.005854, 0.007797, 0.001094, 0.002044, 0.00216, 0.006908, 0.013652, 0.027027,
+        0.044546, 0.011675, 0.001097, 0.009189, 0.038551,
+      ]),
+      2025,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:16938, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
         {
-          mfg_elec_veh:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          mfg_food: 0.019044733,
+          mfg_light: 0.029798132,
+          mfg_process: 0.000651781,
+          mfg_metal: 0.001181354,
+          mfg_elec_veh: 0.000328,
         },
+        2025,
+        {
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:16938, 2025) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_elec_veh:
+                'The survey leaves the count blank with the ILO flag U for unreliable. We used at most half the share of the smallest industry counted here, with a further limit from countries with similar incomes. This gives an estimated 0.03280% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+              rest: 'We reserved 0.03280% of all jobs for the missing counts in Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs.',
+            },
+            ' The whole section still represents 5.10040% of employment.',
+          ),
+        },
+      )
+      .between(
+        { mfg_elec_veh: { low: 0, high: 0.051004 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
-  WSM: listWorkSurveys.of(
-    row(INDUSTRIES)([
-      0.263814, 0.001282, 0.040724, 0.023215, 0.002743, 0.003379, 0, 0.015092, 0.066324, 0.021402,
-      0.170222, 0.031896, 0.008649, 0.023484, 0.033507, 0.010362, 0.023753, 0.002495, 0.00148,
-      0.005165, 0.005395, 0.025887, 0.090477, 0.060168, 0.013693, 0.002247, 0.006282, 0.046863,
-    ]),
-    2022,
-    {
-      at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:1794, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
-      note: words(
-        'ILO modelled employment by ISIC section, split into kinds of business with the survey of this ',
+  WSM: joined(
+    listWorkSurveys.of(
+      row(columns7)([
+        0.263814, 0.001282, 0.015092, 0.066324, 0.021402, 0.170222, 0.031896, 0.008649, 0.023484,
+        0.033507, 0.010362, 0.023753, 0.002495, 0.00148, 0.005165, 0.005395, 0.025887, 0.090477,
+        0.060168, 0.013693, 0.002247, 0.006282, 0.046863,
+      ]),
+      2022,
+      {
+        at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:1794, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+      },
+    ),
+    listWorkSurveysMissingIndustryWorkers
+      .of(
         {
-          mfg_elec_veh:
-            'country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.',
-          rest: 'country.',
+          mfg_food: 0.03389528,
+          mfg_light: 0.019322241,
+          mfg_process: 0.002283046,
+          mfg_metal: 0.002812399,
+          mfg_elec_veh: 0.011748034,
         },
+        2022,
+        {
+          at: 'EMP_TEMP_SEX_EC2_NB_A (survey BA:1794, 2022) for the split inside ISIC sections; EMP_2EMP_SEX_ECO_NB_A for the sections',
+          note: words(
+            '',
+            {
+              mfg_elec_veh:
+                'The survey leaves the count blank with the ILO flag U for unreliable. Earlier counts are available. We used the section shares in the surveys for 2022, 2017, 2012. This gives an estimated 1.17480% of all jobs. The range allows any division of the section. It is not a confidence interval.',
+              rest: 'We reserved 1.17480% of all jobs for the missing counts in Electronics, electrical equipment and vehicles. This industry keeps its proportion of the remaining jobs.',
+            },
+            ' The whole section still represents 7.00610% of employment.',
+          ),
+        },
+      )
+      .between(
+        { mfg_elec_veh: { low: 0, high: 0.070061 } },
+        'Possible shares of jobs when the section total is fixed and its split is unknown.',
       ),
-    },
   ),
   YEM: listIloModel.of(
     row(INDUSTRIES)([
@@ -2776,7 +4121,7 @@ export const workers = {
   ),
   ZAF: joined(
     listIloModel.of(
-      row(columns)([
+      row(columns8)([
         0.053453, 0.02775, 0.006766, 0.075424, 0.010334, 0.143839, 0.009285, 0.026744, 0.006389,
         0.022162, 0.002194, 0.0083, 0.042011, 0.084966, 0.031518, 0.046094, 0.060521, 0.0829,
         0.005858, 0.012133, 0.093101,
@@ -2787,7 +4132,7 @@ export const workers = {
       },
     ),
     listOecdTim2025.of(
-      row(columns2)([0.022338, 0.024573, 0.019818, 0.018649, 0.010764, 0.044547, 0.0075694]),
+      row(columns9)([0.022338, 0.024573, 0.019818, 0.018649, 0.010764, 0.044547, 0.0075694]),
       2022,
       {
         at: words('OECD TiM 2025 edition, DF_TIM_2025, EMPN (persons engaged), ACTIVITY ', {

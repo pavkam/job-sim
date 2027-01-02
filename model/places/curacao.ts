@@ -176,32 +176,43 @@ export const curacao = placeOnMap({
     valueAdded: withRest(
       by.industries.valueAdded.undataAccounts.of(
         {
-          agri: 0.0027884,
-          construction: 0.044372,
-          info_comms: 0.03329,
-          real_estate: 0.09306,
-          admin_support: 0.025434,
-          public_admin: 0.060221,
-          education: 0.018304,
+          agri: 0.002788437145369449,
+          utilities: 0.04829323263180788,
+          construction: 0.04437247937058596,
+          info_comms: 0.03328969652937987,
+          real_estate: 0.09305985694347294,
+          admin_support: 0.02543435362055453,
+          public_admin: 0.060221002244700464,
+          education: 0.018303941672804667,
+          arts_sport: 0.006626541929241522,
+          personal_household: 0.04453377491560952,
         },
         2024,
         {
           at: words(
-            'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2024, ISIC Rev. 4 ',
             {
               agri: 'A',
+              utilities: 'D',
               construction: 'F',
               info_comms: 'J',
               real_estate: 'L',
               admin_support: 'N',
               public_admin: 'O',
               education: 'P',
+              arts_sport: 'R',
+              personal_household: 'S',
             },
-            ' over B.1*g, 2024',
+            ' over B.1*g.',
           ),
+          note: {
+            utilities: 'Electricity and gas include water and waste.',
+            personal_household: 'Other services include household work.',
+            rest: '',
+          },
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.industryAccounts),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(

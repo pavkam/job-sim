@@ -244,8 +244,38 @@ describe('small and large companies in a country', () => {
       }
     }
     expect(sizesOf(the('IND'), LOANS).lacks).toEqual(['small_company_loans']);
-    // Its debts by kind of business aren't known, which is not the same as none.
-    expect(sizesOf(the('EST'), LOANS).lacks).toEqual(['company_cost_interest']);
+    const estonia = the('EST');
+    expect(estonia.owed.lenders).toBe(true);
+    const unsplit = sizesOf(estonia, { ...LOANS, landlords: 'as all others' });
+    expect(unsplit.lacks).toEqual([]);
+    expect(unsplit.ratio).toBeUndefined();
+    expect(unsplit.cannotPay).toContain('legal_account');
+    // Without interest by industry there is no allocation of the country's debts.
+    const missing = {
+      ...estonia.owed,
+      lenders: false,
+      kinds: estonia.owed.kinds.map(kind => kind && { ...kind, debts: 0 }),
+    };
+    expect(sizesOf({ ...estonia, owed: missing }, LOANS).lacks).toEqual(['company_cost_interest']);
+  });
+
+  it('SH6 a sector with only one size can rule out every national debt split', () => {
+    const usa = the('USA');
+    const ends = { ...LOANS, landlords: 'as all others' as const };
+    for (const share of [0, 1]) {
+      const facts = { ...usa.country.facts };
+      for (const { id } of TAXONOMY.sectors) {
+        const key = factKey('sales_of_large_companies', id);
+        const row = facts[key] ?? factOf(usa.country, 'staff_in_large_companies', id);
+        if (row) {
+          facts[key] = { ...row, value: share };
+        }
+      }
+      const result = sizesOf({ ...usa, country: { ...usa.country, facts } }, ends);
+      expect(result.ratio).toBeUndefined();
+      expect(result.cannotPay.length).toBeGreaterThan(0);
+      expect(result.kinds.every(kind => kind === undefined)).toBe(true);
+    }
   });
 
   it('SH7 without a fact nothing is split, and banks that lent more than all debts count only where they are read', () => {

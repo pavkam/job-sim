@@ -467,24 +467,35 @@ export const samoa = countryModel({
   industries: {
     valueAdded: withRest(
       by.industries.valueAdded.undataAccounts.of(
-        { agri: 0.10097, construction: 0.039114, info_comms: 0.054592, real_estate: 0.049551 },
+        {
+          agri: 0.10096875403447325,
+          utilities: 0.015016646375576675,
+          construction: 0.03911417807825307,
+          info_comms: 0.05459159994289025,
+          real_estate: 0.049550956196936946,
+        },
         2023,
         {
           at: words(
-            'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 ',
-            { agri: 'A', construction: 'F', info_comms: 'J', real_estate: 'L' },
-            ' over B.1*g, 2023',
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, 2023, ISIC Rev. 4 ',
+            { agri: 'A', utilities: 'D', construction: 'F', info_comms: 'J', real_estate: 'L' },
+            ' over B.1*g.',
+          ),
+          note: words(
+            '',
+            { utilities: 'Electricity and gas include water and waste. The', rest: 'The' },
+            ' sum of industries is before the account deducts indirectly measured banking services.',
           ),
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.industryAccounts),
     ),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: withRest(
       table.industries.workForThemselves.WSM,
       estimatedBy(method.kindPayGroup, method.fillMedian),
     ),
-    workers: estimatedBy(method.sectorSplitOwn),
+    workers: estimatedBy(method.sectorSplitOwn, method.missingIndustryWorkers),
     soldToHouseholds: estimatedBy(method.fillMedian),
     soldAbroad: estimatedBy(method.fillMedian),
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),

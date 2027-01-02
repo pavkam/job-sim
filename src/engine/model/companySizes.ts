@@ -45,7 +45,7 @@ export interface SizesHere {
    */
   readonly cut: boolean;
   /**
-   * Kinds that can't pay wherever the bonds are, from one end to the other. Then not every kind can have the same ratio here, and the
+   * Kinds whose interest or debts at one size rule out the entire range of the country. Then the
    * whole country stays of one size: leaving out these kinds would only move their debts onto the others.
    */
   readonly cannotPay: readonly string[];
@@ -183,8 +183,24 @@ export function sizesHere(
   const more = ends.landlords === 'of large ones' ? (split + ofLandlords) / split : 1;
   const ofBanks = byBanks !== undefined && byBanks <= debt! ? byBanks / debt! : 1;
   // From large companies owing all bonds to both owing them alike. What is left of that is the range of the country.
-  const from = debtRatio(known, loans! * more * ofBanks);
-  const to = debtRatio(known, loans! * more);
+  const upper = loans! * more;
+  const lower = upper * ofBanks;
+  // A kind where only one size sells puts all its debts on that size, even at a ratio of zero or infinity.
+  // If that alone rules out the entire national range, no common ratio can honour the loan totals.
+  for (const [only, allowed] of [
+    [1, upper],
+    [0, 1 - lower],
+  ] as const) {
+    const fixed = known.filter(({ smallSells, debts }) => smallSells === only && debts > 0);
+    if (sumOf(fixed.map(({ debts }) => debts)) > (allowed + 1e-12) * split) {
+      return {
+        ...none,
+        cannotPay: fixed.length ? fixed.map(({ s }) => sectors[s]!.id) : OWES_ON_BUILDINGS,
+      };
+    }
+  }
+  const from = debtRatio(known, lower);
+  const to = debtRatio(known, upper);
   const paid = known.map(({ s, smallSells }) => ratiosPaid(smallSells, places[s]!));
   const low = Math.max(from, ...paid.map(([least]) => least));
   const high = Math.min(to, ...paid.map(([, most]) => most));
@@ -211,6 +227,11 @@ export function sizesHere(
     ...none,
     kinds,
     ratio,
-    cut: ratio !== (alone ? from : to) || !(ratio > 0 && ratio < Infinity),
+    cut:
+      ratio !== (alone ? from : to) ||
+      Math.abs(
+        sumOf(known.map(({ debts, smallSells }) => debts * owesAt(ratio, smallSells))) / split -
+          (alone ? lower : upper),
+      ) > 1e-12,
   };
 }

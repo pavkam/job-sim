@@ -62,6 +62,7 @@ import { prepare } from './model/start';
 import { salesOf } from './model/tiers';
 import { movesAt } from './moves';
 import { TAXONOMY } from './taxonomy';
+import { payComparison } from './payComparison';
 import { tracePovertyLine, type LawAtPay } from './traced';
 
 const TAX_BY_STEPS: MethodRecord = {
@@ -245,7 +246,10 @@ function recordOf(
     ...(packed?.working && { working: packed.working }),
     ...(method && { method }),
     checks: checksOf(packed?.checks ?? [], library),
-    note: packed?.note ?? '',
+    note:
+      id === 'labour_share'
+        ? [packed?.note, payComparison(country, records)].filter(Boolean).join(' ')
+        : (packed?.note ?? ''),
   };
 }
 
@@ -324,6 +328,15 @@ export function explainFacts(
       ...(numbers && { numbers }),
     };
   });
+  if (
+    facts.some(row => row.indicator === 'sector_pay_share') &&
+    !facts.some(row => row.indicator === 'labour_share')
+  ) {
+    const comparison = payComparison(country, sources.records);
+    if (comparison) {
+      steps.push({ text: comparison });
+    }
+  }
   return {
     title: only?.label ?? country.name,
     what: only?.label ?? 'All records behind this view.',

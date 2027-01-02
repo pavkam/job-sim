@@ -37,4 +37,9 @@ writeFileSync('data/facts/labour_spending.csv', FH.join(',') + '\n' + facts.map(
 writeFileSync('data/checks/labour_spending.csv', ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'].join(',') + '\n' + checks.map((c) => c.map(quote).join(',')).join('\n') + '\n');
 const u = (i, g) => facts.find((f) => f.iso3 === 'USA' && f.indicator === i && f.category === g)?.value;
 console.warn('countries', isos.length, 'facts', facts.length, 'USA consumption', GROUPS.map((g) => g + ' ' + u('consumption_share_by_group', g)).join(' '), '| pay', GROUPS.map((g) => (+pay.get('USA|' + g).value).toFixed(3)).join(' '));
-await save();
+if (process.argv.includes('--refresh') || process.argv.includes('--review')) {
+  const { refreshGroups } = await import('./lib/refresh-groups.mjs');
+  await refreshGroups(facts);
+} else {
+  await save();
+}

@@ -167,8 +167,38 @@ export const sintMaarten = placeOnMap({
 
   industries: {
     valueAdded: withRest(
-      by.industries.valueAdded.unAmaBranches.of({ agri: 0, construction: 0.023562 }, 2024),
-      estimatedBy(method.sectorUn),
+      by.industries.valueAdded.undataAccounts.of(
+        {
+          utilities: 0.026803498383253865,
+          construction: 0.02551758120533697,
+          info_comms: 0.0378513644982154,
+          real_estate: 0.12613951634039372,
+          admin_support: 0.03981772973190516,
+          public_admin: 0.08545929815954789,
+          education: 0.048940244554643096,
+          arts_sport: 0.02825526676701516,
+          personal_household: 0.010418691213878891,
+        },
+        2022,
+        {
+          at: words(
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1200, 2022, ISIC Rev. 4 ',
+            {
+              utilities: 'D and E',
+              construction: 'F',
+              info_comms: 'J',
+              real_estate: 'L',
+              admin_support: 'N',
+              public_admin: 'O',
+              education: 'P',
+              arts_sport: 'R',
+              personal_household: 'S and T',
+            },
+            ' over B.1*g.',
+          ),
+        },
+      ),
+      estimatedBy(method.industryAccounts),
     ),
   },
 

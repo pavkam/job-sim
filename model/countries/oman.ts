@@ -528,8 +528,38 @@ export const oman = countryModel({
 
   industries: {
     valueAdded: withRest(
-      by.industries.valueAdded.unAmaBranches.of({ agri: 0.025327, construction: 0.065077 }, 2024),
-      estimatedBy(method.sectorUn, method.foodFactories),
+      by.industries.valueAdded.undataAccounts.of(
+        {
+          agri: 0.0260311077029303,
+          mining: 0.3501777443547555,
+          utilities: 0.02455796596925907,
+          construction: 0.06688673061260297,
+          info_comms: 0.0153122643270983,
+          public_admin: 0.09087071730683191,
+          education: 0.047401288518797144,
+        },
+        2024,
+        {
+          at: words(
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 400, 2024, ISIC Rev. 4 ',
+            {
+              agri: 'A',
+              mining: 'B',
+              utilities: 'D',
+              construction: 'F',
+              info_comms: 'J',
+              public_admin: 'O',
+              education: 'P',
+            },
+            ' over B.1*g.',
+          ),
+          note: words('These figures are ', {
+            utilities: 'provisional. Electricity and gas include water and waste.',
+            rest: 'provisional.',
+          }),
+        },
+      ),
+      estimatedBy(method.industryAccounts),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(

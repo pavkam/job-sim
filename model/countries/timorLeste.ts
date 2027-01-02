@@ -511,7 +511,7 @@ export const timorLeste = countryModel({
       table.industries.workForThemselves.TLS,
       estimatedBy(method.kindPayGroup, method.fillMedian),
     ),
-    workers: estimatedBy(method.sectorSplitOwn),
+    workers: estimatedBy(method.sectorSplitOwn, method.missingIndustryWorkers),
     soldToHouseholds: estimatedBy(method.fillMedian),
     soldAbroad: estimatedBy(method.fillMedian, method.miningExportShareFill),
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),

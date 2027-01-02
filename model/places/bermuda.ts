@@ -198,32 +198,36 @@ export const bermuda = placeOnMap({
     valueAdded: withRest(
       by.industries.valueAdded.undataAccounts.of(
         {
-          agri: 0.0017816,
-          construction: 0.032094,
-          info_comms: 0.024749,
-          real_estate: 0.13629,
-          admin_support: 0.31024,
-          public_admin: 0.040368,
-          education: 0.015882,
+          agri: 0.0017816089578789403,
+          utilities: 0.01376279596776246,
+          info_comms: 0.024749475175262423,
+          real_estate: 0.1362870490591221,
+          admin_support: 0.31024390891161213,
+          public_admin: 0.04036827241683015,
+          education: 0.01588188936470485,
+          arts_sport: 0.0039280012894668094,
+          personal_household: 0.01172070514344557,
         },
         2024,
         {
           at: words(
-            'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2024, ISIC Rev. 4 ',
             {
               agri: 'A',
-              construction: 'F',
+              utilities: 'D and E',
               info_comms: 'J',
               real_estate: 'L',
               admin_support: 'N',
               public_admin: 'O',
               education: 'P',
+              arts_sport: 'R',
+              personal_household: 'S and T',
             },
-            ' over B.1*g, 2024',
+            ' over B.1*g.',
           ),
         },
       ),
-      estimatedBy(method.sectorAccounts, method.foodFactories),
+      estimatedBy(method.industryAccounts),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(

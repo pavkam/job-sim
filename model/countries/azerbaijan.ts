@@ -481,8 +481,43 @@ export const azerbaijan = countryModel({
 
   industries: {
     valueAdded: withRest(
-      by.industries.valueAdded.unAmaBranches.of({ agri: 0.056572, construction: 0.067107 }, 2024),
-      estimatedBy(method.sectorUn, method.foodFactories),
+      by.industries.valueAdded.undataAccounts.of(
+        {
+          agri: 0.05925217283529831,
+          mining: 0.2564673803584985,
+          utilities: 0.013613336018715044,
+          construction: 0.06527104280601732,
+          info_comms: 0.02067175856352735,
+          real_estate: 0.03850062744976529,
+          admin_support: 0.008216493407904318,
+          public_admin: 0.0462538925124328,
+          education: 0.03479325142919113,
+          arts_sport: 0.00790044463724108,
+          personal_household: 0.012394069437774026,
+        },
+        2025,
+        {
+          at: words(
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 ',
+            {
+              agri: 'A',
+              mining: 'B',
+              utilities: 'D and E',
+              construction: 'F',
+              info_comms: 'J',
+              real_estate: 'L',
+              admin_support: 'N',
+              public_admin: 'O',
+              education: 'P',
+              arts_sport: 'R',
+              personal_household: 'S',
+            },
+            ' over B.1*g.',
+          ),
+          note: { personal_household: 'Household work has no separate line.', rest: '' },
+        },
+      ),
+      estimatedBy(method.industryAccounts),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(

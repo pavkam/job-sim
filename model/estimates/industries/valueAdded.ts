@@ -71,6 +71,24 @@ const columns3 = [
   'personal_household',
 ] as const;
 const columns4 = [
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'banking',
+  'insurance',
+  'legal_account',
+  'prof_other',
+  'health',
+  'social_care',
+] as const;
+const columns5 = [
   'mining',
   'utilities',
   'wholesale',
@@ -88,33 +106,33 @@ const columns4 = [
   'admin_support',
   'public_admin',
   'education',
-  'health',
-  'social_care',
-  'arts_sport',
-  'personal_household',
-] as const;
-const columns5 = [
-  'mfg_food',
-  'mfg_light',
-  'mfg_process',
-  'mfg_metal',
-  'mfg_elec_veh',
-  'wholesale',
-  'retail',
-  'transport',
-  'logistics',
-  'hotels',
-  'food_service',
-  'banking',
-  'insurance',
-  'legal_account',
-  'prof_other',
   'health',
   'social_care',
   'arts_sport',
   'personal_household',
 ] as const;
 const columns6 = [
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'banking',
+  'insurance',
+  'legal_account',
+  'prof_other',
+  'health',
+  'social_care',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns7 = [
   'wholesale',
   'retail',
   'hotels',
@@ -126,7 +144,7 @@ const columns6 = [
   'health',
   'social_care',
 ] as const;
-const columns7 = [
+const columns8 = [
   'wholesale',
   'retail',
   'transport',
@@ -143,7 +161,7 @@ const columns7 = [
   'arts_sport',
   'personal_household',
 ] as const;
-const columns8 = [
+const columns9 = [
   'wholesale',
   'retail',
   'transport',
@@ -155,7 +173,7 @@ const columns8 = [
   'health',
   'social_care',
 ] as const;
-const columns9 = [
+const columns10 = [
   'mining',
   'mfg_food',
   'mfg_light',
@@ -181,7 +199,7 @@ const columns9 = [
   'arts_sport',
   'personal_household',
 ] as const;
-const columns10 = [
+const columns11 = [
   'wholesale',
   'retail',
   'transport',
@@ -195,7 +213,7 @@ const columns10 = [
   'health',
   'social_care',
 ] as const;
-const columns11 = [
+const columns12 = [
   'mining',
   'mfg_food',
   'mfg_light',
@@ -223,7 +241,7 @@ const columns11 = [
   'arts_sport',
   'personal_household',
 ] as const;
-const columns12 = [
+const columns13 = [
   'wholesale',
   'retail',
   'hotels',
@@ -233,7 +251,7 @@ const columns12 = [
   'legal_account',
   'prof_other',
 ] as const;
-const columns13 = [
+const columns14 = [
   'wholesale',
   'retail',
   'transport',
@@ -241,7 +259,29 @@ const columns13 = [
   'health',
   'social_care',
 ] as const;
-const columns14 = [
+const columns15 = [
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'info_comms',
+  'banking',
+  'insurance',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'health',
+  'social_care',
+  'arts_sport',
+] as const;
+const columns16 = [
   'mining',
   'utilities',
   'wholesale',
@@ -262,9 +302,32 @@ const columns14 = [
   'arts_sport',
   'personal_household',
 ] as const;
-const columns15 = [
+const columns17 = [
   'mining',
-  'utilities',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'banking',
+  'insurance',
+  'legal_account',
+  'prof_other',
+  'health',
+  'social_care',
+] as const;
+const columns18 = [
+  'mining',
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
   'wholesale',
   'retail',
   'transport',
@@ -280,7 +343,231 @@ const columns15 = [
   'arts_sport',
   'personal_household',
 ] as const;
-const columns16 = [
+const columns19 = [
+  'mining',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'utilities',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'banking',
+  'insurance',
+  'legal_account',
+  'prof_other',
+  'health',
+  'social_care',
+] as const;
+const columns20 = [
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'banking',
+  'insurance',
+  'real_estate',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'health',
+  'social_care',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns21 = [
+  'agri',
+  'mining',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'banking',
+  'insurance',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'public_admin',
+  'education',
+  'health',
+  'social_care',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns22 = [
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'banking',
+  'insurance',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'public_admin',
+  'education',
+  'health',
+  'social_care',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns23 = [
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'banking',
+  'insurance',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'education',
+  'health',
+  'social_care',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns24 = [
+  'mining',
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'banking',
+  'insurance',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'public_admin',
+  'education',
+  'health',
+  'social_care',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns25 = [
+  'mining',
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'banking',
+  'insurance',
+  'legal_account',
+  'prof_other',
+  'health',
+  'social_care',
+] as const;
+const columns26 = [
+  'mining',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'construction',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'banking',
+  'insurance',
+  'legal_account',
+  'prof_other',
+  'health',
+  'social_care',
+] as const;
+const columns27 = [
+  'mining',
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'banking',
+  'insurance',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'health',
+  'social_care',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns28 = [
+  'agri',
+  'mining',
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
+  'utilities',
+  'wholesale',
+  'retail',
+  'transport',
+  'logistics',
+  'hotels',
+  'food_service',
+  'banking',
+  'insurance',
+  'legal_account',
+  'prof_other',
+  'admin_support',
+  'public_admin',
+  'education',
+  'health',
+  'social_care',
+  'arts_sport',
+  'personal_household',
+] as const;
+const columns29 = [
   'mining',
   'mfg_food',
   'mfg_light',
@@ -300,10 +587,15 @@ const columns16 = [
   'prof_other',
   'health',
   'social_care',
-  'arts_sport',
-  'personal_household',
 ] as const;
-const columns17 = [
+const columns30 = [
+  'agri',
+  'mining',
+  'mfg_food',
+  'mfg_light',
+  'mfg_process',
+  'mfg_metal',
+  'mfg_elec_veh',
   'wholesale',
   'retail',
   'transport',
@@ -314,13 +606,8 @@ const columns17 = [
   'insurance',
   'legal_account',
   'prof_other',
-  'admin_support',
-  'public_admin',
-  'education',
   'health',
   'social_care',
-  'arts_sport',
-  'personal_household',
 ] as const;
 const listUndataAccounts = guesses(
   'of GDP',
@@ -373,7 +660,7 @@ const listOecdSupplyUse = guesses(
   'of GDP',
   from.oecdSupplyUse,
   'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A03 A02 A01 B C23 C26 C17 C18 C29 C20 C22 C21 C33 C30 C27 C28 C24 C19 C25 C16 C31_32 C13T15 C10T12 D E36 E37T39 F G47 G45 G46 H52 H50 H51 H49 H53 I J58 J61 J59_60 J62_63 K66 K65 K64 L68B L68A M72 M73 M71 M74_75 M69_70 N79 N78 N77 N80T82 O P Q86 Q87_88 R93 R90T92 S94 S95 S96 T U, over GDP from DF_TABLE1_OUTPUT',
-  { error: noneKnown, note: note.sectorValueAdded3, method: method.sectorSplit },
+  { error: noneKnown, note: note.sectorValueAdded4, method: method.sectorSplit },
 );
 const listOecdSupplyUseLawFirms = guesses(
   'of GDP',
@@ -456,6 +743,53 @@ const listEurostatNamaLawFirms = guesses(
     method: method.lawFirms,
   },
 );
+const listWbWdiUnidoFoodIndustryAccounts = guesses(
+  'of GDP',
+  from.wbWdiUnidoFood,
+  'NV.MNF.FBTO.ZS.UN, mean of 2021, 2022, 2023 from UNIDO applied within manufacturing. UNdata, National Accounts Official Country Data, Table 2.4, series 1000, {year}, ISIC Rev. 4 C over B.1*g.',
+  {
+    error: noneKnown,
+    note: 'The published total is 5.980% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts. UNIDO puts food, drink and tobacco at 26.391% of manufacturing. The other four industries divide the rest.',
+    method: method.industryAccounts,
+  },
+);
+const listUndataAccountsIndustryAccounts = guesses(
+  'of GDP',
+  from.undataAccounts,
+  words(
+    'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, {year}, ISIC Rev. 4 ',
+    {
+      mining: 'B+C+D+E less reported components',
+      'wholesale retail': 'G',
+      'transport logistics': 'H',
+      'hotels food_service': 'I',
+      'banking insurance': 'K',
+      'legal_account prof_other': 'M',
+      'health social_care': 'Q',
+      rest: 'C',
+    },
+    ' over B.1*g.',
+  ),
+  {
+    error: noneKnown,
+    note: words('The published total is ', {
+      'wholesale retail':
+        '11.329% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+      'transport logistics':
+        '7.054% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+      'hotels food_service':
+        '2.768% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+      'banking insurance':
+        '2.224% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+      'legal_account prof_other':
+        '2.320% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+      'health social_care':
+        '2.387% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+      rest: '5.980% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts. UNIDO puts food, drink and tobacco at 26.391% of manufacturing. The other four industries divide the rest.',
+    }),
+    method: method.industryAccounts,
+  },
+);
 const listUnAmaBranches = guesses(
   'of GDP',
   from.unAmaBranches,
@@ -474,16 +808,18 @@ const listUnAmaBranches = guesses(
     error: noneKnown,
     note: words('', {
       'mining utilities':
-        'Mining and utilities together are 30.7% of GDP. What the ground earns is 22.1% of GDP (World Bank, mean of 2019 to 2021); utilities of this size would usually add 2.4%.',
+        'Mining and utilities together are 1.0% of GDP. What the ground earns is 0.2% of GDP (World Bank, mean of 2015 to 2017); utilities of this size would usually add 0.2%. The branch is too small for both, so each was cut to 89%.',
       'wholesale retail hotels food_service':
-        'The branch, trade, hotels and restaurants, is 13.1% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'The branch, trade, hotels and restaurants, is 5.4% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
       'transport logistics info_comms':
-        'The branch, transport and communication, is 8.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'The branch, transport and communication, is 3.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
       legal_account:
-        'The branch, all other services, is 19.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 0.71 of the average one, the middle of 33 countries',
+        'The branch, all other services, is 31.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 0.71 of the average one, the middle of 33 countries',
       prof_other:
-        'The branch, all other services, is 19.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 1.09 of the average one, the middle of 33 countries',
-      rest: 'The branch, all other services, is 19.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+        'The branch, all other services, is 31.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 1.09 of the average one, the middle of 33 countries',
+      social_care:
+        'The branch, all other services, is 31.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Nobody is found here in its 2 newest surveys, 2014 to 2020. We took 0.055 of 1,000 workers, no more than half of the smallest kind of business that it counts',
+      rest: 'The branch, all other services, is 31.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
     }),
     method: method.sectorUn,
   },
@@ -494,7 +830,7 @@ const listUnAmaBranchesFoodFactories = guesses(
   'UNdata, National Accounts Estimates of Main Aggregates, value added by economic activity, US dollars: ISIC rev. 3 D, over GDP, {year}',
   {
     error: noneKnown,
-    note: 'The branch, manufacturing, is 5.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Of what factories add, 26% is from food, drink and tobacco, as UNIDO says; shared by workers it would be 24%',
+    note: 'The branch, manufacturing, is 12.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Of what factories add, 88% is from food, drink and tobacco, as UNIDO says; shared by workers it would be 26%',
     method: method.foodFactories,
   },
 );
@@ -727,38 +1063,68 @@ export const valueAdded = {
     listEurostatNamaLawFirms.of({ legal_account: 0.016975, prof_other: 0.03429 }, 2025),
   ),
   AZE: joined(
-    listUnAmaBranches.of(
-      row(columns4)([
-        0.28293, 0.023697, 0.036384, 0.085672, 0.041637, 0.018105, 0.0030173, 0.0063281, 0.029087,
-        0.0061111, 0.0008151, 0.10679, 0.0019863, 0.0047833, 0.0088773, 0.021544, 0.022195,
-        0.012015, 0.0011996, 0.0040165, 0.0088894,
-      ]),
-      2024,
-      {
-        at: words(
-          'UNdata, National Accounts Estimates of Main Aggregates, value added by economic activity, US dollars: ISIC rev. 3 ',
-          {
-            'mining utilities': 'C-E less D,',
-            'wholesale retail hotels food_service': 'G-H,',
-            'transport logistics info_comms': 'I,',
-            rest: 'J-P,',
-          },
-          ' over GDP, 2024',
-        ),
-      },
-    ),
-    listWbWdiUnidoFood.of({ mfg_food: 0.013825 }, 2024, {
-      at: 'NV.MNF.FBTO.ZS.UN, mean of 2021, 2022, 2023, times all of manufacturing: UNdata, National Accounts Estimates of Main Aggregates, value added by economic activity, US dollars: ISIC rev. 3 D, over GDP, 2024',
-      note: 'The branch, manufacturing, is 5.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Of what factories add, 26% is from food, drink and tobacco, as UNIDO says; shared by workers it would be 24%',
-    }),
-    listUnAmaBranchesFoodFactories.of(
-      { mfg_light: 0.01047, mfg_process: 0.01043, mfg_metal: 0.010636, mfg_elec_veh: 0.0070247 },
-      2024,
-    ),
+    listWbWdiUnidoFoodIndustryAccounts
+      .of({ mfg_food: 0.015780893832664837 }, 2025)
+      .between(
+        { mfg_food: { low: 0, high: 0.059797511890560366 } },
+        'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+      ),
+    listUndataAccountsIndustryAccounts
+      .of(
+        row(columns4)([
+          0.011899898005269072, 0.011854187913398812, 0.012088125286688952, 0.00817440685253869,
+          0.033771081907305024, 0.0795200083060279, 0.04916269106581465, 0.021376605880596505,
+          0.008936098629556655, 0.018741407683672464, 0.019569231518919913, 0.0026734753458452945,
+          0.006808704438294183, 0.016396092066578237, 0.021706079260885084, 0.0021672223642872695,
+        ]),
+        2025,
+        {
+          at: words(
+            '',
+            {
+              'wholesale retail':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 G',
+              'transport logistics':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 H',
+              'hotels food_service':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 I',
+              'banking insurance':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 K',
+              'legal_account prof_other':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 M',
+              'health social_care':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 Q',
+              rest: 'NV.MNF.FBTO.ZS.UN, mean of 2021, 2022, 2023 from UNIDO applied within manufacturing. UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 C',
+            },
+            ' over B.1*g.',
+          ),
+        },
+      )
+      .between(
+        {
+          mfg_light: { low: 0, high: 0.059797511890560366 },
+          mfg_process: { low: 0, high: 0.059797511890560366 },
+          mfg_metal: { low: 0, high: 0.059797511890560366 },
+          mfg_elec_veh: { low: 0, high: 0.059797511890560366 },
+          wholesale: { low: 0, high: 0.11329109021333292 },
+          retail: { low: 0, high: 0.11329109021333292 },
+          transport: { low: 0, high: 0.07053929694641115 },
+          logistics: { low: 0, high: 0.07053929694641115 },
+          hotels: { low: 0, high: 0.02767750631322912 },
+          food_service: { low: 0, high: 0.02767750631322912 },
+          banking: { low: 0, high: 0.02224270686476521 },
+          insurance: { low: 0, high: 0.02224270686476521 },
+          legal_account: { low: 0, high: 0.023204796504872418 },
+          prof_other: { low: 0, high: 0.023204796504872418 },
+          health: { low: 0, high: 0.023873301625172354 },
+          social_care: { low: 0, high: 0.023873301625172354 },
+        },
+        'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+      ),
   ),
   BDI: joined(
     listUnAmaBranches.of(
-      row(columns4)([
+      row(columns5)([
         0.008907, 0.0015357, 0.011697, 0.03921, 0.033763, 0.0012271, 0.00050242, 0.0021089,
         0.0044423, 0.02091, 0.0021712, 0.010111, 0.0052851, 0.011354, 0.027326, 0.023596, 0.081795,
         0.023858, 0.00018932, 0.0027, 0.10652,
@@ -775,21 +1141,6 @@ export const valueAdded = {
           },
           ' over GDP, 2024',
         ),
-        note: words('', {
-          'mining utilities':
-            'Mining and utilities together are 1.0% of GDP. What the ground earns is 0.2% of GDP (World Bank, mean of 2015 to 2017); utilities of this size would usually add 0.2%. The branch is too small for both, so each was cut to 89%.',
-          'wholesale retail hotels food_service':
-            'The branch, trade, hotels and restaurants, is 5.4% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          'transport logistics info_comms':
-            'The branch, transport and communication, is 3.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          legal_account:
-            'The branch, all other services, is 31.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 0.71 of the average one, the middle of 33 countries',
-          prof_other:
-            'The branch, all other services, is 31.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 1.09 of the average one, the middle of 33 countries',
-          social_care:
-            'The branch, all other services, is 31.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Nobody is found here in its 2 newest surveys, 2014 to 2020. We took 0.055 of 1,000 workers, no more than half of the smallest kind of business that it counts',
-          rest: 'The branch, all other services, is 31.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        }),
       },
     ),
     listWbWdiUnidoFood.of({ mfg_food: 0.10532 }, 2024, {
@@ -804,9 +1155,6 @@ export const valueAdded = {
         mfg_elec_veh: 0.00091739,
       },
       2024,
-      {
-        note: 'The branch, manufacturing, is 12.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Of what factories add, 88% is from food, drink and tobacco, as UNIDO says; shared by workers it would be 26%',
-      },
     ),
   ),
   BEL: joined(
@@ -823,7 +1171,7 @@ export const valueAdded = {
     }),
   ),
   BEN: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.043106, 0.040109, 0.0041712, 0.0071395, 0.00028627, 0.021611, 0.10825, 0.082542, 0.0053591,
       0.00073306, 0.026899, 0.01398, 0.0015295, 0.002834, 0.011546, 0.0092511, 0.0005452, 0.0011563,
       0.012476,
@@ -918,14 +1266,14 @@ export const valueAdded = {
     ),
   ),
   BGD: listOecdTiva2026.of(
-    row(columns6)([
+    row(columns7)([
       0.010406, 0.083503, 0.0008808, 0.020774, 0.030561, 0.0027844, 0.0083148, 0.017295, 0.03503,
       0.00018386,
     ]),
     2022,
   ),
   BHR: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.036359, 0.029002, 0.048561, 0.050683, 0.034062, 0.016036, 0.016702, 0.023403, 0.018624,
       0.006106, 0.010346, 0.14064, 0.024478, 0.0046246, 0.015741, 0.02115, 0.0069776, 0.0025877,
       0.024163,
@@ -968,7 +1316,7 @@ export const valueAdded = {
     },
   ),
   BHS: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.0025028, 0.001521, 0.00017879, 0.0020294, 0.00006617, 0.028093, 0.083054, 0.022947,
       0.022542, 0.083939, 0.040444, 0.062951, 0.01921, 0.013697, 0.019384, 0.019335, 0.00093456,
       0.033356, 0.046413,
@@ -1105,7 +1453,7 @@ export const valueAdded = {
     ),
   ),
   BLZ: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.022363, 0.017362, 0.013214, 0.010673, 0.0023276, 0.038039, 0.099992, 0.03242, 0.012967,
       0.010743, 0.065058, 0.073166, 0.0088729, 0.0024983, 0.0045691, 0.015909, 0.0017074, 0.0054894,
       0.021174,
@@ -1146,7 +1494,7 @@ export const valueAdded = {
       },
     ),
     listUndataAccounts.of(
-      row(columns7)([
+      row(columns8)([
         0.015319, 0.065496, 0.04058, 0.0047552, 0.0025841, 0.04776, 0.042679, 0.00455, 0.0062728,
         0.0083541, 0.016137, 0.03784, 0.002453, 0.0062893, 0.023301,
       ]),
@@ -1188,7 +1536,7 @@ export const valueAdded = {
     ),
   ),
   BRA: listOecdSupplyUse.of(
-    row(columns8)([
+    row(columns9)([
       0.03042, 0.076735, 0.025634, 0.008103, 0.043151, 0.0064539, 0.016157, 0.017023, 0.035683,
       0.0065834,
     ]),
@@ -1245,7 +1593,7 @@ export const valueAdded = {
     },
   ),
   BRN: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.053627, 0.036462, 0.05707, 0.021907, 0.001286, 0.030675, 0.028908, 0.0073242, 0.010805,
       0.0022226, 0.011496, 0.051374, 0.0092881, 0.001964, 0.013648, 0.016523, 0.00037037, 0.0018358,
       0.0072054,
@@ -1374,7 +1722,7 @@ export const valueAdded = {
     ),
   ),
   CHE: listUndataAccounts.of(
-    row(columns9)([
+    row(columns10)([
       0.00071271, 0.02234, 0.022212, 0.043418, 0.052279, 0.049004, 0.015073, 0.07846, 0.047897,
       0.023494, 0.023752, 0.010098, 0.011696, 0.072789, 0.013652, 0.01109, 0.070738, 0.027233,
       0.047733, 0.043662, 0.059779, 0.029129, 0.0085664, 0.014271,
@@ -1423,18 +1771,31 @@ export const valueAdded = {
     },
   ),
   CHN: listOecdTiva2026.of(
-    row(columns6)([
+    row(columns7)([
       0.014044, 0.080823, 0.0031527, 0.013116, 0.054067, 0.0062146, 0.0095614, 0.018233, 0.019348,
       0.0015613,
     ]),
     2022,
   ),
   CIV: listOecdTiva2026.of(
-    row(columns6)([
+    row(columns7)([
       0.0098048, 0.12835, 0.00021805, 0.0076949, 0.025884, 0.0029365, 0.0064525, 0.0091629,
-      0.0086812, 0,
+      0.00851164, 0.00016956,
     ]),
     2022,
+    {
+      note: words('', {
+        'hotels food_service':
+          'TiVA gives I as one group; split by the number of people who work in each part.',
+        'banking insurance':
+          'TiVA gives K as one group; split by the number of people who work in each part.',
+        'legal_account prof_other':
+          'TiVA gives M as one group; split by the number of people who work in each part.',
+        'health social_care':
+          'The OECD reports health and social care together. The split uses employment in both, including an estimate for the missing social care count.',
+        rest: 'TiVA gives G as one group; split by the number of people who work in each part.',
+      }),
+    },
   ),
   CMR: joined(
     estimated(
@@ -1460,7 +1821,7 @@ export const valueAdded = {
       },
     ),
     listOecdSupplyUse.of(
-      row(columns10)([
+      row(columns11)([
         0.0087921, 0.099812, 0.10305, 0.010052, 0.0067729, 0.044539, 0.020012, 0.0022462, 0.0068058,
         0.010154, 0.0084483, 0.0012699,
       ]),
@@ -1472,10 +1833,11 @@ export const valueAdded = {
   ),
   COD: joined(
     listUnAmaBranches.of(
-      row(columns4)([
+      row(columns5)([
         0.25513, 0.0082863, 0.033437, 0.11502, 0.075937, 0.012189, 0.00078253, 0.0063976, 0.013531,
-        0.010864, 0.00038923, 0.031968, 0.0017903, 0.0074615, 0.021263, 0.030333, 0.044603,
-        0.017541, 0.00080496, 0.0024644, 0.0084722,
+        0.010863545522746135, 0.00039864879662604587, 0.031965807205304085, 0.0017902495401537137,
+        0.007461135635256522, 0.02126220621099223, 0.030331740827951842, 0.0446003801879515,
+        0.017539885235054873, 0.0008049131461341894, 0.0024643099968915845, 0.008471767694937333,
       ]),
       2024,
       {
@@ -1506,10 +1868,10 @@ export const valueAdded = {
     }),
     listUnAmaBranchesFoodFactories.of(
       {
-        mfg_light: 0.020931,
-        mfg_process: 0.010007,
-        mfg_metal: 0.0066368,
-        mfg_elec_veh: 0.00024373,
+        mfg_light: 0.02092761077760919,
+        mfg_process: 0.010005697911921175,
+        mfg_metal: 0.006635724763044767,
+        mfg_elec_veh: 0.00024949654742485744,
       },
       2024,
       {
@@ -1518,7 +1880,7 @@ export const valueAdded = {
     ),
   ),
   COG: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.26907, 0.037592, 0.044594, 0.013174, 0.012956, 0.00095625, 0.0038913, 0.026028, 0.10145,
       0.045443, 0.0055718, 0.0031452, 0.011235, 0.012718, 0.029027, 0.0023758, 0.052469, 0.0059426,
       0.013509, 0.0285, 0.031356, 0.0318, 0.015072, 0.0012827, 0.0035205, 0.029564,
@@ -1554,7 +1916,7 @@ export const valueAdded = {
       },
     ),
     listOecdSupplyUse.of(
-      row(columns12)([
+      row(columns13)([
         0.011586, 0.088176, 0.0033338, 0.036702, 0.02822, 0.011385, 0.010263, 0.0191,
       ]),
       2023,
@@ -1564,7 +1926,7 @@ export const valueAdded = {
     ),
   ),
   COM: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.0037823, 0.015429, 0.057492, 0.0015682, 0.011578, 0.0013768, 0.008758, 0.075368, 0.11094,
       0.04232, 0.0028212, 0.002605, 0.013214, 0.0087698, 0.024927, 0.001979, 0.041399, 0.00074189,
       0.0013065, 0.023378, 0.05228, 0.031582, 0.010987, 0.000084452, 0.0021772, 0.057474,
@@ -1625,7 +1987,7 @@ export const valueAdded = {
       },
     ),
     listOecdSupplyUse.of(
-      row(columns13)([0.016222, 0.078001, 0.027117, 0.012172, 0.058491, 0.0085915]),
+      row(columns14)([0.016222, 0.078001, 0.027117, 0.012172, 0.058491, 0.0085915]),
       2021,
       {
         at: 'OECD DF_USEVA_T1600 (supply-and-use tables), B1G at basic prices, activities A01 A02 A03 B C D E36 E37T39 F43 F41 F42 G H I56 I55 J K64 K66 K65 L68B L68A M71 M69 M74 M70 M75 M72 M73 N79 N81 N80 N78 N77 N82 O P Q R S96 S94 S95 T97 T98 U, over GDP from DF_TABLE1_OUTPUT',
@@ -1633,7 +1995,7 @@ export const valueAdded = {
     ),
   ),
   CUB: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.0016474, 0.028505, 0.022132, 0.016842, 0.013605, 0.0029662, 0.0070255, 0.040441, 0.1063,
       0.040409, 0.016161, 0.016828, 0.10191, 0.014449, 0.022114, 0.0026813, 0.12184, 0.0020076,
       0.0036719, 0.013105, 0.048522, 0.035804, 0.14104, 0.015136, 0.013331, 0.022683,
@@ -1698,7 +2060,7 @@ export const valueAdded = {
   ),
   DJI: joined(
     listUnAmaBranches.of(
-      row(columns4)([
+      row(columns5)([
         0.0024217, 0.044567, 0.043507, 0.16958, 0.14716, 0.018043, 0.011581, 0.041368, 0.044862,
         0.011601, 0.00094935, 0.013267, 0.0040887, 0.0092939, 0.04812, 0.1328, 0.038317, 0.012838,
         0.0010926, 0.0020719, 0.010306,
@@ -1803,50 +2165,91 @@ export const valueAdded = {
     },
   ),
   DZA: joined(
-    listUnAmaBranches.of(
-      row(columns4)([
-        0.11401, 0.018652, 0.020123, 0.09616, 0.056494, 0.020041, 0.0040018, 0.0062615, 0.019213,
-        0.010791, 0.00077849, 0.024772, 0.00029607, 0.00091198, 0.010074, 0.11919, 0.048646,
-        0.022406, 0.00089612, 0.003391, 0.0075251,
-      ]),
-      2024,
-      {
-        at: words(
-          'UNdata, National Accounts Estimates of Main Aggregates, value added by economic activity, US dollars: ISIC rev. 3 ',
-          {
-            'mining utilities': 'C-E less D,',
-            'wholesale retail hotels food_service': 'G-H,',
-            'transport logistics info_comms': 'I,',
-            rest: 'J-P,',
-          },
-          ' over GDP, 2024',
-        ),
-        note: words('', {
-          'mining utilities':
-            'Mining and utilities together are 13.3% of GDP. What the ground earns is 18.2% of GDP (World Bank, mean of 2019 to 2021); utilities of this size would usually add 3.0%. The branch is too small for both, so each was cut to 63%.',
-          'wholesale retail hotels food_service':
-            'The branch, trade, hotels and restaurants, is 12.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          'transport logistics info_comms':
-            'The branch, transport and communication, is 9.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          legal_account:
-            'The branch, all other services, is 25.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 0.71 of the average one, the middle of 33 countries',
-          prof_other:
-            'The branch, all other services, is 25.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 1.09 of the average one, the middle of 33 countries',
-          rest: 'The branch, all other services, is 25.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        }),
-      },
-    ),
-    listWbWdiUnidoFood.of({ mfg_food: 0.01007 }, 2024, {
-      at: 'NV.MNF.FBTO.ZS.UN, mean of 2015, 2016, 2017, times all of manufacturing: UNdata, National Accounts Estimates of Main Aggregates, value added by economic activity, US dollars: ISIC rev. 3 D, over GDP, 2024',
-      note: 'The branch, manufacturing, is 9.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Of what factories add, 11% is from food, drink and tobacco, as UNIDO says; shared by workers it would be 36%',
-    }),
-    listUnAmaBranchesFoodFactories.of(
-      { mfg_light: 0.047088, mfg_process: 0.018629, mfg_metal: 0.016404, mfg_elec_veh: 0.0026454 },
-      2024,
-      {
-        note: 'The branch, manufacturing, is 9.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Of what factories add, 11% is from food, drink and tobacco, as UNIDO says; shared by workers it would be 36%',
-      },
-    ),
+    listWbWdiUnidoFoodIndustryAccounts
+      .of({ mfg_food: 0.01003900969964303 }, 2024, {
+        at: 'NV.MNF.FBTO.ZS.UN, mean of 2015, 2016, 2017 from UNIDO applied within manufacturing. UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2024, ISIC Rev. 4 C over B.1*g.',
+        note: 'The published total is 9.455% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts. UNIDO puts food, drink and tobacco at 10.618% of manufacturing. The other four industries divide the rest.',
+      })
+      .between(
+        { mfg_food: { low: 0, high: 0.09454622505697158 } },
+        'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+      ),
+    listUndataAccountsIndustryAccounts
+      .of(
+        row(columns15)([
+          0.04690863876344056, 0.018557834422290143, 0.016342526883467167, 0.0026982152881306863,
+          0.019328901069199423, 0.09236312900265645, 0.05527636803684886, 0.019609134059102678,
+          0.005911325206170587, 0.009249299691259788, 0.0187992835309367, 0.024291939435198705,
+          0.001794986979881261, 0.050207026612370455, 0.0006000715599725466, 0.0018484704457312142,
+          0.020417877811325685, 0.015434337203298305, 0.0006173087232421088, 0,
+        ]),
+        2024,
+        {
+          at: words(
+            '',
+            {
+              'wholesale retail':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2024, ISIC Rev. 4 G',
+              'transport logistics info_comms':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2024, ISIC Rev. 4 H',
+              'hotels food_service':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2024, ISIC Rev. 4 I',
+              'banking insurance':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2024, ISIC Rev. 4 K',
+              'real_estate legal_account prof_other admin_support':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2024, ISIC Rev. 4 L',
+              'health social_care':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2024, ISIC Rev. 4 Q',
+              arts_sport:
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2024, ISIC Rev. 4 R+S+T less S and T',
+              rest: 'NV.MNF.FBTO.ZS.UN, mean of 2015, 2016, 2017 from UNIDO applied within manufacturing. UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2024, ISIC Rev. 4 C',
+            },
+            ' over B.1*g.',
+          ),
+          note: words('', {
+            'wholesale retail':
+              'The published total is 11.169% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'transport logistics info_comms':
+              'Transport and storage include information and communication. The published total is 9.368% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'hotels food_service':
+              'The published total is 1.516% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'banking insurance':
+              'The published total is 2.609% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'real_estate legal_account prof_other admin_support':
+              'Real estate includes professional and support services. The published total is 7.307% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'health social_care':
+              'The published total is 1.605% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            arts_sport:
+              'Arts and recreation have no separate line. No amount is left to assign separately. Zero here is an estimate.',
+            rest: 'The published total is 9.455% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts. UNIDO puts food, drink and tobacco at 10.618% of manufacturing. The other four industries divide the rest.',
+          }),
+        },
+      )
+      .between(
+        {
+          mfg_light: { low: 0, high: 0.09454622505697158 },
+          mfg_process: { low: 0, high: 0.09454622505697158 },
+          mfg_metal: { low: 0, high: 0.09454622505697158 },
+          mfg_elec_veh: { low: 0, high: 0.09454622505697158 },
+          wholesale: { low: 0, high: 0.11169203007185587 },
+          retail: { low: 0, high: 0.11169203007185587 },
+          transport: { low: 0, high: 0.09368478562688823 },
+          logistics: { low: 0, high: 0.09368478562688823 },
+          hotels: { low: 0, high: 0.015160624897430376 },
+          food_service: { low: 0, high: 0.015160624897430376 },
+          info_comms: { low: 0, high: 0.09368478562688823 },
+          banking: { low: 0, high: 0.026086926415079967 },
+          insurance: { low: 0, high: 0.026086926415079967 },
+          real_estate: { low: 0, high: 0.0730734464293999 },
+          legal_account: { low: 0, high: 0.0730734464293999 },
+          prof_other: { low: 0, high: 0.0730734464293999 },
+          admin_support: { low: 0, high: 0.0730734464293999 },
+          health: { low: 0, high: 0.016051645926540414 },
+          social_care: { low: 0, high: 0.016051645926540414 },
+          arts_sport: { low: 0, high: 0.007507300187447071 },
+        },
+        'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+      ),
   ),
   ECU: joined(
     listWbWdiUnidoFood.of({ mfg_food: 0.065792 }, 2025, {
@@ -1862,7 +2265,7 @@ export const valueAdded = {
       },
     ),
     listUndataAccounts.of(
-      row(columns7)([
+      row(columns8)([
         0.037606, 0.10912, 0.03033, 0.012212, 0.0012665, 0.011859, 0.042406, 0.00652, 0.0096506,
         0.016656, 0.042612, 0.034674, 0.0028665, 0.0023458, 0.013319,
       ]),
@@ -1904,7 +2307,7 @@ export const valueAdded = {
     ),
   ),
   EGY: listOecdTiva2026.of(
-    row(columns6)([
+    row(columns7)([
       0.0097537, 0.10349, 0.0042051, 0.014901, 0.031315, 0.0090069, 0.010932, 0.0098101, 0.023082,
       0.0032578,
     ]),
@@ -1938,7 +2341,7 @@ export const valueAdded = {
   ),
   ETH: joined(
     listUnAmaBranches.of(
-      row(columns4)([
+      row(columns5)([
         0.0043847, 0.005348, 0.041338, 0.10479, 0.020319, 0.0058985, 0.00091375, 0.012588,
         0.0062435, 0.021653, 0.00040973, 0.0075441, 0.0020813, 0.0059377, 0.0097087, 0.013572,
         0.022344, 0.0072258, 0.00031796, 0.0010755, 0.091797,
@@ -2073,7 +2476,7 @@ export const valueAdded = {
     }),
   ),
   GAB: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.38661, 0.03331, 0.018952, 0.012407, 0.0068925, 0.0028064, 0.014956, 0.0041314, 0.02936,
       0.057229, 0.022057, 0.0021985, 0.0090928, 0.029417, 0.0035174, 0.00033797, 0.012092,
       0.0016874, 0.0064121, 0.019912, 0.084136, 0.033145, 0.019531, 0.001354, 0.0026851, 0.022121,
@@ -2163,7 +2566,7 @@ export const valueAdded = {
       },
     ),
     listUndataAccounts.of(
-      row(columns7)([
+      row(columns8)([
         0.033708, 0.17174, 0.042793, 0.0097676, 0.0013226, 0.014018, 0.030663, 0.0034928,
         0.00046347, 0.0051186, 0.004634, 0.014013, 0.00067583, 0.0006555, 0.004891,
       ]),
@@ -2205,7 +2608,7 @@ export const valueAdded = {
     ),
   ),
   GIN: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.033053, 0.03921, 0.011583, 0.011392, 0.00084089, 0.017542, 0.068374, 0.021946, 0.0026909,
       0.0012706, 0.0045419, 0.028799, 0.0023488, 0.002863, 0.006507, 0.0078604, 0.00066884,
       0.00077105, 0.010497,
@@ -2234,7 +2637,7 @@ export const valueAdded = {
     },
   ),
   GMB: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.002559, 0.0046602, 0.002083, 0.0025144, 0.000031686, 0.042761, 0.29557, 0.016058, 0.0034217,
       0.0030744, 0.017348, 0.026722, 0.00071677, 0.000088158, 0.00081288, 0.0097129, 0.00073908,
       0.0020031, 0.0071222,
@@ -2266,7 +2669,7 @@ export const valueAdded = {
   ),
   GNB: joined(
     listUnAmaBranches.of(
-      row(columns4)([
+      row(columns5)([
         0.0074614, 0.007738, 0.014145, 0.12164, 0.026773, 0.0026526, 0.0014636, 0.010294, 0.0077156,
         0.0025134, 0.000047669, 0.046826, 0.0011086, 0.0010656, 0.0041163, 0.020336, 0.014934,
         0.0059238, 0.00022614, 0.0016534, 0.012377,
@@ -2339,7 +2742,7 @@ export const valueAdded = {
     }),
   ),
   GTM: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.043692, 0.04857, 0.018554, 0.011868, 0.00926, 0.037018, 0.17274, 0.024112, 0.0069759,
       0.0031168, 0.031128, 0.043976, 0.0021461, 0.0090406, 0.013016, 0.023832, 0.0042353, 0.0023109,
       0.031268,
@@ -2414,7 +2817,7 @@ export const valueAdded = {
     ),
   ),
   GUY: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.0090431, 0.0048261, 0.0016359, 0.002756, 0.00072561, 0.0070697, 0.018182, 0.0089622,
       0.0023251, 0.00041912, 0.0012569, 0.01328, 0.0036325, 0.0011075, 0.0018159, 0.0055471,
       0.00023026, 0.00034581, 0.0014518,
@@ -2443,14 +2846,14 @@ export const valueAdded = {
     },
   ),
   HKG: listOecdTiva2026.of(
-    row(columns6)([
+    row(columns7)([
       0.036678, 0.18255, 0.0046369, 0.029525, 0.16599, 0.018376, 0.0028863, 0.01591, 0.031002,
       0.0095438,
     ]),
     2022,
   ),
   HND: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.0032757, 0.076219, 0.038509, 0.012757, 0.013192, 0.0079888, 0.041675, 0.039974, 0.12096,
       0.037687, 0.0081395, 0.0018723, 0.018066, 0.016425, 0.038457, 0.0018575, 0.011495, 0.011155,
       0.017105, 0.043635, 0.060095, 0.050535, 0.034234, 0.003278, 0.0048744, 0.064243,
@@ -2488,7 +2891,7 @@ export const valueAdded = {
     }),
   ),
   HTI: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.085627, 0.104, 0.036847, 0.033305, 0.0025388, 0.043607, 0.15604, 0.029377, 0.0036016,
       0.0037696, 0.017073, 0.022685, 0.0015684, 0.0039075, 0.009146, 0.035826, 0.0019303, 0.0023373,
       0.017038,
@@ -2542,7 +2945,7 @@ export const valueAdded = {
       },
     ),
     listUndataAccounts.of(
-      row(columns7)([
+      row(columns8)([
         0.029123, 0.10255, 0.039704, 0.021849, 0.0034467, 0.02338, 0.038917, 0.0022118, 0.0014848,
         0.0051515, 0.013166, 0.012399, 0.0001808, 0.0027186, 0.018644,
       ]),
@@ -2597,7 +3000,7 @@ export const valueAdded = {
       },
     ),
     listOecdSupplyUse.of(
-      row(columns10)([
+      row(columns11)([
         0.013429, 0.078547, 0.036428, 0.005584, 0.00061238, 0.0052656, 0.045899, 0.0038196,
         0.014379, 0.016241, 0.013354, 0.0029255,
       ]),
@@ -2609,7 +3012,7 @@ export const valueAdded = {
   ),
   IRL: joined(
     listUndataAccounts.of(
-      row(columns14)([
+      row(columns16)([
         0.0016305, 0.011677, 0.018811, 0.028998, 0.010993, 0.010737, 0.0064537, 0.0092725, 0.037502,
         0.0080227, 0.016412, 0.049795, 0.029607, 0.022456, 0.024197, 0.026653, 0.011197, 0.0057158,
         0.003821,
@@ -2713,7 +3116,7 @@ export const valueAdded = {
   ),
   IRQ: joined(
     listUnAmaBranches.of(
-      row(columns4)([
+      row(columns5)([
         0.35174, 0.0493, 0.015382, 0.05822, 0.083372, 0.0064804, 0.00042967, 0.0058867, 0.0042536,
         0.0064908, 0.0014592, 0.019252, 0.0061575, 0.0071973, 0.027179, 0.12947, 0.048782, 0.022378,
         0.00093661, 0.0015284, 0.0094879,
@@ -2771,60 +3174,88 @@ export const valueAdded = {
     }),
   ),
   ISR: joined(
-    listUndataAccounts.of(
-      row(columns15)([
-        0.0017141, 0.019043, 0.045036, 0.041242, 0.018444, 0.013442, 0.005441, 0.014475, 0.041425,
-        0.0079362, 0.015227, 0.049903, 0.03752, 0.018518, 0.010249, 0.015821,
-      ]),
-      2024,
-      {
-        at: words(
-          'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 ',
-          {
-            'wholesale retail': 'G',
-            'transport logistics': 'H',
-            'hotels food_service': 'I',
-            'banking insurance': 'K',
-            'legal_account prof_other': 'M',
-            'health social_care': 'Q',
-            'arts_sport personal_household': 'R+S+T',
-            rest: 'B+C+D+E',
-          },
-          ' over B.1*g, 2024',
-        ),
-        note: words('The country reports ', {
-          'wholesale retail':
-            'trade as 8.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          'transport logistics':
-            'transport and storage as 3.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          'hotels food_service':
-            'hotels and restaurants as 2.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          'banking insurance':
-            'finance and insurance as 4.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          legal_account:
-            'professional services as 6.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 0.71 of the average one, the middle of 33 countries',
-          prof_other:
-            'professional services as 6.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 1.09 of the average one, the middle of 33 countries',
-          'health social_care':
-            'health and social work as 5.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          'arts_sport personal_household':
-            'other services as 2.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          rest: 'mining, manufacturing, electricity, gas, water and waste as 12.8% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        }),
-      },
-    ),
-    listWbWdiUnidoFood.of({ mfg_food: 0.013747 }, 2024, {
-      at: 'NV.MNF.FBTO.ZS.UN, mean of 2019, 2020, 2021, times all of manufacturing: UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 B+C+D+E over B.1*g, 2024',
-      note: 'The country reports mining, manufacturing, electricity, gas, water and waste as 12.8% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Of what factories add, 13% is from food, drink and tobacco, as UNIDO says; shared by workers it would be 15%',
-    }),
-    listUndataAccountsFoodFactories.of(
-      { mfg_light: 0.012209, mfg_process: 0.026032, mfg_metal: 0.017869, mfg_elec_veh: 0.037356 },
-      2024,
-      {
-        at: 'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 B+C+D+E over B.1*g, 2024',
-        note: 'The country reports mining, manufacturing, electricity, gas, water and waste as 12.8% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Of what factories add, 13% is from food, drink and tobacco, as UNIDO says; shared by workers it would be 15%',
-      },
-    ),
+    listUndataAccountsIndustryAccounts
+      .of(
+        row(columns17)([
+          0.0017550652108261871, 0.012483213286539297, 0.02661746048953786, 0.018271019736793532,
+          0.039105154596667586, 0.04503566817949647, 0.041241596212171244, 0.018444069066068033,
+          0.01344213811651703, 0.005441027507338152, 0.014474806834290699, 0.04126384827263136,
+          0.008097169376971467, 0.015227298404463189, 0.04990384700263942, 0.03752033180541041,
+          0.018518187471295418,
+        ]),
+        2024,
+        {
+          at: words(
+            '',
+            {
+              mining:
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, 2024, ISIC Rev. 4 C',
+              'wholesale retail':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, 2024, ISIC Rev. 4 G',
+              'transport logistics':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, 2024, ISIC Rev. 4 H',
+              'hotels food_service':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, 2024, ISIC Rev. 4 I',
+              'banking insurance':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, 2024, ISIC Rev. 4 K',
+              'legal_account prof_other':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, 2024, ISIC Rev. 4 M',
+              'health social_care':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, 2024, ISIC Rev. 4 Q',
+              rest: 'NV.MNF.FBTO.ZS.UN, mean of 2019, 2020, 2021 from UNIDO applied within manufacturing. UNdata, National Accounts Official Country Data, Table 2.4, series 1100, 2024, ISIC Rev. 4 C',
+            },
+            ' over B.1*g.',
+          ),
+          note: words('', {
+            mining:
+              'Manufacturing includes mining. The published total is 11.242% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'wholesale retail':
+              'The published total is 8.628% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'transport logistics':
+              'The published total is 3.189% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'hotels food_service':
+              'The published total is 1.992% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'banking insurance':
+              'The published total is 4.936% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'legal_account prof_other':
+              'The published total is 6.513% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'health social_care':
+              'The published total is 5.604% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            rest: 'Manufacturing includes mining. The published total is 11.242% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts. UNIDO puts food, drink and tobacco at 12.822% of manufacturing. The other four industries divide the rest.',
+          }),
+        },
+      )
+      .between(
+        {
+          mining: { low: 0, high: 0.11242197313966738 },
+          mfg_light: { low: 0, high: 0.11242197313966738 },
+          mfg_process: { low: 0, high: 0.11242197313966738 },
+          mfg_metal: { low: 0, high: 0.11242197313966738 },
+          mfg_elec_veh: { low: 0, high: 0.11242197313966738 },
+          wholesale: { low: 0, high: 0.08627726439166772 },
+          retail: { low: 0, high: 0.08627726439166772 },
+          transport: { low: 0, high: 0.031886207182585065 },
+          logistics: { low: 0, high: 0.031886207182585065 },
+          hotels: { low: 0, high: 0.01991583434162885 },
+          food_service: { low: 0, high: 0.01991583434162885 },
+          banking: { low: 0, high: 0.04936101764960282 },
+          insurance: { low: 0, high: 0.04936101764960282 },
+          legal_account: { low: 0, high: 0.0651311454071026 },
+          prof_other: { low: 0, high: 0.0651311454071026 },
+          health: { low: 0, high: 0.05603851927670582 },
+          social_care: { low: 0, high: 0.05603851927670582 },
+        },
+        'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+      ),
+    listWbWdiUnidoFoodIndustryAccounts
+      .of({ mfg_food: 0.01419005981930291 }, 2024, {
+        at: 'NV.MNF.FBTO.ZS.UN, mean of 2019, 2020, 2021 from UNIDO applied within manufacturing. UNdata, National Accounts Official Country Data, Table 2.4, series 1100, 2024, ISIC Rev. 4 C over B.1*g.',
+        note: 'Manufacturing includes mining. The published total is 11.242% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts. UNIDO puts food, drink and tobacco at 12.822% of manufacturing. The other four industries divide the rest.',
+      })
+      .between(
+        { mfg_food: { low: 0, high: 0.11242197313966738 } },
+        'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+      ),
   ),
   ITA: joined(
     listEurostatNama.of({ hotels: 0.0071707, food_service: 0.028255 }, 2024),
@@ -2840,7 +3271,7 @@ export const valueAdded = {
     }),
   ),
   JAM: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.032444, 0.020768, 0.013619, 0.012163, 0.00037811, 0.027988, 0.11373, 0.028835, 0.01254,
       0.032557, 0.029369, 0.052679, 0.01151, 0.0020383, 0.0039508, 0.021421, 0.0030841, 0.008185,
       0.021005,
@@ -2869,7 +3300,7 @@ export const valueAdded = {
     },
   ),
   JOR: listOecdTiva2026.of(
-    row(columns6)([
+    row(columns7)([
       0.0086227, 0.063267, 0.0022868, 0.01101, 0.050146, 0.0057077, 0.0047168, 0.0043396, 0.03098,
       0.0010921,
     ]),
@@ -2877,7 +3308,7 @@ export const valueAdded = {
   ),
   JPN: joined(
     listUndataAccounts.of(
-      row(columns14)([
+      row(columns16)([
         0.00053807, 0.026226, 0.073763, 0.056098, 0.029336, 0.012847, 0.0053157, 0.01681, 0.03164,
         0.012161, 0.0031876, 0.029233, 0.059139, 0.048304, 0.028893, 0.047347, 0.02757, 0.020747,
         0.023327,
@@ -2923,7 +3354,7 @@ export const valueAdded = {
     ),
   ),
   KEN: listOecdTiva2026.of(
-    row(columns6)([
+    row(columns7)([
       0.0072445, 0.073369, 0.0010305, 0.010625, 0.07181, 0.0051379, 0.0058085, 0.0087562, 0.014348,
       0.0042947,
     ]),
@@ -2983,7 +3414,7 @@ export const valueAdded = {
     ),
   ),
   KHM: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.0023621, 0.031724, 0.19617, 0.017419, 0.02402, 0.011382, 0.031433, 0.03727, 0.083773,
       0.030893, 0.010009, 0.0022891, 0.012234, 0.0047188, 0.026595, 0.00087599, 0.037558, 0.0041896,
       0.0037362, 0.030074, 0.031841, 0.015682, 0.0061528, 0.00030618, 0.0083137, 0.01284,
@@ -3009,7 +3440,7 @@ export const valueAdded = {
   ),
   KOR: joined(
     listUndataAccounts.of(
-      row(columns14)([
+      row(columns16)([
         0.00079835, 0.02411, 0.047828, 0.032347, 0.023928, 0.016169, 0.003459, 0.020266, 0.034207,
         0.020441, 0.0048003, 0.040284, 0.033174, 0.047353, 0.044277, 0.04386, 0.025623, 0.010783,
         0.015871,
@@ -3062,7 +3493,7 @@ export const valueAdded = {
   ),
   KWT: joined(
     listUnAmaBranches.of(
-      row(columns4)([
+      row(columns5)([
         0.39442, 0.0090033, 0.020213, 0.021052, 0.018801, 0.014961, 0.0017088, 0.0028953, 0.026107,
         0.011518, 0.0020041, 0.058843, 0.0054213, 0.018455, 0.017869, 0.16468, 0.0057766, 0.003876,
         0.0012785, 0.0063422, 0.090412,
@@ -3208,7 +3639,7 @@ export const valueAdded = {
     ),
   ),
   LBR: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.017723, 0.017044, 0.0070695, 0.0051965, 0.00035518, 0.058794, 0.20765, 0.0091137, 0.0014495,
       0.003529, 0.024813, 0.027582, 0.00055182, 0.0011215, 0.0042883, 0.0098649, 0.0004394,
       0.00088581, 0.0080162,
@@ -3237,7 +3668,7 @@ export const valueAdded = {
     },
   ),
   LBY: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.37479, 0.0095684, 0.009405, 0.003721, 0.0032767, 0.00052837, 0.0066804, 0.010882, 0.052,
       0.017359, 0.0061579, 0.0026318, 0.0041178, 0.012775, 0.020909, 0.0015083, 0.049723, 0.0054068,
       0.016648, 0.021749, 0.16679, 0.072769, 0.042113, 0.0016847, 0.0051026, 0.014286,
@@ -3262,7 +3693,7 @@ export const valueAdded = {
     },
   ),
   LCA: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.012128, 0.0094158, 0.0071656, 0.0057885, 0.0012619, 0.034763, 0.091381, 0.035281, 0.014111,
       0.029587, 0.17918, 0.051127, 0.0061996, 0.0028245, 0.0051656, 0.021737, 0.0023325, 0.0080608,
       0.020895,
@@ -3411,10 +3842,10 @@ export const valueAdded = {
   ),
   LUX: joined(
     listUndataAccounts.of(
-      row(columns14)([
+      row(columns16)([
         0.0016445, 0.0070238, 0.042114, 0.032824, 0.036468, 0.0034426, 0.0068774, 0.0097153,
-        0.23269, 0.016536, 0.047766, 0.031731, 0.04789, 0.068268, 0.036265, 0.040221, 0.033952,
-        0.006662, 0.010473,
+        0.23231586627147063, 0.016910133728529397, 0.047766, 0.031731, 0.04789, 0.068268, 0.036265,
+        0.040221, 0.033952, 0.006662, 0.010473,
       ]),
       2025,
       {
@@ -3449,7 +3880,12 @@ export const valueAdded = {
       note: 'The country reports manufacturing as 3.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Of what factories add, 9% is from food, drink and tobacco, as UNIDO says; shared by workers it would be 17%',
     }),
     listUndataAccountsFoodFactories.of(
-      { mfg_light: 0.0016608, mfg_process: 0.015072, mfg_metal: 0.014476, mfg_elec_veh: 0.002772 },
+      {
+        mfg_light: 0.0016575940175779101,
+        mfg_process: 0.015042329115406665,
+        mfg_metal: 0.014448326384606441,
+        mfg_elec_veh: 0.002832550482408986,
+      },
       2025,
       {
         note: 'The country reports manufacturing as 3.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Of what factories add, 9% is from food, drink and tobacco, as UNIDO says; shared by workers it would be 17%',
@@ -3471,7 +3907,7 @@ export const valueAdded = {
   ),
   MAC: joined(
     listUnAmaBranches.of(
-      row(columns4)([
+      row(columns5)([
         0.00028584, 0.0076752, 0.028677, 0.049004, 0.0057074, 0.0057534, 0.012694, 0.043907,
         0.015456, 0.047585, 0.0038403, 0.089698, 0.014927, 0.12528, 0.034651, 0.065599, 0.053791,
         0.047969, 0.0083595, 0.014031, 0.014941,
@@ -3521,7 +3957,7 @@ export const valueAdded = {
     ),
   ),
   MAR: listOecdTiva2026.of(
-    row(columns6)([
+    row(columns7)([
       0.0067488, 0.076616, 0.0030611, 0.020132, 0.039906, 0.0044777, 0.01202, 0.017945, 0.028309,
       0.0042552,
     ]),
@@ -3580,7 +4016,7 @@ export const valueAdded = {
   ),
   MDG: joined(
     listUnAmaBranches.of(
-      row(columns4)([
+      row(columns5)([
         0.01, 0.034159, 0.019361, 0.072903, 0.056403, 0.03118, 0.0013657, 0.013279, 0.012937,
         0.014335, 0.00050806, 0.019776, 0.0014175, 0.0074492, 0.021648, 0.032893, 0.073201,
         0.018117, 0.0015023, 0.0019696, 0.063958,
@@ -3636,54 +4072,81 @@ export const valueAdded = {
       },
     ),
   ),
-  MDV: listUndataAccounts.of(
-    row(columns16)([
-      0.00092776, 0.013307, 0.00332, 0.0011149, 0.0021298, 0.00093423, 0.015683, 0.051815, 0.036204,
-      0.019549, 0.033321, 0.079061, 0.12395, 0.061719, 0.0068305, 0.00070054, 0.0089676, 0.033539,
-      0.00078253, 0.0081381, 0.016432,
-    ]),
-    2024,
-    {
-      at: words(
-        'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
-        {
-          'wholesale retail': 'G',
-          'transport logistics': 'H',
-          'hotels food_service': 'I',
-          'banking insurance': 'K',
-          'legal_account prof_other': 'M',
-          'health social_care': 'Q',
-          'arts_sport personal_household': 'R+S+T',
-          rest: 'B+C+D+E',
-        },
-        ' over B.1*g, 2024',
-      ),
-      note: words('The country reports ', {
-        'wholesale retail':
-          'trade as 8.8% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'transport logistics':
-          'transport and storage as 5.3% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'hotels food_service':
-          'hotels and restaurants as 20.3% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'banking insurance':
-          'finance and insurance as 6.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        legal_account:
-          'professional services as 1.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 0.71 of the average one, the middle of 33 countries',
-        prof_other:
-          'professional services as 1.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 1.09 of the average one, the middle of 33 countries',
-        health:
-          'health and social work as 3.4% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        social_care:
-          'health and social work as 3.4% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. The newest survey finds nobody here. We took 2.7 of 1,000 workers, from its 4 newest surveys, 2014 to 2025',
-        'arts_sport personal_household':
-          'other services as 2.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        rest: 'mining, manufacturing, electricity, gas, water and waste as 3.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-      }),
-    },
-  ),
+  MDV: listUndataAccountsIndustryAccounts
+    .of(
+      row(columns18)([
+        0, 0.010083283527825384, 0.0025157715689654745, 0.0008448143550217517,
+        0.0016138597052376294, 0.0007247807123799231, 0.05181459872280996, 0.03620371327528927,
+        0.019548761532037322, 0.033321133586532624, 0.07906080170518788, 0.12395441740340098,
+        0.061569791995091695, 0.006979340514582869, 0.0007005347590099706, 0.008967619314285271,
+        0.03350658159627473, 0.0008153838692140446, 0.008138099148899354, 0.016432036333660294,
+      ]),
+      2024,
+      {
+        at: words(
+          'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2024, ISIC Rev. 4 ',
+          {
+            mining: 'B+C+D+E less reported components',
+            'wholesale retail': 'G',
+            'transport logistics': 'H',
+            'hotels food_service': 'I',
+            'banking insurance': 'K',
+            'legal_account prof_other': 'M',
+            'health social_care': 'Q',
+            'arts_sport personal_household': 'R+S+T',
+            rest: 'C',
+          },
+          ' over B.1*g.',
+        ),
+        note: words('', {
+          mining:
+            'Mining has no separate line. No amount is left to assign separately. Zero here is an estimate.',
+          'wholesale retail':
+            'The published total is 8.802% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+          'transport logistics':
+            'The published total is 5.287% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+          'hotels food_service':
+            'The published total is 20.302% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+          'banking insurance':
+            'The published total is 6.855% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+          'legal_account prof_other':
+            'The published total is 0.967% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+          'health social_care':
+            'The published total is 3.432% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+          'arts_sport personal_household':
+            'Only the combined amount for arts and other services is usable. The published total is 2.457% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+          rest: 'The published total is 1.578% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+        }),
+      },
+    )
+    .between(
+      {
+        mining: { low: 0, high: 0.037416623970426124 },
+        mfg_food: { low: 0, high: 0.015782509869430163 },
+        mfg_light: { low: 0, high: 0.015782509869430163 },
+        mfg_process: { low: 0, high: 0.015782509869430163 },
+        mfg_metal: { low: 0, high: 0.015782509869430163 },
+        mfg_elec_veh: { low: 0, high: 0.015782509869430163 },
+        wholesale: { low: 0, high: 0.08801831199809923 },
+        retail: { low: 0, high: 0.08801831199809923 },
+        transport: { low: 0, high: 0.05286989511856994 },
+        logistics: { low: 0, high: 0.05286989511856994 },
+        hotels: { low: 0, high: 0.20301521910858886 },
+        food_service: { low: 0, high: 0.20301521910858886 },
+        banking: { low: 0, high: 0.06854913250967457 },
+        insurance: { low: 0, high: 0.06854913250967457 },
+        legal_account: { low: 0, high: 0.00966815407329524 },
+        prof_other: { low: 0, high: 0.00966815407329524 },
+        health: { low: 0, high: 0.034321965465488775 },
+        social_care: { low: 0, high: 0.034321965465488775 },
+        arts_sport: { low: 0, high: 0.024570135482559645 },
+        personal_household: { low: 0, high: 0.024570135482559645 },
+      },
+      'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+    ),
   MEX: joined(
     listUndataAccounts.of(
-      row(columns14)([
+      row(columns16)([
         0.027718, 0.015534, 0.062892, 0.13176, 0.044853, 0.011394, 0.0074335, 0.031705, 0.041299,
         0.0033958, 0.0013164, 0.021087, 0.013817, 0.03736, 0.031126, 0.025558, 0.00090925,
         0.0034413, 0.018132,
@@ -3772,7 +4235,7 @@ export const valueAdded = {
       },
     ),
     listUndataAccounts.of(
-      row(columns7)([
+      row(columns8)([
         0.030576, 0.068815, 0.0074941, 0.00020908, 0.000021986, 0.0006849, 0.016189, 0.00094566,
         0.0024388, 0.0024829, 0.014232, 0.011219, 0.00017218, 0.00097165, 0.011188,
       ]),
@@ -3816,58 +4279,91 @@ export const valueAdded = {
     ),
   ),
   MLT: joined(
-    listWbWdiUnidoFood.of({ mfg_food: 0.0071773 }, 2025, {
-      note: 'The country reports manufacturing as 5.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Of what factories add, 14% is from food, drink and tobacco, as UNIDO says; shared by workers it would be 20%',
-    }),
-    listUndataAccountsFoodFactories.of(
-      { mfg_light: 0.0087462, mfg_process: 0.013918, mfg_metal: 0.011412, mfg_elec_veh: 0.011152 },
-      2025,
-      {
-        note: 'The country reports manufacturing as 5.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Of what factories add, 14% is from food, drink and tobacco, as UNIDO says; shared by workers it would be 20%',
-      },
-    ),
-    listUndataAccounts.of(
-      row(columns3)([
-        0.042115, 0.02992, 0.026083, 0.021178, 0.027214, 0.019457, 0.068395, 0.0083766, 0.038878,
-        0.05361, 0.03386, 0.016083, 0.05458, 0.018823,
-      ]),
-      2025,
-      {
-        at: words(
-          'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
-          {
-            'transport logistics': 'H',
-            'hotels food_service': 'I',
-            'banking insurance': 'K',
-            'legal_account prof_other': 'M',
-            'health social_care': 'Q',
-            'arts_sport personal_household': 'R+S+T',
-            rest: 'G',
-          },
-          ' over B.1*g, 2025',
-        ),
-        note: words('The country reports ', {
-          'transport logistics':
-            'transport and storage as 4.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          'hotels food_service':
-            'hotels and restaurants as 4.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          'banking insurance':
-            'finance and insurance as 7.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          legal_account:
-            'professional services as 9.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 0.71 of the average one, the middle of 33 countries',
-          prof_other:
-            'professional services as 9.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 1.09 of the average one, the middle of 33 countries',
-          'health social_care':
-            'health and social work as 5.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          'arts_sport personal_household':
-            'other services as 7.3% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          rest: 'trade as 7.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        }),
-      },
-    ),
+    listUndataAccountsIndustryAccounts
+      .of(
+        row(columns19)([
+          0.00038388674389195656, 0.008695137840093162, 0.013836726667747044, 0.011345006914035961,
+          0.011351583445284093, 0.012866106112101044, 0.04211542746270026, 0.029919978827924694,
+          0.026083237836620313, 0.021177753854696824, 0.027213803971120512, 0.01945697386479321,
+          0.06821482170044231, 0.008557174672769948, 0.03887722023139798, 0.05361077325527866,
+          0.03385970346127414, 0.016082862006616797,
+        ]),
+        2025,
+        {
+          at: words(
+            '',
+            {
+              'mining utilities':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 B+C+D+E less C',
+              'wholesale retail':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 G',
+              'transport logistics':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 H',
+              'hotels food_service':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 I',
+              'banking insurance':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 K',
+              'legal_account prof_other':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 M',
+              'health social_care':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 Q',
+              rest: 'NV.MNF.FBTO.ZS.UN, mean of 2021, 2022, 2023 from UNIDO applied within manufacturing. UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 C',
+            },
+            ' over B.1*g.',
+          ),
+          note: words('', {
+            'mining utilities':
+              'Water and waste alone account for 0.482% of GDP. Only the remaining 0.843% is divided between mining and electricity or gas. The published total is 1.325% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'wholesale retail':
+              'The published total is 7.204% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'transport logistics':
+              'The published total is 4.726% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'hotels food_service':
+              'The published total is 4.667% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'banking insurance':
+              'The published total is 7.677% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'legal_account prof_other':
+              'The published total is 9.249% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'health social_care':
+              'The published total is 4.994% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            rest: 'The published total is 5.241% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts. UNIDO puts food, drink and tobacco at 13.696% of manufacturing. The other four industries divide the rest.',
+          }),
+        },
+      )
+      .between(
+        {
+          mining: { low: 0, high: 0.00843270837625008 },
+          mfg_light: { low: 0, high: 0.052405803835071624 },
+          mfg_process: { low: 0, high: 0.052405803835071624 },
+          mfg_metal: { low: 0, high: 0.052405803835071624 },
+          mfg_elec_veh: { low: 0, high: 0.052405803835071624 },
+          utilities: { low: 0.0048172844797429205, high: 0.013249992855993 },
+          wholesale: { low: 0, high: 0.07203540629062495 },
+          retail: { low: 0, high: 0.07203540629062495 },
+          transport: { low: 0, high: 0.04726099169131714 },
+          logistics: { low: 0, high: 0.04726099169131714 },
+          hotels: { low: 0, high: 0.046670777835913724 },
+          food_service: { low: 0, high: 0.046670777835913724 },
+          banking: { low: 0, high: 0.07677199637321226 },
+          insurance: { low: 0, high: 0.07677199637321226 },
+          legal_account: { low: 0, high: 0.09248799348667665 },
+          prof_other: { low: 0, high: 0.09248799348667665 },
+          health: { low: 0, high: 0.04994256546789094 },
+          social_care: { low: 0, high: 0.04994256546789094 },
+        },
+        'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+      ),
+    listWbWdiUnidoFoodIndustryAccounts
+      .of({ mfg_food: 0.007177348967911368 }, 2025, {
+        note: 'The published total is 5.241% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts. UNIDO puts food, drink and tobacco at 13.696% of manufacturing. The other four industries divide the rest.',
+      })
+      .between(
+        { mfg_food: { low: 0, high: 0.052405803835071624 } },
+        'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+      ),
   ),
   MMR: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.054375, 0.039526, 0.11066, 0.076489, 0.029329, 0.0010485, 0.0051263, 0.048586, 0.14981,
       0.1051, 0.0099528, 0.0030349, 0.007987, 0.0063359, 0.01162, 0.00025201, 0.0042986, 0.00037443,
       0.00043235, 0.0085347, 0.0070416, 0.015813, 0.0038334, 0.00012567, 0.00069057, 0.012868,
@@ -3897,7 +4393,7 @@ export const valueAdded = {
   ),
   MNE: joined(
     listUndataAccounts.of(
-      row(columns14)([
+      row(columns16)([
         0.006635, 0.0368, 0.045067, 0.10612, 0.043849, 0.019067, 0.014546, 0.030506, 0.036282,
         0.0048401, 0.010979, 0.026439, 0.017448, 0.065985, 0.032667, 0.030951, 0.0030904, 0.023272,
         0.019687,
@@ -4012,7 +4508,7 @@ export const valueAdded = {
     ),
   ),
   MOZ: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.021461, 0.021394, 0.010067, 0.0092593, 0.00016852, 0.0018154, 0.06928, 0.051328, 0.0084567,
       0.0035468, 0.0039336, 0.054677, 0.0027675, 0.0016476, 0.0034814, 0.023785, 0.0010729,
       0.00029497, 0.0056752,
@@ -4043,7 +4539,7 @@ export const valueAdded = {
     },
   ),
   MRT: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.029247, 0.020987, 0.0011176, 0.011502, 0.00052172, 0.045024, 0.075022, 0.036548, 0.0072657,
       0.0013858, 0.0041343, 0.034532, 0.0010871, 0.00042566, 0.0099573, 0.0127, 0.0015213,
       0.00023958, 0.0155,
@@ -4186,7 +4682,7 @@ export const valueAdded = {
     ),
   ),
   MYS: listOecdTiva2026.of(
-    row(columns6)([
+    row(columns7)([
       0.031737, 0.18264, 0.0053876, 0.022414, 0.055644, 0.0063955, 0.0059686, 0.01138, 0.0095119,
       0.00076738,
     ]),
@@ -4244,7 +4740,7 @@ export const valueAdded = {
     ),
   ),
   NCL: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.014099, 0.02318, 0.013158, 0.020692, 0.022503, 0.014938, 0.0049129, 0.033448, 0.057154,
       0.021472, 0.021645, 0.0030917, 0.010694, 0.028792, 0.048021, 0.0038763, 0.12248, 0.0029929,
       0.025119, 0.085745, 0.092226, 0.04457, 0.046909, 0.008175, 0.008881, 0.022225,
@@ -4336,7 +4832,7 @@ export const valueAdded = {
     ),
   ),
   NGA: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.038613, 0.013175, 0.02937, 0.0010112, 0.0044042, 0.037134, 0.1452, 0.0097276, 0.00041414,
       0.0001988, 0.0067916, 0.027338, 0.00020423, 0.0086218, 0.020595, 0.014673, 0.00048093,
       0.001857, 0.018088,
@@ -4382,7 +4878,7 @@ export const valueAdded = {
   ),
   NIC: joined(
     listUnAmaBranches.of(
-      row(columns4)([
+      row(columns5)([
         0.01, 0.075055, 0.03029, 0.10839, 0.030218, 0.0037048, 0.0038253, 0.017326, 0.01475,
         0.022535, 0.0015576, 0.023208, 0.0098276, 0.023002, 0.025048, 0.045846, 0.036014, 0.022207,
         0.0011967, 0.0051638, 0.044172,
@@ -4542,53 +5038,94 @@ export const valueAdded = {
     }),
   ),
   OMN: joined(
-    listUnAmaBranches.of(
-      row(columns4)([
-        0.35302, 0.011574, 0.036303, 0.037808, 0.025883, 0.020597, 0.0067751, 0.011479, 0.0087876,
-        0.023972, 0.0041721, 0.10015, 0.006168, 0.020996, 0.06045, 0.00067603, 0.01101, 0.0056174,
-        0.0018528, 0.0017998, 0.063192,
-      ]),
-      2024,
-      {
-        at: words(
-          'UNdata, National Accounts Estimates of Main Aggregates, value added by economic activity, US dollars: ISIC rev. 3 ',
-          {
-            'mining utilities': 'C-E less D,',
-            'wholesale retail hotels food_service': 'G-H,',
-            'transport logistics info_comms': 'I,',
-            rest: 'J-P,',
-          },
-          ' over GDP, 2024',
-        ),
-        note: words('', {
-          'mining utilities':
-            'Mining and utilities together are 36.5% of GDP. What the ground earns is 24.4% of GDP (World Bank, mean of 2019 to 2021); utilities of this size would usually add 1.2%.',
-          'wholesale retail hotels food_service':
-            'The branch, trade, hotels and restaurants, is 9.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          'transport logistics info_comms':
-            'The branch, transport and communication, is 5.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          legal_account:
-            'The branch, all other services, is 30.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 0.71 of the average one, the middle of 33 countries',
-          prof_other:
-            'The branch, all other services, is 30.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 1.09 of the average one, the middle of 33 countries',
-          rest: 'The branch, all other services, is 30.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        }),
-      },
-    ),
-    listWbWdiUnidoFood.of({ mfg_food: 0.0062383 }, 2024, {
-      at: 'NV.MNF.FBTO.ZS.UN, mean of 2021, 2022, 2023, times all of manufacturing: UNdata, National Accounts Estimates of Main Aggregates, value added by economic activity, US dollars: ISIC rev. 3 D, over GDP, 2024',
-      note: 'The branch, manufacturing, is 9.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Of what factories add, 6% is from food, drink and tobacco, as UNIDO says; shared by workers it would be 18%',
-    }),
-    listUnAmaBranchesFoodFactories.of(
-      { mfg_light: 0.016274, mfg_process: 0.02725, mfg_metal: 0.02844, mfg_elec_veh: 0.019113 },
-      2024,
-      {
-        note: 'The branch, manufacturing, is 9.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Of what factories add, 6% is from food, drink and tobacco, as UNIDO says; shared by workers it would be 18%',
-      },
-    ),
+    listWbWdiUnidoFoodIndustryAccounts
+      .of({ mfg_food: 0.006411665830090202 }, 2024, {
+        at: 'NV.MNF.FBTO.ZS.UN, mean of 2021, 2022, 2023 from UNIDO applied within manufacturing. UNdata, National Accounts Official Country Data, Table 2.4, series 400, 2024, ISIC Rev. 4 C over B.1*g.',
+        note: 'These figures are provisional. The published total is 10.002% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts. UNIDO puts food, drink and tobacco at 6.410% of manufacturing. The other four industries divide the rest.',
+      })
+      .between(
+        { mfg_food: { low: 0, high: 0.10002118779111858 } },
+        'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+      ),
+    listUndataAccountsIndustryAccounts
+      .of(
+        row(columns20)([
+          0.016643384629146222, 0.0278683010443319, 0.029085533317967628, 0.020012302969582636,
+          0.03969638936740941, 0.04134215545944042, 0.023105322186997512, 0.01838675251514049,
+          0.005157098852553234, 0.008738006740052836, 0.05617978173106914, 0.01001477924093552,
+          0.029412162372273794, 0.001811503993773162, 0.00616638923816857, 0.01775391101537589,
+          0.02301788513910231, 0.007592137586302926, 0.0002974643573708992, 0.017875840873377236,
+        ]),
+        2024,
+        {
+          at: words(
+            '',
+            {
+              'wholesale retail':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 400, 2024, ISIC Rev. 4 G',
+              'transport logistics':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 400, 2024, ISIC Rev. 4 H',
+              'hotels food_service':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 400, 2024, ISIC Rev. 4 I',
+              'banking insurance':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 400, 2024, ISIC Rev. 4 K',
+              'real_estate legal_account prof_other admin_support':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 400, 2024, ISIC Rev. 4 M',
+              'health social_care':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 400, 2024, ISIC Rev. 4 Q',
+              'arts_sport personal_household':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 400, 2024, ISIC Rev. 4 S and T',
+              rest: 'NV.MNF.FBTO.ZS.UN, mean of 2021, 2022, 2023 from UNIDO applied within manufacturing. UNdata, National Accounts Official Country Data, Table 2.4, series 400, 2024, ISIC Rev. 4 C',
+            },
+            ' over B.1*g.',
+          ),
+          note: words('These figures are provisional. ', {
+            'wholesale retail':
+              'The published total is 8.104% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'transport logistics':
+              'The published total is 4.149% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'hotels food_service':
+              'The published total is 1.390% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'banking insurance':
+              'The published total is 6.619% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'real_estate legal_account prof_other admin_support':
+              'The provisional figure for professional services includes real estate and support services. The published total is 5.514% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'health social_care':
+              'The published total is 3.061% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'arts_sport personal_household':
+              'Other services include arts and recreation. Household work is added separately. The published total is 1.817% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            rest: 'The published total is 10.002% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts. UNIDO puts food, drink and tobacco at 6.410% of manufacturing. The other four industries divide the rest.',
+          }),
+        },
+      )
+      .between(
+        {
+          mfg_light: { low: 0, high: 0.10002118779111858 },
+          mfg_process: { low: 0, high: 0.10002118779111858 },
+          mfg_metal: { low: 0, high: 0.10002118779111858 },
+          mfg_elec_veh: { low: 0, high: 0.10002118779111858 },
+          wholesale: { low: 0, high: 0.08103854482684983 },
+          retail: { low: 0, high: 0.08103854482684983 },
+          transport: { low: 0, high: 0.041492074702138 },
+          logistics: { low: 0, high: 0.041492074702138 },
+          hotels: { low: 0, high: 0.01389510559260607 },
+          food_service: { low: 0, high: 0.01389510559260607 },
+          banking: { low: 0, high: 0.06619456097200466 },
+          insurance: { low: 0, high: 0.06619456097200466 },
+          real_estate: { low: 0, high: 0.055143966619591415 },
+          legal_account: { low: 0, high: 0.055143966619591415 },
+          prof_other: { low: 0, high: 0.055143966619591415 },
+          admin_support: { low: 0, high: 0.055143966619591415 },
+          health: { low: 0, high: 0.030610022725405236 },
+          social_care: { low: 0, high: 0.030610022725405236 },
+          arts_sport: { low: 0, high: 0.010741557149881086 },
+          personal_household: { low: 0.0074317480808670485, high: 0.018173305230748133 },
+        },
+        'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+      ),
   ),
   PAK: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.026168, 0.048404, 0.027149, 0.014643, 0.013699, 0.041063, 0.13384, 0.080751, 0.0062726,
       0.0025287, 0.012908, 0.01721, 0.0013525, 0.017928, 0.042797, 0.014952, 0.00055692, 0.00086065,
       0.013603,
@@ -4696,21 +5233,21 @@ export const valueAdded = {
     ),
   ),
   PER: listOecdTiva2026.of(
-    row(columns6)([
+    row(columns7)([
       0.017721, 0.085952, 0.0018829, 0.035092, 0.036632, 0.0066835, 0.010689, 0.019482, 0.030067,
       0.0027294,
     ]),
     2022,
   ),
   PHL: listOecdTiva2026.of(
-    row(columns6)([
+    row(columns7)([
       0.0098254, 0.15997, 0.0020799, 0.014845, 0.081635, 0.011385, 0.0065075, 0.0078853, 0.015797,
       0.0012743,
     ]),
     2022,
   ),
   PNG: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.0089711, 0.0026503, 0.0020862, 0.0033958, 0.00013921, 0.004527, 0.088275, 0.018957,
       0.0033713, 0.015033, 0.0030983, 0.024477, 0.0016684, 0.0053275, 0.0028221, 0.018683,
       0.00040663, 0.0010208, 0.0053145,
@@ -4767,7 +5304,7 @@ export const valueAdded = {
     }),
   ),
   PRI: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.00058571, 0.177, 0.10162, 0.090147, 0.061637, 0.010784, 0.021103, 0.028391, 0.06295,
       0.016561, 0.010301, 0.0091138, 0.019459, 0.014681, 0.049708, 0.010251, 0.046325, 0.0078696,
       0.012904, 0.021306, 0.074877, 0.041275, 0.051788, 0.0087783, 0.0095328, 0.018261,
@@ -4805,63 +5342,99 @@ export const valueAdded = {
     }),
   ),
   PRY: joined(
-    listUndataAccounts.of(
-      row(columns14)([
-        0.010594, 0.010606, 0.032145, 0.084501, 0.028499, 0.011398, 0.0038437, 0.023279, 0.049673,
-        0.0060251, 0.0039739, 0.0072675, 0.012881, 0.039824, 0.026607, 0.018705, 0.0020074,
-        0.010196, 0.041908,
-      ]),
-      2025,
-      {
-        at: words(
-          'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
-          {
-            'mining utilities': 'B+C+D+E',
-            'wholesale retail': 'G',
-            'transport logistics': 'H',
-            'hotels food_service': 'I',
-            'banking insurance': 'K',
-            'legal_account prof_other admin_support': 'M+N',
-            'arts_sport personal_household': 'R+S+T',
-            rest: 'O+P+Q',
-          },
-          ' over B.1*g, 2025',
-        ),
-        note: words('The country reports ', {
-          'mining utilities':
-            'mining, manufacturing, electricity, gas, water and waste as 25.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          'wholesale retail':
-            'trade as 11.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          'transport logistics':
-            'transport and storage as 4.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          'hotels food_service':
-            'hotels and restaurants as 2.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          'banking insurance':
-            'finance and insurance as 5.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          legal_account:
-            'professional services, support services as 2.4% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 0.71 of the average one, the middle of 33 countries',
-          prof_other:
-            'professional services, support services as 2.4% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 1.09 of the average one, the middle of 33 countries',
-          admin_support:
-            'professional services, support services as 2.4% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          'arts_sport personal_household':
-            'other services as 5.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          rest: 'the state and defence, education, health and social work as 8.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        }),
-      },
-    ),
-    listWbWdiUnidoFood.of({ mfg_food: 0.1208 }, 2025, {
-      at: 'NV.MNF.FBTO.ZS.UN, mean of 2022, 2023, 2024, times all of manufacturing: UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 B+C+D+E over B.1*g, 2025',
-      note: 'The country reports mining, manufacturing, electricity, gas, water and waste as 25.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Of what factories add, 52% is from food, drink and tobacco, as UNIDO says; shared by workers it would be 34%',
-    }),
-    listUndataAccountsFoodFactories.of(
-      { mfg_light: 0.045196, mfg_process: 0.034395, mfg_metal: 0.027784, mfg_elec_veh: 0.0060576 },
-      2025,
-      {
-        at: 'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 B+C+D+E over B.1*g, 2025',
-        note: 'The country reports mining, manufacturing, electricity, gas, water and waste as 25.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Of what factories add, 52% is from food, drink and tobacco, as UNIDO says; shared by workers it would be 34%',
-      },
-    ),
+    listUndataAccountsIndustryAccounts
+      .of(
+        row(columns21)([
+          0.1134303189118272, 0.006044717377953209, 0.03743899661102711, 0.028491503791907655,
+          0.023015141243816904, 0.005137361897846056, 0.0321454030681344, 0.08450057422643763,
+          0.028498599868004647, 0.011398112519225113, 0.003843653740989995, 0.023278933253717795,
+          0.04954320239068181, 0.006155159086545598, 0.003973861722111655, 0.007267545718110915,
+          0.012880466613320233, 0.03982393256677562, 0.026606912313211953, 0.018705195343313035,
+          0.0020074008668298886, 0.010195675361907235, 0.04190809750575036,
+        ]),
+        2025,
+        {
+          at: words(
+            '',
+            {
+              'agri mining':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 A',
+              'wholesale retail':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 G',
+              'transport logistics':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 H',
+              'hotels food_service':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 I',
+              'banking insurance':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 K',
+              'legal_account prof_other admin_support':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 M+N',
+              'public_admin education health social_care':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 O+P+Q',
+              'arts_sport personal_household':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 R+S+T',
+              rest: 'NV.MNF.FBTO.ZS.UN, mean of 2022, 2023, 2024 from UNIDO applied within manufacturing. UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 C',
+            },
+            ' over B.1*g.',
+          ),
+          note: words('', {
+            'agri mining':
+              'Agriculture includes mining. The published total is 11.948% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'wholesale retail':
+              'The published total is 11.665% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'transport logistics':
+              'The published total is 3.990% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'hotels food_service':
+              'The published total is 2.712% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'banking insurance':
+              'The published total is 5.570% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'legal_account prof_other admin_support':
+              'The account gives no separate total for professional services. The published total is 2.412% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'public_admin education health social_care':
+              'The account does not separate public administration, education and health. The published total is 8.714% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'arts_sport personal_household':
+              'Only the combined amount for arts and other services is usable. The published total is 5.210% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            rest: 'The published total is 19.427% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts. UNIDO puts food, drink and tobacco at 51.572% of manufacturing. The other four industries divide the rest.',
+          }),
+        },
+      )
+      .between(
+        {
+          agri: { low: 0, high: 0.1194750362897804 },
+          mining: { low: 0, high: 0.1194750362897804 },
+          mfg_light: { low: 0, high: 0.1942740591894298 },
+          mfg_process: { low: 0, high: 0.1942740591894298 },
+          mfg_metal: { low: 0, high: 0.1942740591894298 },
+          mfg_elec_veh: { low: 0, high: 0.1942740591894298 },
+          wholesale: { low: 0, high: 0.11664597729457202 },
+          retail: { low: 0, high: 0.11664597729457202 },
+          transport: { low: 0, high: 0.03989671238722976 },
+          logistics: { low: 0, high: 0.03989671238722976 },
+          hotels: { low: 0, high: 0.02712258699470779 },
+          food_service: { low: 0, high: 0.02712258699470779 },
+          banking: { low: 0, high: 0.055698361477227405 },
+          insurance: { low: 0, high: 0.055698361477227405 },
+          legal_account: { low: 0, high: 0.0241218740535428 },
+          prof_other: { low: 0, high: 0.0241218740535428 },
+          admin_support: { low: 0, high: 0.0241218740535428 },
+          public_admin: { low: 0, high: 0.0871434410901305 },
+          education: { low: 0, high: 0.0871434410901305 },
+          health: { low: 0, high: 0.0871434410901305 },
+          social_care: { low: 0, high: 0.0871434410901305 },
+          arts_sport: { low: 0, high: 0.052103772867657584 },
+          personal_household: { low: 0, high: 0.052103772867657584 },
+        },
+        'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+      ),
+    listWbWdiUnidoFoodIndustryAccounts
+      .of({ mfg_food: 0.10019105564483208 }, 2025, {
+        at: 'NV.MNF.FBTO.ZS.UN, mean of 2022, 2023, 2024 from UNIDO applied within manufacturing. UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2025, ISIC Rev. 4 C over B.1*g.',
+        note: 'The published total is 19.427% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts. UNIDO puts food, drink and tobacco at 51.572% of manufacturing. The other four industries divide the rest.',
+      })
+      .between(
+        { mfg_food: { low: 0, high: 0.1942740591894298 } },
+        'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+      ),
   ),
   PSE: joined(
     listWbWdiUnidoFood.of({ mfg_food: 0.026756 }, 2024, {
@@ -4916,7 +5489,7 @@ export const valueAdded = {
     ),
   ),
   PYF: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.0025496, 0.011876, 0.0067412, 0.010601, 0.011529, 0.007654, 0.021858, 0.03658, 0.062506,
       0.039029, 0.039343, 0.0093967, 0.032502, 0.027553, 0.049496, 0.0039956, 0.11925, 0.0039735,
       0.033345, 0.04584, 0.19201, 0.004206, 0.032703, 0.0056991, 0.0041287, 0.019657,
@@ -4954,7 +5527,7 @@ export const valueAdded = {
       },
     ),
     listUndataAccounts.of(
-      row(columns7)([
+      row(columns8)([
         0.036198, 0.0377, 0.027034, 0.021513, 0.0034706, 0.0058807, 0.087047, 0.01515, 0.0011226,
         0.0038211, 0.025318, 0.013862, 0.0045723, 0.0016014, 0.013972,
       ]),
@@ -5033,7 +5606,7 @@ export const valueAdded = {
     ),
     estimated(
       ofGdp(
-        row(columns17)([
+        row(columns22)([
           0.02736, 0.073638, 0.038113, 0.02408, 0.0050326, 0.014304, 0.03519, 0.0085003, 0.010792,
           0.025772, 0.02222, 0.039001, 0.055508, 0.027353, 0.019073, 0.0071789, 0.010439,
         ]),
@@ -5151,7 +5724,7 @@ export const valueAdded = {
     ),
     estimated(
       ofGdp(
-        row(columns17)([
+        row(columns22)([
           0.022162, 0.067226, 0.014113, 0.0089353, 0.0083232, 0.025963, 0.033392, 0.0079701,
           0.0032116, 0.0071807, 0.013996, 0.075302, 0.044846, 0.020509, 0.01195, 0.00033676,
           0.019755,
@@ -5176,7 +5749,7 @@ export const valueAdded = {
     ),
   ),
   SDN: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.061904, 0.045511, 0.043766, 0.018156, 0.013344, 0.00091333, 0.019922, 0.024157, 0.085313,
       0.093806, 0.014919, 0.0018852, 0.013258, 0.0089528, 0.012756, 0.00025481, 0.064136, 0.0061858,
       0.023649, 0.011944, 0.062855, 0.036593, 0.01567, 0.00069843, 0.00059505, 0.071194,
@@ -5223,14 +5796,14 @@ export const valueAdded = {
     }),
   ),
   SGP: listOecdTiva2026.of(
-    row(columns6)([
+    row(columns7)([
       0.13843, 0.065641, 0.0014785, 0.010362, 0.099584, 0.015361, 0.00978, 0.05504, 0.017291,
       0.0085465,
     ]),
     2022,
   ),
   SLB: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.069495, 0.018874, 0.049608, 0.020937, 0.0107, 0.00077423, 0.003136, 0.037806, 0.11005,
       0.038576, 0.0048732, 0.0022121, 0.0045155, 0.014423, 0.019977, 0.0010844, 0.017398, 0.0014785,
       0.0040538, 0.036384, 0.032777, 0.040853, 0.023419, 0.00030744, 0.0032377, 0.07569,
@@ -5300,7 +5873,7 @@ export const valueAdded = {
     },
   ),
   SLV: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.056064, 0.035698, 0.018821, 0.013413, 0.0027409, 0.029994, 0.079322, 0.034293, 0.0083237,
       0.0028338, 0.030123, 0.069531, 0.0050635, 0.009452, 0.012102, 0.034906, 0.00049638, 0.0019237,
       0.024724,
@@ -5329,7 +5902,7 @@ export const valueAdded = {
     },
   ),
   SOM: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.0018076, 0.0061693, 0.006398, 0.0021856, 0.0031656, 0.0038887, 0.0041455, 0.017524,
       0.042012, 0.023965, 0.012565, 0.0042823, 0.029575, 0.045905, 0.0048652, 0.000092275, 0.029291,
       0.00059794, 0.0028631, 0.010758, 0.016065, 0.0086898, 0.0097821, 0.0018195, 0.001302,
@@ -5373,7 +5946,7 @@ export const valueAdded = {
     }),
   ),
   STP: listOecdTiva2026.of(
-    row(columns6)([
+    row(columns7)([
       0.014164, 0.1608, 0.014069, 0.092508, 0.083735, 0.0093975, 0.0014839, 0.0022124, 0.019244,
       0.0028931,
     ]),
@@ -5534,7 +6107,7 @@ export const valueAdded = {
     ),
   ),
   TCD: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.069698, 0.0095568, 0.0050071, 0.0043933, 0.00028688, 0.015217, 0.079865, 0.026263,
       0.0017872, 0.00037108, 0.010851, 0.0064858, 0.00012301, 0.0017836, 0.015638, 0.013623,
       0.00026572, 0.00040606, 0.0064357,
@@ -5633,14 +6206,14 @@ export const valueAdded = {
     ),
   ),
   THA: listOecdTiva2026.of(
-    row(columns6)([
+    row(columns7)([
       0.02997, 0.14215, 0.0045738, 0.034015, 0.057153, 0.015588, 0.0051038, 0.0097328, 0.022683,
       0.0033319,
     ]),
     2022,
   ),
   TJK: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.036968, 0.042811, 0.034176, 0.01722, 0.0011912, 0.01983, 0.085876, 0.029968, 0.010849,
       0.0030207, 0.025836, 0.03691, 0.00096287, 0.0007347, 0.0035385, 0.020958, 0.00071671,
       0.0080913, 0.012306,
@@ -5673,7 +6246,7 @@ export const valueAdded = {
     },
   ),
   TKM: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.015386, 0.074804, 0.062688, 0.062449, 0.063683, 0.04206, 0.0032676, 0.016085, 0.037876,
       0.044638, 0.01941, 0.0014404, 0.003021, 0.025215, 0.029739, 0.003967, 0.089661, 0.0065413,
       0.015751, 0.01337, 0.057498, 0.064064, 0.041512, 0.0041447, 0.0093032, 0.01377,
@@ -5747,7 +6320,7 @@ export const valueAdded = {
     },
   ),
   TON: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.0070266, 0.044842, 0.0010236, 0.0019199, 0.00058333, 0.025586, 0.065942, 0.018379, 0.014428,
       0.0042236, 0.009545, 0.047904, 0.00065918, 0.00024544, 0.0018078, 0.018441, 0.0024621,
       0.00072329, 0.011171,
@@ -5780,7 +6353,7 @@ export const valueAdded = {
     },
   ),
   TTO: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.057181, 0.03283, 0.029123, 0.019911, 0.003482, 0.078684, 0.17447, 0.027259, 0.016955,
       0.0049758, 0.010624, 0.061833, 0.01275, 0.008512, 0.013958, 0.0040012, 0.00067824, 0.001099,
       0.0081465,
@@ -5809,7 +6382,7 @@ export const valueAdded = {
     },
   ),
   TUN: listOecdTiva2026.of(
-    row(columns6)([
+    row(columns7)([
       0.015726, 0.078897, 0.012511, 0.033397, 0.029928, 0.015022, 0.016728, 0.013471, 0.0020353,
       0.00019328,
     ]),
@@ -5832,7 +6405,7 @@ export const valueAdded = {
     }),
   ),
   TWN: listOecdTiva2026.of(
-    row(columns6)([
+    row(columns7)([
       0.025706, 0.12794, 0.003135, 0.019963, 0.055818, 0.0061786, 0.0034871, 0.019223, 0.022742,
       0.0070016,
     ]),
@@ -5912,7 +6485,7 @@ export const valueAdded = {
     ),
   ),
   UGA: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.05318, 0.034979, 0.041514, 0.014707, 0.00045957, 0.021585, 0.076234, 0.037042, 0.00031997,
       0.0041256, 0.020522, 0.026153, 0.00053835, 0.0040112, 0.015344, 0.026522, 0.0029153,
       0.0017614, 0.025954,
@@ -5959,7 +6532,7 @@ export const valueAdded = {
     },
   ),
   UKR: listOecdTiva2026.of(
-    row(columns6)([
+    row(columns7)([
       0.0084592, 0.083604, 0.00083452, 0.0043302, 0.019351, 0.0017068, 0.0067738, 0.012589,
       0.015955, 0.0022949,
     ]),
@@ -6069,7 +6642,7 @@ export const valueAdded = {
     ),
   ),
   VCT: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.012052, 0.0093575, 0.0071208, 0.0057526, 0.0012546, 0.030264, 0.079555, 0.061548, 0.024615,
       0.0067808, 0.04106, 0.063472, 0.007697, 0.0039927, 0.0073018, 0.025977, 0.0027875, 0.0036899,
       0.016706,
@@ -6098,7 +6671,7 @@ export const valueAdded = {
     },
   ),
   VEN: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.3025, 0.052603, 0.063888, 0.022638, 0.02046, 0.0015584, 0.014377, 0.044196, 0.15815,
       0.046023, 0.0056431, 0.003588, 0.016251, 0.0084562, 0.0038392, 0.00026535, 0.088637,
       0.000019998, 0.000046756, 0.0024711, 0.013181, 0.0079974, 0.0054697, 0.00029474, 0.0014662,
@@ -6176,83 +6749,157 @@ export const valueAdded = {
       },
     ),
   ),
-  VUT: listUnAmaBranches.of(
-    row(columns11)([
-      0.0011819, 0.011637, 0.012597, 0.00059924, 0.00071093, 0.00022177, 0.021663, 0.10858,
-      0.050334, 0.046685, 0.0072409, 0.014711, 0.015521, 0.016018, 0.038, 0.0038876, 0.055862,
-      0.0040423, 0.019683, 0.02913, 0.061483, 0.065407, 0.021107, 0.0011227, 0.013976, 0.039021,
-    ]),
-    2024,
-    {
-      note: words('', {
-        'mining utilities':
-          'Mining and utilities together are 2.3% of GDP. What the ground earns is 0.0% of GDP (World Bank, mean of 2019 to 2021); utilities of this size would usually add 1.2%.',
-        'mfg_food mfg_light mfg_process mfg_metal':
-          'The branch, manufacturing, is 2.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        mfg_elec_veh:
-          'The branch, manufacturing, is 2.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Nobody is found here in its 2 newest surveys, 2010 to 2025. We took 0.33 of 1,000 workers, no more than half of the smallest kind of business that it counts',
-        'wholesale retail hotels food_service':
-          'The branch, trade, hotels and restaurants, is 18.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'transport logistics info_comms':
-          'The branch, transport and communication, is 7.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        legal_account:
-          'The branch, all other services, is 35.3% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 0.71 of the average one, the middle of 33 countries',
-        prof_other:
-          'The branch, all other services, is 35.3% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 1.09 of the average one, the middle of 33 countries',
-        rest: 'The branch, all other services, is 35.3% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-      }),
-    },
-  ),
-  WSM: listUndataAccounts.of(
-    row(columns9)([
-      0.0014874, 0.023341, 0.0092058, 0.0023656, 0.0019074, 0.0074992, 0.018452, 0.066934, 0.18278,
-      0.021105, 0.0071925, 0.012394, 0.0096057, 0.11484, 0.0087955, 0.0047053, 0.007483, 0.026888,
-      0.064181, 0.027548, 0.0077193, 0.00071707, 0.0047162, 0.023414,
-    ]),
-    2023,
-    {
-      at: words(
-        'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, ISIC rev. 4 ',
-        {
-          'wholesale retail': 'G',
-          'transport logistics': 'H',
-          'hotels food_service': 'I',
-          'banking insurance': 'K',
-          'legal_account prof_other admin_support': 'M+N',
-          'public_admin education health social_care': 'O+P+Q',
-          'arts_sport personal_household': 'R+S+T',
-          rest: 'B+C+D+E',
-        },
-        ' over B.1*g, 2023',
-      ),
-      note: words('The country reports ', {
-        mfg_elec_veh:
-          'mining, manufacturing, electricity, gas, water and waste as 6.4% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. The newest survey finds nobody here. We took 12 of 1,000 workers, from its 3 newest surveys, 2012 to 2022',
-        'wholesale retail':
-          'trade as 25.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'transport logistics':
-          'transport and storage as 2.8% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'hotels food_service':
-          'hotels and restaurants as 2.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'banking insurance':
-          'finance and insurance as 12.4% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        legal_account:
-          'professional services, support services as 3.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 0.71 of the average one, the middle of 33 countries',
-        prof_other:
-          'professional services, support services as 3.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 1.09 of the average one, the middle of 33 countries',
-        admin_support:
-          'professional services, support services as 3.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'public_admin education health social_care':
-          'the state and defence, education, health and social work as 10.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'arts_sport personal_household':
-          'other services as 2.8% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        rest: 'mining, manufacturing, electricity, gas, water and waste as 6.4% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-      }),
-    },
-  ),
+  VUT: listUndataAccountsIndustryAccounts
+    .of(
+      row(columns23)([
+        0.018280039107896735, 0.01978874929018653, 0.0009413500448803166, 0.0011168061041263284,
+        0.0003589901142234608, 0.10992566153988029, 0.05095776198489166, 0.0286800719728418,
+        0.004448310206105769, 0.012351471119637882, 0.01303143841091406, 0.04225225782465021,
+        0.0044274688209394565, 0.004984752340334343, 0.024271735667330405, 0.035920565221447376,
+        0.007060350701393865, 0.002278353804691268, 0.00012118553638851679, 0.0015086375492689393,
+        0.004212081572224801,
+      ]),
+      2024,
+      {
+        at: words(
+          'UNdata, National Accounts Official Country Data, Table 2.4, series 400, 2024, ISIC Rev. 4 ',
+          {
+            'wholesale retail': 'G',
+            'transport logistics': 'H',
+            'hotels food_service': 'I',
+            'banking insurance': 'K',
+            'legal_account prof_other admin_support': 'M',
+            'education health social_care arts_sport personal_household': 'P',
+            rest: 'C',
+          },
+          ' over B.1*g.',
+        ),
+        note: words(
+          '',
+          {
+            'wholesale retail': 'The published total is 16.088%',
+            'transport logistics': 'The published total is 3.313%',
+            'hotels food_service': 'The published total is 2.538%',
+            'banking insurance': 'The published total is 4.668%',
+            'legal_account prof_other admin_support':
+              'Professional services include support services. The published total is 6.518%',
+            'education health social_care arts_sport personal_household':
+              'Education includes health, care, arts, other services and household work. Public administration has its own entry. The published total is 1.518%',
+            rest: 'The published total is 4.049%',
+          },
+          ' of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+        ),
+      },
+    )
+    .between(
+      {
+        mfg_food: { low: 0, high: 0.040485934661313366 },
+        mfg_light: { low: 0, high: 0.040485934661313366 },
+        mfg_process: { low: 0, high: 0.040485934661313366 },
+        mfg_metal: { low: 0, high: 0.040485934661313366 },
+        mfg_elec_veh: { low: 0, high: 0.040485934661313366 },
+        wholesale: { low: 0, high: 0.16088342352477195 },
+        retail: { low: 0, high: 0.16088342352477195 },
+        transport: { low: 0, high: 0.03312838217894757 },
+        logistics: { low: 0, high: 0.03312838217894757 },
+        hotels: { low: 0, high: 0.025382909530551945 },
+        food_service: { low: 0, high: 0.025382909530551945 },
+        banking: { low: 0, high: 0.04667972664558967 },
+        insurance: { low: 0, high: 0.04667972664558967 },
+        legal_account: { low: 0, high: 0.06517705322911212 },
+        prof_other: { low: 0, high: 0.06517705322911212 },
+        admin_support: { low: 0, high: 0.06517705322911212 },
+        education: { low: 0, high: 0.01518060916396739 },
+        health: { low: 0, high: 0.01518060916396739 },
+        social_care: { low: 0, high: 0.01518060916396739 },
+        arts_sport: { low: 0, high: 0.01518060916396739 },
+        personal_household: { low: 0, high: 0.01518060916396739 },
+      },
+      'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+    ),
+  WSM: listUndataAccountsIndustryAccounts
+    .of(
+      row(columns24)([
+        0, 0.024961197273566396, 0.009844887459451356, 0.0025298109498625445, 0.002039851782589569,
+        0.009865016021730025, 0.06693424992171489, 0.18277940236968285, 0.021104760183173452,
+        0.007192517836092677, 0.012393885660105599, 0.009605685644480132, 0.11464538269362208,
+        0.008993411225474415, 0.004705370863151911, 0.007482963935686018, 0.02688823555743876,
+        0.06418057004257835, 0.027548369788153105, 0.007719259705866641, 0.0007170674377495749,
+        0.004716239922087325, 0.023413832607736496,
+      ]),
+      2023,
+      {
+        at: words(
+          'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, 2023, ISIC Rev. 4 ',
+          {
+            mining: 'B+C+D+E less reported components',
+            'wholesale retail': 'G',
+            'transport logistics': 'H',
+            'hotels food_service': 'I',
+            'banking insurance': 'K',
+            'legal_account prof_other admin_support': 'M+N',
+            'public_admin education health social_care': 'O+P+Q',
+            'arts_sport personal_household': 'R+S+T',
+            rest: 'C',
+          },
+          ' over B.1*g.',
+        ),
+        note: words(
+          '',
+          {
+            mining:
+              'Mining has no separate line. No amount is left to assign separately. Zero here is an estimate.',
+            'wholesale retail':
+              'The published total is 24.971% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'transport logistics':
+              'The published total is 2.830% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'hotels food_service':
+              'The published total is 2.200% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'banking insurance':
+              'The published total is 12.364% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'legal_account prof_other admin_support':
+              'The account gives no separate total for professional services. The published total is 3.908% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'public_admin education health social_care':
+              'The account does not separate public administration, education and health. The published total is 10.017% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'arts_sport personal_household':
+              'Only the combined amount for arts and other services is usable. The published total is 2.813% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            rest: 'The published total is 4.924% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+          },
+          ' The sum of industries is before the account deducts indirectly measured banking services.',
+        ),
+      },
+    )
+    .between(
+      {
+        mining: { low: 0, high: 0.06425741901130384 },
+        mfg_food: { low: 0, high: 0.04924076348719989 },
+        mfg_light: { low: 0, high: 0.04924076348719989 },
+        mfg_process: { low: 0, high: 0.04924076348719989 },
+        mfg_metal: { low: 0, high: 0.04924076348719989 },
+        mfg_elec_veh: { low: 0, high: 0.04924076348719989 },
+        wholesale: { low: 0, high: 0.2497136522913977 },
+        retail: { low: 0, high: 0.2497136522913977 },
+        transport: { low: 0, high: 0.028297278019266126 },
+        logistics: { low: 0, high: 0.028297278019266126 },
+        hotels: { low: 0, high: 0.02199957130458573 },
+        food_service: { low: 0, high: 0.02199957130458573 },
+        banking: { low: 0, high: 0.12363879391909649 },
+        insurance: { low: 0, high: 0.12363879391909649 },
+        legal_account: { low: 0, high: 0.03907657035627669 },
+        prof_other: { low: 0, high: 0.03907657035627669 },
+        admin_support: { low: 0, high: 0.03907657035627669 },
+        public_admin: { low: 0, high: 0.10016526697434766 },
+        education: { low: 0, high: 0.10016526697434766 },
+        health: { low: 0, high: 0.10016526697434766 },
+        social_care: { low: 0, high: 0.10016526697434766 },
+        arts_sport: { low: 0, high: 0.02813007252982382 },
+        personal_household: { low: 0, high: 0.02813007252982382 },
+      },
+      'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+    ),
   YEM: joined(
     listUnAmaBranches.of(
-      row(columns4)([
+      row(columns5)([
         0.020075, 0.0022928, 0.039365, 0.14349, 0.12095, 0.018543, 0.0006879, 0.004793, 0.0058505,
         0.0086696, 0.0001684, 0.016877, 0.0010387, 0.0044323, 0.013223, 0.16496, 0.034438, 0.014719,
         0.00064799, 0.00087089, 0.0061691,
@@ -6366,96 +7013,138 @@ export const valueAdded = {
     ),
   ),
   ZWE: joined(
-    listUnAmaBranches.of(
-      row(columns4)([
-        0.16424, 0.0055273, 0.010179, 0.12477, 0.031556, 0.010583, 0.0058512, 0.0028948, 0.0090404,
-        0.019289, 0.0019019, 0.036689, 0.0055824, 0.012565, 0.036971, 0.060682, 0.065593, 0.0090067,
-        0.0022599, 0.0037536, 0.056888,
+    listWbWdiUnidoFoodIndustryAccounts
+      .of({ mfg_food: 0.10174216843177004 }, 2025, {
+        at: 'NV.MNF.FBTO.ZS.UN, mean of 2016, 2017, 2018 from UNIDO applied within manufacturing. UNdata, National Accounts Official Country Data, Table 2.4, series 1100, 2025, ISIC Rev. 4 C over B.1*g.',
+        note: 'The published total is 16.845% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts. UNIDO puts food, drink and tobacco at 60.399% of manufacturing. The other four industries divide the rest.',
+      })
+      .between(
+        { mfg_food: { low: 0, high: 0.16845081595338968 } },
+        'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+      ),
+    listUndataAccountsIndustryAccounts
+      .of(
+        row(columns4)([
+          0.026269744184562738, 0.014459267765006117, 0.023681836234244573, 0.0022977993378062137,
+          0.008269975634657185, 0.1013640721092924, 0.027977326246046173, 0.00938258984985774,
+          0.02881352528481865, 0.01425491485029264, 0.057303111380367824, 0.005787064131628467,
+          0.0004535770582892495, 0.001020892679083906, 0.009862512727490318, 0.002474612457033257,
+        ]),
+        2025,
+        {
+          at: words(
+            '',
+            {
+              'wholesale retail':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, 2025, ISIC Rev. 4 G',
+              'transport logistics':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, 2025, ISIC Rev. 4 H',
+              'hotels food_service':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, 2025, ISIC Rev. 4 I',
+              'banking insurance':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, 2025, ISIC Rev. 4 K',
+              'legal_account prof_other':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, 2025, ISIC Rev. 4 M',
+              'health social_care':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, 2025, ISIC Rev. 4 Q',
+              rest: 'NV.MNF.FBTO.ZS.UN, mean of 2016, 2017, 2018 from UNIDO applied within manufacturing. UNdata, National Accounts Official Country Data, Table 2.4, series 1100, 2025, ISIC Rev. 4 C',
+            },
+            ' over B.1*g.',
+          ),
+          note: words('The published total is ', {
+            'wholesale retail':
+              '10.963% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'transport logistics':
+              '3.736% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'hotels food_service':
+              '4.307% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'banking insurance':
+              '6.309% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'legal_account prof_other':
+              '0.147% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            'health social_care':
+              '1.234% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts.',
+            rest: '16.845% of GDP. The split uses jobs in each industry times the median relative output per worker in detailed accounts. UNIDO puts food, drink and tobacco at 60.399% of manufacturing. The other four industries divide the rest.',
+          }),
+        },
+      )
+      .between(
+        {
+          mfg_light: { low: 0, high: 0.16845081595338968 },
+          mfg_process: { low: 0, high: 0.16845081595338968 },
+          mfg_metal: { low: 0, high: 0.16845081595338968 },
+          mfg_elec_veh: { low: 0, high: 0.16845081595338968 },
+          wholesale: { low: 0, high: 0.1096340477439496 },
+          retail: { low: 0, high: 0.1096340477439496 },
+          transport: { low: 0, high: 0.03735991609590392 },
+          logistics: { low: 0, high: 0.03735991609590392 },
+          hotels: { low: 0, high: 0.04306844013511129 },
+          food_service: { low: 0, high: 0.04306844013511129 },
+          banking: { low: 0, high: 0.06309017551199629 },
+          insurance: { low: 0, high: 0.06309017551199629 },
+          legal_account: { low: 0, high: 0.0014744697373731555 },
+          prof_other: { low: 0, high: 0.0014744697373731555 },
+          health: { low: 0, high: 0.012337125184523574 },
+          social_care: { low: 0, high: 0.012337125184523574 },
+        },
+        'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+      ),
+  ),
+  ABW: listUndataAccountsIndustryAccounts
+    .of(
+      row(columns25)([
+        0, 0.0040730331771450965, 0.003626344779365077, 0.00571294363024315, 0.006124298910927362,
+        0.004020087527674315, 0.04363508991000384, 0.0499669630635124, 0.025536774284458483,
+        0.018937360008758265, 0.04909450134673027, 0.1424979696919986, 0.061529116942643756,
+        0.010523275036921942, 0.0036786145003252215, 0.01360197097288905, 0.032218047538946255,
+        0.007265309329225343,
       ]),
-      2024,
+      2023,
       {
-        at: words(
-          'UNdata, National Accounts Estimates of Main Aggregates, value added by economic activity, US dollars: ISIC rev. 3 ',
-          {
-            'mining utilities': 'C-E less D,',
-            'wholesale retail hotels food_service': 'G-H,',
-            'transport logistics info_comms': 'I,',
-            rest: 'J-P,',
-          },
-          ' over GDP, 2024',
-        ),
         note: words('', {
-          'mining utilities':
-            'Mining and utilities together are 17.0% of GDP. What the ground earns is 3.3% of GDP (World Bank, mean of 2019 to 2021); utilities of this size would usually add 0.6%.',
-          'wholesale retail hotels food_service':
-            'The branch, trade, hotels and restaurants, is 14.4% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          'transport logistics info_comms':
-            'The branch, transport and communication, is 5.1% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          legal_account:
-            'The branch, all other services, is 31.1% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 0.71 of the average one, the middle of 33 countries',
-          prof_other:
-            'The branch, all other services, is 31.1% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 1.09 of the average one, the middle of 33 countries',
-          rest: 'The branch, all other services, is 31.1% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+          mining:
+            'Mining has no separate line. No amount is left to assign separately. Zero here is an estimate.',
+          'wholesale retail':
+            'The published total is 9.360% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          'transport logistics':
+            'The published total is 4.447% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          'hotels food_service':
+            'The published total is 19.159% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          'banking insurance':
+            'The published total is 7.205% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          'legal_account prof_other':
+            'The published total is 1.728% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          'health social_care':
+            'The published total is 3.948% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          rest: 'The published total is 2.356% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
         }),
       },
-    ),
-    listWbWdiUnidoFood.of({ mfg_food: 0.094007 }, 2024, {
-      at: 'NV.MNF.FBTO.ZS.UN, mean of 2016, 2017, 2018, times all of manufacturing: UNdata, National Accounts Estimates of Main Aggregates, value added by economic activity, US dollars: ISIC rev. 3 D, over GDP, 2024',
-      note: 'The branch, manufacturing, is 15.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Of what factories add, 60% is from food, drink and tobacco, as UNIDO says; shared by workers it would be 31%',
-    }),
-    listUnAmaBranchesFoodFactories.of(
-      { mfg_light: 0.024292, mfg_process: 0.013371, mfg_metal: 0.021899, mfg_elec_veh: 0.0020754 },
-      2024,
+    )
+    .between(
       {
-        note: 'The branch, manufacturing, is 15.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Of what factories add, 60% is from food, drink and tobacco, as UNIDO says; shared by workers it would be 31%',
+        mining: { low: 0, high: 0.0667768107038532 },
+        mfg_food: { low: 0, high: 0.023556708025355 },
+        mfg_light: { low: 0, high: 0.023556708025355 },
+        mfg_process: { low: 0, high: 0.023556708025355 },
+        mfg_metal: { low: 0, high: 0.023556708025355 },
+        mfg_elec_veh: { low: 0, high: 0.023556708025355 },
+        wholesale: { low: 0, high: 0.09360205297351623 },
+        retail: { low: 0, high: 0.09360205297351623 },
+        transport: { low: 0, high: 0.04447413429321675 },
+        logistics: { low: 0, high: 0.04447413429321675 },
+        hotels: { low: 0, high: 0.19159247103872884 },
+        food_service: { low: 0, high: 0.19159247103872884 },
+        banking: { low: 0, high: 0.0720523919795657 },
+        insurance: { low: 0, high: 0.0720523919795657 },
+        legal_account: { low: 0, high: 0.01728058547321427 },
+        prof_other: { low: 0, high: 0.01728058547321427 },
+        health: { low: 0, high: 0.0394833568681716 },
+        social_care: { low: 0, high: 0.0394833568681716 },
       },
+      'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
     ),
-  ),
-  ABW: listUndataAccounts.of(
-    row(columns16)([
-      0.0029033, 0.0088999, 0.0079238, 0.012483, 0.013382, 0.0087842, 0.012401, 0.043635, 0.049967,
-      0.025537, 0.018937, 0.049095, 0.1425, 0.061529, 0.010523, 0.0036786, 0.013602, 0.032218,
-      0.0072653, 0.021418, 0.024013,
-    ]),
-    2023,
-    {
-      at: words(
-        'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
-        {
-          'wholesale retail': 'G',
-          'transport logistics': 'H',
-          'hotels food_service': 'I',
-          'banking insurance': 'K',
-          'legal_account prof_other': 'M',
-          'health social_care': 'Q',
-          'arts_sport personal_household': 'R+S+T',
-          rest: 'B+C+D+E',
-        },
-        ' over B.1*g, 2023',
-      ),
-      note: words('The country reports ', {
-        'wholesale retail':
-          'trade as 9.4% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'transport logistics':
-          'transport and storage as 4.4% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'hotels food_service':
-          'hotels and restaurants as 19.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'banking insurance':
-          'finance and insurance as 7.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        legal_account:
-          'professional services as 1.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Nobody counted the workers, so it counts as 1.06% of GDP, the middle of 33 countries',
-        prof_other:
-          'professional services as 1.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Nobody counted the workers, so it counts as 3.91% of GDP, the middle of 33 countries',
-        'health social_care':
-          'health and social work as 3.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'arts_sport personal_household':
-          'other services as 4.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        rest: 'mining, manufacturing, electricity, gas, water and waste as 6.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-      }),
-    },
-  ),
   AIA: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.0025234, 0.0022467, 0.0035394, 0.0037943, 0.0024906, 0.028133, 0.032216, 0.038635, 0.028651,
       0.053525, 0.15536, 0.044632, 0.0076333, 0.0052354, 0.019358, 0.020865, 0.0047052, 0.012681,
       0.014217,
@@ -6484,7 +7173,7 @@ export const valueAdded = {
     },
   ),
   AND: listUndataAccounts.of(
-    row(columns9)([
+    row(columns10)([
       0.0019593, 0.006006, 0.0053473, 0.0084242, 0.0090307, 0.0059279, 0.0083684, 0.066863,
       0.076566, 0.010831, 0.0080319, 0.016728, 0.048553, 0.10042, 0.017174, 0.010926, 0.040397,
       0.03108, 0.045707, 0.038358, 0.034644, 0.0078123, 0.02539, 0.028466,
@@ -6529,7 +7218,7 @@ export const valueAdded = {
     },
   ),
   ATG: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.0044097, 0.003926, 0.0061851, 0.0066304, 0.0043523, 0.068995, 0.079007, 0.051574, 0.038246,
       0.03006, 0.08725, 0.080947, 0.013844, 0.0021695, 0.0080217, 0.036394, 0.0082071, 0.0075743,
       0.0084918,
@@ -6558,68 +7247,92 @@ export const valueAdded = {
     },
   ),
   BMU: joined(
-    listUndataAccounts.of(
-      row(columns15)([
-        0.00073326, 0.0031319, 0.024238, 0.027755, 0.012886, 0.0095561, 0.0090444, 0.026252,
-        0.12973, 0.022187, 0.012389, 0.045812, 0.040859, 0.009214, 0.0073775, 0.0082712,
-      ]),
-      2024,
-      {
-        at: words(
-          'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
-          {
-            'wholesale retail': 'G',
-            'transport logistics': 'H',
-            'hotels food_service': 'I',
-            'banking insurance': 'K',
-            'legal_account prof_other': 'M',
-            'health social_care': 'Q',
-            'arts_sport personal_household': 'R+S+T',
-            rest: 'B+C+D+E',
-          },
-          ' over B.1*g, 2024',
-        ),
-        note: words('The country reports ', {
-          'wholesale retail':
-            'trade as 5.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          'transport logistics':
-            'transport and storage as 2.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          'hotels food_service':
-            'hotels and restaurants as 3.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          'banking insurance':
-            'finance and insurance as 15.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          legal_account:
-            'professional services as 5.8% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Nobody counted the workers, so it counts as 1.06% of GDP, the middle of 33 countries',
-          prof_other:
-            'professional services as 5.8% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Nobody counted the workers, so it counts as 3.91% of GDP, the middle of 33 countries',
-          'health social_care':
-            'health and social work as 5.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          'arts_sport personal_household':
-            'other services as 1.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          rest: 'mining, manufacturing, electricity, gas, water and waste as 1.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        }),
-      },
-    ),
-    listWbWdiUnidoFood.of({ mfg_food: 0.0018348 }, 2024, {
-      at: 'NV.MNF.FBTO.ZS.UN, mean of 2018, 2019, 2020, times all of manufacturing: UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 B+C+D+E over B.1*g, 2024',
-      note: 'The country reports mining, manufacturing, electricity, gas, water and waste as 1.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Of what factories add, 14% is from food, drink and tobacco, as UNIDO says; shared by workers it would be 17%',
-    }),
-    listUndataAccountsFoodFactories.of(
-      {
-        mfg_light: 0.0020781,
-        mfg_process: 0.0032739,
-        mfg_metal: 0.0035096,
-        mfg_elec_veh: 0.0023037,
-      },
-      2024,
-      {
-        at: 'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 B+C+D+E over B.1*g, 2024',
-        note: 'The country reports mining, manufacturing, electricity, gas, water and waste as 1.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Of what factories add, 14% is from food, drink and tobacco, as UNIDO says; shared by workers it would be 17%',
-      },
-    ),
+    listUndataAccountsIndustryAccounts
+      .of(
+        row(columns26)([
+          0.0034323152574518827, 0.0004959289258164055, 0.00078128643859733, 0.000837542253995651,
+          0.000549776099788426, 0.028661987226490146, 0.024238046691066155, 0.027755221456906693,
+          0.012886250413901065, 0.009556084121382973, 0.009044402959163374, 0.02625159688770157,
+          0.1297253353786277, 0.022186819042418444, 0.012389594769037615, 0.04581151637373494,
+          0.04085935416630945, 0.009213961418728467,
+        ]),
+        2024,
+        {
+          at: words(
+            '',
+            {
+              'mining construction':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2024, ISIC Rev. 4 F',
+              'wholesale retail':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2024, ISIC Rev. 4 G',
+              'transport logistics':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2024, ISIC Rev. 4 H',
+              'hotels food_service':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2024, ISIC Rev. 4 I',
+              'banking insurance':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2024, ISIC Rev. 4 K',
+              'legal_account prof_other':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2024, ISIC Rev. 4 M',
+              'health social_care':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2024, ISIC Rev. 4 Q',
+              rest: 'NV.MNF.FBTO.ZS.UN, mean of 2018, 2019, 2020 from UNIDO applied within manufacturing. UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2024, ISIC Rev. 4 C',
+            },
+            ' over B.1*g.',
+          ),
+          note: words('', {
+            'mining construction':
+              'Construction includes quarrying. The published total is 3.209% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+            'wholesale retail':
+              'The published total is 5.199% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+            'transport logistics':
+              'The published total is 2.244% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+            'hotels food_service':
+              'The published total is 3.530% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+            'banking insurance':
+              'The published total is 15.191% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+            'legal_account prof_other':
+              'The published total is 5.820% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+            'health social_care':
+              'The published total is 5.007% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+            rest: 'The published total is 0.310% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts. UNIDO puts food, drink and tobacco at 14.114% of manufacturing. The other four industries divide the rest.',
+          }),
+        },
+      )
+      .between(
+        {
+          mining: { low: 0, high: 0.03209430248394203 },
+          mfg_light: { low: 0, high: 0.003102398847658676 },
+          mfg_process: { low: 0, high: 0.003102398847658676 },
+          mfg_metal: { low: 0, high: 0.003102398847658676 },
+          mfg_elec_veh: { low: 0, high: 0.003102398847658676 },
+          construction: { low: 0, high: 0.03209430248394203 },
+          wholesale: { low: 0, high: 0.051993268147972845 },
+          retail: { low: 0, high: 0.051993268147972845 },
+          transport: { low: 0, high: 0.022442334535284037 },
+          logistics: { low: 0, high: 0.022442334535284037 },
+          hotels: { low: 0, high: 0.03529599984686494 },
+          food_service: { low: 0, high: 0.03529599984686494 },
+          banking: { low: 0, high: 0.15191215442104616 },
+          insurance: { low: 0, high: 0.15191215442104616 },
+          legal_account: { low: 0, high: 0.05820111114277256 },
+          prof_other: { low: 0, high: 0.05820111114277256 },
+          health: { low: 0, high: 0.05007331558503792 },
+          social_care: { low: 0, high: 0.05007331558503792 },
+        },
+        'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+      ),
+    listWbWdiUnidoFoodIndustryAccounts
+      .of({ mfg_food: 0.00043786512946086413 }, 2024, {
+        at: 'NV.MNF.FBTO.ZS.UN, mean of 2018, 2019, 2020 from UNIDO applied within manufacturing. UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2024, ISIC Rev. 4 C over B.1*g.',
+        note: 'The published total is 0.310% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts. UNIDO puts food, drink and tobacco at 14.114% of manufacturing. The other four industries divide the rest.',
+      })
+      .between(
+        { mfg_food: { low: 0, high: 0.003102398847658676 } },
+        'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+      ),
   ),
   CAF: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.001439, 0.026693, 0.023765, 0.03744, 0.040136, 0.026346, 0.0061462, 0.068345, 0.078262,
       0.0056235, 0.0041702, 0.0069748, 0.020244, 0.010145, 0.020103, 0.0034382, 0.047918, 0.0058283,
       0.021551, 0.01658, 0.029945, 0.02513, 0.022697, 0.0051183, 0.0059539, 0.0066752,
@@ -6643,94 +7356,131 @@ export const valueAdded = {
       }),
     },
   ),
-  COK: listUndataAccounts.of(
-    row(columns16)([
-      0.00043173, 0.0013234, 0.0011783, 0.0018563, 0.00199, 0.0013062, 0.001844, 0.079411, 0.090935,
-      0.044434, 0.032951, 0.048465, 0.14067, 0.035023, 0.0059899, 0.0072453, 0.02679, 0.027118,
-      0.0061153, 0.003801, 0.0042614,
-    ]),
-    2022,
-    {
-      at: words(
-        'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
-        {
-          'wholesale retail': 'G',
-          'transport logistics': 'H',
-          'hotels food_service': 'I',
-          'banking insurance': 'K',
-          'legal_account prof_other': 'M',
-          'health social_care': 'Q',
-          'arts_sport personal_household': 'R+S+T',
-          rest: 'B+C+D+E',
-        },
-        ' over B.1*g, 2022',
-      ),
-      note: words('The country reports ', {
-        'wholesale retail':
-          'trade as 17.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'transport logistics':
-          'transport and storage as 7.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'hotels food_service':
-          'hotels and restaurants as 18.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'banking insurance':
-          'finance and insurance as 4.1% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        legal_account:
-          'professional services as 3.4% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Nobody counted the workers, so it counts as 1.06% of GDP, the middle of 33 countries',
-        prof_other:
-          'professional services as 3.4% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Nobody counted the workers, so it counts as 3.91% of GDP, the middle of 33 countries',
-        'health social_care':
-          'health and social work as 3.3% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'arts_sport personal_household':
-          'other services as 0.8% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        rest: 'mining, manufacturing, electricity, gas, water and waste as 1.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-      }),
-    },
-  ),
-  CUW: listUndataAccounts.of(
-    row(columns16)([
-      0.0033691, 0.010328, 0.0091951, 0.014486, 0.015529, 0.010193, 0.01439, 0.027743, 0.031768,
-      0.029708, 0.02203, 0.02051, 0.059532, 0.16841, 0.028802, 0.0042686, 0.015783, 0.026878,
-      0.0060612, 0.024119, 0.027041,
-    ]),
-    2024,
-    {
-      at: words(
-        'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
-        {
-          'wholesale retail': 'G',
-          'transport logistics': 'H',
-          'hotels food_service': 'I',
-          'banking insurance': 'K',
-          'legal_account prof_other': 'M',
-          'health social_care': 'Q',
-          'arts_sport personal_household': 'R+S+T',
-          rest: 'B+C+D+E',
-        },
-        ' over B.1*g, 2024',
-      ),
-      note: words('The country reports ', {
-        'wholesale retail':
-          'trade as 6.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'transport logistics':
-          'transport and storage as 5.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'hotels food_service':
-          'hotels and restaurants as 8.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'banking insurance':
-          'finance and insurance as 19.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        legal_account:
-          'professional services as 2.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Nobody counted the workers, so it counts as 1.06% of GDP, the middle of 33 countries',
-        prof_other:
-          'professional services as 2.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Nobody counted the workers, so it counts as 3.91% of GDP, the middle of 33 countries',
-        'health social_care':
-          'health and social work as 3.3% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'arts_sport personal_household':
-          'other services as 5.1% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        rest: 'mining, manufacturing, electricity, gas, water and waste as 7.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-      }),
-    },
-  ),
+  COK: listUndataAccountsIndustryAccounts
+    .of(
+      row(columns27)([
+        0.0012811354329102821, 0.003927233112968665, 0.0034965345670338608, 0.005508440619415819,
+        0.005905070847856506, 0.0038761827289560736, 0.07941133097626069, 0.09093468238289294,
+        0.04443352785353767, 0.0329506657359514, 0.04846528377686896, 0.14067165057804062,
+        0.035022816906031456, 0.005989924009692649, 0.0076425770011913936, 0.028259038972168558,
+        0.021741390349768522, 0.02711824138899599, 0.006115280943622983, 0.003800997348175297,
+        0.004261436505010525,
+      ]),
+      2022,
+      {
+        at: words(
+          'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2022, ISIC Rev. 4 ',
+          {
+            'wholesale retail': 'G',
+            'transport logistics': 'H',
+            'hotels food_service': 'I',
+            'banking insurance': 'K',
+            'legal_account prof_other admin_support': 'M+N',
+            'health social_care': 'Q',
+            'arts_sport personal_household': 'R+S+T',
+            rest: 'C',
+          },
+          ' over B.1*g.',
+        ),
+        note: words(
+          '',
+          {
+            'wholesale retail': 'The published total is 17.035%',
+            'transport logistics': 'The published total is 7.738%',
+            'hotels food_service': 'The published total is 18.914%',
+            'banking insurance': 'The published total is 4.101%',
+            'legal_account prof_other admin_support':
+              'The account puts support services in M and lists travel agents and tour operators in N. We divide their published sum once. The published total is 5.764%',
+            'health social_care': 'The published total is 3.323%',
+            'arts_sport personal_household':
+              'Only the combined amount for arts and other services is usable. The published total is 0.806%',
+            rest: 'Manufacturing includes mining. The published total is 2.399%',
+          },
+          ' of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+        ),
+      },
+    )
+    .between(
+      {
+        mining: { low: 0, high: 0.02399459730914121 },
+        mfg_food: { low: 0, high: 0.02399459730914121 },
+        mfg_light: { low: 0, high: 0.02399459730914121 },
+        mfg_process: { low: 0, high: 0.02399459730914121 },
+        mfg_metal: { low: 0, high: 0.02399459730914121 },
+        mfg_elec_veh: { low: 0, high: 0.02399459730914121 },
+        wholesale: { low: 0, high: 0.17034601335915361 },
+        retail: { low: 0, high: 0.17034601335915361 },
+        transport: { low: 0, high: 0.07738419358948907 },
+        logistics: { low: 0, high: 0.07738419358948907 },
+        hotels: { low: 0, high: 0.18913693435490958 },
+        food_service: { low: 0, high: 0.18913693435490958 },
+        banking: { low: 0, high: 0.04101274091572411 },
+        insurance: { low: 0, high: 0.04101274091572411 },
+        legal_account: { low: 0, high: 0.057643006323128465 },
+        prof_other: { low: 0, high: 0.057643006323128465 },
+        admin_support: { low: 0, high: 0.057643006323128465 },
+        health: { low: 0, high: 0.033233522332618975 },
+        social_care: { low: 0, high: 0.033233522332618975 },
+        arts_sport: { low: 0, high: 0.008062433853185821 },
+        personal_household: { low: 0, high: 0.008062433853185821 },
+      },
+      'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+    ),
+  CUW: listUndataAccountsIndustryAccounts
+    .of(
+      row(columns25)([
+        0, 0.005048284519369782, 0.004494640582426561, 0.0070808568539095125, 0.007590707475085816,
+        0.004982661507975931, 0.027742601785553083, 0.031768321357042946, 0.0297075941638795,
+        0.022030323775773703, 0.02051039383856013, 0.059531910894390805, 0.168406274095865,
+        0.02880238866268871, 0.00426859507752151, 0.015783471286358368, 0.026878280288075075,
+        0.006061168675551356,
+      ]),
+      2024,
+      {
+        note: words('', {
+          mining:
+            'Mining has no separate line. No amount is left to assign separately. Zero here is an estimate.',
+          'wholesale retail':
+            'The published total is 5.951% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          'transport logistics':
+            'The published total is 5.174% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          'hotels food_service':
+            'The published total is 8.004% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          'banking insurance':
+            'The published total is 19.721% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          'legal_account prof_other':
+            'The published total is 2.005% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          'health social_care':
+            'The published total is 3.294% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          rest: 'The published total is 2.920% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+        }),
+      },
+    )
+    .between(
+      {
+        mining: { low: 0, high: 0.07749038357057547 },
+        mfg_food: { low: 0, high: 0.0291971509387676 },
+        mfg_light: { low: 0, high: 0.0291971509387676 },
+        mfg_process: { low: 0, high: 0.0291971509387676 },
+        mfg_metal: { low: 0, high: 0.0291971509387676 },
+        mfg_elec_veh: { low: 0, high: 0.0291971509387676 },
+        wholesale: { low: 0, high: 0.059510923142596026 },
+        retail: { low: 0, high: 0.059510923142596026 },
+        transport: { low: 0, high: 0.051737917939653204 },
+        logistics: { low: 0, high: 0.051737917939653204 },
+        hotels: { low: 0, high: 0.08004230473295093 },
+        food_service: { low: 0, high: 0.08004230473295093 },
+        banking: { low: 0, high: 0.19720866275855373 },
+        insurance: { low: 0, high: 0.19720866275855373 },
+        legal_account: { low: 0, high: 0.020052066363879878 },
+        prof_other: { low: 0, high: 0.020052066363879878 },
+        health: { low: 0, high: 0.03293944896362643 },
+        social_care: { low: 0, high: 0.03293944896362643 },
+      },
+      'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+    ),
   CYM: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.0014965, 0.0013324, 0.002099, 0.0022502, 0.0014771, 0.028117, 0.032197, 0.016981, 0.012593,
       0.012919, 0.037499, 0.24277, 0.04152, 0.031997, 0.11832, 0.039673, 0.0089465, 0.01163,
       0.013039,
@@ -6805,7 +7555,7 @@ export const valueAdded = {
   ),
   ERI: joined(
     listUnAmaBranches.of(
-      row(columns4)([
+      row(columns5)([
         0.072467, 0.023128, 0.044797, 0.051298, 0.034663, 0.025705, 0.0045717, 0.013269, 0.062532,
         0.026432, 0.0045207, 0.063006, 0.0076634, 0.028335, 0.021801, 0.039373, 0.033042, 0.029843,
         0.0067297, 0.0078286, 0.0087769,
@@ -6850,7 +7600,7 @@ export const valueAdded = {
     ),
   ),
   FRO: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.01636, 0.014566, 0.022947, 0.0246, 0.016148, 0.03339, 0.038235, 0.042843, 0.031771,
       0.003455, 0.010028, 0.02891, 0.0049445, 0.0053181, 0.019664, 0.082469, 0.018597, 0.0089665,
       0.010053,
@@ -6879,7 +7629,7 @@ export const valueAdded = {
     },
   ),
   FSM: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.0040219, 0.00087102, 0.0007755, 0.0012217, 0.0013097, 0.0008597, 0.017178, 0.057773,
       0.066156, 0.017196, 0.012752, 0.0058959, 0.017113, 0.031021, 0.044575, 0.0076237, 0.10625,
       0.012923, 0.047786, 0.036765, 0.066399, 0.055722, 0.050327, 0.011349, 0.013202, 0.014801,
@@ -6904,7 +7654,7 @@ export const valueAdded = {
     },
   ),
   GNQ: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.20588, 0.032964, 0.029349, 0.046236, 0.049565, 0.032536, 0.026261, 0.030558, 0.034993,
       0.025651, 0.019022, 0.0031186, 0.0090517, 0.046275, 0.029581, 0.0050591, 0.07051, 0.0085762,
       0.031712, 0.024397, 0.044063, 0.036978, 0.033398, 0.0075313, 0.0087611, 0.0098224,
@@ -6929,7 +7679,7 @@ export const valueAdded = {
     },
   ),
   GRD: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.0060178, 0.0065732, 0.0058523, 0.0092197, 0.0098836, 0.0064877, 0.025703, 0.053552,
       0.061323, 0.024786, 0.018381, 0.0054652, 0.015863, 0.044715, 0.041267, 0.0070579, 0.09837,
       0.011965, 0.044239, 0.034036, 0.061471, 0.051587, 0.046592, 0.010507, 0.012222, 0.013703,
@@ -7044,7 +7794,7 @@ export const valueAdded = {
     },
   ),
   KNA: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.002054, 0.0067394, 0.0060003, 0.0094528, 0.010133, 0.0066518, 0.0087728, 0.060444, 0.069216,
       0.03044, 0.022573, 0.0061685, 0.017904, 0.054915, 0.038087, 0.0065141, 0.090788, 0.011043,
       0.040831, 0.031413, 0.056735, 0.047612, 0.043003, 0.0096972, 0.01128, 0.012647,
@@ -7069,7 +7819,7 @@ export const valueAdded = {
     },
   ),
   LIE: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.059086, 0.052606, 0.082875, 0.088842, 0.058318, 0.030969, 0.035463, 0.0079269, 0.0058783,
       0.0021876, 0.0063495, 0.083353, 0.014256, 0.03159, 0.11681, 0.01984, 0.0044741, 0.0092722,
       0.010395,
@@ -7097,94 +7847,173 @@ export const valueAdded = {
       }),
     },
   ),
-  MCO: listUnAmaBranches.of(
-    row(columns11)([
-      0, 0.0055661, 0.0049556, 0.0078071, 0.0083693, 0.0054937, 0, 0.086523, 0.099078, 0.017218,
-      0.012768, 0.0088299, 0.025629, 0.031061, 0.056316, 0.0096317, 0.13424, 0.016328, 0.060373,
-      0.046448, 0.083888, 0.070399, 0.063583, 0.014338, 0.016679, 0.0187,
-    ]),
-    2024,
-    {
-      note: words('', {
-        'mining utilities':
-          'Mining and utilities together are 0.0% of GDP. What the ground earns is 0.0% of GDP (World Bank, mean of 2019 to 2021); utilities of this size would usually add 2.6%. The branch is too small for both, so each was cut to 0%.',
-        'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh':
-          'The branch, manufacturing, is 3.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'wholesale retail hotels food_service':
-          'The branch, trade, hotels and restaurants, is 22.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'transport logistics info_comms':
-          'The branch, transport and communication, is 6.1% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        legal_account:
-          'The branch, all other services, is 59.1% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Nobody counted the workers, so it counts as 1.06% of GDP, the middle of 33 countries',
-        prof_other:
-          'The branch, all other services, is 59.1% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Nobody counted the workers, so it counts as 3.91% of GDP, the middle of 33 countries',
-        rest: 'The branch, all other services, is 59.1% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-      }),
-    },
-  ),
-  MHL: joined(
-    listUndataAccounts.of(
-      row(columns15)([
-        0.0031834, 0.013597, 0.059963, 0.068665, 0.046019, 0.034126, 0.0044792, 0.013001, 0.048443,
-        0.0082852, 0.0010531, 0.0038941, 0.039562, 0.0089213, 0.0055976, 0.0062757,
+  MCO: listUndataAccountsIndustryAccounts
+    .of(
+      row(columns28)([
+        0, 0.0012803688999158053, 0.003924883358461248, 0.0034944425094393943, 0.005505144791844095,
+        0.0059015377072350475, 0.003873863519075494, 0.005468702049425698, 0.05389231770348952,
+        0.0617126137164203, 0.015032102056744039, 0.01114738788720879, 0.018830562091158024,
+        0.054656158888307854, 0.14353707989656456, 0.024549030520887017, 0.024729533887601685,
+        0.09143942701321277, 0.07034988974718376, 0.03522670838210677, 0.02956235634429064,
+        0.02670004045013844, 0.006020974819736995, 0.026986313408765686, 0.030255338418211767,
       ]),
-      2025,
+      2024,
       {
         at: words(
-          'UNdata, National Accounts Official Country Data, Table 2.4, series 200, ISIC rev. 4 ',
+          'UNdata, National Accounts Official Country Data, Table 2.4, series 100, 2024, ISIC Rev. 4 ',
           {
+            agri: 'A absent',
             'wholesale retail': 'G',
             'transport logistics': 'H',
             'hotels food_service': 'I',
             'banking insurance': 'K',
-            'legal_account prof_other': 'M',
-            'health social_care': 'Q',
+            'legal_account prof_other admin_support': 'M+N',
+            'public_admin education health social_care': 'O+P+Q',
             'arts_sport personal_household': 'R+S+T',
             rest: 'B+C+D+E',
           },
-          ' over B.1*g, 2025',
+          ' over B.1*g.',
         ),
-        note: words('The country reports ', {
+        note: words('', {
+          agri: 'The account gives no separate figure for agriculture. No amount is left to assign separately. Zero here is an estimate.',
           'wholesale retail':
-            'trade as 12.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+            'The published total is 11.560% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
           'transport logistics':
-            'transport and storage as 8.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+            'The published total is 2.618% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
           'hotels food_service':
-            'hotels and restaurants as 1.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+            'The published total is 7.349% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
           'banking insurance':
-            'finance and insurance as 5.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          legal_account:
-            'professional services as 0.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Nobody counted the workers, so it counts as 1.06% of GDP, the middle of 33 countries',
-          prof_other:
-            'professional services as 0.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Nobody counted the workers, so it counts as 3.91% of GDP, the middle of 33 countries',
-          'health social_care':
-            'health and social work as 4.8% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+            'The published total is 16.809% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          'legal_account prof_other admin_support':
+            'The account gives no separate total for professional services. The published total is 18.652% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          'public_admin education health social_care':
+            'The account does not separate public administration, education and health. The published total is 9.751% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
           'arts_sport personal_household':
-            'other services as 1.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-          rest: 'mining, manufacturing, electricity, gas, water and waste as 7.3% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
+            'Only the combined amount for arts and other services is usable. The published total is 5.724% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          rest: 'Only the combined figure for mining, manufacturing and utilities is published. The published total is 2.945% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
         }),
       },
-    ),
-    listWbWdiUnidoFood.of({ mfg_food: 0.05537 }, 2025, {
-      at: 'NV.MNF.FBTO.ZS.UN, mean of 2019, 2020, 2021, times all of manufacturing: UNdata, National Accounts Official Country Data, Table 2.4, series 200, ISIC rev. 4 B+C+D+E over B.1*g, 2025',
-      note: 'The country reports mining, manufacturing, electricity, gas, water and waste as 7.3% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Of what factories add, 98% is from food, drink and tobacco, as UNIDO says; shared by workers it would be 17%',
-    }),
-    listUndataAccountsFoodFactories.of(
+    )
+    .between(
       {
-        mfg_light: 0.00019886,
-        mfg_process: 0.00031327,
-        mfg_metal: 0.00033584,
-        mfg_elec_veh: 0.00022045,
+        agri: { low: 0, high: 0.908237746553543 },
+        mining: { low: 0, high: 0.029448942835396785 },
+        mfg_food: { low: 0, high: 0.029448942835396785 },
+        mfg_light: { low: 0, high: 0.029448942835396785 },
+        mfg_process: { low: 0, high: 0.029448942835396785 },
+        mfg_metal: { low: 0, high: 0.029448942835396785 },
+        mfg_elec_veh: { low: 0, high: 0.029448942835396785 },
+        utilities: { low: 0, high: 0.029448942835396785 },
+        wholesale: { low: 0, high: 0.11560493141990981 },
+        retail: { low: 0, high: 0.11560493141990981 },
+        transport: { low: 0, high: 0.02617948994395283 },
+        logistics: { low: 0, high: 0.02617948994395283 },
+        hotels: { low: 0, high: 0.07348672097946587 },
+        food_service: { low: 0, high: 0.07348672097946587 },
+        banking: { low: 0, high: 0.16808611041745158 },
+        insurance: { low: 0, high: 0.16808611041745158 },
+        legal_account: { low: 0, high: 0.1865188506479982 },
+        prof_other: { low: 0, high: 0.1865188506479982 },
+        admin_support: { low: 0, high: 0.1865188506479982 },
+        public_admin: { low: 0, high: 0.09751007999627284 },
+        education: { low: 0, high: 0.09751007999627284 },
+        health: { low: 0, high: 0.09751007999627284 },
+        social_care: { low: 0, high: 0.09751007999627284 },
+        arts_sport: { low: 0, high: 0.05724165182697745 },
+        personal_household: { low: 0, high: 0.05724165182697745 },
       },
-      2025,
-      {
-        at: 'UNdata, National Accounts Official Country Data, Table 2.4, series 200, ISIC rev. 4 B+C+D+E over B.1*g, 2025',
-        note: 'The country reports mining, manufacturing, electricity, gas, water and waste as 7.3% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Of what factories add, 98% is from food, drink and tobacco, as UNIDO says; shared by workers it would be 17%',
-      },
+      'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
     ),
+  MHL: joined(
+    listUndataAccountsIndustryAccounts
+      .of(
+        row(columns17)([
+          0, 0.00014409952132864005, 0.00022701438847733552, 0.00024336035187825126,
+          0.00015974561815893608, 0.05996335320707196, 0.06866461513065893, 0.046018834084667226,
+          0.034126284648842015, 0.004479206525410907, 0.01300100455638329, 0.04844305562202896,
+          0.008285176567944655, 0.0010531443157765121, 0.0038940852356746758, 0.039561548897367814,
+          0.008921300706853813,
+        ]),
+        2025,
+        {
+          at: words(
+            '',
+            {
+              mining:
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 200, 2025, ISIC Rev. 4 B+C+D+E less reported components',
+              'wholesale retail':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 200, 2025, ISIC Rev. 4 G',
+              'transport logistics':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 200, 2025, ISIC Rev. 4 H',
+              'hotels food_service':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 200, 2025, ISIC Rev. 4 I',
+              'banking insurance':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 200, 2025, ISIC Rev. 4 K',
+              'legal_account prof_other':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 200, 2025, ISIC Rev. 4 M',
+              'health social_care':
+                'UNdata, National Accounts Official Country Data, Table 2.4, series 200, 2025, ISIC Rev. 4 Q',
+              rest: 'NV.MNF.FBTO.ZS.UN, mean of 2019, 2020, 2021 from UNIDO applied within manufacturing. UNdata, National Accounts Official Country Data, Table 2.4, series 200, 2025, ISIC Rev. 4 C',
+            },
+            ' over B.1*g.',
+          ),
+          note: words(
+            '',
+            {
+              mining:
+                'Mining has no separate line. No amount is left to assign separately. Zero here is an estimate.',
+              'wholesale retail':
+                'The published total is 12.863% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+              'transport logistics':
+                'The published total is 8.015% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+              'hotels food_service':
+                'The published total is 1.748% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+              'banking insurance':
+                'The published total is 5.673% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+              'legal_account prof_other':
+                'The published total is 0.495% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+              'health social_care':
+                'The published total is 4.848% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+              rest: 'The published total is 4.090% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts. UNIDO puts food, drink and tobacco at 98.107% of manufacturing. The other four industries divide the rest.',
+            },
+            ' The sum of industries is before the account deducts indirectly measured banking services.',
+          ),
+        },
+      )
+      .between(
+        {
+          mining: { low: 0, high: 0.07321899736147758 },
+          mfg_light: { low: 0, high: 0.040897097625329816 },
+          mfg_process: { low: 0, high: 0.040897097625329816 },
+          mfg_metal: { low: 0, high: 0.040897097625329816 },
+          mfg_elec_veh: { low: 0, high: 0.040897097625329816 },
+          wholesale: { low: 0, high: 0.12862796833773088 },
+          retail: { low: 0, high: 0.12862796833773088 },
+          transport: { low: 0, high: 0.08014511873350924 },
+          logistics: { low: 0, high: 0.08014511873350924 },
+          hotels: { low: 0, high: 0.017480211081794195 },
+          food_service: { low: 0, high: 0.017480211081794195 },
+          banking: { low: 0, high: 0.05672823218997362 },
+          insurance: { low: 0, high: 0.05672823218997362 },
+          legal_account: { low: 0, high: 0.004947229551451188 },
+          prof_other: { low: 0, high: 0.004947229551451188 },
+          health: { low: 0, high: 0.04848284960422163 },
+          social_care: { low: 0, high: 0.04848284960422163 },
+        },
+        'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+      ),
+    listWbWdiUnidoFoodIndustryAccounts
+      .of({ mfg_food: 0.04012287774548665 }, 2025, {
+        at: 'NV.MNF.FBTO.ZS.UN, mean of 2019, 2020, 2021 from UNIDO applied within manufacturing. UNdata, National Accounts Official Country Data, Table 2.4, series 200, 2025, ISIC Rev. 4 C over B.1*g.',
+        note: 'The published total is 4.090% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts. UNIDO puts food, drink and tobacco at 98.107% of manufacturing. The other four industries divide the rest. The sum of industries is before the account deducts indirectly measured banking services.',
+      })
+      .between(
+        { mfg_food: { low: 0, high: 0.040897097625329816 } },
+        'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+      ),
   ),
   MSR: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.0064762, 0.005766, 0.0090837, 0.0097378, 0.006392, 0.05286, 0.06053, 0.028982, 0.021492,
       0.0053818, 0.015621, 0.040729, 0.0069659, 0.0013206, 0.0048832, 0.035095, 0.0079141,
       0.0081957, 0.0091885,
@@ -7213,7 +8042,7 @@ export const valueAdded = {
     },
   ),
   NRU: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.0061484, 0.033538, 0.02986, 0.047041, 0.050428, 0.033102, 0.13159, 0.086981, 0.099602,
       0.054027, 0.040065, 0.0088767, 0.025765, 0.097466, 0.018088, 0.0030936, 0.043115, 0.0052442,
       0.019391, 0.014919, 0.026943, 0.022611, 0.020422, 0.0046052, 0.0053572, 0.0060061,
@@ -7238,7 +8067,7 @@ export const valueAdded = {
     },
   ),
   PLW: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.0020168, 0.0017956, 0.0028288, 0.0030325, 0.0019906, 0.064346, 0.073683, 0.034471, 0.025562,
       0.018897, 0.054849, 0.026312, 0.0045002, 0.0037003, 0.013682, 0.029465, 0.0066446, 0.018841,
       0.021124,
@@ -7267,7 +8096,7 @@ export const valueAdded = {
     },
   ),
   PRK: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.0061484, 0.03543, 0.031545, 0.049695, 0.053274, 0.03497, 0.16571, 0.00082364, 0.00094316,
       0.0032763, 0.0024296, 0.000084055, 0.00024397, 0.0059106, 0.027076, 0.0046308, 0.06454,
       0.00785, 0.029027, 0.022332, 0.040332, 0.033847, 0.03057, 0.0068936, 0.0080193, 0.0089907,
@@ -7291,51 +8120,79 @@ export const valueAdded = {
       }),
     },
   ),
-  SMR: listUndataAccounts.of(
-    row(columns16)([
-      0.014405, 0.044158, 0.039315, 0.061937, 0.066396, 0.043584, 0.061527, 0.063805, 0.073064,
-      0.011494, 0.0085239, 0.0044214, 0.012833, 0.031068, 0.0053136, 0.014984, 0.055403, 0.0083477,
-      0.0018825, 0.011007, 0.01234,
-    ]),
-    2024,
-    {
-      at: words(
-        'UNdata, National Accounts Official Country Data, Table 2.4, series 100, ISIC rev. 4 ',
-        {
-          'wholesale retail': 'G',
-          'transport logistics': 'H',
-          'hotels food_service': 'I',
-          'banking insurance': 'K',
-          'legal_account prof_other': 'M',
-          'health social_care': 'Q',
-          'arts_sport personal_household': 'R+S+T',
-          rest: 'B+C+D+E',
-        },
-        ' over B.1*g, 2024',
-      ),
-      note: words('The country reports ', {
-        'wholesale retail':
-          'trade as 13.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'transport logistics':
-          'transport and storage as 2.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'hotels food_service':
-          'hotels and restaurants as 1.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'banking insurance':
-          'finance and insurance as 3.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        legal_account:
-          'professional services as 7.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Nobody counted the workers, so it counts as 1.06% of GDP, the middle of 33 countries',
-        prof_other:
-          'professional services as 7.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Nobody counted the workers, so it counts as 3.91% of GDP, the middle of 33 countries',
-        'health social_care':
-          'health and social work as 1.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'arts_sport personal_household':
-          'other services as 2.3% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        rest: 'mining, manufacturing, electricity, gas, water and waste as 33.1% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-      }),
-    },
-  ),
+  SMR: listUndataAccountsIndustryAccounts
+    .of(
+      row(columns29)([
+        0, 0.05671097515828919, 0.050491498535279046, 0.07954430769516027, 0.08527182281460866,
+        0.05597378513766148, 0.0033280144799862467, 0.06380543704064433, 0.0730642224511658,
+        0.011494385822820067, 0.008523916136846827, 0.004421422897749104, 0.012833286188798856,
+        0.03106842496603581, 0.00531360755894377, 0.014983811432054829, 0.055403839718468566,
+        0.008347742050166822, 0.0018824520052535538,
+      ]),
+      2024,
+      {
+        at: words(
+          'UNdata, National Accounts Official Country Data, Table 2.4, series 100, 2024, ISIC Rev. 4 ',
+          {
+            mining: 'B+C+D+E less reported components',
+            utilities: 'E',
+            'wholesale retail': 'G',
+            'transport logistics': 'H',
+            'hotels food_service': 'I',
+            'banking insurance': 'K',
+            'legal_account prof_other': 'M',
+            'health social_care': 'Q',
+            rest: 'C',
+          },
+          ' over B.1*g.',
+        ),
+        note: words('', {
+          mining:
+            'Mining has no separate line. No amount is left to assign separately. Zero here is an estimate.',
+          utilities:
+            'Only water and waste are reported. Manufacturing and water exhaust the total. The estimate allows no extra amount for electricity or gas.',
+          'wholesale retail':
+            'The published total is 13.687% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          'transport logistics':
+            'The published total is 2.002% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          'hotels food_service':
+            'The published total is 1.725% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          'banking insurance':
+            'The published total is 3.638% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          'legal_account prof_other':
+            'The published total is 7.039% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          'health social_care':
+            'The published total is 1.023% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          rest: 'The published total is 32.799% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+        }),
+      },
+    )
+    .between(
+      {
+        mining: { low: 0, high: 0.3313204038209846 },
+        mfg_food: { low: 0, high: 0.3279923893409986 },
+        mfg_light: { low: 0, high: 0.3279923893409986 },
+        mfg_process: { low: 0, high: 0.3279923893409986 },
+        mfg_metal: { low: 0, high: 0.3279923893409986 },
+        mfg_elec_veh: { low: 0, high: 0.3279923893409986 },
+        utilities: { low: 0.0033280144799862467, high: 0.3313204038209846 },
+        wholesale: { low: 0, high: 0.13686965949181013 },
+        retail: { low: 0, high: 0.13686965949181013 },
+        transport: { low: 0, high: 0.020018301959666893 },
+        logistics: { low: 0, high: 0.020018301959666893 },
+        hotels: { low: 0, high: 0.01725470908654796 },
+        food_service: { low: 0, high: 0.01725470908654796 },
+        banking: { low: 0, high: 0.03638203252497958 },
+        insurance: { low: 0, high: 0.03638203252497958 },
+        legal_account: { low: 0, high: 0.0703876511505234 },
+        prof_other: { low: 0, high: 0.0703876511505234 },
+        health: { low: 0, high: 0.010230194055420376 },
+        social_care: { low: 0, high: 0.010230194055420376 },
+      },
+      'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+    ),
   SSD: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.36932, 0.0069198, 0.0061609, 0.0097059, 0.010405, 0.0068299, 0.026261, 0.030995, 0.035492,
       0.026181, 0.019415, 0.0031631, 0.009181, 0.04723, 0.02635, 0.0045067, 0.06281, 0.0076397,
       0.028248, 0.021733, 0.039252, 0.03294, 0.029751, 0.0067089, 0.0078043, 0.0087498,
@@ -7359,76 +8216,124 @@ export const valueAdded = {
       }),
     },
   ),
-  SXM: listUnAmaBranches.of(
-    row(columns11)([
-      0.0054875, 0.002141, 0.0019062, 0.0030031, 0.0032193, 0.0021132, 0.023438, 0.092244, 0.10563,
-      0.036357, 0.026961, 0.0094138, 0.027324, 0.065589, 0.049465, 0.00846, 0.11791, 0.014342,
-      0.053028, 0.040798, 0.073683, 0.061835, 0.055849, 0.012594, 0.014651, 0.016425,
-    ]),
-    2024,
-    {
-      note: words('', {
-        'mining utilities':
-          'Mining and utilities together are 2.9% of GDP. What the ground earns is 0.0% of GDP (World Bank, mean of 2016 to 2018); utilities of this size would usually add 2.6%. The branch is too small for both, so each was cut to 89%.',
-        'mfg_food mfg_light mfg_process mfg_metal mfg_elec_veh':
-          'The branch, manufacturing, is 1.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'wholesale retail hotels food_service':
-          'The branch, trade, hotels and restaurants, is 23.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'transport logistics info_comms':
-          'The branch, transport and communication, is 12.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        legal_account:
-          'The branch, all other services, is 51.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Nobody counted the workers, so it counts as 1.06% of GDP, the middle of 33 countries',
-        prof_other:
-          'The branch, all other services, is 51.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Nobody counted the workers, so it counts as 3.91% of GDP, the middle of 33 countries',
-        rest: 'The branch, all other services, is 51.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-      }),
-    },
-  ),
-  SYC: listUndataAccounts.of(
-    row(columns16)([
-      0.0034992, 0.010727, 0.0095502, 0.015045, 0.016129, 0.010587, 0.014946, 0.023926, 0.027397,
-      0.032585, 0.024164, 0.030879, 0.089628, 0.046165, 0.0078956, 0.0035532, 0.013138, 0.036214,
-      0.0081663, 0.010371, 0.011628,
-    ]),
-    2025,
-    {
-      at: words(
-        'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
-        {
-          'wholesale retail': 'G',
-          'transport logistics': 'H',
-          'hotels food_service': 'I',
-          'banking insurance': 'K',
-          'legal_account prof_other': 'M',
-          'health social_care': 'Q',
-          'arts_sport personal_household': 'R+S+T',
-          rest: 'B+C+D+E',
-        },
-        ' over B.1*g, 2025',
-      ),
-      note: words('The country reports ', {
-        'wholesale retail':
-          'trade as 5.1% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'transport logistics':
-          'transport and storage as 5.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'hotels food_service':
-          'hotels and restaurants as 12.1% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'banking insurance':
-          'finance and insurance as 5.4% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        legal_account:
-          'professional services as 1.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Nobody counted the workers, so it counts as 1.06% of GDP, the middle of 33 countries',
-        prof_other:
-          'professional services as 1.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. Nobody counted the workers, so it counts as 3.91% of GDP, the middle of 33 countries',
-        'health social_care':
-          'health and social work as 4.4% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        'arts_sport personal_household':
-          'other services as 2.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-        rest: 'mining, manufacturing, electricity, gas, water and waste as 8.0% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
-      }),
-    },
-  ),
+  SXM: listUndataAccountsIndustryAccounts
+    .of(
+      row(columns30)([
+        0.00220767049980467, 0.0004966753741812373, 0.0015225244152756604, 0.00135554959281248,
+        0.002135532852751153, 0.002289299942523124, 0.0015027330115487717, 0.06130530864566277,
+        0.07020130126952658, 0.059735455317820284, 0.04429814862439837, 0.030399847916714542,
+        0.08823628895796626, 0.04434243355280096, 0.007583850496628148, 0.011556978210356584,
+        0.042732850136290135, 0.03828945313441494, 0.008634437599985612,
+      ]),
+      2022,
+      {
+        at: words(
+          'UNdata, National Accounts Official Country Data, Table 2.4, series 1200, 2022, ISIC Rev. 4 ',
+          {
+            'wholesale retail': 'G',
+            'transport logistics': 'H',
+            'hotels food_service': 'I',
+            'banking insurance': 'K',
+            'legal_account prof_other': 'M',
+            'health social_care': 'Q',
+            rest: 'A',
+          },
+          ' over B.1*g.',
+        ),
+        note: words(
+          '',
+          {
+            'wholesale retail': 'The published total is 13.151%',
+            'transport logistics': 'The published total is 10.403%',
+            'hotels food_service': 'The published total is 11.864%',
+            'banking insurance': 'The published total is 5.193%',
+            'legal_account prof_other': 'The published total is 5.429%',
+            'health social_care': 'The published total is 4.692%',
+            rest: 'Agriculture includes mining and manufacturing. The published total is 1.151%',
+          },
+          ' of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+        ),
+      },
+    )
+    .between(
+      {
+        agri: { low: 0, high: 0.011509985688897098 },
+        mining: { low: 0, high: 0.011509985688897098 },
+        mfg_food: { low: 0, high: 0.011509985688897098 },
+        mfg_light: { low: 0, high: 0.011509985688897098 },
+        mfg_process: { low: 0, high: 0.011509985688897098 },
+        mfg_metal: { low: 0, high: 0.011509985688897098 },
+        mfg_elec_veh: { low: 0, high: 0.011509985688897098 },
+        wholesale: { low: 0, high: 0.13150660991518934 },
+        retail: { low: 0, high: 0.13150660991518934 },
+        transport: { low: 0, high: 0.10403360394221865 },
+        logistics: { low: 0, high: 0.10403360394221865 },
+        hotels: { low: 0, high: 0.11863613687468079 },
+        food_service: { low: 0, high: 0.11863613687468079 },
+        banking: { low: 0, high: 0.05192628404942911 },
+        insurance: { low: 0, high: 0.05192628404942911 },
+        legal_account: { low: 0, high: 0.05428982834664672 },
+        prof_other: { low: 0, high: 0.05428982834664672 },
+        health: { low: 0, high: 0.04692389073440056 },
+        social_care: { low: 0, high: 0.04692389073440056 },
+      },
+      'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+    ),
+  SYC: listUndataAccountsIndustryAccounts
+    .of(
+      row(columns25)([
+        0, 0.009671086629613555, 0.008610461291324062, 0.013564920872288841, 0.01454165059238272,
+        0.009545371483081901, 0.02392558711272559, 0.027397420974726316, 0.03258456951726511,
+        0.02416380850632346, 0.030879253208884447, 0.08962777433656988, 0.046165070243794,
+        0.007895574573695342, 0.003553177078734221, 0.013138156086266931, 0.03621367149474044,
+        0.008166339845336414,
+      ]),
+      2025,
+      {
+        note: words('', {
+          mining:
+            'Mining has no separate line. No amount is left to assign separately. Zero here is an estimate.',
+          'wholesale retail':
+            'The published total is 5.132% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          'transport logistics':
+            'The published total is 5.675% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          'hotels food_service':
+            'The published total is 12.051% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          'banking insurance':
+            'The published total is 5.406% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          'legal_account prof_other':
+            'The published total is 1.669% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          'health social_care':
+            'The published total is 4.438% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+          rest: 'The published total is 5.593% of GDP. Local job counts are unavailable. The split uses median shares of GDP from detailed accounts.',
+        }),
+      },
+    )
+    .between(
+      {
+        mining: { low: 0, high: 0.08048308211216142 },
+        mfg_food: { low: 0, high: 0.05593349086869107 },
+        mfg_light: { low: 0, high: 0.05593349086869107 },
+        mfg_process: { low: 0, high: 0.05593349086869107 },
+        mfg_metal: { low: 0, high: 0.05593349086869107 },
+        mfg_elec_veh: { low: 0, high: 0.05593349086869107 },
+        wholesale: { low: 0, high: 0.0513230080874519 },
+        retail: { low: 0, high: 0.0513230080874519 },
+        transport: { low: 0, high: 0.05674837802358858 },
+        logistics: { low: 0, high: 0.05674837802358858 },
+        hotels: { low: 0, high: 0.12050702754545431 },
+        food_service: { low: 0, high: 0.12050702754545431 },
+        banking: { low: 0, high: 0.054060644817489345 },
+        insurance: { low: 0, high: 0.054060644817489345 },
+        legal_account: { low: 0, high: 0.01669133316500115 },
+        prof_other: { low: 0, high: 0.01669133316500115 },
+        health: { low: 0, high: 0.04438001134007686 },
+        social_care: { low: 0, high: 0.04438001134007686 },
+      },
+      'Allocation limits given the published total and separately reported parts. Missing lines allow reclassification within the enclosing account. These are not confidence intervals.',
+    ),
   SYR: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.10147, 0.004494, 0.0040011, 0.0063033, 0.0067572, 0.0044355, 0.026261, 0.06866, 0.078623,
       0.013158, 0.0097574, 0.007007, 0.020338, 0.023737, 0.020166, 0.003449, 0.048069, 0.0058467,
       0.021618, 0.016633, 0.030039, 0.025209, 0.022769, 0.0051344, 0.0059727, 0.0066962,
@@ -7453,7 +8358,7 @@ export const valueAdded = {
     },
   ),
   TCA: listUnAmaBranches.of(
-    row(columns11)([
+    row(columns12)([
       0.0061484, 0.0010332, 0.00091985, 0.0014491, 0.0015535, 0.0010197, 0.036938, 0.12122, 0.13881,
       0.029175, 0.021636, 0.012371, 0.035907, 0.052633, 0.03171, 0.0054234, 0.075588, 0.0091938,
       0.033995, 0.026154, 0.047237, 0.039641, 0.035803, 0.0080737, 0.009392, 0.01053,
@@ -7523,7 +8428,7 @@ export const valueAdded = {
     },
   ),
   VGB: listUndataAccounts.of(
-    row(columns5)([
+    row(columns6)([
       0.0024696, 0.0021987, 0.0034639, 0.0037133, 0.0024375, 0.03839, 0.043961, 0.021273, 0.015775,
       0.016878, 0.048989, 0.28194, 0.04822, 0.022338, 0.082596, 0.056025, 0.012634, 0.0063352,
       0.0071026,
@@ -7567,7 +8472,7 @@ export const valueAdded = {
   ),
   XKX: joined(
     listUnAmaBranches.of(
-      row(columns4)([
+      row(columns5)([
         0.0061484, 0.047814, 0.064691, 0.074078, 0.018353, 0.01361, 0.0066019, 0.019162, 0.033109,
         0.021699, 0.0037111, 0.051723, 0.0062911, 0.023261, 0.017897, 0.032323, 0.027125, 0.024499,
         0.0055246, 0.0064266, 0.0072052,

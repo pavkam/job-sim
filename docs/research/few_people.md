@@ -42,8 +42,9 @@ For value added, 32 of the 73 use older surveys, nine use similar countries and 
 
 ## What to know
 - **Every one of these is an estimate** and marked as one.
-- **The people themselves still stand at zero** in our figures of jobs. They come next, with the same numbers.
-- **DR Congo is left out.** Its survey of 2012 has 0.7% of the workers in trade and 3 million people in warehouses, probably its traders. Nothing can be split by such counts.
+- **Employment now uses those same estimates.** On 2 January 2027 the [employment importer](../../scripts/data/labour_missing_jobs.mjs) reproduced all 73 allocations and checked 59 unreliable blanks and 14 absent rows separately. It reserves the estimates, then assigns the remaining workers in proportion to the recorded counts. All 75 affected section totals in 44 countries stay fixed. The 240 shares include 78 estimates for missing industries and 162 other shares adjusted to keep those totals. The endpoints shown for a missing industry cover every possible allocation of the section.
+- **Five more counts are missing.** The same rule draws on older surveys for Estonian insurance, Icelandic and Lao electrical and vehicle factories, and Ivorian social care. The Ivorian factory estimate uses the smallest recorded industry as a limit. The separately published output shares remain in place. We used the employment split for Côte d’Ivoire’s combined health and social care output, keeping their total at 0.86812% of GDP.
+- **DR Congo keeps its 2024 survey branches.** Its 14 comparison countries use the original ILO-based inputs described in [the check](checking_jobs.md). Its survey of 2012 has 0.7% of the workers in trade and 3 million people in warehouses, probably its traders. Nothing can be split by such counts.
 - **Luxembourg was shared by those who live there.** Half of its workers come from abroad every day, and later they were counted where they work. Every sum is shared again by those (`economy_shared_again.mjs`).
 - **Laos keeps its factories.** There the trade tables of the OECD say how manufacturing divides.
 - **A factory that closed** looks like one that the survey missed. In Samoa the surveys of 2012 and 2017 found makers of vehicles or electrical goods and the one of 2022 found none. We still count some.

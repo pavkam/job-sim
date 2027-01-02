@@ -11,6 +11,7 @@
 // (3) Mining is told from electricity and water by what the ground earns there: the World Bank's rents of oil, gas, coal and ores.
 // Run: node scripts/data/economy_sectors_un.mjs, after economy_sectors.mjs and economy_sectors_tiva.mjs, which go first
 // where they have figures of the country. RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
+// After this and the food importer, run industry_accounts.mjs --apply, then industry_world.mjs --apply.
 import { readAma } from './lib/ama.mjs';
 import { toCsv } from './lib/csv.mjs';
 import { fewPeople } from './lib/few-people.mjs';
@@ -24,15 +25,7 @@ import { readFileSync, readTable, readdirSync, save, writeFileSync } from './lib
 const READ = '2026-12-30';
 const CHK = { checked_by: 'researcher-3', checked_on: READ };
 const FACTS = 'data/facts/economy_sectors.csv';
-const BRANCH = {
-  A: { sectors: ['agri'], un: 'farming, forestry and fishing', isic: 'A-B' },
-  BE: { sectors: ['mining', 'utilities'], un: 'mining and utilities', isic: 'C-E less D' },
-  D: { sectors: ['mfg_food', 'mfg_light', 'mfg_process', 'mfg_metal', 'mfg_elec_veh'], un: 'manufacturing', isic: 'D' },
-  F: { sectors: ['construction'], un: 'construction', isic: 'F' },
-  GH: { sectors: ['wholesale', 'retail', 'hotels', 'food_service'], un: 'trade, hotels and restaurants', isic: 'G-H' },
-  I: { sectors: ['transport', 'logistics', 'info_comms'], un: 'transport and communication', isic: 'I' },
-  JP: { sectors: ['banking', 'insurance', 'real_estate', 'legal_account', 'prof_other', 'admin_support', 'public_admin', 'education', 'health', 'social_care', 'arts_sport', 'personal_household'], un: 'all other services', isic: 'J-P' },
-};
+import { BRANCH } from './lib/world-industries.mjs';
 const SECTORS = Object.values(BRANCH).flatMap((b) => b.sectors);
 const r5 = (x) => +x.toPrecision(5);
 const pct = (x) => (100 * x).toFixed(1) + '%';

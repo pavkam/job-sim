@@ -496,15 +496,42 @@ export const vanuatu = countryModel({
 
   industries: {
     valueAdded: withRest(
-      by.industries.valueAdded.unAmaBranches.of({ agri: 0.23954, construction: 0.035333 }, 2024),
-      estimatedBy(method.sectorUn),
+      by.industries.valueAdded.undataAccounts.of(
+        {
+          agri: 0.26627486729897654,
+          mining: 0.0034654201498664906,
+          utilities: 0.015762489413012136,
+          construction: 0.04090618150784568,
+          info_comms: 0.04320784115962268,
+          real_estate: 0.04413884955809428,
+          public_admin: 0.1338712492968947,
+        },
+        2024,
+        {
+          at: words(
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 400, 2024, ISIC Rev. 4 ',
+            {
+              agri: 'A',
+              mining: 'B',
+              utilities: 'D',
+              construction: 'F',
+              info_comms: 'J',
+              real_estate: 'L',
+              public_admin: 'O',
+            },
+            ' over B.1*g.',
+          ),
+          note: { utilities: 'Electricity and gas include water and waste.', rest: '' },
+        },
+      ),
+      estimatedBy(method.industryAccounts),
     ),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: withRest(
       table.industries.workForThemselves.VUT,
       estimatedBy(method.kindPayGroup),
     ),
-    workers: estimatedBy(method.sectorSplitOwn),
+    workers: estimatedBy(method.sectorSplitOwn, method.missingIndustryWorkers),
     soldToHouseholds: estimatedBy(method.fillMedian),
     soldAbroad: estimatedBy(method.fillMedian),
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),

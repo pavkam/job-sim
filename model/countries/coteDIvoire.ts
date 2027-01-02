@@ -539,7 +539,7 @@ export const coteDIvoire = countryModel({
       table.industries.workForThemselves.CIV,
       estimatedBy(method.kindPayGroup),
     ),
-    workers: estimatedBy(method.sectorSplitOwn),
+    workers: estimatedBy(method.sectorSplitOwn, method.missingIndustryWorkers),
     soldToHouseholds: estimatedBy(method.fillMedian),
     soldAbroad: table.industries.soldAbroad.CIV,
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),

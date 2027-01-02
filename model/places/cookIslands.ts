@@ -121,32 +121,36 @@ export const cookIslands = placeOnMap({
     valueAdded: withRest(
       by.industries.valueAdded.undataAccounts.of(
         {
-          agri: 0.032956,
-          construction: 0.030014,
-          info_comms: 0.037487,
-          real_estate: 0.09138,
-          admin_support: 0.023607,
-          public_admin: 0.088378,
-          education: 0.028988,
+          agri: 0.03295554172066806,
+          utilities: -0.014064585161434611,
+          construction: 0.030014413132067153,
+          info_comms: 0.037486611397471815,
+          real_estate: 0.09137995412416168,
+          public_admin: 0.08837776864960405,
+          education: 0.028987961630780455,
         },
         2022,
         {
           at: words(
-            'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, ISIC rev. 4 ',
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2022, ISIC Rev. 4 ',
             {
               agri: 'A',
+              utilities: 'D',
               construction: 'F',
               info_comms: 'J',
               real_estate: 'L',
-              admin_support: 'N',
               public_admin: 'O',
               education: 'P',
             },
-            ' over B.1*g, 2022',
+            ' over B.1*g.',
           ),
+          note: {
+            utilities: 'Electricity and gas include water and waste. The account reports a loss.',
+            rest: '',
+          },
         },
       ),
-      estimatedBy(method.sectorAccounts),
+      estimatedBy(method.industryAccounts),
     ),
   },
 

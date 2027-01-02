@@ -178,7 +178,6 @@ export const spendingShare: readonly Check[] = [
       VCT: [1, 0],
       VEN: [1, 0],
       VNM: [1, 0],
-      VUT: [1, 0],
       WSM: [1, 0],
       YEM: [1, 0],
       ZAF: [1, 0],
@@ -1597,16 +1596,6 @@ export const spendingShare: readonly Check[] = [
       executive: [0.02135, 0],
       care: [0.06737, 0],
     },
-    VUT: {
-      farming: [0.3331, 0],
-      factory: [0.06988, 0],
-      trades: [0.1247, 0],
-      services: [0.2029, 0],
-      office: [0.01671, 0],
-      knowledge: [0.09678, 0],
-      executive: [0.05023, 0],
-      care: [0.1056, 0],
-    },
     WSM: {
       farming: [0.1446, 0],
       factory: [0.07623, 0],
@@ -2138,6 +2127,61 @@ export const spendingShare: readonly Check[] = [
       office: [0.07415],
       knowledge: [0.281542],
       executive: [0.161869],
+    },
+  }),
+  check(
+    'total',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Recalculated after updating industry shares. The eight group shares sum to {a} after rounding.',
+  )
+    .own()
+    .with(['saw', 'a'], {
+      AZE: { care: [0.140291, '1.000000'] },
+      VUT: {
+        farming: [0.357053, 1.000001],
+        factory: [0.067374, 1.000001],
+        trades: [0.120216, 1.000001],
+        services: [0.195674, 1.000001],
+        office: [0.016108, 1.000001],
+        knowledge: [0.093306, 1.000001],
+        executive: [0.048426, 1.000001],
+        care: [0.101844, 1.000001],
+      },
+      WSM: { farming: [0.144593, '1.000000'], care: [0.165837, '1.000000'] },
+      ZWE: { trades: [0.098735, '1.000000'] },
+    }),
+  check('total', 'agrees', 'researcher-1', '2026-12-29', 'Eight groups add up to 1.')
+    .own()
+    .with(['value', 'off', 'saw'], {
+      VUT: {
+        farming: [1, 0, 0.333146],
+        factory: [1, 0, 0.069879],
+        trades: [1, 0, 0.124685],
+        services: [1, 0, 0.202949],
+        office: [1, 0, 0.016707],
+        knowledge: [1, 0, 0.096775],
+        executive: [1, 0, 0.050227],
+        care: [1, 0, 0.105631],
+      },
+    }),
+  check(
+    'recalculated',
+    'agrees',
+    'researcher-2',
+    '2026-12-31',
+    'Worked out again from the words of its method and the numbers of today, with other code. This says that the sum is right, not that the rule is',
+  ).with(['value', 'off', 'saw'], {
+    VUT: {
+      farming: [0.3331, 0, 0.333146],
+      factory: [0.06988, 0, 0.069879],
+      trades: [0.1247, 0, 0.124685],
+      services: [0.2029, 0, 0.202949],
+      office: [0.01671, 0, 0.016707],
+      knowledge: [0.09678, 0, 0.096775],
+      executive: [0.05023, 0, 0.050227],
+      care: [0.1056, 0, 0.105631],
     },
   }),
 ];

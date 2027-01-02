@@ -649,7 +649,7 @@ export const estonia = countryModel({
         }),
       },
     ),
-    workers: estimatedBy(method.sectorSplitOwn),
+    workers: estimatedBy(method.sectorSplitOwn, method.missingIndustryWorkers),
     buysFrom: table.industries.buysFrom.EST,
     soldToHouseholds: table.industries.soldToHouseholds.EST,
     soldToTheState: table.industries.soldToTheState.EST,

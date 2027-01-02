@@ -504,8 +504,35 @@ export const algeria = countryModel({
 
   industries: {
     valueAdded: withRest(
-      by.industries.valueAdded.unAmaBranches.of({ agri: 0.13584, construction: 0.1332 }, 2024),
-      estimatedBy(method.sectorUn, method.foodFactories),
+      by.industries.valueAdded.undataAccounts.of(
+        {
+          agri: 0.1395970615057671,
+          mining: 0.12170390564356251,
+          utilities: 0.012649014189057717,
+          construction: 0.13305764464827188,
+          public_admin: 0.08927840148572751,
+          education: 0.03541468596210481,
+          personal_household: 0.007507300187447071,
+        },
+        2024,
+        {
+          at: words(
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1000, 2024, ISIC Rev. 4 ',
+            {
+              agri: 'A',
+              mining: 'B',
+              utilities: 'D',
+              construction: 'F',
+              public_admin: 'O',
+              education: 'P',
+              personal_household: 'S and T',
+            },
+            ' over B.1*g.',
+          ),
+          note: { utilities: 'Electricity and gas include water and waste.', rest: '' },
+        },
+      ),
+      estimatedBy(method.industryAccounts),
     ),
     paysEmployees: withRest(
       by.industries.paysEmployees.of(

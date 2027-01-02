@@ -426,7 +426,7 @@ export const comoros = countryModel({
       table.industries.workForThemselves.COM,
       estimatedBy(method.kindPayGroup, method.fillMedian),
     ),
-    workers: estimatedBy(method.sectorSplitOwn),
+    workers: estimatedBy(method.sectorSplitOwn, method.missingIndustryWorkers),
     soldToHouseholds: estimatedBy(method.fillMedian),
     soldAbroad: estimatedBy(method.fillMedian),
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),

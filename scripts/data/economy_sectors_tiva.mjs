@@ -84,6 +84,11 @@ const jobShare = new Map();
 for (const r of readTable(JOBS)) {
   if (r.indicator === 'employment_by_sector') { jobShare.set(r.iso3 + '|' + r.category, Number(r.value)); }
 }
+// The value-added split uses the estimated jobs as well. The original
+// section totals used in the employment check below still come from JOBS.
+for(const row of readTable('data/facts/labour_more.csv')){
+  if(row.method_id==='m_missing_industry_workers'){jobShare.set(row.iso3+'|'+row.category,Number(row.value));}
+}
 const splitBy = (iso, members, total) => {
   const w = members.map((s) => jobShare.get(iso + '|' + s) ?? NaN);
   const sum = w.reduce((a, b) => a + b, 0);

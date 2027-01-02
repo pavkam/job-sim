@@ -697,11 +697,11 @@ export const sectorValueAdded =
 export const sectorValueAdded2 =
   'Includes imputed rent: the rent owners are taken to pay themselves for their own homes is counted as output of real estate (see CSO Ireland, National Accounts Explained: Imputed Rent, https://www.cso.ie/en/interactivezone/statisticsexplained/nationalaccountsexplained/imputedrent/)';
 export const sectorValueAdded3 =
-  'The OECD publishes a group that holds this and another kind of business: the group is split by employment';
+  'Mining has no separate line. No amount is left to assign separately. Zero here is an estimate.';
 export const sectorValueAdded4 =
-  'The UN takes over what the country reports and estimates what is missing.';
+  'The OECD publishes a group that holds this and another kind of business: the group is split by employment';
 export const sectorValueAdded5 =
-  'The country reports finance and insurance as 5.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.';
+  'The UN takes over what the country reports and estimates what is missing.';
 export const sectorValueAdded6 =
   'The country reports health and social work as 2.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.';
 export const sectorValueAdded7 =
@@ -713,26 +713,24 @@ export const sectorValueAdded9 =
 export const sectorValueAdded10 =
   'The country reports other services as 0.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.';
 export const sectorValueAdded11 =
-  'The country reports other services as 1.2% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.';
-export const sectorValueAdded12 =
   'The country reports other services as 1.6% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.';
-export const sectorValueAdded13 =
+export const sectorValueAdded12 =
   'The country reports other services as 2.7% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.';
-export const sectorValueAdded14 =
+export const sectorValueAdded13 =
   'The country reports professional services as 0.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 0.71 of the average one, the middle of 33 countries';
-export const sectorValueAdded15 =
+export const sectorValueAdded14 =
   'The country reports professional services as 0.5% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere. One worker here counts as 1.09 of the average one, the middle of 33 countries';
-export const sectorValueAdded16 =
+export const sectorValueAdded15 =
   'TiVA gives G as one group; split by the number of people who work in each part.';
-export const sectorValueAdded17 =
+export const sectorValueAdded16 =
   'TiVA gives I as one group; split by the number of people who work in each part.';
-export const sectorValueAdded18 =
+export const sectorValueAdded17 =
   'TiVA gives K as one group; split by the number of people who work in each part.';
-export const sectorValueAdded19 =
+export const sectorValueAdded18 =
   'TiVA gives M as one group; split by the number of people who work in each part.';
-export const sectorValueAdded20 =
+export const sectorValueAdded19 =
   'TiVA gives Q as one group; split by the number of people who work in each part.';
-export const sectorValueAdded21 =
+export const sectorValueAdded20 =
   'TiVA tables are OECD estimates that bring national accounts and trade together.';
 export const suicideRate =
   'No published figure for this country. Estimated from similar countries (East Asia & Pacific, high income).';
@@ -1318,20 +1316,18 @@ export const theftRate15 =
 export const employmentBySector =
   'ILO modelled employment by ISIC section, split into kinds of business with the survey of this country.';
 export const employmentBySector2 =
-  'ILO modelled employment by ISIC section, split into kinds of business with the survey of this country. Zero here means too few people in the survey to count, not that nobody works in this kind of business.';
-export const employmentBySector3 =
   'Sections split with medians of similar countries: section C: median of 12 surveyed countries (income+region); section G: median of 12 surveyed countries (income+region); section H: median of 12 surveyed countries (income+region); section I: median of 12 surveyed countries (income+region); section K: median of 12 surveyed countries (income+region); section M: median of 12 surveyed countries (income+region); section Q: median of 12 surveyed countries (income+region).';
-export const employmentBySector4 =
+export const employmentBySector3 =
   'Sections split with medians of similar countries: section C: median of 18 surveyed countries (income+region); section G: median of 18 surveyed countries (income+region); section H: median of 18 surveyed countries (income+region); section I: median of 18 surveyed countries (income+region); section K: median of 18 surveyed countries (income+region); section M: median of 18 surveyed countries (income+region); section Q: median of 18 surveyed countries (income+region).';
-export const employmentBySector5 =
+export const employmentBySector4 =
   'Sections split with medians of similar countries: section C: median of 48 surveyed countries (income); section G: median of 49 surveyed countries (income); section H: median of 49 surveyed countries (income); section I: median of 49 surveyed countries (income); section K: median of 49 surveyed countries (income); section M: median of 48 surveyed countries (income); section Q: median of 49 surveyed countries (income).';
-export const employmentBySector6 =
+export const employmentBySector5 =
   'Sections split with medians of similar countries: section C: median of 7 surveyed countries (income+region); section G: median of 8 surveyed countries (income+region); section H: median of 8 surveyed countries (income+region); section I: median of 8 surveyed countries (income+region); section K: median of 8 surveyed countries (income+region); section M: median of 7 surveyed countries (income+region); section Q: median of 8 surveyed countries (income+region).';
-export const employmentBySector7 =
+export const employmentBySector6 =
   'Sections split with medians of similar countries: section C: median of 9 surveyed countries (income+region); section G: median of 9 surveyed countries (income+region); section H: median of 9 surveyed countries (income+region); section I: median of 9 surveyed countries (income+region); section K: median of 9 surveyed countries (income+region); section M: median of 9 surveyed countries (income+region); section Q: median of 9 surveyed countries (income+region).';
-export const employmentBySector8 =
+export const employmentBySector7 =
   'The size of section C is the one we had from the ILO; how it divides inside comes from the OECD.';
-export const employmentBySector9 =
+export const employmentBySector8 =
   'The size of section H is the one we had from the ILO; how it divides inside comes from the OECD.';
 export const groupBySector =
   'ISCO major groups in this kind of business, spread over our groups: farm labourers are placed first in farming, care workers in health, care, education and government, builders and drivers in building and transport, factory workers in factories and mines; what is left is spread in proportion. The survey cannot see occupations in two digits, so this ordering is our assumption.';

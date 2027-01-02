@@ -659,7 +659,7 @@ export const nigeria = countryModel({
       table.industries.workForThemselves.NGA,
       estimatedBy(method.kindPayGroup),
     ),
-    workers: estimatedBy(method.sectorSplitOwn),
+    workers: estimatedBy(method.sectorSplitOwn, method.missingIndustryWorkers),
     soldToHouseholds: estimatedBy(method.fillMedian),
     soldAbroad: withRest(table.industries.soldAbroad.NGA, estimatedBy(method.miningExportShare)),
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),

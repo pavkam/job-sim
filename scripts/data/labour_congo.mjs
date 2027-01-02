@@ -29,7 +29,11 @@ const BRANCHES = [
 
 const all = (await records('facts')).filter(({ indicator, category }) => indicator === 'employment_by_sector' && category);
 const surveys = new Map();
-for (const { iso3, category, value, method_id: method } of all) {
+// Keep the original survey evidence for the 14 peers. Later estimates
+// for missing industries cannot stand in for observed survey counts.
+const baseline=new Map(readTable('data/raw/tiva/ilo_employment_by_sector.csv').map(r=>[r.iso3+'|'+r.category,r]));
+for (const live of all) {
+  const {iso3,category,value,method_id:method}=live.method_id==='m_missing_industry_workers'?baseline.get(live.iso3+'|'+live.category):live;
   if (method === OWN && iso3 !== COUNTRY) {
     (surveys.get(iso3) ?? surveys.set(iso3, new Map()).get(iso3)).set(category, Number(value));
   }

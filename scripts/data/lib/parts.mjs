@@ -634,6 +634,7 @@ export const PARTS = {
         'sector_value_added|un_ama_branches',
         'sector_value_added|undata_accounts',
       ],
+      'indicator source_id method_id': ['sector_value_added|wb_wdi_unido_food|m_industry_accounts'],
     },
     economy_short_of_money: {
       indicator: [
@@ -865,6 +866,7 @@ export const PARTS = {
       'indicator method_id': [
         'employment_by_sector|m_sector_split_cluster',
         'employment_by_sector|m_sector_split_own',
+        'employment_by_sector|m_missing_industry_workers',
         'informal_share|',
         'informal_share|m_fill_cluster_median',
         'long_term_unemployed_share|m_fill_cluster_median',

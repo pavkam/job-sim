@@ -373,7 +373,7 @@ export const afghanistan = countryModel({
       table.industries.workForThemselves.AFG,
       estimatedBy(method.kindPayGroup, method.fillMedian),
     ),
-    workers: estimatedBy(method.sectorSplitOwn),
+    workers: estimatedBy(method.sectorSplitOwn, method.missingIndustryWorkers),
     soldToHouseholds: estimatedBy(method.fillMedian),
     soldAbroad: estimatedBy(method.fillMedian),
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),

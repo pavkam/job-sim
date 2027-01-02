@@ -375,7 +375,7 @@ export const somalia = countryModel({
       table.industries.workForThemselves.SOM,
       estimatedBy(method.kindPayGroup, method.statusByRest),
     ),
-    workers: estimatedBy(method.sectorSplitOwn),
+    workers: estimatedBy(method.sectorSplitOwn, method.missingIndustryWorkers),
     soldToHouseholds: estimatedBy(method.fillMedian),
     soldAbroad: estimatedBy(method.fillMedian),
     groups: estimatedBy(method.groupBySectorCluster),

@@ -471,8 +471,42 @@ export const zimbabwe = countryModel({
 
   industries: {
     valueAdded: withRest(
-      by.industries.valueAdded.unAmaBranches.of({ agri: 0.086885, construction: 0.024517 }, 2024),
-      estimatedBy(method.sectorUn, method.foodFactories),
+      by.industries.valueAdded.undataAccounts.of(
+        {
+          agri: 0.11108793761249915,
+          mining: 0.15939928958368182,
+          utilities: 0.03388216799102882,
+          construction: 0.021022667867379743,
+          info_comms: 0.017083010207046258,
+          real_estate: 0.04820673507584347,
+          admin_support: 0.00881605701792366,
+          public_admin: 0.0504993993436222,
+          education: 0.03424606650265481,
+          arts_sport: 0.0015965434405264822,
+          personal_household: 0.023176769538541815,
+        },
+        2025,
+        {
+          at: words(
+            'UNdata, National Accounts Official Country Data, Table 2.4, series 1100, 2025, ISIC Rev. 4 ',
+            {
+              agri: 'A',
+              mining: 'B',
+              utilities: 'D and E',
+              construction: 'F',
+              info_comms: 'J',
+              real_estate: 'L',
+              admin_support: 'N',
+              public_admin: 'O',
+              education: 'P',
+              arts_sport: 'R',
+              personal_household: 'S and T',
+            },
+            ' over B.1*g.',
+          ),
+        },
+      ),
+      estimatedBy(method.industryAccounts),
     ),
     paysEmployees: estimatedBy(method.fillMedian),
     workForThemselves: withRest(

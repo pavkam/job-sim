@@ -475,7 +475,7 @@ export const myanmar = countryModel({
       table.industries.workForThemselves.MMR,
       estimatedBy(method.kindPayGroup),
     ),
-    workers: estimatedBy(method.sectorSplitOwn),
+    workers: estimatedBy(method.sectorSplitOwn, method.missingIndustryWorkers),
     soldToHouseholds: estimatedBy(method.fillMedian),
     soldAbroad: table.industries.soldAbroad.MMR,
     groups: estimatedBy(method.groupBySector, method.groupBySectorCluster),

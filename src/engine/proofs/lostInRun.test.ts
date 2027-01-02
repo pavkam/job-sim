@@ -168,7 +168,15 @@ describe('who loses in a run what companies can not pay', () => {
     expect((await places(quiet('USA'), CLOSING, more)).lost).toEqual({
       missing: ['bank_loans_companies', 'company_debt'],
     });
-    expect((await places(quiet('EST'), CLOSING)).lost).toEqual({
+    const estonia = await library.country('EST');
+    const key = factKey('employment_by_sector', 'insurance');
+    expect(estonia.facts[key]!.value).toBeGreaterThan(0);
+    expect((await places(quiet('EST'), CLOSING)).lost.missing).toEqual([]);
+    const gap = {
+      ...estonia,
+      facts: { ...estonia.facts, [key]: { ...estonia.facts[key]!, value: 0 } },
+    };
+    expect((await places(quiet('EST'), CLOSING, gap)).lost).toEqual({
       missing: ['company_cost_interest'],
     });
   });

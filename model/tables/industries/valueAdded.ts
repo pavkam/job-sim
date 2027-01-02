@@ -328,7 +328,7 @@ const listOecdTiva2026 = models(
     },
     ' {year}, over World Bank NY.GDP.MKTP.CD of the same year',
   ),
-  { error: noneKnown, note: note.sectorValueAdded21, method: method.tivaShare },
+  { error: noneKnown, note: note.sectorValueAdded20, method: method.tivaShare },
 );
 
 export const valueAdded = {

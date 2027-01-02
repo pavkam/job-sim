@@ -6,8 +6,8 @@
 import { keep, records } from '../world/records.mjs';
 import { middleOf, tells } from './lib/per-worker.mjs';
 
-const ME = 'researcher-1';
-const DONE_ON = '2026-12-31';
+const ME = 'lead';
+const DONE_ON = '2027-01-02';
 const SHARED = new Set(['m_sector_accounts', 'm_sector_un']);
 const FACTORIES = 'm_food_factories';
 const FOOD = 'mfg_food';
@@ -45,13 +45,15 @@ for (const rows of [...sums.values()].filter(rows => rows.length > 1 && !rows.so
   const sum = rows.reduce((total, { value }) => total + Number(value), 0);
   const weights = rows.map(({ category }, k) => people[k] * worker(category));
   const whole = weights.reduce((a, b) => a + b, 0);
+  // A change in one component has to come out of the others. Never drop
+  // a balancing change just because it is small compared with that component.
+  const values = weights.map(weight => (sum * weight) / whole);
+  if (rows.every((row, k) => Math.abs(values[k] - Number(row.value)) <= Math.abs(Number(row.value)) * 0.001)) {continue;}
+  if (Math.abs(values.reduce((a,b) => a+b, 0) - sum) > 1e-12) {throw new Error(iso3 + ' changed total');}
   rows.forEach((row, k) => {
-    const value = (sum * weights[k]) / whole;
-    if (Math.abs(value / Number(row.value) - 1) < 0.001) {
-      return;
-    }
+    const value = values[k];
     console.log(`${iso3} ${row.category} ${(100 * row.value).toFixed(2)} -> ${(100 * value).toFixed(2)}% of GDP`);
-    facts.push({ ...row, value: String(Number(value.toPrecision(5))), note: row.note.replace(/ Nobody counted the workers.*$/s, '') });
+    facts.push({ ...row, value: String(value), note: row.note.replace(/ Nobody counted the workers.*$/s, '') });
     checks.push({ iso3, indicator: 'sector_value_added', category: row.category, check: 'total', result: 'agrees', checked_by: ME, checked_on: DONE_ON, note: `The ${rows.length} kinds of business of this sum still add up to ${(100 * sum).toFixed(2)}% of GDP. Shared again by the workers as they are counted now` });
   });
 }

@@ -2597,6 +2597,26 @@ export const miningStateShareImf: Method = {
     ],
   },
 };
+export const missingIndustryWorkers: Method = {
+  id: 'm_missing_industry_workers',
+  title: 'Jobs in industries without a survey count',
+  explanation:
+    'An empty survey cell gives no count for this industry. First we look at its share of the section in up to five recent surveys of the country. We use the median, or the average if the median is zero and an earlier survey recorded workers. With one survey and a positive count in at least nine out of ten countries of similar income, we take their median share. Otherwise we use at most half the share of the smallest industry counted in the survey, capped by the peer median when positive.\n\nKeeping the section total\nWe reserve those estimated jobs first. The other industries divide the remaining jobs in proportion to their survey counts. A missing count never changes the employment total of a section.',
+  formula:
+    'Industry with no count = estimated share of all jobs. Other industry = remaining section share × original industry share / original section share.',
+  inputs: ['ilostat_lfs_isco2', 'ilostat_modelled_2026nov'],
+  maths: {
+    tex: String.raw`r=S-\sum_{k \in M} e_k,\qquad s_i=\begin{cases} e_i & i\in M \\ r\,p_i/S & i\notin M \end{cases}`,
+    where: [
+      's_i: share of all jobs in the industry [employment_by_sector]',
+      'S: original section share of jobs',
+      'M: industries missing a count',
+      'e_k: estimated share for a missing industry',
+      'r: share left for the other industries',
+      'p_i: original industry share of all jobs',
+    ],
+  },
+};
 export const miningStateShareFill: Method = {
   id: 'm_mining_state_share_fill',
   title: 'What the state gets of what mines and wells make, where nobody says it',
@@ -4473,6 +4493,43 @@ export const incomeSourceByGroup: Method = {
       'σ_g: where the income of group g comes from (sources)',
       'f: the income sources of the bands [income_source_by_band], read between bands',
       'r_g: the pay ratio of the group; the parts are scaled to add up to 1',
+    ],
+  },
+};
+export const industriesWorld: Method = {
+  id: 'm_industries_world',
+  title: 'How countries divide the seven world industry totals',
+  explanation:
+    'The United Nations gives totals for seven broad branches. We sum 2024 amounts in US dollars for the 211 economies that have GDP, excluding former states and the separate Zanzibar row. Farming and construction stand alone. We subtract manufacturing once from the combined mining, manufacturing and utilities line. The seven branches add up to 95.4225% of GDP. The published total for value added is 95.5436%. We leave the difference visible.\n\nWithin a branch\nFor each country we multiply its share of GDP in each industry by GDP in US dollars. An industry receives its fraction of the covered branch applied to the UN world total. We use 209 economies with all 28 industries. Their combined GDP is 99.7957% of the separate 2025 world GDP figure. Missing GDP prevents weighting AIA, COK, MSR, PRK, VGB. Missing industry detail excludes ASM, IMN, MAF, MNP, VIR.\n\nDifferent years\nGDP years span 2019–2025 and industry years 2018–2025. In 62 economies they match across all industries. Only 2 match the UN branch year as well. The result estimates how the branch divides. It cannot supply an observation for a missing country or year.',
+  formula:
+    'Industry share = UN branch share × sum of country industry amounts / sum of covered branch amounts',
+  inputs: ['un_ama_branches', 'gdp', 'sector_value_added'],
+  maths: {
+    tex: String.raw`s_i=B_b\frac{\sum_c Y_c v_{ci}}{\sum_c Y_c \sum_{j\in b} v_{cj}}`,
+    where: [
+      's_i: share of world GDP in industry i [sector_value_added]',
+      'B_b: share of world GDP in its UN branch',
+      'Y_c: dollar GDP of a country with complete detail [gdp]',
+      'v_{ci}: country share of GDP in the industry',
+      'c: countries with GDP and all 28 industries',
+      'j: each industry in the branch',
+    ],
+  },
+};
+export const industryAccounts: Method = {
+  id: 'm_industry_accounts',
+  title: 'How we divide a reported industry total',
+  explanation:
+    'We read the country’s notes on what each line includes. We add separate lines where possible and keep reported losses. A missing line with no amount left is shown as an estimated zero. It gives no evidence that the activity is absent.\n\nSplitting a line\nFirst we set aside any published amount within it. We divide the rest by the number of people in each industry times what one worker usually adds, relative to the national average, in countries that publish detail. Without a local survey we use their median shares of GDP. Where UNIDO reports the share of food in manufacturing, the mean of up to three recent observations fixes that share before we divide the rest among the other factories.\n\nUncertainty\nThe limits allow the full range of allocations consistent with the total and separately reported parts. An absent line could be included elsewhere. Its upper limit allows reclassification within the wider account.',
+  formula: 'Share of GDP = known share + remainder × weight / sum of weights',
+  inputs: ['undata_accounts', 'employment_by_sector', 'sector_value_added', 'wb_wdi_unido_food'],
+  maths: {
+    tex: String.raw`v_i=f_i+(S-\sum_j f_j)\frac{w_i}{\sum_j w_j}`,
+    where: [
+      'v_i: industry share of GDP [sector_value_added]',
+      'f_i: separately reported share assigned first',
+      'S: published share of GDP for the combined line',
+      'w_i: industry weight from employment and relative output per worker, or the typical industry share when employment is missing',
     ],
   },
 };
