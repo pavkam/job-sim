@@ -3392,4 +3392,21 @@ export const investmentShare: readonly Check[] = [
       care: [0.06856270601491392, -0.0004287809548642052, 2025, 0.068563, 2025],
     },
   }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We fitted Luxembourg’s jobs by business and group again and handed what each business adds, with the new mining and power, to its groups by what they earn. The jobs and pay behind it are partly estimates, and that investment follows the same shares is assumed',
+    from.teamLabourGroups,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    LUX: {
+      factory: [0.007591468171545778, 0.006167455483852002, 2025, 0.007591, 2025],
+      trades: [0.02443279510750885, -0.0008385891669071555, 2025, 0.024433, 2025],
+      services: [0.035471778035407846, -0.0006257459183367509, 2025, 0.035472, 2025],
+      office: [0.05216434083753271, 0.0006533960829502306, 2025, 0.052164, 2025],
+      knowledge: [0.6925316825279009, -0.00004584222811354621, 2025, 0.692532, 2025],
+      executive: [0.07310660939004772, -0.0005342989758627681, 2025, 0.073107, 2025],
+    },
+  }),
 ];

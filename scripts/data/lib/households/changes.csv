@@ -1,0 +1,241 @@
+country,measure,selected,selectedYear,comparison,earlier,earlierYear,selectedPercent,earlierPercent,changePoints
+BWA,Alone,BX:15710,2024,previous,BX:15710,2023,19.49,18.65,+0.84
+BWA,Alone,BX:15710,2024,widest,BX:15710,2021,19.49,17.58,+1.90
+BWA,"Alone, women working",BX:15710,2024,previous,BX:15710,2023,85.75,94.96,-9.21
+BWA,"Alone, women working",BX:15710,2024,widest,BX:15710,2021,85.75,85.38,+0.37
+BWA,"Alone, men working",BX:15710,2024,previous,BX:15710,2023,90.22,92.49,-2.26
+BWA,"Alone, men working",BX:15710,2024,widest,BX:15710,2021,90.22,84.94,+5.29
+BWA,Couple without children,BX:15710,2024,previous,BX:15710,2023,6.69,5.16,+1.53
+BWA,Couple without children,BX:15710,2024,widest,BX:15710,2021,6.69,6.34,+0.34
+BWA,"Couple without children, women working",BX:15710,2024,previous,BX:15710,2023,72.22,92.22,-19.99
+BWA,"Couple without children, women working",BX:15710,2024,widest,BX:15710,2021,72.22,52.91,+19.31
+BWA,"Couple without children, men working",BX:15710,2024,previous,BX:15710,2023,75.68,76.57,-0.89
+BWA,"Couple without children, men working",BX:15710,2024,widest,BX:15710,2021,75.68,85.47,-9.79
+BWA,Couple with children,BX:15710,2024,previous,BX:15710,2023,21.95,25.40,-3.46
+BWA,Couple with children,BX:15710,2024,widest,BX:15710,2021,21.95,20.25,+1.70
+BWA,"Couple with children, women working",BX:15710,2024,previous,BX:15710,2023,56.63,62.56,-5.92
+BWA,"Couple with children, women working",BX:15710,2024,widest,BX:15710,2021,56.63,54.27,+2.36
+BWA,"Couple with children, men working",BX:15710,2024,previous,BX:15710,2023,87.08,88.05,-0.97
+BWA,"Couple with children, men working",BX:15710,2024,widest,BX:15710,2021,87.08,80.19,+6.89
+BWA,One parent,BX:15710,2024,previous,BX:15710,2023,11.37,10.42,+0.95
+BWA,One parent,BX:15710,2024,widest,BX:15710,2021,11.37,9.79,+1.58
+BWA,"One parent, women working",BX:15710,2024,previous,BX:15710,2023,80.56,77.40,+3.16
+BWA,"One parent, women working",BX:15710,2024,widest,BX:15710,2021,80.56,74.43,+6.13
+BWA,"One parent, men working",BX:15710,2024,previous,BX:15710,2023,88.67,90.14,-1.47
+BWA,"One parent, men working",BX:15710,2024,widest,BX:15710,2021,88.67,89.76,-1.09
+BWA,Extended household,BX:15710,2024,previous,BX:15710,2023,40.51,40.37,+0.14
+BWA,Extended household,BX:15710,2024,widest,BX:15710,2021,40.51,46.03,-5.53
+BWA,"Extended household, women working",BX:15710,2024,previous,BX:15710,2023,52.28,58.97,-6.69
+BWA,"Extended household, women working",BX:15710,2024,widest,BX:15710,2021,52.28,49.05,+3.23
+BWA,"Extended household, men working",BX:15710,2024,previous,BX:15710,2023,48.88,58.46,-9.58
+BWA,"Extended household, men working",BX:15710,2024,widest,BX:15710,2021,48.88,59.60,-10.72
+BWA,"Worker with another earner, estimate",BX:15710,2024,previous,BX:15710,2023,36.74,43.29,-6.55
+BWA,"Worker with another earner, estimate",BX:15710,2024,widest,BX:15710,2021,36.74,38.06,-1.32
+GTM,Alone,BA:660,2025,previous,BA:660,2024,4.13,2.78,+1.34
+GTM,Alone,BA:660,2025,widest,BA:660,2022,4.13,2.55,+1.58
+GTM,"Alone, women working",BA:660,2025,previous,BA:660,2024,78.34,77.88,+0.45
+GTM,"Alone, women working",BA:660,2025,widest,BA:660,2022,78.34,72.94,+5.39
+GTM,"Alone, men working",BA:660,2025,previous,BA:660,2024,94.31,91.71,+2.60
+GTM,"Alone, men working",BA:660,2025,widest,BA:660,2022,94.31,92.99,+1.32
+GTM,Couple without children,BA:660,2025,previous,BA:660,2024,5.31,4.29,+1.02
+GTM,Couple without children,BA:660,2025,widest,BA:660,2022,5.31,5.20,+0.11
+GTM,"Couple without children, women working",BA:660,2025,previous,BA:660,2024,61.05,56.49,+4.56
+GTM,"Couple without children, women working",BA:660,2025,widest,BA:660,2022,61.05,48.41,+12.64
+GTM,"Couple without children, men working",BA:660,2025,previous,BA:660,2024,97.44,95.08,+2.37
+GTM,"Couple without children, men working",BA:660,2025,widest,BA:660,2022,97.44,93.24,+4.20
+GTM,Couple with children,BA:660,2025,previous,BA:660,2024,47.57,48.17,-0.61
+GTM,Couple with children,BA:660,2025,widest,BA:660,2022,47.57,50.55,-2.98
+GTM,"Couple with children, women working",BA:660,2025,previous,BA:660,2024,46.42,49.52,-3.09
+GTM,"Couple with children, women working",BA:660,2025,widest,BA:660,2022,46.42,39.20,+7.23
+GTM,"Couple with children, men working",BA:660,2025,previous,BA:660,2024,97.47,97.19,+0.29
+GTM,"Couple with children, men working",BA:660,2025,widest,BA:660,2022,97.47,96.20,+1.27
+GTM,One parent,BA:660,2025,previous,BA:660,2024,8.21,8.74,-0.53
+GTM,One parent,BA:660,2025,widest,BA:660,2022,8.21,7.12,+1.09
+GTM,"One parent, women working",BA:660,2025,previous,BA:660,2024,72.54,68.39,+4.15
+GTM,"One parent, women working",BA:660,2025,widest,BA:660,2022,72.54,65.62,+6.93
+GTM,"One parent, men working",BA:660,2025,previous,BA:660,2024,95.02,91.39,+3.64
+GTM,"One parent, men working",BA:660,2025,widest,BA:660,2022,95.02,98.49,-3.47
+GTM,Extended household,BA:660,2025,previous,BA:660,2024,34.78,36.00,-1.23
+GTM,Extended household,BA:660,2025,widest,BA:660,2022,34.78,34.57,+0.21
+GTM,"Extended household, women working",BA:660,2025,previous,BA:660,2024,56.83,58.83,-1.99
+GTM,"Extended household, women working",BA:660,2025,widest,BA:660,2022,56.83,49.08,+7.75
+GTM,"Extended household, men working",BA:660,2025,previous,BA:660,2024,91.56,91.92,-0.35
+GTM,"Extended household, men working",BA:660,2025,widest,BA:660,2022,91.56,92.29,-0.72
+GTM,"Worker with another earner, estimate",BA:660,2025,previous,BA:660,2024,57.82,60.22,-2.39
+GTM,"Worker with another earner, estimate",BA:660,2025,widest,BA:660,2022,57.82,54.00,+3.83
+GUY,Alone,BA:1214,2024,previous,BA:1214,2021,17.21,5.33,+11.88
+GUY,"Alone, women working",BA:1214,2024,previous,BA:1214,2021,60.04,59.18,+0.87
+GUY,"Alone, men working",BA:1214,2024,previous,BA:1214,2021,81.90,64.39,+17.51
+GUY,Couple without children,BA:1214,2024,previous,BA:1214,2021,22.73,6.92,+15.81
+GUY,"Couple without children, women working",BA:1214,2024,previous,BA:1214,2021,46.98,38.00,+8.98
+GUY,"Couple without children, men working",BA:1214,2024,previous,BA:1214,2021,88.39,74.94,+13.45
+GUY,Couple with children,BA:1214,2024,previous,BA:1214,2021,20.35,39.72,-19.37
+GUY,"Couple with children, women working",BA:1214,2024,previous,BA:1214,2021,45.38,35.46,+9.92
+GUY,"Couple with children, men working",BA:1214,2024,previous,BA:1214,2021,90.74,77.27,+13.47
+GUY,One parent,BA:1214,2024,previous,BA:1214,2021,6.76,6.27,+0.49
+GUY,"One parent, women working",BA:1214,2024,previous,BA:1214,2021,66.47,56.45,+10.02
+GUY,"One parent, men working",BA:1214,2024,previous,BA:1214,2021,89.58,70.47,+19.12
+GUY,Extended household,BA:1214,2024,previous,BA:1214,2021,32.95,41.76,-8.81
+GUY,"Extended household, women working",BA:1214,2024,previous,BA:1214,2021,55.08,42.92,+12.16
+GUY,"Extended household, men working",BA:1214,2024,previous,BA:1214,2021,77.16,69.41,+7.74
+GUY,"Worker with another earner, estimate",BA:1214,2024,previous,BA:1214,2021,46.95,45.20,+1.75
+KEN,Alone,BX:3465,2021,previous,BX:3465,2019,7.47,11.72,-4.25
+KEN,"Alone, women working",BX:3465,2021,previous,BX:3465,2019,80.94,87.74,-6.80
+KEN,"Alone, men working",BX:3465,2021,previous,BX:3465,2019,90.62,91.11,-0.49
+KEN,Couple without children,BX:3465,2021,previous,BX:3465,2019,3.14,5.21,-2.07
+KEN,"Couple without children, women working",BX:3465,2021,previous,BX:3465,2019,37.62,57.29,-19.68
+KEN,"Couple without children, men working",BX:3465,2021,previous,BX:3465,2019,89.89,91.05,-1.17
+KEN,Couple with children,BX:3465,2021,previous,BX:3465,2019,47.82,50.82,-2.99
+KEN,"Couple with children, women working",BX:3465,2021,previous,BX:3465,2019,63.30,69.11,-5.82
+KEN,"Couple with children, men working",BX:3465,2021,previous,BX:3465,2019,94.72,92.50,+2.22
+KEN,One parent,BX:3465,2021,previous,BX:3465,2019,9.41,9.60,-0.20
+KEN,"One parent, women working",BX:3465,2021,previous,BX:3465,2019,87.05,88.18,-1.13
+KEN,"One parent, men working",BX:3465,2021,previous,BX:3465,2019,86.83,88.83,-2.01
+KEN,Extended household,BX:3465,2021,previous,BX:3465,2019,32.16,22.65,+9.51
+KEN,"Extended household, women working",BX:3465,2021,previous,BX:3465,2019,72.36,74.77,-2.42
+KEN,"Extended household, men working",BX:3465,2021,previous,BX:3465,2019,79.23,80.30,-1.07
+KEN,"Worker with another earner, estimate",BX:3465,2021,previous,BX:3465,2019,60.83,59.75,+1.09
+LTU,Alone,BA:185,2025,previous,BA:2245,2024,39.73,32.98,+6.75
+LTU,Alone,BA:185,2025,widest,BA:2245,2010,39.73,12.15,+27.58
+LTU,"Alone, women working",BA:185,2025,previous,BA:2245,2024,85.54,85.98,-0.43
+LTU,"Alone, women working",BA:185,2025,widest,BA:2245,2010,85.54,74.92,+10.62
+LTU,"Alone, men working",BA:185,2025,previous,BA:2245,2024,86.26,83.97,+2.29
+LTU,"Alone, men working",BA:185,2025,widest,BA:2245,2010,86.26,61.54,+24.72
+LTU,Couple without children,BA:185,2025,previous,BA:2245,2024,8.26,10.51,-2.24
+LTU,Couple without children,BA:185,2025,widest,BA:2245,2010,8.26,10.98,-2.71
+LTU,"Couple without children, women working",BA:185,2025,previous,BA:2245,2024,86.32,89.82,-3.50
+LTU,"Couple without children, women working",BA:185,2025,widest,BA:2245,2010,86.32,74.96,+11.36
+LTU,"Couple without children, men working",BA:185,2025,previous,BA:2245,2024,85.86,92.45,-6.59
+LTU,"Couple without children, men working",BA:185,2025,widest,BA:2245,2010,85.86,74.99,+10.87
+LTU,Couple with children,BA:185,2025,previous,BA:2245,2024,30.90,34.96,-4.07
+LTU,Couple with children,BA:185,2025,widest,BA:2245,2010,30.90,40.86,-9.96
+LTU,"Couple with children, women working",BA:185,2025,previous,BA:2245,2024,87.69,83.65,+4.04
+LTU,"Couple with children, women working",BA:185,2025,widest,BA:2245,2010,87.69,78.18,+9.52
+LTU,"Couple with children, men working",BA:185,2025,previous,BA:2245,2024,93.30,93.32,-0.02
+LTU,"Couple with children, men working",BA:185,2025,widest,BA:2245,2010,93.30,79.38,+13.91
+LTU,One parent,BA:185,2025,previous,BA:2245,2024,12.82,10.05,+2.76
+LTU,One parent,BA:185,2025,widest,BA:2245,2010,12.82,7.02,+5.80
+LTU,"One parent, women working",BA:185,2025,previous,BA:2245,2024,80.68,85.31,-4.63
+LTU,"One parent, women working",BA:185,2025,widest,BA:2245,2010,80.68,73.56,+7.13
+LTU,"One parent, men working",BA:185,2025,previous,BA:2245,2024,97.14,88.97,+8.16
+LTU,"One parent, men working",BA:185,2025,widest,BA:2245,2010,97.14,79.77,+17.37
+LTU,Extended household,BA:185,2025,previous,BA:2245,2024,8.29,11.50,-3.21
+LTU,Extended household,BA:185,2025,widest,BA:2245,2010,8.29,28.99,-20.70
+LTU,"Extended household, women working",BA:185,2025,previous,BA:2245,2024,86.14,79.96,+6.18
+LTU,"Extended household, women working",BA:185,2025,widest,BA:2245,2010,86.14,75.52,+10.61
+LTU,"Extended household, men working",BA:185,2025,previous,BA:2245,2024,74.19,70.63,+3.56
+LTU,"Extended household, men working",BA:185,2025,widest,BA:2245,2010,74.19,67.41,+6.78
+LTU,"Worker with another earner, estimate",BA:185,2025,previous,BA:2245,2024,42.46,49.61,-7.15
+LTU,"Worker with another earner, estimate",BA:185,2025,widest,BA:2245,2010,42.46,62.18,-19.72
+MDG,Alone,BX:220,2022,previous,BA:7423,2015,28.04,2.81,+25.23
+MDG,"Alone, women working",BX:220,2022,previous,BA:7423,2015,95.88,85.75,+10.13
+MDG,"Alone, men working",BX:220,2022,previous,BA:7423,2015,92.14,96.04,-3.90
+MDG,Couple without children,BX:220,2022,previous,BA:7423,2015,26.25,9.91,+16.34
+MDG,"Couple without children, women working",BX:220,2022,previous,BA:7423,2015,75.22,88.54,-13.32
+MDG,"Couple without children, men working",BX:220,2022,previous,BA:7423,2015,92.20,99.07,-6.87
+MDG,Couple with children,BX:220,2022,previous,BA:7423,2015,8.07,57.70,-49.62
+MDG,"Couple with children, women working",BX:220,2022,previous,BA:7423,2015,70.63,91.09,-20.47
+MDG,"Couple with children, men working",BX:220,2022,previous,BA:7423,2015,80.09,99.33,-19.24
+MDG,One parent,BX:220,2022,previous,BA:7423,2015,0.33,6.81,-6.48
+MDG,"One parent, women working",BX:220,2022,previous,BA:7423,2015,—,96.34,—
+MDG,"One parent, men working",BX:220,2022,previous,BA:7423,2015,—,99.27,—
+MDG,Extended household,BX:220,2022,previous,BA:7423,2015,37.31,22.78,+14.53
+MDG,"Extended household, women working",BX:220,2022,previous,BA:7423,2015,74.26,90.05,-15.79
+MDG,"Extended household, men working",BX:220,2022,previous,BA:7423,2015,87.60,94.18,-6.58
+MDG,"Worker with another earner, estimate",BX:220,2022,previous,BA:7423,2015,55.72,84.90,-29.19
+POL,Alone,BA:432,2025,previous,BA:432,2024,20.05,21.66,-1.61
+POL,Alone,BA:432,2025,widest,BA:2241,2019,20.05,9.94,+10.11
+POL,"Alone, women working",BA:432,2025,previous,BA:432,2024,91.49,91.82,-0.34
+POL,"Alone, women working",BA:432,2025,widest,BA:2241,2019,91.49,89.05,+2.44
+POL,"Alone, men working",BA:432,2025,previous,BA:432,2024,91.09,90.52,+0.57
+POL,"Alone, men working",BA:432,2025,widest,BA:2241,2019,91.09,86.13,+4.95
+POL,Couple without children,BA:432,2025,previous,BA:432,2024,13.90,13.82,+0.08
+POL,Couple without children,BA:432,2025,widest,BA:2241,2019,13.90,14.09,-0.20
+POL,"Couple without children, women working",BA:432,2025,previous,BA:432,2024,86.86,85.71,+1.15
+POL,"Couple without children, women working",BA:432,2025,widest,BA:2241,2019,86.86,84.48,+2.38
+POL,"Couple without children, men working",BA:432,2025,previous,BA:432,2024,94.62,93.27,+1.34
+POL,"Couple without children, men working",BA:432,2025,widest,BA:2241,2019,94.62,90.94,+3.68
+POL,Couple with children,BA:432,2025,previous,BA:432,2024,43.15,41.84,+1.30
+POL,Couple with children,BA:432,2025,widest,BA:2241,2019,43.15,51.64,-8.49
+POL,"Couple with children, women working",BA:432,2025,previous,BA:432,2024,82.93,79.54,+3.39
+POL,"Couple with children, women working",BA:432,2025,widest,BA:2241,2019,82.93,74.75,+8.18
+POL,"Couple with children, men working",BA:432,2025,previous,BA:432,2024,95.97,95.26,+0.71
+POL,"Couple with children, men working",BA:432,2025,widest,BA:2241,2019,95.97,94.66,+1.31
+POL,One parent,BA:432,2025,previous,BA:432,2024,12.23,12.12,+0.11
+POL,One parent,BA:432,2025,widest,BA:2241,2019,12.23,7.06,+5.17
+POL,"One parent, women working",BA:432,2025,previous,BA:432,2024,85.09,85.41,-0.32
+POL,"One parent, women working",BA:432,2025,widest,BA:2241,2019,85.09,77.64,+7.45
+POL,"One parent, men working",BA:432,2025,previous,BA:432,2024,96.65,95.57,+1.08
+POL,"One parent, men working",BA:432,2025,widest,BA:2241,2019,96.65,94.03,+2.62
+POL,Extended household,BA:432,2025,previous,BA:432,2024,10.68,10.56,+0.12
+POL,Extended household,BA:432,2025,widest,BA:2241,2019,10.68,17.27,-6.59
+POL,"Extended household, women working",BA:432,2025,previous,BA:432,2024,79.76,79.95,-0.19
+POL,"Extended household, women working",BA:432,2025,widest,BA:2241,2019,79.76,74.33,+5.43
+POL,"Extended household, men working",BA:432,2025,previous,BA:432,2024,88.72,89.78,-1.06
+POL,"Extended household, men working",BA:432,2025,widest,BA:2241,2019,88.72,88.90,-0.18
+POL,"Worker with another earner, estimate",BA:432,2025,previous,BA:432,2024,59.65,56.94,+2.71
+POL,"Worker with another earner, estimate",BA:432,2025,widest,BA:2241,2019,59.65,69.46,-9.80
+RWA,Alone,BA:1590,2025,previous,BA:1590,2024,8.02,8.97,-0.95
+RWA,Alone,BA:1590,2025,widest,BA:1590,2018,8.02,4.14,+3.87
+RWA,"Alone, women working",BA:1590,2025,previous,BA:1590,2024,88.19,71.72,+16.48
+RWA,"Alone, women working",BA:1590,2025,widest,BA:1590,2018,88.19,73.47,+14.73
+RWA,"Alone, men working",BA:1590,2025,previous,BA:1590,2024,92.14,86.44,+5.70
+RWA,"Alone, men working",BA:1590,2025,widest,BA:1590,2018,92.14,86.46,+5.68
+RWA,Couple without children,BA:1590,2025,previous,BA:1590,2024,4.48,5.16,-0.68
+RWA,Couple without children,BA:1590,2025,widest,BA:1590,2018,4.48,2.96,+1.52
+RWA,"Couple without children, women working",BA:1590,2025,previous,BA:1590,2024,81.65,61.24,+20.41
+RWA,"Couple without children, women working",BA:1590,2025,widest,BA:1590,2018,81.65,58.41,+23.24
+RWA,"Couple without children, men working",BA:1590,2025,previous,BA:1590,2024,90.05,88.39,+1.66
+RWA,"Couple without children, men working",BA:1590,2025,widest,BA:1590,2018,90.05,83.61,+6.44
+RWA,Couple with children,BA:1590,2025,previous,BA:1590,2024,62.00,64.30,-2.29
+RWA,Couple with children,BA:1590,2025,widest,BA:1590,2018,62.00,66.59,-4.58
+RWA,"Couple with children, women working",BA:1590,2025,previous,BA:1590,2024,83.30,57.11,+26.20
+RWA,"Couple with children, women working",BA:1590,2025,widest,BA:1590,2018,83.30,59.02,+24.28
+RWA,"Couple with children, men working",BA:1590,2025,previous,BA:1590,2024,93.73,79.86,+13.87
+RWA,"Couple with children, men working",BA:1590,2025,widest,BA:1590,2018,93.73,78.70,+15.03
+RWA,One parent,BA:1590,2025,previous,BA:1590,2024,8.17,9.60,-1.43
+RWA,One parent,BA:1590,2025,widest,BA:1590,2018,8.17,7.12,+1.05
+RWA,"One parent, women working",BA:1590,2025,previous,BA:1590,2024,85.48,80.83,+4.65
+RWA,"One parent, women working",BA:1590,2025,widest,BA:1590,2018,85.48,74.78,+10.70
+RWA,"One parent, men working",BA:1590,2025,previous,BA:1590,2024,90.70,88.85,+1.86
+RWA,"One parent, men working",BA:1590,2025,widest,BA:1590,2018,90.70,81.51,+9.19
+RWA,Extended household,BA:1590,2025,previous,BA:1590,2024,17.33,11.96,+5.36
+RWA,Extended household,BA:1590,2025,widest,BA:1590,2018,17.33,19.19,-1.86
+RWA,"Extended household, women working",BA:1590,2025,previous,BA:1590,2024,78.99,61.17,+17.82
+RWA,"Extended household, women working",BA:1590,2025,widest,BA:1590,2018,78.99,57.52,+21.47
+RWA,"Extended household, men working",BA:1590,2025,previous,BA:1590,2024,83.37,73.60,+9.77
+RWA,"Extended household, men working",BA:1590,2025,widest,BA:1590,2018,83.37,69.07,+14.31
+RWA,"Worker with another earner, estimate",BA:1590,2025,previous,BA:1590,2024,72.35,52.56,+19.79
+RWA,"Worker with another earner, estimate",BA:1590,2025,widest,BA:1590,2018,72.35,57.86,+14.49
+TUN,Alone,BA:743,2022,previous,BB:16926,2021,0.39,0.96,-0.56
+TUN,Alone,BA:743,2022,widest,BA:743,2017,0.39,2.44,-2.05
+TUN,"Alone, women working",BA:743,2022,previous,BB:16926,2021,—,74.41,—
+TUN,"Alone, women working",BA:743,2022,widest,BA:743,2017,—,43.64,—
+TUN,"Alone, men working",BA:743,2022,previous,BB:16926,2021,—,89.05,—
+TUN,"Alone, men working",BA:743,2022,widest,BA:743,2017,—,81.79,—
+TUN,Couple without children,BA:743,2022,previous,BB:16926,2021,6.20,5.96,+0.24
+TUN,Couple without children,BA:743,2022,widest,BA:743,2017,6.20,9.41,-3.21
+TUN,"Couple without children, women working",BA:743,2022,previous,BB:16926,2021,8.10,52.11,-44.02
+TUN,"Couple without children, women working",BA:743,2022,widest,BA:743,2017,8.10,31.60,-23.50
+TUN,"Couple without children, men working",BA:743,2022,previous,BB:16926,2021,82.99,99.07,-16.08
+TUN,"Couple without children, men working",BA:743,2022,widest,BA:743,2017,82.99,90.88,-7.89
+TUN,Couple with children,BA:743,2022,previous,BB:16926,2021,75.00,72.58,+2.42
+TUN,Couple with children,BA:743,2022,widest,BA:743,2017,75.00,73.37,+1.63
+TUN,"Couple with children, women working",BA:743,2022,previous,BB:16926,2021,14.68,49.30,-34.62
+TUN,"Couple with children, women working",BA:743,2022,widest,BA:743,2017,14.68,27.17,-12.50
+TUN,"Couple with children, men working",BA:743,2022,previous,BB:16926,2021,94.77,99.42,-4.65
+TUN,"Couple with children, men working",BA:743,2022,widest,BA:743,2017,94.77,93.54,+1.23
+TUN,One parent,BA:743,2022,previous,BB:16926,2021,1.70,3.59,-1.89
+TUN,One parent,BA:743,2022,widest,BA:743,2017,1.70,3.62,-1.92
+TUN,"One parent, women working",BA:743,2022,previous,BB:16926,2021,23.63,60.34,-36.71
+TUN,"One parent, women working",BA:743,2022,widest,BA:743,2017,23.63,30.35,-6.72
+TUN,"One parent, men working",BA:743,2022,previous,BB:16926,2021,—,90.45,—
+TUN,"One parent, men working",BA:743,2022,widest,BA:743,2017,—,60.48,—
+TUN,Extended household,BA:743,2022,previous,BB:16926,2021,16.71,16.92,-0.21
+TUN,Extended household,BA:743,2022,widest,BA:743,2017,16.71,11.17,+5.54
+TUN,"Extended household, women working",BA:743,2022,previous,BB:16926,2021,29.13,55.71,-26.57
+TUN,"Extended household, women working",BA:743,2022,widest,BA:743,2017,29.13,28.09,+1.05
+TUN,"Extended household, men working",BA:743,2022,previous,BB:16926,2021,73.38,90.41,-17.03
+TUN,"Extended household, men working",BA:743,2022,widest,BA:743,2017,73.38,79.27,-5.89
+TUN,"Worker with another earner, estimate",BA:743,2022,previous,BB:16926,2021,28.08,64.10,-36.02
+TUN,"Worker with another earner, estimate",BA:743,2022,widest,BA:743,2017,28.08,41.47,-13.39

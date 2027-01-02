@@ -388,4 +388,14 @@ export const withoutCitizenship: readonly Check[] = [
   )
     .own()
     .with(['value', 'off', 'year'], { SGP: [0.487, 21.8, 2024] }),
+  check(
+    'source_reread',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We read both tables of the ministry: 1,635,700 people on a work pass in December 2025, and 2,456,400 residents in the labour force in the middle of 2025. The second count includes residents who look for a job, and the two are half a year apart. Of the 4,117,000 people in work at the end of 2025, by the ministry’s table of employment, they are 39.73%',
+    from.momForeignWorkforce,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SGP: [0.3997214144326874, 0.005357626391644388, 2025, 0.3997, 2025],
+  }),
 ];

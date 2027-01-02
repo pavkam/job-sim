@@ -119,6 +119,16 @@ export const placeStaysEmpty: readonly Check[] = [
     .own()
     .of({ JPN: 'whole' }),
   check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We read all 18 reports of the ministry again, 2017 to 2025: places open at the end of June in the report on the half-year, people who started in the report on the year. Both count workplaces with five or more regular employees. Each year counts once. 2018 is taken as first published, and the next report put its open places at 1,338.7 instead of 1,357.5 thousand',
+    from.mhlwEmploymentTrends,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    JPN: [1.9720921219719674, 0.10619908487143892, 2025, 1.97, 2025],
+  }),
+  check(
     'second_source',
     'no_second_source',
     'researcher-1',

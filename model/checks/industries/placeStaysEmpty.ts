@@ -85,6 +85,19 @@ export const placeStaysEmpty: readonly Check[] = [
     .own()
     .of({ JPN: every(2) }),
   check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We read the ten reports of 2021 to 2025 again. Health and care are one line there, so both records are one finding. The reports give the line for 2017 to 2020 too. With those years it would be 1.86 months',
+    from.mhlwEmploymentTrends,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    JPN: {
+      health: [2.206350209694913, -0.16514888258312155, 2025, 2.21, 2025],
+      social_care: [2.206350209694913, -0.16514888258312155, 2025, 2.21, 2025],
+    },
+  }),
+  check(
     'second_source',
     'no_second_source',
     'researcher-1',

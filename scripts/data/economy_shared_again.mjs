@@ -3,7 +3,7 @@
 // elsewhere, as economy_sectors_un.mjs does. Every published sum stays as it is. See docs/research/few_people.md.
 // Mining and utilities use the same resource rents as the original split, with the new workplace counts.
 // Run after economy_food_factories.mjs: node scripts/data/economy_shared_again.mjs. A second run finds nothing to do.
-import { miningAndPower, miningRents } from './lib/mining-balance.ts';
+import { miningAndPower, miningNote, miningRents } from './lib/mining-balance.ts';
 import { keep, records } from '../world/records.mjs';
 import { middleOf, tells } from './lib/per-worker.mjs';
 
@@ -52,9 +52,8 @@ for (const rows of [...sums.values()].filter(rows => rows.length > 1)) {
     const rent=miningRents[iso3];
     if(rows.length!==2 || power<0 || !rent) {throw new Error(iso3+' needs a documented resource split');}
     const utilityEstimate=weights[power];
+    note=miningNote(sum,rent,weights[mining],utilityEstimate);
     [weights[mining],weights[power]]=miningAndPower(sum,rent,weights[mining],utilityEstimate);
-    const cut=sum/(weights[mining]+weights[power]);
-    note='The published branch covers mining and utilities together. The World Bank estimate for oil, gas, coal and ores averaged '+(100*rent.v).toFixed(3)+'% of GDP in '+rent.from+'–'+rent.to+'. At current employment, utilities alone would normally add '+(100*utilityEstimate).toFixed(3)+'% of GDP. '+(cut<0.999999?'Both estimates are scaled to '+(100*cut).toFixed(1)+'% to fit the published branch.':'Mining takes the remainder because resource rents exceed 1% of GDP.');
   }
   const whole = weights.reduce((a, b) => a + b, 0);
   // A change in one component has to come out of the others. Never drop

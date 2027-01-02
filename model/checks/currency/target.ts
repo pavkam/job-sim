@@ -41,6 +41,14 @@ export const target: readonly Check[] = [
     .own()
     .with(['saw', 'sawYear'], { DOM: [0.04, 2026] }),
   check(
+    'second_source',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'The newspaper’s report on the decision of 30 December 2026 gives the target range as 4% ± 1%. So 4% is the middle and 1 point the half-width. The policy rate, raised from 5.5% to 5.75% that day, is another number. The council of Central American central banks gives the same target in its report of 2 December. Both pass on what the bank says',
+    from.diarioLibreDomRate,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { DOM: [0.04, 0, 2026, 0.04, 2026] }),
+  check(
     'range',
     'no_second_source',
     'lead',

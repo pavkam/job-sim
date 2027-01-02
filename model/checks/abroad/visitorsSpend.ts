@@ -456,6 +456,14 @@ export const visitorsSpend: readonly Check[] = [
     .own()
     .with(['value', 'off'], { FJI: [0.198202, -1.14] }),
   check(
+    'second_source',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Central Bank of Libya, 2023 current account, travel credit. The table gives 0.0 million US dollars to one decimal place. This agrees at the reported precision. A small positive amount could also round to zero.',
+    from.cblTravel2023,
+  ).with(['value', 'year', 'saw', 'sawYear'], { LBY: [0, 2023, 0, 2023] }),
+  check(
     'recalculated',
     'agrees',
     'lead',

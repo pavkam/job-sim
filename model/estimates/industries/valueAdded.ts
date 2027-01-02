@@ -3864,7 +3864,7 @@ export const valueAdded = {
         ),
         note: words('The ', {
           'mining utilities':
-            'published branch covers mining and utilities together. The World Bank estimate for oil, gas, coal and ores averaged 0.069% of GDP in 2012–2014. At current employment, utilities alone would normally add 1.976% of GDP. Both estimates are scaled to 42.1% to fit the published branch.',
+            'published branch covers mining and utilities together. The World Bank estimate for oil, gas, coal and ores averaged 0.069% of GDP in 2012–2014. Mining jobs times what a miner usually adds give 0.084%, which is more, so the split starts from that. At current employment, utilities alone would normally add 1.976% of GDP. The estimates from jobs are scaled to 42.1% to fit the published branch.',
           'banking insurance':
             'country reports finance and insurance as 24.9% of GDP; inside it split by workers and what a worker adds in this kind of business elsewhere.',
           'legal_account prof_other admin_support':

@@ -25,7 +25,8 @@ export function isMined(code) {
   }
   return code.startsWith('7108') || ['710210', '710221', '710231', '710310'].includes(code);
 }
-async function trade() {
+/** In the same pass, a caller can inspect each reconciled mining flow in thousands of dollars. */
+export async function trade(onMined) {
   const archive = 'data/raw/baci/BACI_HS22_V202601.zip';
   const table = execFileSync('unzip', ['-p', archive, 'country_codes_V202601.csv'], {
     encoding: 'utf8',
@@ -45,7 +46,7 @@ async function trade() {
     if (line === 't,i,j,k,v,q') {
       continue;
     }
-    const [year, seller, , code, amount] = line.split(',');
+    const [year, seller, buyer, code, amount, weight] = line.split(',');
     assert(year === '2024' && Number.isFinite(+amount));
     const owner = iso.get(seller);
     assert(owner, seller);
@@ -56,6 +57,11 @@ async function trade() {
     t.all += +amount;
     if (isMined(code.padStart(6, '0'))) {
       t.mined += +amount;
+      if (onMined) {
+        const to = iso.get(buyer);
+        assert(to && amount.trim() && +amount >= 0, line);
+        onMined(owner, to, code.padStart(6, '0'), +amount, weight?.trim());
+      }
     }
   }
   assert.equal((await done)[0], 0);

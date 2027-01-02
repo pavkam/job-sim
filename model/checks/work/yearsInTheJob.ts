@@ -477,6 +477,16 @@ export const yearsInTheJob: readonly Check[] = [
       VNM: [9.5, 48.7, 2012, 6.39, 2018, 2403, 114.03, 2385],
     }),
   check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'The ILO’s table of areas puts Taiwan in Asia and the Pacific and hands on the World Bank’s “High income”. Four countries with a number stand in the same place: AUS, JPN, KOR, NZL. We worked those out again from the OECD’s tables, all as recorded, and took the middle of the records. Before rounding it is 6.795. For Japan they count everybody at work, not only employees. It is a guess for a place that the OECD doesn’t have',
+    from.oecdJobTenure,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    TWN: [6.795999999999999, -0.05882352941176672, 2025, 6.8, 2025],
+  }),
+  check(
     'second_source',
     'differs_explained',
     'researcher-1',
@@ -486,4 +496,14 @@ export const yearsInTheJob: readonly Check[] = [
   )
     .own()
     .with(['value', 'off', 'year', 'compared'], { USA: [7.53, 9, 2024, 6.91] }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We counted the survey of January 2024 again, person by person: 35439 employees of 15 and older, each by the weight made for this question, and 9 with a weight but no answer left out. Half have been there for 4 years or less. 2.1% stand at 31 years, the longest time the file shows, so the true mean is a little higher',
+    from.censusCpsTenure2024,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    USA: [6.905776233306292, -0.06112542248492003, 2024, 6.91, 2024],
+  }),
 ];

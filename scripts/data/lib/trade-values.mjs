@@ -7,7 +7,7 @@ import { measuresByYear } from './partner-exports.mjs';
 export const travel = ['tourism_receipts_share_gdp', 'tourism_spending_abroad_share_gdp'];
 export const commodities = ['world_price_share_exports', 'world_price_share_imports'];
 
-function series(folder) {
+export function series(folder) {
   const maps = new Map();
   return (code, iso) => {
     if (!maps.has(code)) {

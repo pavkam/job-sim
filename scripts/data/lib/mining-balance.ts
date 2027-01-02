@@ -20,6 +20,30 @@ export function miningAndPower(
     : ([mining, byPower + over] as const);
 }
 
+const percent = (share: number) => (100 * share).toFixed(3) + '%';
+/** How the two were split, for the records of both. byMiners and byPower are jobs times what a worker usually adds. */
+export function miningNote(
+  share: number,
+  rent: { v: number; from: number; to: number },
+  byMiners: number,
+  byPower: number,
+): string {
+  const [mining, power] = miningAndPower(share, rent, byMiners, byPower);
+  const cut = share / (mining + power);
+  const usual = Math.min(byMiners, 0.01);
+  return [
+    'The published branch covers mining and utilities together.',
+    `The World Bank estimate for oil, gas, coal and ores averaged ${percent(rent.v)} of GDP in ${rent.from}–${rent.to}.`,
+    ...(usual > rent.v
+      ? [`Mining jobs times what a miner usually adds give ${percent(usual)}, which is more, so the split starts from that.`]
+      : []),
+    `At current employment, utilities alone would normally add ${percent(byPower)} of GDP.`,
+    cut < 0.999999
+      ? `${usual > rent.v ? 'The estimates from jobs' : 'Both estimates'} are scaled to ${(100 * cut).toFixed(1)}% to fit the published branch.`
+      : 'Mining takes the remainder because resource rents exceed 1% of GDP.',
+  ].join(' ');
+}
+
 /**
  * World Bank, NY.GDP.{PETR,NGAS,COAL,MINR}.RT.ZS since 2005, result of readRents()
  * in the same edition as economy_sectors_un.mjs. Forests are excluded. The all-resource

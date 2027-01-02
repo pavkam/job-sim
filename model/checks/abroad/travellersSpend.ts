@@ -449,6 +449,16 @@ export const travellersSpend: readonly Check[] = [
     MDV: [0.06767513250317368, -4.757630277129521, 2025, 0.0710557, 2025],
   }),
   check(
+    'second_source',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'The Maldives Monetary Authority reports $550.13 million in travel debits in 2025. Using the December WDI GDP gives 7.10557%. The WDI services calculation gives $523.96 million, a gap of $26.17 million. The source of that difference remains open.',
+    from.mmaTravelDebit,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MDV: [0.07105568553434743, -0.000020358187402536032, 2025, 0.0710557, 2025],
+  }),
+  check(
     'recalculated',
     'agrees',
     'lead',

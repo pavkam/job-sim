@@ -22640,6 +22640,19 @@ export const valueAdded: readonly Check[] = [
   check(
     'recalculated',
     'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We read the UN’s main aggregates: mining, factories, power and water less factories, over GDP: 26.34195%, where our two records add up to 26.34163%. The ground last earned something in 2019, 2020, 2021, 13.24% of GDP on average, and our miners would usually add 4.91%. Our workers in power and water would usually add 0.6248%. Mining takes the rest. The small gap comes from a rounded line. The split is an estimate',
+    from.unAmaBranches,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    COD: {
+      mining: [0.2571713342711111, 0.0012504232825394368, 2024, 0.25716811858108113, 2024],
+      utilities: [0.00624818141891892, 0, 2024, 0.00624818141891892, 2024],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
     'lead',
     '2027-01-02',
     'UNIDO, mean of {a}, {b}, {c}. Food, drink and tobacco take {d}% of the previous factory total ({e} of GDP). Divide the rounded remainder using revised employment times relative value added per worker. All five shares reconcile to the previous total within rounding.',
@@ -23847,6 +23860,19 @@ export const valueAdded: readonly Check[] = [
     LUX: {
       mining: [0.00035351123361765163, -78.50342148874117, 2025, 0.0016445, 2025],
       utilities: [0.00831474908228235, 18.379638974377844, 2025, 0.0070238, 2025],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'dev-2',
+    '2027-01-02',
+    'We read the UN’s table 2.4, series 1000: industry less factories, over GDP: 0.866826%, where our two records add up to 0.86683%. The ground last earned something in 2012, 2013, 2014, 0.06879% of GDP on average, and our miners would usually add 0.084%. Our workers in power and water would usually add 1.976%. Mining takes the larger of its two, and as both don’t fit, each is cut to 42.09%. The small gap comes from a rounded line. The split is an estimate',
+    from.undataAccounts,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    LUX: {
+      mining: [0.00035351123361765163, -0.0004578071824634655, 2025, 0.00035351285202487914, 2025],
+      utilities: [0.00831474908228235, -0.00045780718248567, 2025, 0.008314787147975122, 2025],
     },
   }),
   check(

@@ -4082,6 +4082,14 @@ export const cbTargetDom = source({
   read: '2027-01-02',
   licence: 'quoted for an individual finding. No table reproduced.',
 });
+export const diarioLibreDomRate = source({
+  id: 'diario_libre_dom_rate',
+  title: 'The central bank raises its policy rate to 5.75%, 30 December 2026 (in Spanish)',
+  publisher: 'Diario Libre',
+  url: 'https://www.diariolibre.com/economia/macroeconomia/2026/12/30/el-bcrd-aumenta-su-tasa-de-interes-a-575--anual/3762457',
+  read: '2027-01-02',
+  licence: 'quoted for an individual finding. The publisher keeps its rights to the article.',
+});
 export const cbTargetGbr = source({
   id: 'cb_target_gbr',
   title: 'Inflation target of the Bank of England',
@@ -5613,6 +5621,14 @@ export const cbkExchange = source({
   url: 'https://www.cbk.gov.kw/en/monetary-policy/exchange-rate-policy',
   read: '2026-12-31',
   licence: 'quoted for single findings, one sentence of an official text',
+});
+export const cblTravel2023 = source({
+  id: 'cbl_travel_2023',
+  title: 'Libya’s Balance of Payments 2023, current account, travel credit, PDF pages 31 and 32',
+  publisher: 'Central Bank of Libya',
+  url: 'https://cbl.gov.ly/micifaf/2025/05/%D9%83%D8%AA%D9%8A%D8%A8-%D9%85%D9%8A%D9%80%D9%80%D9%80%D9%80%D8%B2%D8%A7%D9%86-%D9%85%D8%AF%D9%81%D9%88%D8%B9%D8%A7%D8%AA-%D9%84%D9%8A%D8%A8%D9%8A%D8%A7-%D9%84%D8%B9%D8%A7%D9%85-2023-%D9%85.pdf',
+  read: '2027-01-02',
+  licence: 'quoted for one reported credit with attribution. No table reproduced.',
 });
 export const cbcTwPress = source({
   id: 'cbc_tw_press',
@@ -11000,6 +11016,14 @@ export const mmaMsNov2026 = source({
   url: 'https://www.mma.gov.mv/documents/Monthly%20Statistics/2026/MS-Nov-2026.pdf',
   read: '2026-12-29',
   licence: 'quoted for figures; the publisher keeps its rights',
+});
+export const mmaTravelDebit = source({
+  id: 'mma_travel_debit',
+  title: 'Travel, debit, annual, series 4143, 2025',
+  publisher: 'Maldives Monetary Authority',
+  url: 'https://database.mma.gov.mv/viya/series/4143',
+  read: '2027-01-02',
+  licence: 'quoted for a single annual debit with attribution. No table reproduced.',
 });
 export const mmrLastConfirmation = source({
   id: 'mmr_last_confirmation',

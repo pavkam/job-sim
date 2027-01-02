@@ -1,5 +1,6 @@
 import { test, expect } from 'vitest';
-import { branchScale, miningAndPower, miningRents } from '../data/lib/mining-balance';
+import { branchScale, miningAndPower, miningNote, miningRents } from '../data/lib/mining-balance';
+import { records } from '../world/records.mjs';
 import { cutToFit, minesAndPower } from '../data/lib/un-branches';
 
 test('branch shares respect both national ceilings without growing a smaller sum', () => {
@@ -32,6 +33,23 @@ test('the two Luxembourg estimates shrink together when they do not fit', () => 
   expect((total * m) / together).toBeCloseTo(again.get('mining')!, 12);
   expect((total * u) / together).toBeCloseTo(again.get('utilities')!, 12);
   expect((total * u) / together + (total * m) / together).toBeCloseTo(total, 12);
+});
+test('the note names what was scaled, and keeps the rents', async () => {
+  const notes = (await records('facts')).filter(
+    f => f.indicator === 'sector_value_added' && ['mining', 'utilities'].includes(f.category!),
+  );
+  for (const [iso3, line, miners, power] of [
+    ['LUX', 0.0086682635, 0.00084, 0.019757],
+    ['COD', 0.2634163, 0.0001, 0.00624818],
+  ] as const) {
+    const note = miningNote(line, miningRents[iso3]!, miners, power);
+    const own = notes.filter(f => f.iso3 === iso3).map(f => f.note);
+    expect(own).toEqual([note, note]);
+  }
+  // Where the ground earns more than the miners would add, both estimates are named as before.
+  expect(miningNote(0.01, { v: 0.005, from: 2019, to: 2021 }, 0.002, 0.015)).toMatch(
+    /Both estimates are scaled to 50\.0%/,
+  );
 });
 test('the boundary for assigning the residual is one percent', () => {
   expect(miningAndPower(0.06, { v: 0.01 }, 0.009, 0.02)[0]).toBeCloseTo(0.04);

@@ -11,11 +11,11 @@ Born abroad and without citizenship are two counts and were read from two tables
 | Permits for work and the survey, nine countries | 162 | all agree |
 | Registers of Saudi Arabia, Oman, Kuwait and Bahrain | 20 | all agree |
 | Our own fills | 1,707 | 1,681 agree, 26 differ in the last digit |
-| Singapore, all workers | 1 | open |
+| Singapore, all workers | 1 | agrees, read later |
 
 The 26 come from a limit that was rounded before it was used.
 
-Singapore: the foreign workforce of December 2025, 1,635,700, stands in the saved page. The resident labour force, 2,456,400, does not. Missing: the labour force summary table of the Ministry of Manpower for 2025. The split by kind of work for Singapore was worked out from the recorded share.
+Singapore: the foreign workforce of December 2025, 1,635,700, stands in the saved page. The resident labour force, 2,456,400, does not. It was read later in the ministry's own table, see [the open cases](job_choices.md). The split by kind of work for Singapore was worked out from the recorded share.
 
 ## What this can't say
 Nearly half of these numbers are fills of ours. They follow the method exactly, and no source says whether they are right. The same holds for the mix within a large group of occupations: the surveys don't tell engineers from teachers. In the register of Oman we put its nine groups of work beside the large groups of ISCO-08 by their names, as the record does.
