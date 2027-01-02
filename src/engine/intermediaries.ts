@@ -1,0 +1,23 @@
+/** Economies flagged in the direct investment table. The owner trial looks through each at most once. */
+export const INTERMEDIARIES: ReadonlySet<string> = new Set([
+  'LUX',
+  'NLD',
+  'IRL',
+  'CYP',
+  'MLT',
+  'BMU',
+  'CYM',
+  'VGB',
+  'CUW',
+  'MUS',
+  'HKG',
+  'SGP',
+  'CHE',
+  'BEL',
+  'JEY',
+  'GGY',
+  'IMN',
+  'BHS',
+  'BRB',
+  'PAN',
+]);

@@ -138,6 +138,7 @@ function beginPassing(
     traders.some(
       one =>
         one.payments?.profits !== payments?.profits ||
+        one.payments?.oneStep !== payments?.oneStep ||
         one.payments?.interest !== payments?.interest,
     )
   ) {

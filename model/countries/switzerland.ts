@@ -701,7 +701,7 @@ export const switzerland = countryModel({
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0282, 2025),
     cash: by.companies.cash.oecdFinBs.of(0.4243, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.5877, 2023, {
-      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.1694 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.2883 of GDP)',
+      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income) when reported for every year, 2021, 2022, 2023, 0.1694 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.2883 of GDP)',
       note: 'All income above pay, as the engine counts profits, includes the self-employed and owner-occupied homes. Over the operating surplus of corporations alone (Eurostat nasa_10_nf_tr B2A3G S11+S12, 0.2672 of GDP) it would be 0.6339.',
     }),
     profitsFromAbroad: by.companies.profitsFromAbroad.of(0.1459, 2023),

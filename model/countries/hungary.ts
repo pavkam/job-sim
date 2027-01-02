@@ -687,7 +687,7 @@ export const hungary = countryModel({
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0801, 2025),
     cash: by.companies.cash.eurostatFinAccounts.of(0.2662, 2024),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.2347, 2023, {
-      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.1143 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.487 of GDP)',
+      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income) when reported for every year, 2021, 2022, 2023, 0.1143 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.487 of GDP)',
       note: 'All income above pay, as the engine counts profits, includes the self-employed and owner-occupied homes. Over the operating surplus of corporations alone (Eurostat nasa_10_nf_tr B2A3G S11+S12, 0.2399 of GDP) it would be 0.4765.',
     }),
     profitsFromAbroad: by.companies.profitsFromAbroad.of(0.063, 2023),

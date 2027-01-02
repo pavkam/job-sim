@@ -531,7 +531,7 @@ export const zimbabwe = countryModel({
     }),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0203, 2023, {
-      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.008 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.3967 of GDP)',
+      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income) when reported for every year, 2021, 2022, 2023, 0.008 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.3967 of GDP)',
     }),
     profitsFromAbroad: by.companies.profitsFromAbroad.of(0.0001, 2023, {
       at: 'IMF BOP, credit (CD_T): D_F5_D4S (direct investment income on equity, with reinvested earnings), 2021, 2022, 2023, over World Bank NY.GDP.MKTP.CD of the same years',

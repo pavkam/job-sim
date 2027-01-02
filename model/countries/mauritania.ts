@@ -468,7 +468,7 @@ export const mauritania = countryModel({
     loanRate: by.companies.loanRate.wbLendingRate.of(0.17, 2017),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0162, 2023, {
-      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0104 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.6435 of GDP)',
+      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income) when reported for every year, 2021, 2022, 2023, 0.0104 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.6435 of GDP)',
     }),
     profitsFromAbroad: by.companies.profitsFromAbroad.of(0, 2023, {
       at: 'IMF BOP, credit (CD_T): D_F5_D4S (direct investment income on equity, with reinvested earnings), 2021, 2022, 2023, over World Bank NY.GDP.MKTP.CD of the same years',

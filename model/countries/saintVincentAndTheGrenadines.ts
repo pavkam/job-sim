@@ -449,7 +449,7 @@ export const saintVincentAndTheGrenadines = countryModel({
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0706, 2025),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.014, 2023, {
-      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0075 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.5321 of GDP)',
+      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income) when reported for every year, 2021, 2022, 2023, 0.0075 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.5321 of GDP)',
     }),
     profitsFromAbroad: by.companies.profitsFromAbroad.of(0.001, 2023),
     machinesFromAbroad: estimatedBy(method.machineImportFill),

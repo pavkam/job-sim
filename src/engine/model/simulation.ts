@@ -1,5 +1,6 @@
 import type { ByMaterial, MaterialRules, MaterialTrade } from '../commodities';
 /** A run from the outside: what it is given by other countries and by proofs, and what it hands out month by month. */
+import type { OwnerPlan } from '../lastOwners';
 import type { PartnerPlan } from './partners';
 import type { EntryPlan } from './entrants';
 import type { TownPlan } from './towns';
@@ -160,6 +161,8 @@ export interface NewRules {
   /** Pass profits and interest by country in a linked world. Each can be tried separately. */
   readonly payments?: {
     readonly profits?: 'by owner' | 'by owner and shares';
+    /** In the split experiment only, estimate missing direct owners from named positions through one intermediary. */
+    readonly oneStep?: OwnerPlan;
     readonly interest?: 'by lender';
   };
   /**

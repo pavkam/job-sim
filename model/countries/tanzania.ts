@@ -511,7 +511,7 @@ export const tanzania = countryModel({
     loanRate: by.companies.loanRate.wbLendingRate.of(0.1668, 2020),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0268, 2023, {
-      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0123 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.4581 of GDP)',
+      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income) when reported for every year, 2021, 2022, 2023, 0.0123 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.4581 of GDP)',
     }),
     profitsFromAbroad: estimatedBy(method.profitReceivedAbroadIncome),
     machinesFromAbroad: estimatedBy(method.machineImportFill),

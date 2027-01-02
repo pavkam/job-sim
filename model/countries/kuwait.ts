@@ -488,7 +488,7 @@ export const kuwait = countryModel({
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0503, 2025),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0244, 2023, {
-      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0152 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.6226 of GDP)',
+      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income) when reported for every year, 2021, 2022, 2023, 0.0152 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.6226 of GDP)',
     }),
     profitsFromAbroad: by.companies.profitsFromAbroad.of(0.1418, 2023),
     machinesFromAbroad: estimatedBy(method.machineImportFill),

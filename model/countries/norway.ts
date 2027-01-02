@@ -718,7 +718,7 @@ export const norway = countryModel({
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0588, 2025),
     cash: by.companies.cash.oecdFinBs.of(0.2255, 2025),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0894, 2023, {
-      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0483 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.5407 of GDP)',
+      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income) when reported for every year, 2021, 2022, 2023, 0.0483 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.5407 of GDP)',
     }),
     profitsFromAbroad: by.companies.profitsFromAbroad.of(0.0675, 2023),
     machinesFromAbroad: by.companies.machinesFromAbroad.of(0.5364, 2023, {

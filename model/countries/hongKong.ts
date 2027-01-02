@@ -486,7 +486,7 @@ export const hongKong = countryModel({
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0518, 2025),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(1, 2023, {
-      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.4983 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.4664 of GDP)',
+      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income) when reported for every year, 2021, 2022, 2023, 0.4983 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.4664 of GDP)',
       note: 'Capped at 1. A financial centre: much of this income only passes through holding companies on its way to owners elsewhere, so it is larger than the profit of the firms that work there. All income above pay, as the engine counts profits, includes the self-employed and owner-occupied homes.',
     }),
     profitsFromAbroad: by.companies.profitsFromAbroad.of(0.5009, 2023),

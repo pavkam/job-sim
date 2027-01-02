@@ -7,6 +7,7 @@ import { weightsOf, type PassMoney } from './owners';
 
 type Payments = NonNullable<NewRules['payments']>;
 interface Row {
+  readonly oneStep?: Recipients['oneStep'];
   readonly reported: number[];
   readonly shares: number[];
   readonly basis: string;
@@ -49,6 +50,7 @@ function joint(direct: Row, portfolio: Row, share: number, by: string): Row {
   const combine = (a: number[], b: number[]) =>
     a.map((value, i) => value * share + b[i]! * (1 - share));
   return {
+    ...(direct.oneStep && share > 0 && { oneStep: { ...direct.oneStep, directFraction: share } }),
     reported: combine(direct.reported, portfolio.reported),
     shares: combine(direct.shares, portfolio.shares),
     basis: direct.basis + ' and portfolio shares, split by ' + by,
@@ -56,7 +58,8 @@ function joint(direct: Row, portfolio: Row, share: number, by: string): Row {
 }
 
 function receipts(countries: readonly Country[], rows: Row[]) {
-  const recipients = rows.map(({ shares, reported, basis }): Recipients => ({
+  const recipients = rows.map(({ shares, reported, basis, oneStep }): Recipients => ({
+    ...(oneStep && { oneStep }),
     known: Math.min(1, sumOf(reported)),
     to: shares.flatMap((share, i) =>
       share > 0 ? [{ iso3: countries[i]!.iso3, share, reported: reported[i]! }] : [],
@@ -87,6 +90,28 @@ export function linkPayments(countries: readonly Country[], rules: Payments) {
   const held = (issuer: Country, what: IndicatorId) =>
     countries.map(holder => positive(amount(holder, what, issuer.iso3)));
 
+  function estimateOf(country: Country, i: number): Row | undefined {
+    const estimate = rules.oneStep?.get(country.iso3);
+    if (
+      !estimate ||
+      Object.keys(country.facts).some(key => key.startsWith('foreign_profit_owner:'))
+    ) {
+      return undefined;
+    }
+    const byOwner = new Map(estimate.owners.map(owner => [owner.iso3, owner.share]));
+    const named = countries.map(holder => byOwner.get(holder.iso3) ?? 0);
+    const routed = route(i, named, 1, owners, 'estimated direct owners through one intermediary');
+    return {
+      ...routed,
+      reported: countries.map(() => 0),
+      oneStep: {
+        ...estimate,
+        directFraction: 1,
+        outside: Math.max(0, 1 - estimate.residual - sumOf(named)),
+      },
+    };
+  }
+
   function profitsOf(country: Country, i: number): Row {
     const last = countries.map(holder =>
       positive(amount(country, 'foreign_profit_owner', holder.iso3)),
@@ -106,13 +131,14 @@ export function linkPayments(countries: readonly Country[], rules: Payments) {
             owners,
             controlled ? 'ultimate owners of controlled companies' : 'income from companies abroad',
           )
-        : route(
+        : (estimateOf(country, i) ??
+          route(
             i,
             held(country, 'owns_companies_in'),
             positive(directStock) * output[i]!,
             owners,
             'direct investment',
-          );
+          ));
     if (!split) {
       return direct;
     }

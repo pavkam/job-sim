@@ -562,7 +562,28 @@ export interface FactGap {
   readonly instead: number | string;
 }
 
+/** A sensitivity range for direct investment. The shares refer to the full input world, before any portfolio split. */
+export interface OwnerEstimate {
+  readonly quality: 'estimated';
+  readonly investors: number;
+  readonly firstYear: number;
+  readonly lastYear: number;
+  readonly residual: number;
+  readonly allowance: number;
+  readonly owners: readonly {
+    readonly iso3: string;
+    readonly share: number;
+    readonly low: number;
+    readonly high: number;
+  }[];
+}
+
 export interface Recipients {
+  /** Portion of the payment using the trial and the part of its estimated distribution absent from this world. */
+  readonly oneStep?: OwnerEstimate & {
+    readonly directFraction: number;
+    readonly outside: number;
+  };
   /** Share accounted for by a named owner or a reported holding. What is left is allocated as an estimate. */
   readonly known: number;
   readonly to: readonly {

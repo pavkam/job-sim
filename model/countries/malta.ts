@@ -671,7 +671,7 @@ export const malta = countryModel({
     }),
     cash: by.companies.cash.eurostatFinAccounts.of(0.2717, 2024),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(1, 2023, {
-      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 1.4526 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.5149 of GDP)',
+      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income) when reported for every year, 2021, 2022, 2023, 1.4526 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.5149 of GDP)',
       note: 'Capped at 1. A financial centre: much of this income only passes through holding companies on its way to owners elsewhere, so it is larger than the profit of the firms that work there. All income above pay, as the engine counts profits, includes the self-employed and owner-occupied homes. Over the operating surplus of corporations alone (Eurostat nasa_10_nf_tr B2A3G S11+S12, 0.3887 of GDP) it would be 1.',
     }),
     profitsFromAbroad: by.companies.profitsFromAbroad.of(1.1872, 2023),

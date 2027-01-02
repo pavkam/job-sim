@@ -5,6 +5,7 @@
 // Pairs below 0.1% of the owner's GDP, and what the owner keeps confidential, are in one row 'other', so that an owner's
 // pairs add up to its total. The kind direct of foreign_assets_share_gdp is the frame, and the note on 'other' says how far
 // the pairs are from it. RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
+import { INTERMEDIARIES as HUB } from '../../src/engine/intermediaries.ts';
 import { createReadStream, mkdirSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { toCsv } from './lib/csv.mjs';
@@ -54,7 +55,6 @@ const checks = [];
 const CHK = { checked_by: 'researcher-3', checked_on: READ, second_source_id: '', second_value: '', difference_pct: '', second_year: '' };
 const sig = (x) => Number(x.toPrecision(4));
 const bn = (x) => (x / 1e9).toLocaleString('en', { maximumFractionDigits: 1 }) + ' billion dollars';
-const HUB = new Set(['LUX', 'NLD', 'IRL', 'CYP', 'MLT', 'BMU', 'CYM', 'VGB', 'CUW', 'MUS', 'HKG', 'SGP', 'CHE', 'BEL', 'JEY', 'GGY', 'IMN', 'BHS', 'BRB', 'PAN']);
 const tally = { own: 0, partners: 0, agrees: 0, explained: 0, open: 0, none: 0 };
 const nothing = [];
 const report = [];

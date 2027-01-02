@@ -556,7 +556,7 @@ export const lesotho = countryModel({
     loanRate: by.companies.loanRate.wbLendingRate.of(0.1121, 2024),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0959, 2023, {
-      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0435 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.4542 of GDP)',
+      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income) when reported for every year, 2021, 2022, 2023, 0.0435 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.4542 of GDP)',
     }),
     profitsFromAbroad: estimatedBy(method.profitReceivedAbroadIncome),
     machinesFromAbroad: estimatedBy(method.machineImportFill),

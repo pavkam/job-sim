@@ -643,7 +643,7 @@ export const ireland = countryModel({
     }),
     cash: by.companies.cash.eurostatFinAccounts.of(0.239, 2024),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.6889, 2022, {
-      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 0.4875 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.7077 of GDP)',
+      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income) when reported for every year, 2021, 2022, 0.4875 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.7077 of GDP)',
       note: 'A financial centre: much of this income only passes through holding companies on its way to owners elsewhere, so it is larger than the profit of the firms that work there. All income above pay, as the engine counts profits, includes the self-employed and owner-occupied homes. Over the operating surplus of corporations alone (Eurostat nasa_10_nf_tr B2A3G S11+S12, 0.5967 of GDP) it would be 0.817.',
     }),
     profitsFromAbroad: by.companies.profitsFromAbroad.of(0.1343, 2022, {

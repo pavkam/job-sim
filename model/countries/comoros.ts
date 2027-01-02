@@ -442,7 +442,7 @@ export const comoros = countryModel({
     loanRate: estimatedBy(method.loanRateUsualGap),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0039, 2023, {
-      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0022 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.5767 of GDP)',
+      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income) when reported for every year, 2021, 2022, 2023, 0.0022 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.5767 of GDP)',
     }),
     profitsFromAbroad: estimatedBy(method.profitReceivedAbroadIncome),
     machinesFromAbroad: estimatedBy(method.machineImportFill),

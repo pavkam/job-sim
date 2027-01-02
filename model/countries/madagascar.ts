@@ -560,7 +560,7 @@ export const madagascar = countryModel({
     }),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0296, 2023, {
-      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0184 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.6217 of GDP)',
+      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income) when reported for every year, 2021, 2022, 2023, 0.0184 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.6217 of GDP)',
     }),
     profitsFromAbroad: by.companies.profitsFromAbroad.of(0, 2023),
     machinesFromAbroad: estimatedBy(method.machineImportFill),

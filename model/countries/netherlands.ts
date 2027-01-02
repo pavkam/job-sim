@@ -644,7 +644,7 @@ export const netherlands = countryModel({
     }),
     cash: by.companies.cash.eurostatFinAccounts.of(0.3582, 2024),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.6641, 2023, {
-      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.2623 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.395 of GDP)',
+      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income) when reported for every year, 2021, 2022, 2023, 0.2623 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.395 of GDP)',
       note: 'A financial centre: much of this income only passes through holding companies on its way to owners elsewhere, so it is larger than the profit of the firms that work there. All income above pay, as the engine counts profits, includes the self-employed and owner-occupied homes. Over the operating surplus of corporations alone (Eurostat nasa_10_nf_tr B2A3G S11+S12, 0.2783 of GDP) it would be 0.9426.',
     }),
     profitsFromAbroad: by.companies.profitsFromAbroad.of(0.2723, 2023),

@@ -578,7 +578,7 @@ export const jordan = countryModel({
     loanRate: by.companies.loanRate.wbLendingRate.of(0.081, 2025),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0065, 2023, {
-      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0035 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.541 of GDP)',
+      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income) when reported for every year, 2021, 2022, 2023, 0.0035 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.541 of GDP)',
     }),
     profitsFromAbroad: estimatedBy(method.profitReceivedAbroadIncome),
     machinesFromAbroad: estimatedBy(method.machineImportFill),

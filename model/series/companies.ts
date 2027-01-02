@@ -28,7 +28,7 @@ export const debt = measures(
 export const profitsOwnedAbroad = measures(
   'share',
   from.imfPayments,
-  'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, {year}, 0.0437 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.5603 of GDP)',
+  'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income) when reported for every year, 2021, 2022, {year}, 0.0437 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.5603 of GDP)',
   { error: noneKnown, note: note.profitOwnedAbroad, method: method.profitOwnedAbroad },
 );
 export const profitsFromAbroad = measures(

@@ -451,7 +451,7 @@ export const venezuela = countryModel({
     loanRate: by.companies.loanRate.wbLendingRate.of(0.2106, 2017),
     cash: estimatedBy(method.banksFill),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0223, 2023, {
-      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income), 2021, 2022, 2023, 0.0202 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.9031 of GDP)',
+      at: 'IMF BOP, debit: D_F5_D4S (direct investment income on equity, with reinvested earnings) + P_F5_D4S (portfolio equity income) when reported for every year, 2021, 2022, 2023, 0.0202 of GDP (World Bank NY.GDP.MKTP.CD); over GDP times one minus the labour share (0.9031 of GDP)',
     }),
     profitsFromAbroad: by.companies.profitsFromAbroad.of(0.0028, 2023),
     machinesFromAbroad: estimatedBy(method.machineImportFill),

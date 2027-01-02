@@ -46,6 +46,10 @@ The five that get worse are Bosnia and Herzegovina, Japan, Latvia, Poland and Sp
 
 The comparison supports testing this as an estimate for the 66 other hosts with at least seven named positive investors, the minimum in the reference set. The other 74 have fewer, and 38 have at most two. A missing inward position, a holding company's own business, different years and the gap between profits and asset values can all matter.
 
+## A trial in a linked world
+
+The [optional payment rule](../model/world.md) implements this test on the full set of positions. It leaves the 37 known distributions in place and holds out the 74 countries with too few observations. The [source checks](checking_positions.md) cover each investment pair and the five OECD distributions.
+
 ## Still open
 - **Singapore, Hong Kong, the United Kingdom, Korea, Mexico, China, India and others** have no matching last-owner distribution in our records. Their first owners stand in `owns_companies_in`, from the IMF.
 - **US ownership.** BEA lists separate position and income series. The [three workbook paths and the permitted interactive pages](us_ownership_sources.md) have different access rules. The catalogues identify the needed release. We still need the values.

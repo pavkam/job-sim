@@ -515,6 +515,41 @@ function destinations(
   const top = destinations.length
     ? ' The largest reported shares go to ' + destinations.join(', ') + '.'
     : '';
+  const trial = route.oneStep;
+  const percent = (ratio: number) => (100 * ratio).toFixed(1) + '%';
+  const ranges = trial?.owners
+    .slice(0, 3)
+    .map(
+      owner =>
+        owner.iso3 +
+        ' ' +
+        percent(owner.share) +
+        ' (' +
+        percent(owner.low) +
+        ' to ' +
+        percent(owner.high) +
+        ')',
+    );
+  const estimated = trial
+    ? ' Direct investment accounts for ' +
+      percent(trial.directFraction) +
+      ' of this payment. The estimate uses ' +
+      trial.investors +
+      ' named investors and positive IMF positions from ' +
+      trial.firstYear +
+      ' to ' +
+      trial.lastYear +
+      '. It cannot locate unnamed holdings. ' +
+      percent(trial.residual) +
+      ' of the direct estimate is unassigned and ' +
+      percent(trial.outside) +
+      ' is outside this run.' +
+      (ranges?.length
+        ? ' The largest estimates before that adjustment are ' +
+          ranges.join(', ') +
+          '. The ranges allow for errors seen in 37 mostly European comparisons. They carry no probability guarantee.'
+        : '')
+    : '';
   return (
     what +
     ' is distributed by ' +
@@ -522,7 +557,8 @@ function destinations(
     '. Published figures cover ' +
     (100 * route.known).toFixed(1) +
     '% of the payment. The rest is estimated.' +
-    top
+    top +
+    estimated
   );
 }
 
