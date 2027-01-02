@@ -1,0 +1,35 @@
+# US home assessments, Alabama to Montana
+
+Checked 2 January 2027 for ordinary residential real estate. An **assessment** puts a value on the annual tax roll. A **reappraisal** estimates value again. An **inspection** checks the facts about the building. A state can require all three at different intervals. A dated local example shows the scope of the evidence. A timetable alone leaves the actual completion year unknown.
+
+| Jurisdiction and authority | When the base can change |
+| --- | --- |
+| [Alabama](https://www.revenue.alabama.gov/faq-categories/real-property/page/2/) | Annual equalisation. Assessors review one quarter of the county each year, covering it in four. A [temporary 7% cap](https://www.revenue.alabama.gov/property-tax/7-cap-information-hb73-act-2024-344/) applies to qualifying annual increases through the fiscal year starting October 2027. |
+| [Alaska, Juneau](https://juneau.org/wp-content/uploads/2026/03/2026-Assessment-Report-Residential-Final.pdf#page=3) | The assessor values property annually on 1 January. Juneau's 2026 report found most residential values unchanged and applied no broad market adjustment. |
+| [Arizona, Maricopa County](https://www.mcassessor.maricopa.gov/home/understandinglpv/) | [Annual notices](https://www.mcassessor.maricopa.gov/news/) run a year ahead of tax. Rule A limits annual growth of limited property value to 5%, subject to full cash value. Check Rule B after substantial changes. |
+| [Arkansas](https://www.dfa.arkansas.gov/wp-content/uploads/AACD_AnnualReport_2025.pdf#page=13) | Act 139 of 2023 moved counties from three or five years to four. The 2025 state report describes the staggered cycles. |
+| [California](https://boe.ca.gov/proptaxes/decline-in-value/) | Acquisition and new construction establish base values. Annual inflation adjustment is capped at 2%. A lower market value on 1 January can reduce the assessment temporarily under Proposition 8, with annual review. |
+| [Colorado, Denver](https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Finance/Our-Divisions/Assessors-Office/Assessment-FAQ) | Odd years. The 2025 values used sales in the two years ending 30 June 2024. |
+| [Connecticut](https://portal.ct.gov/opm/igpp/publications/revaluation-date-by-municipality?language=en_US) | Normally five years to 1 October. Use the [town schedule](https://portal.ct.gov/-/media/OPM/IGPP-Data-Grants-Mgmt/Revaluation/Revaluation-Schedule.pdf#page=1) for exceptions. It lists Bridgeport in 2025 and Hartford in 2026. |
+| [Delaware, title 9 §8306](https://delcode.delaware.gov/title9/title9.pdf#page=308) | At least every five years. Start the count at the county board’s certification of the completed general reassessment. |
+| [District of Columbia](https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/RPTA%20Brochure%20revised%20January%202019.pdf#page=1) | An annual 1 January assessment sets the basis for the subsequent tax year. |
+| [Florida](https://www.floridarevenue.com/property/pages/taxpayers.aspx) | Annual 1 January market valuation. For continuing homesteads the ordinary increase in assessed value is capped at the lower of 3% and the inflation adjustment. |
+| [Georgia](https://dor.georgia.gov/property-tax-real-and-personal-property-faq) | Annual review at 1 January. The state specifies no uniform interval for a full revaluation. |
+| [Hawaii, Honolulu](https://realproperty.honolulu.gov/media/vr3cpu4s/appeal-brochure-051326.pdf#page=1) | Annual 1 October value for the tax year beginning the following July. This dates Honolulu only. |
+| [Idaho, Canyon County](https://www.canyoncounty.id.gov/assessor/assessor-faq/) | Annual market adjustments between physical appraisals required every five years. |
+| [Illinois](https://tax.illinois.gov/questionsandanswers/answer.311.html) | Four years, three in Cook County. Check adjustments between general assessments. |
+| [Indiana](https://www.in.gov/dlgf/assessments/statewide-cyclical-reassessment/) | The cycle beginning July 2026 inspects about a quarter each year. [Sales reviews](https://www.in.gov/dlgf/assessments/overview/) are annual. |
+| [Iowa, §428.4](https://www.legis.iowa.gov/docs/code/2026/428.pdf#page=1) | Annual assessment with general reappraisal on 1 January in odd years. Corrections can intervene. |
+| [Kansas, Johnson County](https://www.jocogov.org/department/appraiser/property-information/notices-appraised-value) | Annual value notice. A visit is required at least once every six years. |
+| [Kentucky](https://revenue.ky.gov/PVANetwork/PublishingImages/Pages/PVA-Education-Program/Administrative%20Manual%202022%20updates%20final.pdf#page=79) | Annual revaluation and physical examination at least every four years under KRS 132.690. |
+| [Louisiana, Orleans Parish](https://lla.la.gov/publicreports.nsf/0/f74bf8c6ffebdf7f86258a8d00657f6c/%24file/000037d0b.pdf#page=9) | At most four years. The legislative auditor gives 1 January 2023 as the valuation date for the 2024 round. The prior 2020–23 cycle used 1 January 2019. |
+| [Maine](https://www11.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/pt101_text.pdf#page=8) | Annual 1 April date. The ten-year constitutional requirement concerns a general review for equity. The tax office explains why that may leave the existing roll in place. |
+| [Maryland, §8-104](https://mgaleg.maryland.gov/mgawebsite/laws/StatuteText?article=gtp&section=8-104) | Every three years. 1 January immediately before the first tax year is the date of finality. [Section 8-103](https://mgaleg.maryland.gov/2026RS/Statute_Web/gtp/8-103.pdf#page=1) generally phases increases in thirds. A decrease applies at the new value. |
+| [Massachusetts, Cambridge](https://www.cambridgema.gov/-/media/files/financedepartment/propertytaxnewsletters/fy27/fy27propertytaxupdates10understandingyourtaxes.pdf#page=4) | Annual 1 January values with comprehensive state review every five years. Fiscal 2027 uses 1 January 2026 and sales in 2025. |
+| [Michigan, Ann Arbor](https://www.a2gov.org/finance-and-administrative-services/assessing/property-taxes/) | Annual mass appraisal. Taxable value on a continuing property generally rises by at most the lesser of inflation or 5%. Transfers can reset it. |
+| [Minnesota, §273.01](https://www.revisor.mn.gov/statutes/cite/273.01) | Appraise at least one fifth a year at 2 January values, covering each parcel within five years. [Inspections](https://www.revenue.state.mn.us/estimated-market-value) also have a five-year limit. |
+| [Mississippi](https://www.dor.ms.gov/county-services/local-property-appraisal) | Revalue real property at least once every four years. |
+| [Missouri, §137.115](https://revisor.mo.gov/main/OneSection.aspx?bid=57476&section=137.115) | Reassess on 1 January of odd years. Values generally carry over to the next year. |
+| [Montana](https://revenue.mt.gov/property/residential/) | Residential market valuation every two years. |
+
+See [Nebraska to Wyoming](home_tax_us_b.md) and [how a tax change enters the simulation](home_tax_dates.md).

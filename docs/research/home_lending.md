@@ -33,11 +33,9 @@ Eurostat counts the homes that households buy in a year, and the census of 2021 
 
 ## The tax on homes
 
-The OECD lists the tax of households alone for 36 countries. Elsewhere we gave homes 49% of the tax that all owners pay, the middle share of those 36.
+Of the 104 countries with tax relative to GDP, 36 have a household figure from the OECD and 67 use our estimate. We applied the median household share of about 49% to their total recurrent property tax. The United States has a separate [BEA figure](us_source_checks.md). Of the 104, 101 are in the simulation.
 
-Whether that tax falls when prices do depends on how often taxed values are renewed. The OECD has a table of it for 2014 on its web pages, which refuse programs, so we don't use it until a person has fetched it. The laws themselves are the better source.
-
-[Germany's federal valuation law, §221](https://www.gesetze-im-internet.de/bewg/__221.html) sets a seven-year cycle, with separate rules in some states. In [Ireland](https://www.revenue.ie/en/property/local-property-tax/valuing-your-property/index.aspx) owners value their home as of 1 November 2025 for the years 2026–30. [Spain's article 28](https://www.boe.es/buscar/act.php?id=BOE-A-2004-4163) permits a general reassessment after five years and requires one from ten years on. To date an actual tax change we still need the local valuation and the year it entered the bill.
+[When home prices reach tax bills](home_tax_dates.md) checks eight European countries and every US state plus DC. A house can be inspected every few years while its value is adjusted every year. Reference prices, notice dates, caps and the first bill using a new value can all differ. The current model uses simplified responses to prices. It has no country calendar for reassessments.
 
 ## What these numbers can't say
 
