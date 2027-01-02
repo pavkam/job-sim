@@ -10,9 +10,29 @@ import {
   stillMoney,
   type Currency,
 } from './currency';
-import { beginMoney, PUSH_PER_EFFECT, type Money, type MoneySetup } from './money';
+import {
+  beginMoney,
+  expectedNextMonth,
+  PUSH_PER_EFFECT,
+  type Money,
+  type MoneySetup,
+} from './money';
 import type { Work } from './month';
 import { WAYS } from './pricePath';
+
+describe('revising expected inflation with a fixed goal, in percentage points', () => {
+  it.each([0.5, 0.8, 0.95, 1, 0])('closes the gap each month at a goal weight of %s', weight => {
+    const goal = 2;
+    let expected = goal;
+    for (let month = 1; month <= 12; month++) {
+      expected = expectedNextMonth(expected, goal + 1, goal, weight);
+      expect(expected - goal).toBeCloseTo((1 - weight) * (1 - (11 / 12) ** month), 12);
+    }
+    if (weight === 0.8) {
+      expect(expected - goal).toBeCloseTo(0.1296, 4);
+    }
+  });
+});
 
 /** All the bank reads of the labour market itself. */
 const NOBODY_INFORMAL = { paySaved: 0 } as Work;

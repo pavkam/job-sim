@@ -638,11 +638,11 @@ export const cemac2024 = source({
 });
 export const eccb2026 = source({
   id: 'eccb_2026',
-  title: 'Economic and Financial Review, June 2026: Antigua and Barbuda',
-  publisher: 'Eastern Caribbean Central Bank',
-  url: 'https://cdn.eccb-centralbank.org/documents/2026-09-02-17-49-15-New-ECCU-EFR-June-2026-Antigua-and-Barbuda-2.PDF',
-  read: '2026-12-30',
-  licence: 'quoted for single figures from a law or an official report',
+  title: 'Medium-Term Debt Management Strategy FY2023/24 to FY2025/26, p. 9',
+  publisher: 'Ministry of Finance, Saint Lucia',
+  url: 'https://www.finance.gov.lc/resources/download/2193#page=9',
+  read: '2027-01-02',
+  licence: 'quoted for the regional goal. Reproduction with acknowledgement, title page.',
 });
 export const eccbPeg = source({
   id: 'eccb_peg',
@@ -1835,6 +1835,24 @@ export const taxCeilingZaf = source({
   read: '2027-01-01',
   licence: 'Official legislation, Copyright Act 98 of 1978, section 12(8)(a)',
 });
+export const taxCeilingsCyp = source({
+  id: 'tax_ceilings_cyp',
+  title: 'Amendment to the maximum amount of insurable earnings for 2025',
+  publisher: 'KPMG Cyprus',
+  url: 'https://kpmg.com/cy/en/insights/tax-alerts/amendment-to-the-maximum-amount-of-insurable-earnings-for-2025.html',
+  read: '2027-01-02',
+  licence:
+    'quoted for the individual provision named in the locator. No third-party table reproduced.',
+});
+export const taxDeductionsCyp = source({
+  id: 'tax_deductions_cyp',
+  title: 'Cyprus, individual: deductions',
+  publisher: 'PwC Worldwide Tax Summaries',
+  url: 'https://taxsummaries.pwc.com/cyprus/individual/deductions',
+  read: '2027-01-02',
+  licence:
+    'quoted for the individual provision named in the locator. No third-party table reproduced.',
+});
 export const taxExchangeZaf = source({
   id: 'tax_exchange_zaf',
   title: 'Official exchange rate, rand per US dollar, period average',
@@ -1850,6 +1868,33 @@ export const taxGuideZaf = source({
   url: 'https://www.treasury.gov.za/documents/National%20Budget/2025May/sars/Budget%202025%20Tax%20guide.pdf',
   read: '2027-01-01',
   licence: 'Individual figures quoted for verification',
+});
+export const taxHealthCapCyp = source({
+  id: 'tax_health_cap_cyp',
+  title: 'Cyprus, corporate: other taxes',
+  publisher: 'PwC Worldwide Tax Summaries',
+  url: 'https://taxsummaries.pwc.com/cyprus/corporate/other-taxes',
+  read: '2027-01-02',
+  licence:
+    'quoted for the individual provision named in the locator. No third-party table reproduced.',
+});
+export const taxHealthCyp = source({
+  id: 'tax_health_cyp',
+  title: 'Living and working conditions in Cyprus',
+  publisher: 'European Commission, EURES',
+  url: 'https://eures.europa.eu/living-and-working/living-and-working-conditions-europe/living-and-working-conditions-cyprus_en',
+  read: '2027-01-02',
+  licence:
+    'quoted for the individual provision named in the locator. No third-party table reproduced.',
+});
+export const taxLawCyp = source({
+  id: 'tax_law_cyp',
+  title: 'Registering for income tax and VAT in Cyprus',
+  publisher: 'Business in Cyprus, Republic of Cyprus',
+  url: 'https://www.businessincyprus.gov.cy/doing-business-in-cyprus/start-your-business/registering-for-income-tax-and-value-added-tax/',
+  read: '2027-01-02',
+  licence:
+    'quoted for the individual provision named in the locator. No third-party table reproduced.',
 });
 export const ilzetzkiMendozaVegh2013 = source({
   id: 'ilzetzki_mendoza_vegh_2013',
@@ -3949,11 +3994,11 @@ export const bankOfBrazilPage = source({
 });
 export const cbTargetCan = source({
   id: 'cb_target_can',
-  title: 'Inflation target of the Bank of Canada',
-  publisher: 'Bank of Canada',
-  url: 'https://www.bankofcanada.ca/2026/11/joint-statement-of-the-government-of-canada-and-the-bank-of-canada-on-the-renewal-of-the-monetary-policy-framework-2026/',
-  read: '2026-12-29',
-  licence: 'quoted for a single figure; the central bank keeps all rights',
+  title: 'Bank of Canada governor on the inflation target, 24 November 2026',
+  publisher: 'Global News',
+  url: 'https://globalnews.ca/news/12164321/bank-of-canada-tiff-macklem-economic-shocks/',
+  read: '2027-01-02',
+  licence: 'quoted for an individual finding. No table reproduced.',
 });
 export const cbTargetChe = source({
   id: 'cb_target_che',
@@ -3981,11 +4026,11 @@ export const cbTargetCze = source({
 });
 export const cbTargetDom = source({
   id: 'cb_target_dom',
-  title: 'Inflation target of the Banco Central de la República Dominicana',
-  publisher: 'Banco Central de la República Dominicana',
-  url: 'https://cdn.bancentral.gov.do/documents/publicaciones-economicas/informe-de-politica-monetaria/documents/IPoM-septiembre-2026.pdf',
-  read: '2026-12-29',
-  licence: 'quoted for a single figure; the central bank keeps all rights',
+  title: 'December 2026 monetary policy decision. Inflation target and tolerance band',
+  publisher: 'Central Bank of the Dominican Republic',
+  url: 'https://www.bancentral.gov.do/a/d/6754',
+  read: '2027-01-02',
+  licence: 'quoted for an individual finding. No table reproduced.',
 });
 export const cbTargetGbr = source({
   id: 'cb_target_gbr',
@@ -4037,11 +4082,12 @@ export const cbTargetInd = source({
 });
 export const cbTargetIsl = source({
   id: 'cb_target_isl',
-  title: 'Inflation target of the Central Bank of Iceland',
+  title: 'Inflation target and the declaration of 27 March 2001',
   publisher: 'Central Bank of Iceland',
-  url: 'https://www.cb.is/library?itemid=391735d2-e7f9-4974-942a-debafc264a6e&type=pdf',
-  read: '2026-12-29',
-  licence: 'quoted for a single figure; the central bank keeps all rights',
+  url: 'https://cb.is/monetary-policy/inflation-target/',
+  read: '2027-01-02',
+  licence:
+    'quoted for the CPI objective. Redistribution with credit and faithful reproduction under the bank’s copyright and disclaimer.',
 });
 export const cbTargetIsr = source({
   id: 'cb_target_isr',
@@ -4069,11 +4115,11 @@ export const cbTargetJpn = source({
 });
 export const cbTargetKaz = source({
   id: 'cb_target_kaz',
-  title: 'Inflation target of the National Bank of Kazakhstan',
+  title: 'Monetary policy framework and medium-term price objective',
   publisher: 'National Bank of Kazakhstan',
-  url: 'https://nationalbank.kz/en/links/dkp',
-  read: '2026-12-29',
-  licence: 'quoted for a single figure; the central bank keeps all rights',
+  url: 'https://nationalbank.kz/en/page/policy_framework',
+  read: '2027-01-02',
+  licence: 'quoted for an individual finding. No table reproduced.',
 });
 export const cbTargetKor = source({
   id: 'cb_target_kor',
@@ -4671,11 +4717,11 @@ export const cbuaeRate2026 = source({
 });
 export const cbbRate2026 = source({
   id: 'cbb_rate_2026',
-  title: 'The central bank raises the overnight deposit rate by a quarter point (press release)',
-  publisher: 'Central Bank of Bahrain, through Zawya',
-  url: 'https://www.zawya.com/en/press-release/cbb-raises-overnight-deposit-interest-rate-by-25-basis-points-2901019',
-  read: '2026-12-30',
-  licence: 'quoted for a single figure; the publisher keeps all rights',
+  title: 'Standing facility rates, one-week deposit rate on 9 December 2026',
+  publisher: 'Central Bank of Bahrain',
+  url: 'https://www.cbb.gov.bh/facilities-interest-rates/',
+  read: '2027-01-02',
+  licence: 'quoted for an individual finding. No table reproduced.',
 });
 export const cbbarbadosPeg = source({
   id: 'cbbarbados_peg',
@@ -6655,6 +6701,14 @@ export const bhrEmployer76 = source({
   read: '2027-01-02',
   licence: 'quoted for individual provisions or findings only. No table reproduced.',
 });
+export const bhrKeyFacility = source({
+  id: 'bhr_key_facility',
+  title: 'Monetary policy and the choice of key policy rate',
+  publisher: 'Central Bank of Bahrain',
+  url: 'https://www.cbb.gov.bh/monetary-policy/',
+  read: '2027-01-02',
+  licence: 'quoted for an individual finding. No table reproduced.',
+});
 export const bhrMarket19 = source({
   id: 'bhr_market_19',
   title: 'Law 19 of 2006, article 25. Transfer and exclusions (Arabic)',
@@ -6662,6 +6716,14 @@ export const bhrMarket19 = source({
   url: 'https://www.lloc.gov.bh/Legislation/HTM/K1906',
   read: '2027-01-02',
   licence: 'quoted for individual provisions or findings only. No table reproduced.',
+});
+export const bhrOvernight2026 = source({
+  id: 'bhr_overnight_2026',
+  title: 'Overnight deposit rate effective 10 December 2026',
+  publisher: 'The Daily Tribune, Bahrain',
+  url: 'https://app.newsofbahrain.com/en/article/bahrain-raises-interest-rates-to-475',
+  read: '2027-01-02',
+  licence: 'quoted for an individual finding. No table reproduced.',
 });
 export const hop2019W26354 = source({
   id: 'hop_2019_w26354',
@@ -8277,6 +8339,14 @@ export const lawUsaWeeks = source({
   read: '2026-12-30',
   licence: 'quoted for figures',
 });
+export const lcaStrategyDates = source({
+  id: 'lca_strategy_dates',
+  title: 'Reports register. Release 2193 of 7 July 2023',
+  publisher: 'Ministry of Finance, Saint Lucia',
+  url: 'https://finance.gov.lc/resources/index/page%3A12',
+  read: '2027-01-02',
+  licence: 'quoted for an individual finding. No table reproduced.',
+});
 export const fedShortTime = source({
   id: 'fed_short_time',
   title: 'Short-Time Compensation: An Alternative to Layoffs during COVID-19',
@@ -8613,11 +8683,11 @@ export const imfWeo2026Prices = source({
 });
 export const cbRatePak = source({
   id: 'cb_rate_pak',
-  title: 'State Bank of Pakistan: its own rate',
-  publisher: 'State Bank of Pakistan',
-  url: 'https://www.sbp.org.pk/assets/documents/press-release/PR-14-December-2026.pdf',
-  read: '2026-12-30',
-  licence: 'quoted for a single figure; the central bank keeps all rights',
+  title: 'State Bank of Pakistan decision of 14 December 2026',
+  publisher: 'Dawn',
+  url: 'https://www.dawn.com/news/2051174',
+  read: '2027-01-02',
+  licence: 'quoted for an individual finding. No table reproduced.',
 });
 export const cbRateEth = source({
   id: 'cb_rate_eth',
@@ -8645,11 +8715,11 @@ export const cbRateDza = source({
 });
 export const cbRateTun = source({
   id: 'cb_rate_tun',
-  title: 'Banque Centrale de Tunisie: its own rate',
-  publisher: 'Banque Centrale de Tunisie',
-  url: 'https://www.bct.gov.tn/bct/siteprod/index.jsp?la=AN',
-  read: '2026-12-30',
-  licence: 'quoted for a single figure; the central bank keeps all rights',
+  title: 'Central bank decision reported 31 December 2026',
+  publisher: 'Webmanagercenter with Tunis Afrique Presse',
+  url: 'https://www.webmanagercenter.com/2026/12/31/580253/bct-le-taux-directeur-maintenu-a-7-la-reserve-obligatoire-relevee-a-10/',
+  read: '2027-01-02',
+  licence: 'quoted for an individual finding. No table reproduced.',
 });
 export const cbRateMoz = source({
   id: 'cb_rate_moz',
@@ -8685,11 +8755,11 @@ export const cbRateBdi = source({
 });
 export const cbRateMmr = source({
   id: 'cb_rate_mmr',
-  title: 'Central Bank of Myanmar: its own rate',
-  publisher: 'Central Bank of Myanmar',
-  url: 'https://www.cbm.gov.mm/',
-  read: '2026-12-30',
-  licence: 'quoted for a single figure; the central bank keeps all rights',
+  title: 'Central Bank of Myanmar rate effective 1 September 2024, August 2024 digest, p. 8',
+  publisher: 'VDB Loi',
+  url: 'https://vdb-loi.com/wp-content/uploads/2024/10/August-2024-VDB-Loi-Regional-Legal-Developments-Digest.pdf#page=8',
+  read: '2027-01-02',
+  licence: 'quoted for an individual finding. No table reproduced.',
 });
 export const cbRateLao = source({
   id: 'cb_rate_lao',
@@ -9064,12 +9134,22 @@ export const imfWeo2013C3 = source({
 });
 export const bems2018 = source({
   id: 'bems_2018',
-  title: "Expectations' Anchoring and Inflation Persistence (IMF Working Paper 18/241)",
+  title:
+    'Is Inflation Domestic or Global? Evidence from Emerging Markets (IMF Working Paper 18/241)',
   publisher:
     'Rudolfs Bems; Francesca Caselli; Francesco Grigoli; Bertrand Gruss; Weicheng Lian (International Monetary Fund)',
   url: 'https://www.imf.org/-/media/files/publications/wp/2018/wp18241.pdf',
   read: '2026-12-29',
   licence: 'IMF terms for data (https://www.imf.org/en/About/copyright-and-terms)',
+});
+export const bemsAnchoring2018 = source({
+  id: 'bems_anchoring_2018',
+  title: "Expectations' Anchoring and Inflation Persistence (IMF Working Paper 18/280)",
+  publisher:
+    'Rudolfs Bems; Francesca Caselli; Francesco Grigoli; Bertrand Gruss; Weicheng Lian (International Monetary Fund)',
+  url: 'https://ideas.repec.org/p/imf/imfwpa/2018-280.html',
+  read: '2027-01-02',
+  licence: 'quoted for the comparison of survey forecasts in sections 2.2–2.3',
 });
 export const fedPolicyRules = source({
   id: 'fed_policy_rules',
@@ -10631,6 +10711,24 @@ export const taxPayZaf = source({
   licence:
     'Stats SA permits reuse with attribution. Annual pay and conversions are our own calculations.',
 });
+export const taxRatesCyp = source({
+  id: 'tax_rates_cyp',
+  title: 'Social insurance registration and contributions',
+  publisher: 'Business in Cyprus, Republic of Cyprus',
+  url: 'https://www.businessincyprus.gov.cy/social-insurance-registration-and-contributions/',
+  read: '2027-01-02',
+  licence:
+    'quoted for the individual provision named in the locator. No third-party table reproduced.',
+});
+export const taxTopCyp = source({
+  id: 'tax_top_cyp',
+  title: 'Cyprus, individual: taxes on personal income',
+  publisher: 'PwC Worldwide Tax Summaries',
+  url: 'https://taxsummaries.pwc.com/cyprus/individual/taxes-on-personal-income',
+  read: '2027-01-02',
+  licence:
+    'quoted for the individual provision named in the locator. No third-party table reproduced.',
+});
 export const eurostatAverageWorker = source({
   id: 'eurostat_average_worker',
   title: 'Annual net earnings',
@@ -10782,6 +10880,14 @@ export const mmaMsNov2026 = source({
   url: 'https://www.mma.gov.mv/documents/Monthly%20Statistics/2026/MS-Nov-2026.pdf',
   read: '2026-12-29',
   licence: 'quoted for figures; the publisher keeps its rights',
+});
+export const mmrLastConfirmation = source({
+  id: 'mmr_last_confirmation',
+  title: 'Myanmar economy, central bank rate checked 15 October 2026',
+  publisher: 'State Integrity',
+  url: 'https://stateintegrity.org.uk/world/myanmar/economy',
+  read: '2027-01-02',
+  licence: 'quoted for an individual finding. No table reproduced.',
 });
 export const mnbRegime = source({
   id: 'mnb_regime',
@@ -11411,4 +11517,349 @@ export const argentinaBankLaw = source({
   url: 'https://www.bcra.gob.ar/carta-organica/',
   read: '2026-12-31',
   licence: 'quoted for single findings, single sentences of an official text',
+});
+export const atgBudget2023 = source({
+  id: 'atg_budget_2023',
+  title: '2023 Budget Statement, 2 March 2023, published 6 March',
+  publisher: 'Government of Antigua and Barbuda, Embassy in Madrid',
+  url: 'https://embassy.ag/news/2023-budget-statement-by-prime-minister-the-hon-gaston-browne/',
+  read: '2027-01-02',
+  licence: 'quoted for an individual finding. No table reproduced.',
+});
+export const northCarolinaReappraisal = source({
+  id: 'north_carolina_reappraisal',
+  title: 'Tax administration in North Carolina, section 7.1: reappraisal',
+  publisher: 'North Carolina Department of Revenue',
+  url: 'https://www.ncdor.gov/documents/manuals/tax-administration-north-carolina-course-section-71-reappraisal/open',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const esrbLoanLimits = source({
+  id: 'esrb_loan_limits',
+  title: 'Overview of national macroprudential measures, sheet BoBM',
+  publisher: 'European Systemic Risk Board',
+  url: 'https://www.esrb.europa.eu/national_policy/shared/pdf/esrb.measures_overview_macroprudential_measures.xlsx',
+  read: '2027-01-02',
+  licence: 'Free use with the ESRB named as the source',
+});
+export const fmaHomeLending = source({
+  id: 'fma_home_lending',
+  title: 'Residential real estate lending',
+  publisher: 'Austrian Financial Market Authority',
+  url: 'https://www.fma.gv.at/en/banks/residential-real-estate-lending/',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const nbbStability2025 = source({
+  id: 'nbb_stability_2025',
+  title: 'Financial Stability Report 2025',
+  publisher: 'National Bank of Belgium',
+  url: 'https://www.nbb.be/doc/ts/publications/fsr/fsr_2025_report.pdf',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const hnbLendingCriteria = source({
+  id: 'hnb_lending_criteria',
+  title: 'Consumer lending criteria',
+  publisher: 'Croatian National Bank',
+  url: 'https://www.hnb.hr/en/core-functions/financial-stability/cnb-s-macroprudential-policy/consumer-lending-criteria',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const cbcStability2025 = source({
+  id: 'cbc_stability_2025',
+  title: 'Financial Stability Report 2025',
+  publisher: 'Central Bank of Cyprus',
+  url: 'https://www.centralbank.cy/images/media/pdf/CBC-Financial-Stability-Report-2025-EN00014B81058C-F073-FEE4-F7B021FCEFE4500F.pdf',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const cnbLoanLimits = source({
+  id: 'cnb_loan_limits',
+  title: 'Requirements for LTV, DSTI and DTI limits',
+  publisher: 'Czech National Bank',
+  url: 'https://www.cnb.cz/en/financial-stability/macroprudential-policy/requirements-for-ltv-dsti-and-dti-limits/',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const danmarksLendingRules = source({
+  id: 'danmarks_lending_rules',
+  title: 'Lending rules in light of higher interest rates',
+  publisher: 'Danmarks Nationalbank',
+  url: 'https://www.nationalbanken.dk/en/news-and-knowledge/publications-and-speeches/analysis/2024/lending-rules-in-light-of-higher-interest-rates',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const eestiHomeLoans = source({
+  id: 'eesti_home_loans',
+  title: 'Requirements for housing loans',
+  publisher: 'Eesti Pank',
+  url: 'https://www.eestipank.ee/en/financial-stability/requirements-housing-loans',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const finLoanCap = source({
+  id: 'fin_loan_cap',
+  title: 'Decisions on the maximum loan-to-collateral ratio',
+  publisher: 'Financial Supervisory Authority of Finland',
+  url: 'https://www.sttinfo.fi/announcement/72605058?lang=en&publisherId=69817444',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const finEarlierTermLaw = source({
+  id: 'fin_earlier_term_law',
+  title: 'Consumer Protection Act amendment 188/2023, chapter 7a, section 14a',
+  publisher: 'Finlex, Ministry of Justice of Finland',
+  url: 'https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2023/188',
+  read: '2027-01-02',
+  licence: 'quoted for the term and quarterly allowance',
+});
+export const finTermLaw = source({
+  id: 'fin_term_law',
+  title: 'Act 354/2026 (in Finnish)',
+  publisher: 'Finlex, Ministry of Justice of Finland',
+  url: 'https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2026/354',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const hcsfDecision2023 = source({
+  id: 'hcsf_decision_2023',
+  title: 'France, decision D-HCSF-2023-2, articles 1 and 2',
+  publisher: 'Haut Conseil de stabilité financière',
+  url: 'https://www.economie.gouv.fr/files/files/directions_services/hcsf/Decision_mesure_immobilier_2023-2.pdf?v=1695735230#page=2',
+  read: '2027-01-02',
+  licence: 'quoted for single provisions governing loan limits',
+});
+export const hcsfMortgageQuestions = source({
+  id: 'hcsf_mortgage_questions',
+  title: 'Conditions for mortgages, questions 3, 13 and 27',
+  publisher: 'Haut Conseil de stabilité financière',
+  url: 'https://www.economie.gouv.fr/files/files/directions_services/hcsf/HCSF_FAQ_decisions_octroi_credits_immobiliers.pdf?v=1719842234',
+  read: '2027-01-02',
+  licence: 'quoted for single provisions governing loan limits',
+});
+export const portugalLoanTerms = source({
+  id: 'portugal_loan_terms',
+  title: 'Credit assessment and duration of new housing loans',
+  publisher: 'Banco de Portugal',
+  url: 'https://clientebancario.bportugal.pt/pt-pt/avaliacao-da-solvabilidade',
+  read: '2027-01-02',
+  licence: 'quoted for single provisions governing loan limits',
+});
+export const nbsLoanLaw = source({
+  id: 'nbs_loan_law',
+  title: 'Measure 3/2026, 28 September 2026, housing finance and transitional rules',
+  publisher: 'Národná banka Slovenska',
+  url: 'https://nbs.sk/dokument/13564064-a078-4a9c-9f14-978bcbedd342/stiahnut?force=false',
+  read: '2027-01-02',
+  licence: 'quoted for single provisions governing loan limits',
+});
+export const nbsLoanConsolidated = source({
+  id: 'nbs_loan_consolidated',
+  title: 'Consolidated measure on housing loans, section 7, paragraphs 9–12',
+  publisher: 'Národná banka Slovenska',
+  url: 'https://nbs.sk/dokument/24f81e42-8e1a-43fc-a6c7-92c0632f3d20/stiahnut/?force=true',
+  read: '2027-01-02',
+  licence: 'quoted for single provisions governing loan limits',
+});
+export const acprLending2025 = source({
+  id: 'acpr_lending_2025',
+  title: 'Financing of housing in 2025 (in French)',
+  publisher: 'Autorité de contrôle prudentiel et de résolution',
+  url: 'https://acpr.banque-france.fr/system/files/2026-07/202607_AS183_Financement_habitat_2025.pdf',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const greeceLoanLimits = source({
+  id: 'greece_loan_limits',
+  title: 'Notification of borrower-based measures of Greece',
+  publisher: 'European Systemic Risk Board',
+  url: 'https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification_240315_BBMs_GR~9410e67693.en.pdf',
+  read: '2027-01-02',
+  licence: 'Free use with the ESRB named as the source',
+});
+export const mnbDebtCap = source({
+  id: 'mnb_debt_cap',
+  title: 'Debt cap rules (in Hungarian)',
+  publisher: 'Magyar Nemzeti Bank',
+  url: 'https://www.mnb.hu/penzugyi-stabilitas/makroprudencialis-politika/makroprudencialis-eszkoztar/adossagfek-szabalyok-hfm-jtm',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const cbiceLoanLimits = source({
+  id: 'cbice_loan_limits',
+  title: 'Borrower-based measures',
+  publisher: 'Central Bank of Iceland',
+  url: 'https://cb.is/financial-stability/macroprudential-policy/borrower-based-measures/',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const cbiMortgageMeasures = source({
+  id: 'cbi_mortgage_measures',
+  title: 'Mortgage measures',
+  publisher: 'Central Bank of Ireland',
+  url: 'https://www.centralbank.ie/financial-system/financial-stability/macro-prudential-policy/mortgage-measures',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const cbiMortgageQuestions = source({
+  id: 'cbi_mortgage_questions',
+  title: 'Mortgage measures: questions and answers',
+  publisher: 'Central Bank of Ireland',
+  url: 'https://www.centralbank.ie/financial-system/financial-stability/macro-prudential-policy/mortgage-measures/mortgage-measures---faq',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const latviaLoanLimits = source({
+  id: 'latvia_loan_limits',
+  title: 'Borrower-based measures',
+  publisher: 'Latvijas Banka',
+  url: 'https://www.bank.lv/en/operational-areas/financial-stability/macroprudential-measures-introduced-in-latvia/borrower-based-measures',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const fmaLiLending = source({
+  id: 'fma_li_lending',
+  title: 'Sustainable real estate financing',
+  publisher: 'Financial Market Authority Liechtenstein',
+  url: 'https://www.fma-li.li/en/supervision-regulation/financial-stability-and-macroprudential-supervision/macroprudential-instruments/sustainable-real-estate-financing',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const lithuaniaLoanLimits = source({
+  id: 'lithuania_loan_limits',
+  title: 'Notification of borrower-based measures of Lithuania, 24 October 2025',
+  publisher: 'European Systemic Risk Board',
+  url: 'https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification251024_BBMs_LT~1ed213ffce.en.pdf',
+  read: '2027-01-02',
+  licence: 'Free use with the ESRB named as the source',
+});
+export const cssfLoanQuestions = source({
+  id: 'cssf_loan_questions',
+  title: 'Technical questions on Regulation CSSF 20-08',
+  publisher: 'Commission de Surveillance du Secteur Financier',
+  url: 'https://www.cssf.lu/wp-content/uploads/Technical_FAQ_on_Regulation_CSSF_No_20-08.pdf',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const nlMaxLoan = source({
+  id: 'nl_max_loan',
+  title: 'Maximum loan for a home (in Dutch)',
+  publisher: 'Government of the Netherlands',
+  url: 'https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/huis-kopen/maximaal-bedrag-lenen-koopwoning',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const norwayLendingRules = source({
+  id: 'norway_lending_rules',
+  title: 'Information on the lending regulation (in Norwegian)',
+  publisher: 'Financial Supervisory Authority of Norway',
+  url: 'https://prod.finanstilsynet.no/publikasjoner-og-analyser/boliglansundersokelser/2026/boliglansundersokelsen-2026/informasjon-om-utlansforskriften/',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const portugalLoanLimits = source({
+  id: 'portugal_loan_limits',
+  title: 'Notification of other macroprudential measures of Portugal, 2 July 2026',
+  publisher: 'European Systemic Risk Board',
+  url: 'https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification260702_Othermacroprudentialmeasures_PT~155a9efa59.en.pdf',
+  read: '2027-01-02',
+  licence: 'Free use with the ESRB named as the source',
+});
+export const nbsLoanQuestions = source({
+  id: 'nbs_loan_questions',
+  title: 'Questions on different limits for the loan-to-value ratio (in Slovak)',
+  publisher: 'Národná banka Slovenska',
+  url: 'https://nbs.sk/financna-stabilita/otazky-a-odpovede-k-zavedeniu-rozdielnych-limitov-pre-ltv/',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const nbsPaymentLimit = source({
+  id: 'nbs_payment_limit',
+  title: 'Limit on debt service to income',
+  publisher: 'Národná banka Slovenska',
+  url: 'https://nbs.sk/en/financial-stability/fs-instruments/dsti/',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const bsiLoanLimits = source({
+  id: 'bsi_loan_limits',
+  title: 'Macroprudential restrictions on household lending',
+  publisher: 'Banka Slovenije',
+  url: 'https://www.bsi.si/en/macroprudential-restrictions-on-household-lending-effective-from-july-1-2023',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const swedenLoanLaw = source({
+  id: 'sweden_loan_law',
+  title: 'Act 2026:226 on limits on home loans (in Swedish)',
+  publisher: 'Riksdag',
+  url: 'https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2026226-om-begransning-av-bostadskrediter_sfs-2026-226/',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const boeHighLoans = source({
+  id: 'boe_high_loans',
+  title: 'High loan-to-income lending: policy statement, October 2026',
+  publisher: 'Bank of England',
+  url: 'https://www.bankofengland.co.uk/prudential-regulation/publication/2026/october/high-loan-to-income-lending-policy-statement/',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const bundesbankPowers2026 = source({
+  id: 'bundesbank_powers_2026',
+  title: 'Financial Stability Review 2026 (in German)',
+  publisher: 'Deutsche Bundesbank',
+  url: 'https://publikationen.bundesbank.de/caas/v1/media/1013194/referenceDoc/9c2acc9444c4795ed5f3a98ce0b472db',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const bdePowers2026 = source({
+  id: 'bde_powers_2026',
+  title: 'Revista de Estabilidad Financiera, spring 2026 (in Spanish)',
+  publisher: 'Banco de España',
+  url: 'https://www.bde.es/f/webbe/GAP/Secciones/Publicaciones/InformesBoletinesRevistas/RevistaEstabilidadFinanciera/26/0_REF50_Primavera2026.pdf',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const bdiTypicalLoan = source({
+  id: 'bdi_typical_loan',
+  title: 'Home loans (in Italian)',
+  publisher: "Banca d'Italia",
+  url: 'https://economiapertutti.bancaditalia.it/aree-tematiche/prestiti/mutuo-ipotecario/index.html',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const danishHomeCredit = source({
+  id: 'danish_home_credit',
+  title: 'Act 2025/1541 (in Danish)',
+  publisher: 'Retsinformation, Denmark',
+  url: 'https://www.retsinformation.dk/eli/lta/2025/1541',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const cbiceLoanChange = source({
+  id: 'cbice_loan_change',
+  title:
+    'Amendments to the rules on loan-to-value and debt service for mortgage loans to consumers',
+  publisher: 'Central Bank of Iceland',
+  url: 'https://cb.is/news-and-publications/article/?modelname=Articles&uid=amendments-to-rules-on-maximum-loan-to-value-ratios-for-mortgage-loans-to-consumers-and-rules-on-maximum-debt-service-to-income-ratios-for-mortgage-loans-to-consumers',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const cnbInvestmentAdvice = source({
+  id: 'cnb_investment_advice',
+  title: 'Decision of the Bank Board on financial stability',
+  publisher: 'Czech National Bank',
+  url: 'https://www.cnb.cz/en/financial-stability/cnb-board-decision/',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const nbsTermLimit = source({
+  id: 'nbs_term_limit',
+  title: 'Limit on maturity',
+  publisher: 'Národná banka Slovenska',
+  url: 'https://nbs.sk/en/financial-stability/fs-instruments/maturity/',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
 });

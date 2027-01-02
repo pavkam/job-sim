@@ -283,11 +283,11 @@ export const bahrain = countryModel({
     to: dollar,
     bank: {
       rate: measured(
-        share(0.0475),
+        share(0.05),
         from.cbbRate2026.at(
-          'Press release of 9 December 2026',
+          'Standing facilities, 9 December 2026. One-week deposits rose from 4.75% to 5.00%.',
           2026,
-          'What the central bank pays banks on money left overnight.',
+          'The bank identifies one week as its key rate. Overnight deposits rose from 4.50% to 4.75%. The report dates the overnight change to 10 December.',
         ),
       ),
     },

@@ -3,6 +3,7 @@
 //   that money's bank; for pegs with no published rate, the rate of the anchor (estimated).
 //   anchor_currency: the currency that a peg or a place without money of its own follows, where the IMF's table says "other",
 //   shown by IMF exchange rates that stay in one proportion. RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
+import { publications, rates as datedRates } from './lib/bank-publications.mjs';
 import { mkdirSync } from 'node:fs';
 import { toCsv } from './lib/csv.mjs';
 import { pdfText } from './lib/pdf.mjs';
@@ -91,7 +92,6 @@ const bceao = says(squeeze(pdfText(get('bceao.pdf', 'https://www.bceao.int/sites
 const cemac = page(get('beac_fa.html', 'https://www.financialafrik.com/2026/12/15/cemac-la-beac-maintient-son-taux-directeur-a-45/'));
 says(cemac, 'Financial Afrik', 'la BEAC maintient son taux directeur à 4,5%');
 const uae = says(squeeze(pdfText(get('uae.pdf', 'https://centralbank.ae/media/nkrfmpuc/cbuae-raises-the-base-rate-by-25-basis-points-en.pdf'))), 'Central Bank of the UAE', 'from 3.9% to 4.15%, effective from Thursday, 10 December');
-says(page(get('cbb_z.html', 'https://www.zawya.com/en/press-release/cbb-raises-overnight-deposit-interest-rate-by-25-basis-points-2901019')), 'Central Bank of Bahrain', '4.75%');
 for (const [iso3, r] of regime) {
   if (r[2] === 'WAEMU') {
     rate(iso3, 3, '2026', 'bceao_rate_2026', 'Press release of 2 December 2026, point 1', 'measured', '', 'One central bank sets it for the eight countries of the union: "' + bceao + '".');
@@ -100,7 +100,8 @@ for (const [iso3, r] of regime) {
   }
 }
 rate('ARE', 4.15, '2026', 'cbuae_rate_2026', 'Press release of 9 December 2026', 'measured', '', 'The base rate, "' + uae + '".');
-rate('BHR', 4.75, '2026', 'cbb_rate_2026', 'Press release of 9 December 2026', 'measured', '', 'What the central bank pays banks on money left overnight.');
+const [week, keySource, keyLocator, keyNote] = datedRates.BHR;
+rate('BHR', week * 100, '2026', keySource, keyLocator, 'measured', '', keyNote, { checked_by: 'lead', checked_on: '2027-01-02', note: keyNote });
 
 // 3. Whose money it is, where the IMF's table says "other"
 const ANCHOR = { SWZ: ['ZAR', 'ZAF'], LSO: ['ZAR', 'ZAF'], NAM: ['ZAR', 'ZAF'], BTN: ['INR', 'IND'], NPL: ['INR', 'IND'], BRN: ['SGD', 'SGP'], MAC: ['HKD', 'HKG'], KIR: ['AUD', 'AUS'], NRU: ['AUD', 'AUS'], TUV: ['AUD', 'AUS'], LIE: ['CHF', 'CHE'] };
@@ -151,7 +152,7 @@ out('sources', ['source_id', 'title', 'publisher', 'url', 'accessed', 'licence']
   S('bceao_rate_2026', 'Monetary policy committee, press release of 2 December 2026 (in French)', 'Central Bank of West African States', 'https://www.bceao.int/sites/default/files/2026-12/Communiqu%C3%A9%20de%20Presse%20du%20CPM%20du%202%20d%C3%A9cembre%202026.pdf', 'quoted for a single figure; the publisher keeps all rights'),
   S('financial_afrik_beac', 'The central bank of Central African states keeps its main rate at 4.5% (in French)', 'Financial Afrik', 'https://www.financialafrik.com/2026/12/15/cemac-la-beac-maintient-son-taux-directeur-a-45/', 'quoted for a single figure; the publisher keeps all rights'),
   S('cbuae_rate_2026', 'The central bank raises the base rate by a quarter point, 9 December 2026', 'Central Bank of the United Arab Emirates', 'https://centralbank.ae/media/nkrfmpuc/cbuae-raises-the-base-rate-by-25-basis-points-en.pdf', 'quoted for a single figure; the publisher keeps all rights'),
-  S('cbb_rate_2026', 'The central bank raises the overnight deposit rate by a quarter point (press release)', 'Central Bank of Bahrain, through Zawya', 'https://www.zawya.com/en/press-release/cbb-raises-overnight-deposit-interest-rate-by-25-basis-points-2901019', 'quoted for a single figure; the publisher keeps all rights'),
+  ...publications.filter(source => [keySource, 'bhr_key_facility', 'bhr_overnight_2026'].includes(source.source_id)),
   S('imf_er_anchor', 'Exchange rates against the US dollar, monthly averages', 'International Monetary Fund', 'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,ER/', 'IMF data terms: free to use with attribution'),
 ]);
 out('methods', ['method_id', 'title', 'explanation', 'formula', 'inputs'], [

@@ -125,6 +125,7 @@ describe('new leases, the price of a home and how many are built', () => {
     expect(
       fixed.metrics.consumption.causes.find(c => c.id === 'homeTax')!.values.every(x => x === 0),
     ).toBe(true);
+    expect(fixed.housing!.tax).toMatchObject({ basis: 'fixed assessment', coverage: 'known' });
     const delhi = aiStory('IND');
     const without = await runOf(delhi, undefined, { rate: 'comes back' });
     const missing = await runOf(delhi, undefined, {
@@ -135,5 +136,75 @@ describe('new leases, the price of a home and how many are built', () => {
     expect(missing.factGaps?.some(gap => gap.indicator === 'home_rent_yield')).toBe(true);
     expect(missing.metrics.housePrices.values).toEqual(without.metrics.housePrices.values);
     await expect(runOf(delhi, undefined, { housing })).rejects.toThrow('expected path');
+  });
+  it('an ordinary run moves all property receipts and no spending, an optional rule what homes pay and both', async () => {
+    const usa = await library.country('USA');
+    const mpc = (await library.effects()).find(effect => effect.id === 'mpc_dividends')!.default;
+    const last = async (taxes?: HousingPlan['taxes'], country = usa) => {
+      const run = await runOf(
+        aiStory('USA'),
+        country,
+        taxes === undefined ? undefined : { housing: { taxes } },
+      );
+      const m = run.metrics.housePrices.values.length - 1;
+      const { housePrices, taxRevenue, consumption } = run.metrics;
+      return {
+        price: housePrices.values[m]! / housePrices.values[0]! - 1,
+        tax: taxRevenue.causes.find(c => c.id === 'property')!.values[m]!,
+        spent: consumption.causes.find(c => c.id === 'homeTax')!.values[m]!,
+        told: run.housing?.tax,
+        gaps: run.factGaps?.map(gap => gap.indicator) ?? [],
+      };
+    };
+    const ordinary = await last();
+    const current = await last('current value');
+    const property = current.told!.property;
+    expect(ordinary.price).toBeLessThan(0);
+    expect(ordinary.told).toBeUndefined();
+    expect(ordinary.tax / (property * ordinary.price)).toBeCloseTo(1, 9);
+    expect(ordinary.spent).toBeCloseTo(0, 12);
+    expect(current.told!.base).toBeLessThan(property);
+    expect(current.tax / (current.told!.base * current.price)).toBeCloseTo(1, 9);
+    expect(current.spent / (-current.tax * mpc)).toBeCloseTo(1, 9);
+
+    const { ['home_tax_gdp']: known, ...facts } = usa.facts;
+    const none = await last('current value', { ...usa, facts });
+    expect(none.told!.coverage).toBe('missing');
+    expect(none.gaps).toContain('home_tax_gdp');
+    const zero = await last('current value', {
+      ...usa,
+      facts: { ...facts, home_tax_gdp: { ...known!, value: 0 } },
+    });
+    expect(zero.told!.coverage).toBe('zero');
+    expect(zero.gaps).not.toContain('home_tax_gdp');
+    expect([none.tax, none.spent, zero.tax, zero.spent].every(x => Math.abs(x) < 1e-9)).toBe(true);
+  });
+  it('a dated assessment moves nothing before its first bill, and then what the valuation day says', async () => {
+    const taxes = {
+      covers: 0.25,
+      evidence: 'Made up for this test',
+      home: {
+        prior: { base: 1, rate: 1, priceDay: '2026-12-01' },
+        rounds: [
+          {
+            id: 'next',
+            status: 'decided',
+            assessed: '2028-11-01',
+            firstBill: '2030-01-01',
+            sets: { by: 'prices', of: 'home' },
+          },
+        ],
+      },
+    } as const;
+    const run = await runOf(aiStory('USA'), undefined, { housing: { taxes } });
+    const tax = run.metrics.taxRevenue.causes.find(c => c.id === 'property')!.values;
+    const prices = run.metrics.housePrices.values;
+    const valued = prices[23]! / prices[0]! - 1;
+    expect(valued).toBeLessThan(0);
+    // Month 37 is January 2030.
+    expect(tax.slice(0, 37).every(x => Math.abs(x) < 1e-3)).toBe(true);
+    const moved = run.housing!.tax!.base * 0.25 * valued;
+    expect(tax[37]! / moved).toBeCloseTo(1, 6);
+    expect(tax.at(-1)! / moved).toBeCloseTo(1, 6);
   });
 });

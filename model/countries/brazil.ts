@@ -341,7 +341,7 @@ export const brazil = countryModel({
     ),
     budgetRule: measured(
       share({ number: 1 }),
-      from.braLcp200.at('Art. 5, I: "70% (setenta por cento)"', 2023, note.budgetRuleState6),
+      from.braLcp200.at('Art. 5, I: "70% (setenta por cento)"', 2023, note.budgetRuleState7),
       method.budgetRules,
     ),
     spendingMayGrow: measured(

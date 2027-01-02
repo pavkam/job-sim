@@ -250,7 +250,7 @@ export const uruguay = countryModel({
     ),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
       at: 'LU_Fiscal_Rules_Thru_2022.dta, uruguay, 2021',
-      note: note.budgetRuleState5,
+      note: note.budgetRuleState6,
     }),
   },
 

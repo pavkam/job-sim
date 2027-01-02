@@ -36,6 +36,15 @@ export const fullTimePay = {
   CRI: list.of(20_537, 2025, {
     at: 'DSD_TAX_PIT@DF_PIT_TOP_EARN_THRESH, WGE 10340494 / PA.NUS.FCRF 503.4968, 2025',
   }),
+  CYP: estimated(
+    dollarsAYear(39_201),
+    method.taxAveragePay,
+    from.eurostatAverageWorker.at(
+      'earn_nt_net, P1_NCH_AW100, GRS, NAC, CY, 2025, 34692 / PA.NUS.FCRF 0.8850',
+      2025,
+      'Average worker of Eurostat, a full-time employee in the private economy, as in the table of the OECD. Eurostat models this worker',
+    ),
+  ),
   CZE: list.of(26_723, 2025, {
     at: 'DSD_TAX_PIT@DF_PIT_TOP_EARN_THRESH, WGE 584744 / PA.NUS.FCRF 21.882, 2025',
   }),

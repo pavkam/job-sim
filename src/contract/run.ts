@@ -607,6 +607,13 @@ export interface Run {
     readonly newLease?: Float64Array;
     readonly ceiling?: Float64Array;
     readonly stock?: Float64Array;
+    /** Only with an optional rule for the tax on homes: what it moves, in dollars a year at the start, and whether that tax is on record. */
+    readonly tax?: {
+      readonly basis: 'fixed assessment' | 'current value' | 'dated assessment';
+      readonly coverage: 'known' | 'zero' | 'missing';
+      readonly property: number;
+      readonly base: number;
+    };
   };
   /** Income that reaches people and the state, dollars a year, and the change in savings held on their behalf, dollars. */
   readonly distributions?: {

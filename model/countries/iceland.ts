@@ -352,9 +352,9 @@ export const iceland = countryModel({
       target: measured(
         share(0.025),
         from.cbTargetIsl.at(
-          'Central bank page: "an average rate of inflation, measured as the 12-month increase in the CPI, of as close to 2½% as possible"',
+          'Inflation target, opening paragraph and point 7 of the declaration signed 27 March 2001.',
           2026,
-          '12-month CPI, since 27 March 2001. PDF of Monetary Bulletin 2026/2 (written 2½%, elsewhere in it 2.5%). The HTML pages are empty without JavaScript.',
+          'The average aim is a 2.5% increase in the CPI over twelve months. The original implementation deadline in 2003 is separate. The static page may require JavaScript.',
         ),
       ),
     },

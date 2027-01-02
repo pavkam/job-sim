@@ -231,7 +231,7 @@ export const togo = countryModel({
     stateOwesTo: estimatedBy(method.debtHoldersBooks),
     invests: by.state.invests.wbInvestmentByOwner.of(0.0765, 2023),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
-      note: note.budgetRuleState3,
+      note: note.budgetRuleState4,
     }),
   },
 

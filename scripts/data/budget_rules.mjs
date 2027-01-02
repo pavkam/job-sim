@@ -2,6 +2,7 @@
 // Each number below stands with the words of its source, and every run checks that the source still says them.
 // Which countries have a rule at all: a World Bank copy of the IMF's list, as of 2021. The IMF's own page refuses programs.
 // Run: node scripts/data/budget_rules.mjs (RESUME=1 reuses the downloads in data/raw/budget_rules)
+import { countries as ECCU, debt, sourceCells } from './lib/bank-publications.mjs';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { budgetSources, debtRule } from './lib/work-rules.mjs';
@@ -25,7 +26,6 @@ const places = readTable('data/taxonomy/countries.csv').filter((c) => c.iso3 !==
 const COUNTRIES = new Set(places.map((c) => c.iso3));
 const EU = 'AUT BEL BGR HRV CYP CZE DNK EST FIN FRA DEU GRC HUN IRL ITA LVA LTU LUX MLT NLD POL PRT ROU SVK SVN ESP SWE'.split(' ');
 const CEMAC = ['CMR', 'CAF', 'TCD', 'COG', 'GNQ', 'GAB'];
-const ECCU = ['ATG', 'DMA', 'GRD', 'KNA', 'LCA', 'VCT'];
 
 /** id: [title, publisher, address, file, latin1, extra arguments] */
 const SOURCES = {
@@ -44,7 +44,6 @@ const SOURCES = {
   nga_fra_2007: ['Fiscal Responsibility Act, 2007', 'National Assembly of Nigeria (copy of the Natural Resource Governance Institute)', 'https://s3.amazonaws.com/rgi-documents/5ebfe9fed1a293a5261b0d44dff4c46d1a359aa4.pdf', 'nga.pdf'],
   ken_senate_2025: ['Report on the 2025 Medium Term Debt Management Strategy', 'Parliament of Kenya, Senate, Committee on Finance and Budget', 'https://www.parliament.go.ke/sites/default/files/2025-03/Standing%20Committee%20on%20Finance%20and%20Budget%20Report%20on%20the%202025%20Medium%20Term%20Debt%20Management%20Strategy.pdf', 'ken.pdf'],
   cemac_2024: ['Rapport de Surveillance Multilatérale 2024 et Perspectives 2025 et 2026', 'Commission de la CEMAC', 'https://cemac.int/wp-content/uploads/2025/12/Rapport-de-Surveillance-Multilaterale-2024-et-Perspectives-2025-et-2026.pdf', 'cemac.pdf'],
-  eccb_2026: ['Economic and Financial Review, June 2026: Antigua and Barbuda', 'Eastern Caribbean Central Bank', 'https://cdn.eccb-centralbank.org/documents/2026-09-02-17-49-15-New-ECCU-EFR-June-2026-Antigua-and-Barbuda-2.PDF', 'eccb.pdf'],
 };
 const entity = (s) => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"');
 const texts = {};
@@ -106,7 +105,15 @@ share(['NGA'], 'national|deficit', 0.03, 2007, 'nga_fra_2007', 'Section 12(1)', 
 share(['KEN'], 'national|debt', 0.55, 2025, 'ken_senate_2025', 'Recommendations', 'threshold of 55%', 'Debt in present value, which is below its face value for cheap loans. It stood at 63% in June 2024, says the same report');
 share(CEMAC, 'union|debt', 0.7, 2025, 'cemac_2024', 'Results of the surveillance', 'plafond communautaire de 70% du PIB', 'Debt at home and abroad');
 share(CEMAC, 'union|deficit', 0.015, 2025, 'cemac_2024', 'Criteria', 'Ce critère est respecté lorsque le solde budgétaire de référence est supérieur ou égal à -1,5 % du PIB', 'The reference balance, which evens out what comes in from oil over the years. For the Central African Republic the balance with grants');
-share(ECCU, 'union|debt', 0.6, 2026, 'eccb_2026', 'Public sector debt, figure 6', '60.0 per cent regional debt target', 'To be met by 2035', undefined);
+// The two publications describe a regional objective. The national limits have separate rows.
+for (const iso of ECCU) {
+  if (!COUNTRIES.has(iso)) {
+    continue;
+  }
+  numbered.add(iso);
+  facts.push([iso, 'budget_rule_limit', 'union|debt', 0.6, 'share_of_gdp', 2026, debt.source, debt.locator, 'measured', 'm_budget_rules', debt.note]);
+  checks.push([iso, 'budget_rule_limit', 'union|debt', 'second_source', 'atg_budget_2023', 0.6, 0, 'agrees', 'lead', '2027-01-02', debt.locator, '2023', '']);
+}
 
 // ---- spending rules
 const spend = (iso, part, value, id, place, words, note) => {
@@ -130,7 +137,7 @@ const WITHOUT = {
 };
 for (const iso of [...numbered].sort()) {
   const first = facts.find((f) => f[0] === iso);
-  state(iso, 'number', first[5], first[6], first[7], 'Its limits are in budget_rule_limit, budget_rule_years or spending_growth_limit');
+  state(iso, 'number', first[5], first[6], first[7], ECCU.includes(iso) ? debt.note : 'Its limits are in budget_rule_limit, budget_rule_years or spending_growth_limit');
 }
 for (const [iso, [id, place, words, note]] of Object.entries(WITHOUT)) {
   state(iso, 'no_number', 2026, id, place + ': ' + says(id, words), note);
@@ -177,6 +184,7 @@ writeFileSync(
   'data/sources/budget_rules.csv',
   csv([
     ['source_id', 'title', 'publisher', 'url', 'accessed', 'licence'],
+    ...[debt.source, 'atg_budget_2023', 'lca_strategy_dates'].map(sourceCells),
     ...budgetSources.map(s=>[s.source_id,s.title,s.publisher,s.url,s.accessed,s.licence]),
     ...Object.entries(SOURCES).map(([id, [title, publisher, url]]) => [id, title, publisher, url, READ, 'quoted for single figures from a law or an official report']),
     ['imf_fiscal_rules_wb', "Fiscal Rules during Global Crises: copy of the IMF's Fiscal Rules Dataset 1985-2021", 'World Bank, Reproducible Research Repository', 'https://reproducibility.worldbank.org/catalog/111', READ, 'quoted for the yes or no of each kind of rule'],

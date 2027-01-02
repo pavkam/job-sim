@@ -61,6 +61,53 @@ export const loanRate: readonly Check[] = [
   check(
     'range',
     'no_second_source',
+    'lead',
+    '2027-01-02',
+    'Policy rate {a}% plus a median gap of {b} percentage points from {c} economies in the same income group.',
+  )
+    .own()
+    .with(['saw', 'sawYear', 'a', 'b', 'c'], {
+      ABW: [0.0554, 2026, 3.875, 1.66, 41],
+      ARE: [0.0581, 2026, 4.15, 1.66, 41],
+      BRB: [0.0554, 2026, 3.875, 1.66, 41],
+      CMR: [0.0945, 2026, 4.5, 4.9525, 18],
+      COG: [0.0945, 2026, 4.5, 4.9525, 18],
+      COM: [0.0745, 2026, 2.5, 4.9525, 18],
+      DJI: [0.0883, 2026, 3.875, 4.9525, 18],
+      DNK: [0.0376, 2026, 2.1, 1.66, 41],
+      ECU: [0.0773, 2026, 3.875, 3.86, 33],
+      ETH: [0.24, 2026, 16, 8, 7],
+      FSM: [0.0773, 2026, 3.875, 3.86, 33],
+      GAB: [0.0836, 2026, 4.5, 3.86, 33],
+      GBR: [0.0566, 2026, 4, 1.66, 41],
+      GHA: [0.1895, 2026, 14, 4.9525, 18],
+      GIN: [0.1445, 2026, 9.5, 4.9525, 18],
+      IRQ: [0.0773, 2026, 3.875, 3.86, 33],
+      KAZ: [0.1961, 2026, 15.75, 3.86, 33],
+      KHM: [0.0883, 2026, 3.875, 4.9525, 18],
+      LAO: [0.1095, 2026, 6, 4.9525, 18],
+      LKA: [0.1286, 2026, 9, 3.86, 33],
+      MAR: [0.072, 2026, 2.25, 4.9525, 18],
+      MNG: [0.1637, 2026, 12.51, 3.86, 33],
+      NPL: [0.107, 2026, 5.75, 4.9525, 18],
+      OMN: [0.0554, 2026, 3.875, 1.66, 41],
+      PAN: [0.0554, 2026, 3.875, 1.66, 41],
+      POL: [0.0541, 2026, 3.75, 1.66, 41],
+      SAU: [0.0616, 2026, 4.5, 1.66, 41],
+      SLB: [0.0645, 2026, 1.5, 4.9525, 18],
+      SLV: [0.0773, 2026, 3.875, 3.86, 33],
+      SRB: [0.0986, 2026, 6, 3.86, 33],
+      SWE: [0.0366, 2026, 2, 1.66, 41],
+      TCD: [0.125, 2026, 4.5, 8, 7],
+      TJK: [0.1195, 2026, 7, 4.9525, 18],
+      TKM: [0.0773, 2026, 3.875, 3.86, 33],
+      TUR: [0.3986, 2026, 36, 3.86, 33],
+      TWN: [0.0379, 2026, 2.125, 1.66, 41],
+      XKX: [0.0636, 2026, 2.5, 3.86, 33],
+    }),
+  check(
+    'range',
+    'no_second_source',
     'researcher-1',
     '2026-12-31',
     'Between 0 and 60% a year; no second source for this country',
@@ -261,6 +308,15 @@ export const loanRate: readonly Check[] = [
   }),
   check(
     'range',
+    'no_second_source',
+    'lead',
+    '2027-01-02',
+    'One-week facility dated 9 December 2026. Policy rate 5% plus a median gap of 1.66 percentage points from 41 economies in the same income group.',
+  )
+    .own()
+    .with(['saw', 'sawYear'], { BHR: [0.0666, 2026] }),
+  check(
+    'range',
     'agrees',
     'researcher-1',
     '2026-12-31',
@@ -314,4 +370,31 @@ export const loanRate: readonly Check[] = [
   )
     .own()
     .of({ MDG: 'whole' }),
+  check(
+    'range',
+    'no_second_source',
+    'lead',
+    '2027-01-02',
+    'Last confirmed 15 October 2026. Policy rate 9% plus a median gap of 4.9525 percentage points from 18 economies in the same income group.',
+  )
+    .own()
+    .with(['saw', 'sawYear'], { MMR: [0.1395, 2026] }),
+  check(
+    'range',
+    'no_second_source',
+    'lead',
+    '2027-01-02',
+    'Decision of 14 December 2026. Policy rate 12% plus a median gap of 4.9525 percentage points from 18 economies in the same income group.',
+  )
+    .own()
+    .with(['saw', 'sawYear'], { PAK: [0.1695, 2026] }),
+  check(
+    'range',
+    'no_second_source',
+    'lead',
+    '2027-01-02',
+    'Reported 31 December 2026. Policy rate 7% plus a median gap of 4.9525 percentage points from 18 economies in the same income group.',
+  )
+    .own()
+    .with(['saw', 'sawYear'], { TUN: [0.1195, 2026] }),
 ];

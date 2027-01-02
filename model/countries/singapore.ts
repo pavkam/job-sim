@@ -333,7 +333,7 @@ export const singapore = countryModel({
     stateOwesTo: estimatedBy(method.debtHoldersFill),
     invests: by.state.invests.wbInvestmentByOwner.of(0.04441, 2025),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
-      note: note.budgetRuleState5,
+      note: note.budgetRuleState6,
     }),
     fundTakesIn: measured(
       share({ surplus: 1 }),

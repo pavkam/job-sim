@@ -55,6 +55,34 @@ export const incomeTaxFrom: readonly Check[] = [
   check(
     'second_source',
     'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Share of pay at 167% of average pay, from our steps and as Eurostat models it for one person without children. The same at 50, 67, 80, 100 and 125%, to within 10 cents a year. Nothing published tests the steps above that',
+    from.eurostatAverageWorker,
+  )
+    .own()
+    .with(['value', 'off', 'year', 'compared'], { CYP: [0.1428, 0, 2025, 0.1428] }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Checked from the 2025 rule with separate insurance and health ceilings. The first six Eurostat pay points match independently. They do not reach the insurance ceiling or the top bracket.',
+    from.taxLawCyp,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    CYP: {
+      s1: [0, null, 2025, 0, 2025],
+      s2: [0.63477, 0, 2025, 0.63477, 2025],
+      s3: [0.911465, 0, 2025, 0.911465, 2025],
+      s4: [1.18165, 0, 2025, 1.18165, 2025],
+      s5: [1.920097, 0, 2025, 1.920097, 2025],
+      s6: [1.950153, 0, 2025, 1.950153, 2025],
+      s7: [5.188516, 0, 2025, 5.188516, 2025],
+    },
+  }),
+  check(
+    'second_source',
+    'agrees',
     'researcher-2',
     '2026-12-30',
     'Share of pay at 167% of average pay, from our steps and in Eurostat earn_nt_net, single without children. The same at 50, 67, 80, 100, 125%, to within 0.2% of pay',

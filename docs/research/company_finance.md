@@ -15,7 +15,7 @@ The median of the measured countries of the same income level, marked estimated.
 **Rates of loans that are old or missing** (`scripts/data/company_loan_gap.mjs`). An old rate or the middle of similar countries knows nothing of what the central bank does now: Türkiye's companies borrowed at 9% with the central bank at 36%, and those of the United States at the 3.25% of 2021. What banks ask above the central bank changes less than the rates themselves. So 59 countries take the central bank's rate of today and add a gap:
 
 - **Their own**, from the year of the old rate, where the central bank's rate of that year could be read: 18 countries, eight of them in West Africa with one central bank. Tried on 81 pairs of years, five years apart: half were off by less than 0.9 points and nine in ten by less than 4.5. The old rate left as it is was off by 1.5 in the middle.
-- **The usual one** of countries with the same income level: 41 countries. Tried on the 98 countries whose rate is known, each time without the country itself: 1.1 and 5.5 points. The middle rate of the income level, which stood there before, was off by 2.1.
+- **The usual one** of countries with the same income level: 41 countries. In the [2 January comparison](../../scripts/data/lib/company-rates.mjs), we omitted each of 99 economies with a measured rate in turn. The median error was 1.13 points and the 90th percentile was 5.51. Taking the median rate for the income level instead gave a median error of 2.02.
 
 21 countries and the world have no central bank rate here and keep the old way. No run reads the rate of loans yet.
 

@@ -253,7 +253,7 @@ export const botswana = countryModel({
     ),
     invests: estimatedBy(method.fillMedian),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
-      note: note.budgetRuleState4,
+      note: note.budgetRuleState5,
     }),
     fundTakesIn: measured(
       share({ surplus: 1 }),

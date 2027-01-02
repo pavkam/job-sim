@@ -291,7 +291,11 @@ export const tunisia = countryModel({
     bank: {
       rate: measured(
         share(0.07),
-        from.cbRateTun.at('"Key interest rate on 29/12/2026: 7.00000 %"', 2026, 'Key rate'),
+        from.cbRateTun.at(
+          'WMC with TAP, 31 December 2026. Policy rate maintained at 7%.',
+          2026,
+          'The 10% reserve requirement is a separate instrument.',
+        ),
       ),
     },
     seen: from.imfAr2026.at(

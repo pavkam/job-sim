@@ -321,7 +321,7 @@ export const nigeria = countryModel({
       from.ngaFra2007.at(
         'Section 12(1): "a deficit, not exceeding three per cent of the estimated Gross Domestic Product or any sustainable percentage as may be determined by the national Assembly"',
         2007,
-        note.budgetRuleState6,
+        note.budgetRuleState7,
       ),
       method.budgetRules,
     ),

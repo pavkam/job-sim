@@ -315,7 +315,7 @@ export const switzerland = countryModel({
       2026,
     ),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
-      note: note.budgetRuleState2,
+      note: note.budgetRuleState3,
     }),
   },
 

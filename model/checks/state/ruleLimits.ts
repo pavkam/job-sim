@@ -24,6 +24,23 @@ export const ruleLimits: readonly Check[] = [
   check(
     'second_source',
     'agrees',
+    'lead',
+    '2027-01-02',
+    'Saint Lucia’s debt strategy, 7 July 2023, p. 9, and Antigua and Barbuda’s 2 March 2023 budget, published 6 March. ECCU public debt goal of 60% of GDP by 2035. A regional target for the stock of public debt. It puts no annual ceiling on national borrowing. Domestic rules apply separately.',
+    from.atgBudget2023,
+  )
+    .own()
+    .with(['value', 'off', 'year', 'saw', 'sawYear'], {
+      ATG: { 'union.debt': [0.6, 0, 2023, 0.6, 2026] },
+      DMA: { 'union.debt': [0.6, 0, 2023, 0.6, 2026] },
+      GRD: { 'union.debt': [0.6, 0, 2023, 0.6, 2026] },
+      KNA: { 'union.debt': [0.6, 0, 2023, 0.6, 2026] },
+      LCA: { 'union.debt': [0.6, 0, 2023, 0.6, 2026] },
+      VCT: { 'union.debt': [0.6, 0, 2023, 0.6, 2026] },
+    }),
+  check(
+    'second_source',
+    'agrees',
     'researcher-2',
     '2026-12-30',
     '"government debt not exceeding 60 % of GDP"',

@@ -124,8 +124,12 @@ export const antiguaAndBarbuda = placeOnMap({
       at: 'section 6, Sovereign Wealth Funds, ATG: "The government of Antigua and Barbuda does not currently maintain a sovereign wealth fund."',
     }),
     assetsAbroad: by.state.assetsAbroad.of(0.01939, 2025),
-    budgetRule: by.state.budgetRule.eccb2026.of({ number: 1 }, 2026),
-    ruleLimits: by.state.ruleLimits.eccb2026.of({ union: { debt: 0.6 } }, 2026),
+    budgetRule: by.state.budgetRule.eccb2026.of({ number: 1 }, 2026, {
+      at: 'Saint Lucia’s debt strategy, 7 July 2023, p. 9, and Antigua and Barbuda’s 2 March 2023 budget, published 6 March. ECCU public debt goal of 60% of GDP by 2035.',
+    }),
+    ruleLimits: by.state.ruleLimits.eccb2026.of({ union: { debt: 0.6 } }, 2026, {
+      at: 'Saint Lucia’s debt strategy, 7 July 2023, p. 9, and Antigua and Barbuda’s 2 March 2023 budget, published 6 March. ECCU public debt goal of 60% of GDP by 2035.',
+    }),
   },
 
   taxation: {

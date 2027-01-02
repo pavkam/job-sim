@@ -243,25 +243,25 @@ export const budgetRule = {
     'share',
     from.imfFiscalRulesWb,
     'LU_Fiscal_Rules_Thru_2022.dta, {country}, {year}',
-    { error: noneKnown, note: note.budgetRuleState, method: method.budgetRules },
+    { error: noneKnown, note: note.budgetRuleState2, method: method.budgetRules },
   ),
   euProtocol12: measures(
     'share',
     from.euProtocol12,
     'Article 1: "60 % for the ratio of government debt to gross domestic product at market prices"',
-    { error: noneKnown, note: note.budgetRuleState6, method: method.budgetRules },
+    { error: noneKnown, note: note.budgetRuleState7, method: method.budgetRules },
   ),
   cemac2024: measures(
     'share',
     from.cemac2024,
     'Results of the surveillance: "plafond communautaire de 70% du PIB"',
-    { error: noneKnown, note: note.budgetRuleState6, method: method.budgetRules },
+    { error: noneKnown, note: note.budgetRuleState7, method: method.budgetRules },
   ),
   eccb2026: measures(
     'share',
     from.eccb2026,
-    'Public sector debt, figure 6: "60.0 per cent regional debt target"',
-    { error: noneKnown, note: note.budgetRuleState6, method: method.budgetRules },
+    'Saint Lucia’s debt strategy, 7 July 2023, p. 9, and Antigua and Barbuda’s 2 March 2023 budget, published 6 March. ECCU public debt goal of 60% of GDP by 2035.',
+    { error: noneKnown, note: note.budgetRuleState, method: method.budgetRules },
   ),
 };
 export const trusted = measures(
@@ -324,7 +324,7 @@ export const ruleLimits = {
     'of GDP',
     from.eu20241264,
     'On the recommendations of the Council under Article 126(7) of the treaty: "minimum annual structural adjustment of at least 0,5 % of GDP as a benchmark"',
-    { error: noneKnown, note: note.budgetRuleLimit4, method: method.budgetRules },
+    { error: noneKnown, note: note.budgetRuleLimit5, method: method.budgetRules },
   ),
   cemac2024: measures(
     'of GDP',
@@ -347,8 +347,8 @@ export const ruleLimits = {
   eccb2026: measures(
     'of GDP',
     from.eccb2026,
-    'Public sector debt, figure 6: "60.0 per cent regional debt target"',
-    { error: noneKnown, note: note.budgetRuleLimit8, method: method.budgetRules },
+    'Saint Lucia’s debt strategy, 7 July 2023, p. 9, and Antigua and Barbuda’s 2 March 2023 budget, published 6 March. ECCU public debt goal of 60% of GDP by 2035.',
+    { error: noneKnown, note: note.budgetRuleLimit3, method: method.budgetRules },
   ),
 };
 export const ruleYears = measures(

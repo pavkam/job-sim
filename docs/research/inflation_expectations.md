@@ -4,9 +4,9 @@ A 1 percentage point change in inflation that lasts a year raises expected infla
 
 ## Two different IMF studies
 
-The entry `bems2018` in `model/sources.ts` currently mixes two papers. The link, number, five authors and the result cited in `model/effects/money.ts` go with [Is Inflation Domestic or Global? Evidence from Emerging Markets, WP/18/241, abstract](https://www.imf.org/-/media/files/publications/wp/2018/wp18241.pdf). Its finding concerns what explains deviations from targets and variation in inflation. The title on the entry belongs to a different study.
+The entry `bems2018` in `model/sources.ts` and the finding in `model/effects/money.ts` refer to [Is Inflation Domestic or Global? Evidence from Emerging Markets, WP/18/241, abstract](https://www.imf.org/-/media/files/publications/wp/2018/wp18241.pdf). Its finding concerns what explains deviations from targets and variation in inflation.
 
-[Expectations' Anchoring and Inflation Persistence, WP/18/280, sections 2.2–2.3](https://www.elibrary.imf.org/view/journals/001/2018/280/article-A001-en.xml) compares survey forecasts in 45 economies over 1989–2017. For each horizon it measures four things.
+The separate entry `bemsAnchoring2018` links to the survey study. [Expectations' Anchoring and Inflation Persistence, WP/18/280, sections 2.2–2.3](https://www.elibrary.imf.org/view/journals/001/2018/280/article-A001-en.xml) compares survey forecasts in 45 economies over 1989–2017. For each horizon it measures four things.
 
 - How far forecasts are from the goal, using the root mean square distance.
 - How much the consensus changes over time.

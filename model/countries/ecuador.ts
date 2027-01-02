@@ -241,7 +241,7 @@ export const ecuador = countryModel({
     invests: by.state.invests.wbInvestmentByOwner.of(0.03952, 2024),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
       at: 'LU_Fiscal_Rules_Thru_2022.dta, ecuador, 2021',
-      note: note.budgetRuleState4,
+      note: note.budgetRuleState5,
     }),
   },
 

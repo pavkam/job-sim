@@ -266,9 +266,9 @@ export const myanmar = countryModel({
       rate: measured(
         share(0.09),
         from.cbRateMmr.at(
-          '"Central Bank Rate 9 %"',
+          'VDB Loi, August 2024 digest, p. 8. The rate rose to 9% on 1 September 2024. State Integrity reported the same rate on 15 October 2026.',
           2026,
-          'The page has no date for the rate, and other numbers on it are old',
+          'Last confirmed in October 2026. We have no December reading. The confirmation page was unavailable on refresh.',
         ),
       ),
     },

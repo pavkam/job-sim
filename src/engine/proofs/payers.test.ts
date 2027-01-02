@@ -232,6 +232,28 @@ describe('incomes with a payer', () => {
     expect(covered.size).toBeGreaterThanOrEqual(40);
     expect(covered.has('ZAF')).toBe(true);
     expect(covered.has('ROU')).toBe(true);
+    expect(covered.has('CYP')).toBe(true);
+  });
+
+  it('W8 bills a single Cypriot employee as Eurostat does, and stops each contribution at its own ceiling', async () => {
+    const country = await library.country('CYP');
+    const { payTax } = prepare(country, readEffects(await library.effects(), country), TAXONOMY);
+    const full = factOf(country, 'tax_average_pay')!;
+    const { income, social } = payTax.collected!;
+    // Gross pay, income tax and both contributions in euros. Eurostat up to 57,935.64, above it by hand from the law of 2025.
+    for (const [pay, tax, contributions] of [
+      [17_346, 0, 1986.12 + 2671.28],
+      [34_692, 2379.94, 3972.23 + 5342.57],
+      [57_935.64, 8275.6, 6633.63 + 8922.09],
+      [66_612, 10_580.478, 66_612 * (0.1145 + 0.154)],
+      [180_000, 49_163.8504, 66_612 * 0.193 + 180_000 * 0.0755],
+      [200_000, 56_163.8504, 66_612 * 0.193 + 180_000 * 0.0555 + 200_000 * 0.02],
+    ] as const) {
+      const inEuros = (payTax.ofOne!(pay / 34_692 / payTax.inSteps!(1)) * 34_692) / full.value;
+      expect(Math.abs(inEuros - tax * income - contributions * social), String(pay)).toBeLessThan(
+        1,
+      );
+    }
   });
 
   it('W8 bills a South African employee below 65 and an employer liable for the skills levy', async () => {

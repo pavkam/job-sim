@@ -269,7 +269,7 @@ export const armenia = countryModel({
     ),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
       at: 'LU_Fiscal_Rules_Thru_2022.dta, armenia, 2021',
-      note: note.budgetRuleState4,
+      note: note.budgetRuleState5,
     }),
   },
 

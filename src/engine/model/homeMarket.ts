@@ -7,12 +7,14 @@ import type { MoneyNow, Work } from './month';
 import { learnsToStay } from './ratePath';
 import type { ReadFacts } from './readFacts';
 import type { NewRules } from './simulation';
+import { beginHomeTax, type HomeTaxRule } from './homeTax';
 
 export interface HousingPlan {
   readonly value?: 'rents and rates';
   /** Missing terms must be supplied for an experiment. A new mortgage's initial rate is distinct from the central bank's rate. */
   readonly credit?: Partial<BuyerFacts & SaleFacts> & { readonly rate: number };
-  readonly taxes?: 'fixed assessment' | 'current value';
+  /** Without it, everything that property brings in follows the price of homes, and nobody spends their tax saving (homeTax.ts). */
+  readonly taxes?: HomeTaxRule;
   readonly building?: 'stock and value';
 }
 
@@ -90,6 +92,10 @@ export function beginHomeStock(stock: number, wear: number, land: number, buildM
   };
 }
 
+/** Month 1 is January of the first year. Month 0 is the one before. */
+const firstOfMonth = (from: number, month: number): string =>
+  new Date(Date.UTC(from, month - 1, 1)).toISOString().slice(0, 10);
+
 export function beginHomeMarket(
   country: Country,
   inputs: ReadFacts,
@@ -100,6 +106,7 @@ export function beginHomeMarket(
   buildMonths: number,
   follow: number,
   property: number,
+  from: number,
 ) {
   if ((plan.value || plan.credit) && !rate) {
     throw new Error('Home buyers need the expected path of the rate');
@@ -125,8 +132,17 @@ export function beginHomeMarket(
     : 0;
   const fades = rents ? inputs.need('slump_months') : 1;
   const learn = learnsToStay(fades);
+  const taxOfGdp =
+    plan.taxes &&
+    (plan.taxes === 'fixed assessment'
+      ? inputs.optionalFact('home_tax_gdp')
+      : inputs.whenKnown('home_tax_gdp', 'no change in the tax on homes'));
   const tax =
-    plan.taxes === 'current value' ? Math.min(property, inputs.or(0, 'home_tax_gdp') * gdp) : 0;
+    plan.taxes &&
+    beginHomeTax(plan.taxes, property, taxOfGdp === undefined ? undefined : taxOfGdp * gdp, month =>
+      firstOfMonth(from, month),
+    );
+  let now = 0;
   const building =
     plan.building &&
     beginHomeStock(
@@ -141,7 +157,8 @@ export function beginHomeMarket(
   const ceiling = credit && new Float64Array(months + 1).fill(1);
   const newLease = new Float64Array(months + 1).fill(1);
   return {
-    tax: plan.taxes ? (price: number) => tax * price : undefined,
+    /** Homes move first in a month, so the month is known when the state and households ask. */
+    tax: tax && ((price: number) => tax.change(price, now)),
     building,
     // At the start of the month only last month's incomes and arrears are known.
     step(
@@ -151,6 +168,7 @@ export function beginHomeMarket(
       incomes: ArrayLike<number>,
       money: MoneyNow | undefined,
     ) {
+      now = month;
       if (building) {
         stock[month] = building.stock();
       }
@@ -187,6 +205,7 @@ export function beginHomeMarket(
     },
     byRents: !!rents,
     told: (until: number) => ({
+      ...(tax && { tax: tax.told }),
       ...(rents && { worth: worth.slice(0, until + 1), newLease: newLease.slice(0, until + 1) }),
       ...(rents && ceiling && { ceiling: ceiling.slice(0, until + 1) }),
       ...(building && { stock: stock.slice(0, until + 1) }),

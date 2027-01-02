@@ -158,6 +158,79 @@ describe('what people at work pay', () => {
     expect(takenOf(taxOf({}, 100_000, 100_000), 5_000)).toBeUndefined();
   });
 
+  describe('a levy on the tax itself, as in India', () => {
+    // Salaries over ₹1,000,000, before the 4% on top. Relief takes a whole rupee of each one above 1.275 until 1.345588.
+    const RELIEF: readonly Step[] = [
+      { from: 0, rate: 0 },
+      { from: 1.275, rate: 1 },
+      { from: 1.275 + 0.06 / 0.85, rate: 0.15 },
+      { from: 1.675, rate: 0.2 },
+    ];
+    const NONE: readonly Step[] = [{ from: 0, rate: 0 }];
+    const law = facts({
+      income_tax: RELIEF,
+      worker_contribution: NONE,
+      company_contribution: NONE,
+    });
+    const indian = (spread: number, levyOnTax?: number) =>
+      payTaxOf({
+        country: exampleCountry('IND', {
+          ...law,
+          [factKey('pay_spread_within')]: spread,
+          tax_average_pay: 1_000_000,
+        }),
+        taxonomy: TAXONOMY,
+        jobs: JOBS,
+        income: INCOME.map(one => one * 30),
+        brings: { income: 1e12, social: 0 },
+        onIncome: 1.5,
+        ...(levyOnTax !== undefined && { levyOnTax }),
+      });
+
+    it('bills ₹10,400 at ₹1,285,000 and 1.04 for each rupee of the relief', () => {
+      const { ofOne } = indian(0, 0.04);
+      expect(ofOne!(1_275_000)).toBeCloseTo(0, 5);
+      expect(ofOne!(1_285_000)).toBeCloseTo(10_400, 5);
+      expect(ofOne!(1_345_000)).toBeCloseTo(72_800, 5);
+      expect(ofOne!(1_346_000)).toBeCloseTo(73_476, 5);
+      expect(ofOne!(1_375_000)).toBeCloseTo(78_000, 5);
+    });
+
+    it('asks of a group what its people owe one by one', () => {
+      const spread = 0.4;
+      const tax = indian(spread, 0.04);
+      const people = drawn(200_000);
+      for (const pay of [900_000, 1_300_000, 2_000_000]) {
+        const each = people.map(z => tax.ofOne!(pay * Math.exp(spread * z - spread ** 2 / 2)));
+        const group = 1.04 * 1_000_000 * bySteps(RELIEF, pay / 1_000_000, spread);
+        expect(group / (sumOf(each) / each.length)).toBeCloseTo(1, 1.5);
+      }
+      const paid = sumOf(GROUP_IDS.map((_, g) => JOBS[g]! * tax.owed(g, 30 * INCOME[g]!)));
+      expect(paid / tax.total).toBeCloseTo(1, 9);
+      expect(tax.total / indian(spread).total).toBeCloseTo(1.04, 9);
+    });
+
+    it('changes nothing where there is none, and refuses one that makes no sense', () => {
+      const [without, zero] = [indian(0.4), indian(0.4, 0)];
+      expect(zero.total).toBe(without.total);
+      for (const bad of [-0.01, 1.01, NaN, Infinity]) {
+        expect(() => indian(0.4, bad)).toThrow('levy');
+      }
+    });
+
+    it('finds the lowest of the pays that leave the same', () => {
+      const tax = indian(0, 0.04);
+      // ₹1,275,000 untaxed leaves as much as any pay in the relief, and more than all of them.
+      for (const kept of [1_274_000, 1_272_500, 1_275_000]) {
+        expect(takenOf(tax, kept)!).toBeCloseTo(0, 9);
+      }
+      const above = 1_400_000;
+      const kept = above - tax.ofOne!(above);
+      expect(kept).toBeGreaterThan(1_275_000);
+      expect(takenOf(tax, kept)!).toBeCloseTo(tax.ofOne!(above) / above, 9);
+    });
+  });
+
   it('is nothing without pay', () => {
     for (const tax of [taxOf(LAW, 1e5, 1e5), taxOf({}, 1e5, 1e5)]) {
       expect(tax.owed(0, 0)).toBe(0);

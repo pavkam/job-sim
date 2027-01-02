@@ -290,7 +290,7 @@ export const india = countryModel({
       from.indFrbm2026.at(
         'Introduction: "limit the General Government Debt to 60 per cent of GDP and the Central Government Debt to 40 per cent of GDP, by 31st March, 2025"',
         2026,
-        note.budgetRuleState6,
+        note.budgetRuleState7,
       ),
       method.budgetRules,
     ),

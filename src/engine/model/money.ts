@@ -197,6 +197,16 @@ export interface Money {
   finish?(): RunMoney;
 }
 
+/** All three prices are expressed as changes from the initial path, in the same units. */
+export function expectedNextMonth(
+  expected: number,
+  inflation: number,
+  goal: number,
+  anchoring: number,
+): number {
+  return expected + ((1 - anchoring) * inflation + anchoring * goal - expected) / 12;
+}
+
 /** The money effects, read only where something is known of how a country's money works. */
 export function readMoneyRules(effects: Effects) {
   return {
@@ -480,7 +490,7 @@ function moving(
       announced?.believed !== 'everybody'
         ? 0
         : e.anchoring;
-    at.expected += ((1 - anchoring) * at.inflation + anchoring * previous - at.expected) / 12;
+    at.expected = expectedNextMonth(at.expected, at.inflation, previous, anchoring);
     if (proposal && proposal.by > 0 && !announced && atFloor) {
       announced = { ...proposal, month };
       if (proposal.believed === 'everybody') {

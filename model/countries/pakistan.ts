@@ -300,9 +300,9 @@ export const pakistan = countryModel({
       rate: measured(
         share(0.12),
         from.cbRatePak.at(
-          '"keep the policy rate unchanged at 12.0 percent"',
+          'Dawn, 14 December 2026. Monetary policy decision to retain 12%.',
           2026,
-          'Press release of 14 December 2026',
+          'Policy interest rate, distinct from a rate on a company loan.',
         ),
       ),
     },

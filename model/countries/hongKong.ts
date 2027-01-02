@@ -208,7 +208,7 @@ export const hongKong = countryModel({
     invests: by.state.invests.wbInvestmentByOwner.of(0.05962, 2025),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
       at: 'LU_Fiscal_Rules_Thru_2022.dta, Hong Kong SAR, 2021',
-      note: note.budgetRuleState2,
+      note: note.budgetRuleState3,
     }),
   },
 

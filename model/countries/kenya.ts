@@ -310,7 +310,7 @@ export const kenya = countryModel({
     ),
     budgetRule: measured(
       share({ number: 1 }),
-      from.kenSenate2025.at('Recommendations: "threshold of 55%"', 2025, note.budgetRuleState6),
+      from.kenSenate2025.at('Recommendations: "threshold of 55%"', 2025, note.budgetRuleState7),
       method.budgetRules,
     ),
     ruleLimits: measured(

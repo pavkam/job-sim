@@ -196,7 +196,7 @@ export const turkmenistan = countryModel({
     stateOwesTo: estimatedBy(method.debtHoldersFill),
     invests: by.state.invests.wbInvestmentByOwner.of(0.01422, 2025),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
-      note: note.budgetRuleState2,
+      note: note.budgetRuleState3,
     }),
   },
 

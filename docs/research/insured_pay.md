@@ -27,6 +27,8 @@ Take twelve equal payments of Rp8 million, all fixed pay, one employer, the lowe
 
 The same deductions applied to cash pay alone would give Rp1,716,000 tax. The difference is Rp207,000. Keep regional floors, the treatment of non-fixed pay, holiday pay, start and end months, risk relief and temporary employer incentives separate. A national implementation still needs a documented worker definition, payroll coverage and a full-time nominal pay denominator.
 
+[In code](../../scripts/data/lib/pay/indonesia.ts) the pension ceiling is Rp10,042,300 in January and February, from the [letter of 2024](https://www.ramco.com/hubfs/B%201387%20022024%20Pemberitahuan%20Kenaikan%20Batasan%20Upah%20untuk%20Perhitungan%20Iuran%20Jaminan%20Pensiun%20Tahun%202024.pdf), which a payroll company passes on. The local minimum wage, the accident rate and its relief are inputs. Holiday pay is taxed without contributions. December settles what the eleven months before withheld. The table of monthly rates is not in there.
+
 ## China, with Shanghai as a local example
 
 The [national schedule](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/201809/t441789.html) applies to a resident's annual comprehensive income. [Shanghai's explanation](https://english.shanghai.gov.cn/en-Individuals-TaxandSocialSecurity-Individualincometax/20260805/20f3bf3f0da247b3b5dc7b27f88beebc.html) deducts RMB 60,000 for the year, eligible employee insurance and housing fund payments, and qualifying additional deductions. The rates on successive slices are 3%, 10%, 20%, 25%, 30%, 35% and 45%. The six transitions in taxable yuan are 36,000, 144,000, 300,000, 420,000, 660,000 and 960,000. The examples below exclude additional deductions, separately taxed bonuses and expatriate alternatives.
@@ -41,7 +43,7 @@ For a continuing employee, [the municipal human resources bureau](https://rsj.sh
 
 ### One check
 
-For RMB 10,000 a month in cash and as the prior wage, a 7% housing case costs the worker RMB 1,050 in social charges and RMB 700 in housing deposits. The employer's corresponding costs at the lowest unadjusted injury rate are RMB 2,570 and 700. Without other relief the tax base for twelve such months is RMB 39,000 and tax is RMB 1,380. That is a local example. A national implementation needs a location or weights, prior pay, formal coverage, applicable housing rate, alignment of the two resets and separate rules for uncovered workers.
+For RMB 10,000 a month in cash and as the prior wage, a 7% housing case costs the worker RMB 1,050 in social charges and RMB 700 in housing deposits. The employer's corresponding costs at the lowest unadjusted injury rate are RMB 2,570 and 700. Without other relief the tax base for twelve such months is RMB 39,000 and tax is RMB 1,380. That is a local example. [In code](../../scripts/data/lib/pay/shanghai.ts) pay of 2023 sets contributions until June 2025 and pay of 2024 from July. [Shanghai’s Changning District, 25 October 2024](https://www.shcn.gov.cn/col5865/20241025/1270226.html), gives the social limits of RMB 7,384 and 36,921 from 1 July 2024. [Municipal housing fund notice 5 of 2024, section one](https://zc.51shebao.com/detail/824005), sets the separate housing floor at 2,690 with the same ceiling. These are the limits for January through June 2025. A national implementation needs a location or weights, prior pay, formal coverage, applicable housing rate, alignment of the two resets and separate rules for uncovered workers.
 
 ## Nigeria from 1 January 2026
 

@@ -83,10 +83,10 @@ export const money: readonly Effect[] = [
     lagMonths: 0,
     appliesTo: 'WLD',
     locator:
-      "IMF WEO April 2013 ch. 3 p. 14 ('inflation expectations are much better anchored'); Bems, Caselli, Grigoli, Gruss and Lian, IMF WP/18/241 abstract (in emerging markets longer-term expectations 'were the main determinant of inflation', with 'significant cross-country heterogeneity')",
+      'IMF World Economic Outlook, April 2013, chapter 3, p. 14. Bems and others, WP/18/241, abstract, on longer-term expectations and inflation in emerging markets. WP/18/280, sections 2.2–2.3, compares the distance to the goal, changes in forecasts, disagreement and the response to surprises.',
     confidence: 'low',
-    note: 'Ours, from the direction found. Expectations move by the rest within about a year. Where inflation is high or there is no target it should be lower; not yet split by country.',
-    sources: [from.imfWeo2013C3, from.bems2018],
+    note: 'We assume a weight of 0.8 on the goal in every country. Each month expectations move one twelfth of the way to a mix of the goal and actual inflation. Starting at a fixed goal, one extra percentage point of inflation for a year raises expected inflation by 0.1296 points after twelve months. The surveys compare countries. Their rankings supply no weight for this calculation.',
+    sources: [from.imfWeo2013C3, from.bems2018, from.bemsAnchoring2018],
   }),
   effect({
     id: 'rate_rule_output_gap',

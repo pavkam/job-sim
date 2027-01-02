@@ -233,7 +233,7 @@ export const benin = countryModel({
     stateOwesTo: estimatedBy(method.debtHoldersBooks),
     invests: by.state.invests.wbInvestmentByOwner.of(0.02509, 2025),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
-      note: note.budgetRuleState3,
+      note: note.budgetRuleState4,
     }),
   },
 

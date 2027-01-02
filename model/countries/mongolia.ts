@@ -244,7 +244,7 @@ export const mongolia = countryModel({
     ),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
       at: 'LU_Fiscal_Rules_Thru_2022.dta, mongolia, 2021',
-      note: note.budgetRuleState4,
+      note: note.budgetRuleState5,
     }),
   },
 

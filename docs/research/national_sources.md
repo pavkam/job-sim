@@ -16,7 +16,7 @@ On 2 January 2027 we traced 33 current values in the smaller group of the [acces
 | Tunisia | [December 2026 decision](https://www.webmanagercenter.com/2026/12/31/580253/bct-le-taux-directeur-maintenu-a-7-la-reserve-obligatoire-relevee-a-10/), 7% | 11.95% |
 | Myanmar | [9% effective September 2024](https://vdb-loi.com/wp-content/uploads/2024/10/August-2024-VDB-Loi-Regional-Legal-Developments-Digest.pdf#page=8), [reported again in October 2026](https://stateintegrity.org.uk/world/myanmar/economy). No separate December confirmation. | 13.95% |
 
-Each company rate adds 4.95 percentage points. None of the three reports measures new company loans. Date each input and recompute the comparison spread when renewing it.
+The [comparison](../../scripts/data/bank_rules.mjs) adds 4.9525 percentage points before rounding. That is the mean of the two middle spreads among 18 economies with measured rates. The three company rates remain estimates. Myanmar’s last confirmation was on 15 October. The confirmation page was unavailable on refresh.
 
 ## Seven single records
 

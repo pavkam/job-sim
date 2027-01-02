@@ -289,9 +289,9 @@ export const dominicanRepublic = countryModel({
       target: measured(
         share(0.04),
         from.cbTargetDom.at(
-          'Central bank page: "se ha establecido una meta de 4.0 %, con un rango de tolerancia de ± 1.0 %"',
+          'December 2026 decision, domestic prices. The target is 4% with one percentage point of tolerance either way.',
           2026,
-          'Band 3% to 5%. Year-on-year CPI, since 2015. Spanish PDF, September 2026 report.',
+          'The bank’s article is rendered by JavaScript. Retain the dated reading if its text is unavailable.',
         ),
       ),
     },

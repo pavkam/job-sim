@@ -274,6 +274,19 @@ test('each sentence about a fact says what the model does with it', async () => 
   ];
   const countries = await Promise.all(places.map(place => library.country(place)));
   const losses = countries.map(lossIn);
+  // A last payment and its terminal zero move together. Indonesia and Vietnam pay
+  // the same rate for different lengths of time. Keep all other facts fixed.
+  const [short, long] = await Promise.all([library.country('IDN'), library.country('VNM')]);
+  const schedule = (country: Country, law: Country): Country => {
+    const from = (key: string) => key === 'benefit_paid_months' || key.startsWith('benefit_steps:');
+    return {
+      ...country,
+      facts: Object.fromEntries([
+        ...Object.entries(country.facts).filter(([key]) => !from(key)),
+        ...Object.entries(law.facts).filter(([key]) => from(key)),
+      ]),
+    };
+  };
   for (const { facts } of Object.values(CONTRAST_WORDS)) {
     for (const [id, { more, less }] of Object.entries(facts)) {
       // Said of who sets the rate, which is more than this one fact.
@@ -281,6 +294,23 @@ test('each sentence about a fact says what the model does with it', async () => 
         continue;
       }
       expect(more === undefined, `${id}: one direction`).toBe(less !== undefined);
+      if (id === 'benefit_paid_months') {
+        expect(short.facts[id]!.value).toBeLessThan(long.facts[id]!.value);
+        for (const law of [short, long]) {
+          const until = law.facts[id]!.value;
+          const steps = Object.keys(law.facts).filter(key => key.startsWith('benefit_steps:'));
+          expect(steps.sort()).toEqual(['benefit_steps:m1', 'benefit_steps:m' + (until + 1)]);
+          expect(law.facts['benefit_steps:m1']!.value).toBe(short.facts['benefit_steps:m1']!.value);
+          expect(law.facts['benefit_steps:m' + (until + 1)]!.value).toBe(0);
+        }
+        const withMore = countries.reduce(
+          (sum, country) =>
+            sum + Math.sign(lossIn(schedule(country, long)) - lossIn(schedule(country, short))),
+          0,
+        );
+        expect(Math.sign(withMore), less ?? more).toBe(more === undefined ? -1 : 1);
+        continue;
+      }
       // In how many countries more is lost with more of it than less, each beside the next. By number and not by size: where a bank has
       // much room to cut, as in Indonesia, people who stay out of work for longer make it cut more, and that one would outweigh all.
       const withMore = countries.reduce((sum, country, k) => {

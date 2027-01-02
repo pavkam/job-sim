@@ -54,6 +54,15 @@ export const rate: readonly Check[] = [
     .own()
     .with(['value', 'off', 'year'], { BGD: [0.04, 137.5, 2026] }),
   check(
+    'range',
+    'no_second_source',
+    'lead',
+    '2027-01-02',
+    'Standing facilities, 9 December 2026. One-week deposits rose from 4.75% to 5.00%.',
+  )
+    .own()
+    .with(['saw', 'sawYear'], { BHR: [0.05, 2026] }),
+  check(
     'second_source',
     'no_second_source',
     'researcher-2',
@@ -84,6 +93,33 @@ export const rate: readonly Check[] = [
   )
     .own()
     .of({ 'GUM NCL PRI PYF': 'whole' }),
+  check(
+    'range',
+    'no_second_source',
+    'lead',
+    '2027-01-02',
+    'VDB Loi, August 2024 digest, p. 8. The rate rose to 9% on 1 September 2024. State Integrity reported the same rate on 15 October 2026.',
+  )
+    .own()
+    .with(['saw', 'sawYear'], { MMR: [0.09, 2026] }),
+  check(
+    'range',
+    'no_second_source',
+    'lead',
+    '2027-01-02',
+    'Dawn, 14 December 2026. Monetary policy decision to retain 12%.',
+  )
+    .own()
+    .with(['saw', 'sawYear'], { PAK: [0.12, 2026] }),
+  check(
+    'range',
+    'no_second_source',
+    'lead',
+    '2027-01-02',
+    'WMC with TAP, 31 December 2026. Policy rate maintained at 7%.',
+  )
+    .own()
+    .with(['saw', 'sawYear'], { TUN: [0.07, 2026] }),
   check(
     'second_source',
     'agrees',

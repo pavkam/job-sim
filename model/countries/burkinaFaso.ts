@@ -255,7 +255,7 @@ export const burkinaFaso = countryModel({
     ),
     invests: by.state.invests.wbInvestmentByOwner.of(0.07937, 2022),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
-      note: note.budgetRuleState3,
+      note: note.budgetRuleState4,
     }),
   },
 

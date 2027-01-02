@@ -4,6 +4,7 @@
 // takes the row and column from its locators and adds the notes behind each name (5: follows the dollar in fact, 6: the euro, 4: a basket).
 // Needs data/raw/money/imf_ar/appendices-2026.pdf, saved by hand: see economy_monetary_regime.mjs.
 // Run: node scripts/data/managed_money.mjs (RESUME=1 reuses the downloads in data/raw/managed_money)
+import { rates as datedRates, sourceCells } from './lib/bank-publications.mjs';
 import { mkdirSync } from 'node:fs';
 import { quote } from './lib/csv.mjs';
 import { pdfText } from './lib/pdf.mjs';
@@ -158,16 +159,13 @@ const known = new Set(['economy_policy_rate', 'economy_policy_rate_more', 'econo
 const strip = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 /** Country, bank, page, the words around the rate, the year it was in force, and what is worth knowing. */
 const PAGES = [
-  ['PAK', 'State Bank of Pakistan', 'https://www.sbp.org.pk/assets/documents/press-release/PR-14-December-2026.pdf', /keep the policy rate unchanged at ([\d.]+) percent/, 'Press release of 14 December 2026'],
   ['ETH', 'National Bank of Ethiopia', 'https://nbe.gov.et/', /NBE POLICY RATE \(NBR\) ([\d.]+) ?%/, 'Raised from 15% in July 2026'],
   ['BGD', 'Bangladesh Bank', 'https://www.bb.org.bd/en/index.php', /Policy Rate \(Repo Rate\) ([\d.]+) ?%/, 'The repo rate. The IMF files the Bank Rate instead, 4% for years, which steers nothing'],
   ['DZA', "Banque d'Algérie", 'https://www.bank-of-algeria.dz/stoodroa/2026/01/Instruction-02-26-Fr-1.pdf', /refinancement est fixé à ([\d,]+) ?%/, 'Instruction 02-2026 of 7 January 2026. We found no later one'],
-  ['TUN', 'Banque Centrale de Tunisie', 'https://www.bct.gov.tn/bct/siteprod/index.jsp?la=AN', /Key interest rate on [\d/]+ ?: ([\d.]+) ?%/, 'Key rate'],
   ['MOZ', 'Banco de Moçambique', 'https://www.bancomoc.mz/en/', /MIMO POLICY RATE UNCHANGED AT ([\d.]+) ?%/, 'MIMO rate'],
   ['TJK', 'National Bank of Tajikistan', 'https://nbt.tj/en/', /Refinancing rate ([\d.]+) ?%/, 'Refinancing rate'],
   ['KGZ', 'National Bank of the Kyrgyz Republic', 'https://www.nbkr.kg/index.jsp?lang=ENG', /Policy rate next decision will be made on [A-Za-z]+ \d+, \d{4} ([\d.]+) ?%/, 'Policy rate'],
   ['BDI', 'Banque de la République du Burundi', 'https://www.brb.bi/', /Taux Directeur ([\d.,]+) ?%/, 'In force since 26 February 2026'],
-  ['MMR', 'Central Bank of Myanmar', 'https://www.cbm.gov.mm/', /Central Bank Rate ([\d.]+) ?%/, 'The page has no date for the rate, and other numbers on it are old'],
   ['LAO', 'Bank of the Lao PDR', 'https://www.bol.gov.la/en/interestRate', /04\/12\/2026 -- ([\d.,]+) ?%/, 'Rate for a week, since 4 December 2026. It was 9.5% in June 2025'],
   ['GIN', 'Banque Centrale de la République de Guinée', 'https://www.bcrg-guinee.org/', /([\d,]+) ?% Taux directeur/, 'Key rate'],
   ['COD', 'Banque Centrale du Congo', 'https://www.bcc.cd/', /Taux directeur ([\d,]+) ?%/, 'Key rate'],
@@ -175,6 +173,14 @@ const PAGES = [
 ];
 const sources = [];
 const own = {};
+// Retain the last dated finding. Checking the page again does not extend its date.
+for (const iso of ['PAK', 'TUN', 'MMR']) {
+  const [share, id, locator, note] = datedRates[iso];
+  own[iso] = share * 100;
+  sources.push(sourceCells(id));
+  facts.push([iso, 'policy_rate', '', share, 'share', '2026', id, locator, 'measured', '', note]);
+  checks.push([iso, 'policy_rate', '', 'range', '', '', '', 'no_second_source', 'lead', '2027-01-02', note, '', '']);
+}
 for (const [iso, bank, url, words, note] of PAGES) {
   const pdf = url.endsWith('.pdf');
   const path = fetchTo(url, iso + (pdf ? '.pdf' : '.html'));

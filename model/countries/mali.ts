@@ -222,7 +222,7 @@ export const mali = countryModel({
     stateOwesTo: estimatedBy(method.debtHoldersBooks),
     invests: by.state.invests.wbInvestmentByOwner.of(0.06094, 2025),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
-      note: note.budgetRuleState3,
+      note: note.budgetRuleState4,
     }),
   },
 

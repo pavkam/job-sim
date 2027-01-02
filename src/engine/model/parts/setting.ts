@@ -517,6 +517,7 @@ export function settingOf(given: Given) {
         e.capitalGapMonths,
         effects.of('rent_new_contract_income'),
         taxes.property,
+        scenario.from,
       ),
     holders,
     base,

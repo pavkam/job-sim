@@ -1957,14 +1957,16 @@ export const householdBuysShare =
   'FIGARO gives this kind of business together with another. What is bought is split by what each adds to GDP, and both get the same share from abroad.';
 export const householdImportShare =
   'FIGARO gives this kind of business together with another. What is bought is split by what each adds to GDP, and both get the same share from abroad.';
-export const budgetRuleState = 'It has rules on balance, debt. We have not read their numbers';
-export const budgetRuleState2 = 'It has rules on balance. We have not read their numbers';
-export const budgetRuleState3 =
-  'It has rules on revenue, balance, debt. We have not read their numbers';
+export const budgetRuleState =
+  'A regional target for the stock of public debt. It puts no annual ceiling on national borrowing. Domestic rules apply separately.';
+export const budgetRuleState2 = 'It has rules on balance, debt. We have not read their numbers';
+export const budgetRuleState3 = 'It has rules on balance. We have not read their numbers';
 export const budgetRuleState4 =
+  'It has rules on revenue, balance, debt. We have not read their numbers';
+export const budgetRuleState5 =
   'It has rules on spending, balance, debt. We have not read their numbers';
-export const budgetRuleState5 = 'It has rules on spending, balance. We have not read their numbers';
-export const budgetRuleState6 =
+export const budgetRuleState6 = 'It has rules on spending, balance. We have not read their numbers';
+export const budgetRuleState7 =
   'Its limits are in budget_rule_limit, budget_rule_years or spending_growth_limit';
 export const policyRateAbroad =
   'This place is counted with the money of USA, so nobody on that money is in the mean.';
@@ -2006,16 +2008,17 @@ export const farmEatenShare =
 export const budgetRuleLimit = 'A reference value. A country above it gets a procedure and a date';
 export const budgetRuleLimit2 =
   'A reference value: a country above it must bring its debt down, not at once';
-export const budgetRuleLimit3 = 'Debt at home and abroad';
-export const budgetRuleLimit4 =
-  'How much a country in the procedure must cut its deficit a year, leaving the business cycle out. From 2025 to 2027 the Commission may count the rise of interest';
+export const budgetRuleLimit3 =
+  'A regional target for the stock of public debt. It puts no annual ceiling on national borrowing. Domestic rules apply separately.';
+export const budgetRuleLimit4 = 'Debt at home and abroad';
 export const budgetRuleLimit5 =
-  'How much debt must fall a year, on average over the plan, when it is above 90% of GDP';
+  'How much a country in the procedure must cut its deficit a year, leaving the business cycle out. From 2025 to 2027 the Commission may count the rise of interest';
 export const budgetRuleLimit6 =
-  'How much debt must fall a year, on average over the plan, when it is between 60 and 90% of GDP';
+  'How much debt must fall a year, on average over the plan, when it is above 90% of GDP';
 export const budgetRuleLimit7 =
+  'How much debt must fall a year, on average over the plan, when it is between 60 and 90% of GDP';
+export const budgetRuleLimit8 =
   'The reference balance, which evens out what comes in from oil over the years. For the Central African Republic the balance with grants';
-export const budgetRuleLimit8 = 'To be met by 2035';
 export const mustLeaveMonths =
   'The Commission reported incomplete notification by 21 May 2026. Estimated protection for eligible holders during permit validity. Count unemployment cumulatively, notify the authorities and allow six months after more than two years holding a permit. National protection may last longer. No departure is implied.';
 export const mustLeaveMonths2 =

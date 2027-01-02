@@ -5621,7 +5621,7 @@ export const loanRateUsualGap: Method = {
   id: 'm_loan_rate_usual_gap',
   title: 'What companies pay for a loan, from the usual gap',
   explanation:
-    'No recent rate is published, or no central bank rate of that year could be read. So we take the central bank’s rate of today and add the middle gap between both rates in countries with the same income level. In poorer countries banks ask for more on top.\n\nHow far off it can be\nWe tried it on 98 countries whose rate is known: half were off by less than 1.1 percentage points and nine in ten by less than 5.5. The middle rate of the income level, which we used before, was off by 2.1 points in the middle.',
+    'No recent rate is published, or no central bank rate of that year could be read. So we take the central bank’s rate of today and add the middle gap between both rates in countries with the same income level. In poorer countries banks ask for more on top.\n\nHow far off it can be\nWe tried it on 99 countries whose rate is known: half were off by less than 1.1 percentage points and nine in ten by less than 5.5. The middle rate of the income level, which we used before, was off by 2.0 points in the middle.',
   formula: 'rate = central bank rate now + middle gap of countries with the same income level',
   inputs: ['policy_rate', 'lending_rate_companies'],
   maths: {

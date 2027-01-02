@@ -1,4 +1,5 @@
 import { check, type Check } from '../../kit/check';
+import * as from from '../../sources';
 
 export const fullTimePay: readonly Check[] = [
   check(
@@ -13,6 +14,23 @@ export const fullTimePay: readonly Check[] = [
       'AUS AUT BEL CAN CHE CHL COL CRI CZE DEU DNK ESP EST FIN FRA GBR GRC HUN IRL ISL ISR ITA JPN KOR LTU LUX LVA MEX NLD NOR NZL POL PRT SVK SVN SWE TUR USA':
         'whole',
     }),
+  check(
+    'source_reread',
+    'no_second_source',
+    'job-shock-dev',
+    '2027-01-02',
+    'The pay point and the exchange rate of the year were read again',
+  )
+    .own()
+    .of({ CYP: 'whole' }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'The 2025 gross pay of the modelled single worker without children at 100% in earn_nt_net divided by the World Bank annual rate for Cyprus.',
+    from.eurostatAverageWorker,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { CYP: [39201, 0, 2025, 39201, 2025] }),
   check(
     'range',
     'no_second_source',

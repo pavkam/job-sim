@@ -248,7 +248,7 @@ export const azerbaijan = countryModel({
     invests: estimatedBy(method.fillMedian),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
       at: 'LU_Fiscal_Rules_Thru_2022.dta, azerbaijan, 2021',
-      note: note.budgetRuleState5,
+      note: note.budgetRuleState6,
     }),
     fundTakesIn: measured(
       share({ all: 1 }),

@@ -58,6 +58,15 @@ export const incomeTaxTakes = {
   CRI: listOecdTaxSteps.of({ s1: 0, s2: 0.1, s3: 0.15, s4: 0.2, s5: 0.25 }, 2025, {
     at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, CRI, 2025, over the average wage 10340494',
   }),
+  CYP: estimated(
+    share(row(columns2)([0, 0.1771, 0.221375, 0.26565, 0.29205, 0.340725, 0.35])),
+    method.taxLaws,
+    from.taxLawCyp.at(
+      'Income tax registration, allowance to 2025. 2025 employee declaration, Eurostat earnings examples and upper rate above €60,000; over average pay 34692, Eurostat earn_nt_net',
+      2025,
+      'The law taxes what is left after contributions: nothing up to €19,500, then 20%, 25%, 30% and 35% from €60,000. The steps count pay before contributions, so they also change at the ceilings of these. No other deductions. The higher allowance of 2026 is not in here',
+    ),
+  ),
   CZE: listOecdTaxSteps.of({ s1: 0, s2: 0.15, s3: 0.23 }, 2025, {
     at: 'DSD_TAX_PIT@DF_PIT_CENT and DF_PIT_SUB_NON_PROG with DF_PIT_AV, CZE, 2025, over the average wage 584744',
   }),

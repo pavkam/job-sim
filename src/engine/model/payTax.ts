@@ -41,6 +41,8 @@ export interface PayTax {
   readonly total: number;
   /** What is collected on pay for each dollar that the law asks. Only where the steps of the law are known. */
   readonly collected?: { readonly income: number; readonly social: number };
+  /** The labour incomes at which the rates change, rising. Only where the steps of the law are known. */
+  readonly changesAt?: readonly number[];
 }
 
 /** What people earn above `from`, on average over all of them, if pay is spread around `mean` like a lognormal curve. */
@@ -113,6 +115,12 @@ export interface PayTaxSetup {
   readonly brings: { readonly income: number; readonly social: number };
   /** Where nobody has read the steps of the law: how far income tax moves with pay (tax_elasticity). */
   readonly onIncome: number;
+  /**
+   * A levy on the income tax itself, as a share of that tax, such as India's 4% for health and education. The steps stay those of the tax
+   * before it, so that no step takes more than all of a further unit of pay. With the levy on top it can: where relief lets the tax
+   * rise by a whole rupee for each rupee of pay, the worker owes 1.04.
+   */
+  readonly levyOnTax?: number;
 }
 
 /** What the company pays depends on pay, and pay is what is left of labour income without it. Each round gets closer by the rate. */
@@ -123,6 +131,10 @@ const MOST = 0.6;
 
 export function payTaxOf(setup: PayTaxSetup): PayTax {
   const { country, taxonomy, jobs, income, brings, onIncome } = setup;
+  const levy = setup.levyOnTax ?? 0;
+  if (!Number.isFinite(levy) || levy < 0 || levy > 1) {
+    throw new Error('Invalid levy on income tax');
+  }
   const allPay = income.reduce((sum, own, g) => sum + own * jobs[g]!, 0);
   const cap = Math.min(1, (MOST * allPay) / Math.max(1, brings.income + brings.social));
   const inputs = setup.inputs ?? readFacts(country);
@@ -173,7 +185,7 @@ export function payTaxOf(setup: PayTaxSetup): PayTax {
   for (let k = 0; k < ROUNDS; k++) {
     scale = scaleOf(1 - askedOfAll(company, scale) / allPay);
   }
-  const lawIncome = askedOfAll(onPay, scale);
+  const lawIncome = (1 + levy) * askedOfAll(onPay, scale);
   const lawSocial = askedOfAll(worker, scale) + askedOfAll(company, scale);
   // Less is collected than the law asks where people deduct or evade, or where the data count only the central government. Where
   // more is collected, the rest can't come from pay: it is tax on pensions, rents and shares, and pay doesn't move it.
@@ -188,7 +200,7 @@ export function payTaxOf(setup: PayTaxSetup): PayTax {
         ? equation(
             'perWorkerTax',
             equation('incomeCollected', collected.income) *
-              equation('lawIncome', asked(onPay, g, own, scale)) +
+              equation('lawIncome', (1 + levy) * asked(onPay, g, own, scale)) +
               equation('otherCollected', collected.social) *
                 (equation('lawWorker', asked(worker, g, own, scale)) +
                   equation('lawCompany', asked(company, g, own, scale))),
@@ -198,12 +210,16 @@ export function payTaxOf(setup: PayTaxSetup): PayTax {
       const takes = (steps: readonly Step[]): number => bySteps(steps, inSteps(own), 0);
       return (
         scale.full *
-        (collected.income * takes(onPay) + collected.social * (takes(worker) + takes(company)))
+        (collected.income * (1 + levy) * takes(onPay) +
+          collected.social * (takes(worker) + takes(company)))
       );
     },
     inSteps,
     total: collected.income * lawIncome + collected.social * lawSocial,
     collected,
+    changesAt: [...new Set([...onPay, ...worker, ...company].map(({ from }) => from))]
+      .sort((a, b) => a - b)
+      .map(from => (from * scale.full) / scale.pay),
   };
 }
 
@@ -211,12 +227,20 @@ export function payTaxOf(setup: PayTaxSetup): PayTax {
 const MOST_PAY = 20;
 const HALVINGS = 60;
 
-/** Which part of their labour income goes to these taxes for somebody who keeps `kept` of it. Undefined where the law isn't known. */
-export function takenOf({ ofOne }: PayTax, kept: number): number | undefined {
+/**
+ * Which part of their labour income goes to these taxes for somebody who keeps `kept` of it. Undefined where the law isn't known.
+ * Where tax rises faster than pay, several pays can leave the same. The lowest of them counts: nobody needs to earn more than that.
+ */
+export function takenOf({ ofOne, changesAt = [] }: PayTax, kept: number): number | undefined {
   if (ofOne === undefined || kept <= 0) {
     return undefined;
   }
-  let [less, more] = [kept, kept * MOST_PAY];
+  // Between two changes of the rates what is kept is a straight line, so the first change that leaves enough closes in the lowest pay.
+  const enough = changesAt.findIndex(pay => pay - ofOne(pay) >= kept);
+  let [less, more] =
+    enough > 0
+      ? [changesAt[enough - 1]!, changesAt[enough]!]
+      : [Math.max(kept, changesAt.at(-1) ?? 0), Math.max(kept, changesAt.at(-1) ?? 0) * MOST_PAY];
   for (let k = 0; k < HALVINGS; k++) {
     const pay = (less + more) / 2;
     [less, more] = pay - ofOne(pay) < kept ? [pay, more] : [less, pay];

@@ -271,7 +271,7 @@ export const israel = countryModel({
       },
     ),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
-      note: note.budgetRuleState5,
+      note: note.budgetRuleState6,
     }),
   },
 

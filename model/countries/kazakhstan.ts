@@ -312,9 +312,9 @@ export const kazakhstan = countryModel({
       target: measured(
         share(0.05),
         from.cbTargetKaz.at(
-          'Central bank page: "to maintain annual inflation near 5% in the medium term"',
+          'Policy framework. Inflation targeting since 2015, objective near 5% since 2023.',
           2026,
-          'Medium term, since 2023 (Monetary Policy Strategy 2030).',
+          'The medium-term aim is an annual change in prices. The date the bank adopted this approach predates the 5% aim.',
         ),
       ),
     },

@@ -1,6 +1,6 @@
 # Income tax and contributions outside the OECD
 
-Outside the 38 OECD countries we have schedules for Romania and South Africa. Checked on 1 January 2027. The [Romanian calculation](../../scripts/data/tax_laws.mjs) and the [South African calculation](../../scripts/data/tax_south_africa.mjs) both express each threshold as a multiple of local annual pay.
+Outside the 38 OECD countries we have schedules for Romania, South Africa and Cyprus. Checked on 1 and 2 January 2027. The [Romanian](../../scripts/data/tax_laws.mjs), [South African](../../scripts/data/tax_south_africa.mjs) and [Cypriot](../../scripts/data/tax_cyprus.mjs) calculations express each threshold as a multiple of local annual pay.
 
 ## Romania
 
@@ -18,7 +18,16 @@ For a worker below 65, [Schedule I, p. 12](https://www.parliament.gov.za/storage
 
 The [same tax rates](https://www.sars.gov.za/tax-rates/income-tax/rates-of-tax-for-individuals/) held throughout 2025. At the midpoint of one pay interval per positive band, the calculation is within one rand of the annual withholding tables for both [2025–26](https://www.sars.gov.za/wp-content/uploads/tables2025/PAYE-GEN-01-G01-A04-2026-Annual-Tax-Deduction-Tables-External-Annexure.pdf) and [2026–27](https://www.sars.gov.za/wp-content/uploads/Docs/PAYE/Tables/tables2026/PAYE-GEN-01-G01-A04-Annual-Tax-Deduction-Tables-2027-External-Annexure.pdf), using each year's own rules. The latter rebate is R17,820. That year still lacks a full year of earnings and exchange rates. The latest survey revised May 2026 to R30,614 and gave R30,858 for August. Run `node scripts/data/tax_south_africa.mjs --check` to check the published 2025 rows.
 
+## Cyprus
+
+[The law of 2025](../../scripts/data/lib/pay/cyprus.ts) gives Eurostat's tax and both contributions at 50, 67, 80, 100, 125 and 167% of average pay, to the cent. The six points end below the 2025 insurance ceiling. The [Social Insurance Services notice reported by KPMG](https://kpmg.com/cy/en/insights/tax-alerts/amendment-to-the-maximum-amount-of-insurable-earnings-for-2025.html) puts it at €5,551 monthly, or €66,612 annually, and excludes the cohesion fund. [EURES](https://eures.europa.eu/living-and-working/living-and-working-conditions-europe/living-and-working-conditions-cyprus_en) gives the employer and employee health rates. Separate provisions cover the [€180,000 health ceiling](https://taxsummaries.pwc.com/cyprus/corporate/other-taxes), the [deduction limit of one fifth](https://taxsummaries.pwc.com/cyprus/individual/deductions) and the [35% top rate above €60,000](https://taxsummaries.pwc.com/cyprus/individual/taxes-on-personal-income). Ordinary contributions of 11.45% never reach the deduction limit. The tests above the observed pay range check the rules against hand calculations.
+
+The [government business portal](https://www.businessincyprus.gov.cy/social-insurance-registration-and-contributions/) gives the payroll rates and the holiday fund exemption. The example uses an exempt employer offering paid leave, even monthly pay and no other deductions. The [new €22,000 allowance](https://www.businessincyprus.gov.cy/doing-business-in-cyprus/start-your-business/registering-for-income-tax-and-value-added-tax/) begins in 2026. Applying that year's rates misses every taxed point by more than €200. The [2025 employee declaration](european_pay_checks.md#cyprus) is recorded in the earlier research. The tax department pages were unavailable to the automatic reader. The replay uses the government portal and Eurostat to check the earlier allowance and the worked examples, with separate sources for the rules beyond the last point.
+
 ## Countries still missing a complete schedule
+
+[Brazil](../../scripts/data/lib/pay/brazil.ts) and [India](../../scripts/data/lib/pay/india.ts) are worked out and tested in code. Each file lists what is missing before the app may use it.
+
 
 | Country | What the source settles | What still needs checking |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { joined, measured, ofGdp, share, words } from '../kit/number';
+import { joined, measured, ofGdp, ratio, share, words } from '../kit/number';
 import * as method from '../methods';
 import * as note from '../notes';
 import * as by from '../series';
@@ -295,6 +295,48 @@ export const cyprus = countryModel({
       method.stateTaxCoverage,
     ),
   }),
+
+  taxLaw: {
+    fullTimePay: estimatedBy(method.taxAveragePay),
+    incomeTaxFrom: estimatedBy(method.taxLaws),
+    incomeTaxTakes: estimatedBy(method.taxLaws),
+    workerPaysFrom: measured(
+      ratio({ s1: 0, s2: 1.920097, s3: 5.188516 }),
+      from.taxCeilingsCyp.at(
+        'Social Insurance Services notice of 2 January 2025. Business in Cyprus for contribution rates, EURES for health rates and the annual GHS ceiling in the payroll note; over average pay 34692, Eurostat earn_nt_net',
+        2025,
+        'Social insurance 8.8% up to €5,551 a month and health 2.65% up to €180,000 a year, with the same pay each month',
+      ),
+      method.contributionSteps,
+    ),
+    workerPays: measured(
+      share({ s1: 0.1145, s2: 0.0265, s3: 0 }),
+      from.taxCeilingsCyp.at(
+        'Social Insurance Services notice of 2 January 2025. Business in Cyprus for contribution rates, EURES for health rates and the annual GHS ceiling in the payroll note; over average pay 34692, Eurostat earn_nt_net',
+        2025,
+        'Social insurance 8.8% up to €5,551 a month and health 2.65% up to €180,000 a year, with the same pay each month',
+      ),
+      method.contributionSteps,
+    ),
+    companyPaysFrom: measured(
+      ratio({ s1: 0, s2: 1.920097, s3: 5.188516 }),
+      from.taxCeilingsCyp.at(
+        'Social Insurance Services notice of 2 January 2025. Business in Cyprus for contribution rates, EURES for health rates and the annual GHS ceiling in the payroll note; over average pay 34692, Eurostat earn_nt_net',
+        2025,
+        'Social insurance 8.8%, redundancy 1.2% and training 0.5% up to €5,551 a month, health 2.9% up to €180,000 a year, cohesion 2% without a ceiling. The employer gives paid leave itself and is exempt from the 8% for the central holiday fund',
+      ),
+      method.contributionSteps,
+    ),
+    companyPays: measured(
+      share({ s1: 0.154, s2: 0.049, s3: 0.02 }),
+      from.taxCeilingsCyp.at(
+        'Social Insurance Services notice of 2 January 2025. Business in Cyprus for contribution rates, EURES for health rates and the annual GHS ceiling in the payroll note; over average pay 34692, Eurostat earn_nt_net',
+        2025,
+        'Social insurance 8.8%, redundancy 1.2% and training 0.5% up to €5,551 a month, health 2.9% up to €180,000 a year, cohesion 2% without a ceiling. The employer gives paid leave itself and is exempt from the 8% for the central holiday fund',
+      ),
+      method.contributionSteps,
+    ),
+  },
 
   // Money and banks
 

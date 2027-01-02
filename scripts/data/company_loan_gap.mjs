@@ -7,7 +7,8 @@ import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { keep, records } from '../world/records.mjs';
 import { readTable } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
-import { median } from './lib/fill.mjs';
+import { FRESH, comparison, score, words } from './lib/company-rates.mjs';
+import { peerDetails } from './lib/bank-publications.mjs';
 
 const READ = '2026-12-31';
 const WHO = 'researcher-1';
@@ -16,10 +17,6 @@ const LOAN = 'lending_rate_companies';
 const POLICY = 'policy_rate';
 const OWN = 'm_loan_rate_own_gap';
 const USUAL = 'm_loan_rate_usual_gap';
-/** A loan rate of an earlier year is old: central banks have moved since. */
-const FRESH = 2024;
-/** Fewer countries of an income level than this say nothing. */
-const ENOUGH = 4;
 mkdirSync(RAW, { recursive: true });
 const fetched = (name, url) => {
   if (!(process.env.RESUME === '1' && existsSync(RAW + name))) {
@@ -60,18 +57,7 @@ const [loan, policy] = [of(LOAN), of(POLICY)];
 const level = new Map(readTable('data/taxonomy/countries.csv').map(one => [one.iso3, one.income_level]));
 const percent = row => 100 * Number(row.value);
 
-/** Countries that publish a rate of these years, and by how much it stands above the central bank's. */
-const known = [...loan.values()]
-  .filter(row => row.quality === 'measured' && Number(row.year) >= FRESH && policy.has(row.iso3))
-  .map(row => ({ iso3: row.iso3, rate: percent(row), bank: percent(policy.get(row.iso3)), gap: percent(row) - percent(policy.get(row.iso3)) }));
-/** The usual gap of a country's income level, without the country itself. */
-function usual(iso3) {
-  const others = known.filter(one => one.iso3 !== iso3);
-  const like = others.filter(one => level.get(one.iso3) === level.get(iso3));
-  const from = like.length >= ENOUGH ? like : others;
-  return { gap: median(from.map(one => one.gap)), count: from.length };
-}
-
+const { usual, usualScore, method } = comparison(loan, policy, level);
 // The two ways, tried where the answer is known. How far off is a part of the true rate, so that a rate of 40% doesn't outweigh one of 4%.
 const SPAN = 5;
 const triedOwn = [2022, 2023, 2024, 2025].flatMap(year => [...central].flatMap(([iso3, bank]) => {
@@ -79,14 +65,7 @@ const triedOwn = [2022, 2023, 2024, 2025].flatMap(year => [...central].flatMap((
   const [now, before] = [rate?.get(year), rate?.get(year - SPAN)];
   return now === undefined || before === undefined || !bank.has(year) || !bank.has(year - SPAN) ? [] : [{ guess: bank.get(year) + before - bank.get(year - SPAN), left: before, true: now }];
 }));
-const triedUsual = known.map(one => ({ guess: one.bank + usual(one.iso3).gap, left: median(known.filter(other => other !== one && level.get(other.iso3) === level.get(one.iso3)).map(other => other.rate)), true: one.rate }));
-const tenth = (list, part) => [...list].sort((a, b) => a - b)[Math.floor(list.length * part)];
-const score = tried => {
-  const points = key => tried.map(one => Math.abs(one[key] - one.true));
-  const part = tried.map(one => Math.abs(one.guess / one.true - 1));
-  return { count: tried.length, middle: median(points('guess')), most: tenth(points('guess'), 0.9), instead: median(points('left')), within: Math.min(0.9, tenth(part, 0.8)) };
-};
-const [ownScore, usualScore] = [score(triedOwn), score(triedUsual)];
+const ownScore = score(triedOwn);
 
 const r4 = value => Number(value.toFixed(4));
 const p1 = value => value.toFixed(1);
@@ -108,7 +87,7 @@ const rows = [...loan.values()]
         ...cell, value: r4(value), unit: 'share', year: policy.get(iso3).year, source_id: own ? 'wb_lending_rate' : policy.get(iso3).source_id,
         locator: own
           ? `FR.INR.LEND ${old[0]}, ${p1(old[1])}%, less the central bank’s rate that year, ${p1(then)}% (${union ? 'its note no. 67, PDF page 14' : 'BIS, mean of the months'}), plus its rate now, ${p1(now)}%`
-          : `The central bank’s rate, ${p1(now)}%, plus ${p1(gap)} points, the middle gap of ${count} countries with the same income level`,
+          : peerDetails(iso3, now / 100, gap / 100, count),
         quality: 'estimated', method_id: own ? OWN : USUAL,
         note: old ? `The last published rate is ${p1(old[1])}%, of ${old[0]}${union ? ', for the whole union with one money' : ''}` : 'No published rate was found',
       },
@@ -125,7 +104,6 @@ console.log('own gap', JSON.stringify(ownScore), '\nusual gap', JSON.stringify(u
 console.log(rows.length, 'countries:', rows.map(({ fact }) => `${fact.iso3} ${p1(percent(loan.get(fact.iso3)))}→${p1(100 * fact.value)}${fact.method_id === OWN ? '*' : ''}`).join(', '));
 console.log('left as they are, no central bank rate:', [...loan.values()].filter(row => (row.quality !== 'measured' || Number(row.year) < FRESH) && !policy.has(row.iso3)).map(row => row.iso3).join(' '));
 
-const words = one => `half were off by less than ${p1(one.middle)} percentage points and nine in ten by less than ${p1(one.most)}`;
 if (process.env.DRY !== '1') {
   await keep({
     by: WHO,
@@ -142,11 +120,7 @@ if (process.env.DRY !== '1') {
         explanation: `The published rate is some years old, and the central bank has moved since. Banks ask for more than the central bank does, and that gap changes less than the rates. So we take the gap of the year of the old rate and add it to the central bank’s rate of today.\n\nHow far off it can be\nWe tried it on ${ownScore.count} pairs of years, ${SPAN} years apart, where both rates are known: ${words(ownScore)}. The old rate left as it is was off by ${p1(ownScore.instead)} points in the middle.`,
         formula: 'rate = central bank rate now + (loan rate then − central bank rate then)', inputs: POLICY,
       },
-      {
-        method_id: USUAL, title: 'What companies pay for a loan, from the usual gap',
-        explanation: `No recent rate is published, or no central bank rate of that year could be read. So we take the central bank’s rate of today and add the middle gap between both rates in countries with the same income level. In poorer countries banks ask for more on top.\n\nHow far off it can be\nWe tried it on ${usualScore.count} countries whose rate is known: ${words(usualScore)}. The middle rate of the income level, which we used before, was off by ${p1(usualScore.instead)} points in the middle.`,
-        formula: 'rate = central bank rate now + middle gap of countries with the same income level', inputs: POLICY + '|' + LOAN,
-      },
+      method,
     ],
     formulas: [
       { method_id: OWN, formula_tex: String.raw`r = p + (r_0 - p_0)`, where: 'r: what companies pay for a loan [lending_rate_companies] | p: the central bank’s rate now [policy_rate] | r_0: the last published loan rate | p_0: the central bank’s rate in that year', numbers_tex: '', values: '' },

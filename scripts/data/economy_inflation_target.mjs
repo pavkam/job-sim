@@ -5,6 +5,7 @@
 // on the day is reported and left out, never filled. Run: node scripts/data/economy_inflation_target.mjs (RESUME=1 reuses
 // data/raw/money/targets). Writes data/facts, data/checks, data/sources and data/methods economy_inflation_target.csv.
 // Downloads are parsed, never executed. Needs pdftotext.
+import { sourceCells, targets } from './lib/bank-publications.mjs';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { curl } from './lib/download.mjs';
@@ -23,23 +24,19 @@ const TARGETS = [
   ["ALB", 3, null, null, "point", "https://www.bankofalbania.org/Monetary_Policy/Objective_and_strategy/", "the Bank of Albania defines price stability as the keeping of the consumer price inflation rate at 3.0%, in the medium term", "Annual change in the CPI (INSTAT); medium term."],
   ["ARM", 3, 2, 4, "band", "https://www.cba.am/en/our-price-stability-objective/", "a year-over-year CPI inflation target of 3%, with a variation band of ±1.0 percentage points", "CPI. Target cut from 4% to 3% in 2025."],
   ["BRA", 3, 1.5, 4.5, "band", "https://www.bcb.gov.br/content/ri/inflationreport/202606/rpm202606i.pdf", "starting in January 2025 is 3.00%, as measured by the change in the Extended National Consumer Price Index (IPCA), with a tolerance interval of minus 1.50 p.p. and plus 1.50 p.p.", "12-month change in the IPCA, continuous target since January 2025, set by the National Monetary Council. PDF, June 2026 report."],
-  ["CAN", 2, 1, 3, "band", "https://www.bankofcanada.ca/2026/11/joint-statement-of-the-government-of-canada-and-the-bank-of-canada-on-the-renewal-of-the-monetary-policy-framework-2026/", "The inflation target will continue to be 2%, the midpoint of the 1% to 3% inflation‑control range, with inflation measured as the 12‑month rate of change in the consumer price index", "CPI. Renewed November 2026 for January 2027 to December 2031, unchanged. The bank calls 1-3% the control range."],
   ["CHE", null, 0, 2, "range", "https://www.snb.ch/en/the-snb/mandates-goals/monetary-policy/strategy", "The SNB equates price stability with a rise in the Swiss consumer price index (CPI) of less than 2% per annum", "CPI. A definition of price stability, not a point target. The low of 0 is our reading: the page says deflation also breaches the objective; it does not print 0."],
   ["COL", 3, 2, 4, "band", "https://banrep.gov.co/en/blog/target-inflation-framework", "Banco de la República adopted 3% as its long-term annual inflation target", "Long-term target since 2009. The same page says the range around it \"is now +/-1%\". CAUTION: plain curl got this page once on 2026-12-29 (quote taken from that copy); the site then answered every repeat with a Radware bot block page, so a fetch may fail."],
   ["CRI", 3, 2, 4, "band", "https://www.bccr.fi.cr/content/dam/bccr/bccr-espanol/publicaciones/politica-monetaria-e-inflacion/informes-de-politica-monetaria/documento-ipm-octubre-2026.pdf", "definió la meta explícita de inflación en 3%, con un margen de tolerancia de ± 1 punto porcentual, en un horizonte de 24 meses", "Spanish PDF, October 2026 report. The board is reviewing the framework, including the number itself."],
   ["CZE", 2, 1, 3, "band", "https://www.cnb.cz/en/monetary-policy/inflation-target/", "inflation target has been 2% year-on-year growth in the consumer price index", "CPI, since 2010. The same page gives a tolerance band of one percentage point in either direction."],
-  ["DOM", 4, 3, 5, "band", "https://cdn.bancentral.gov.do/documents/publicaciones-economicas/informe-de-politica-monetaria/documents/IPoM-septiembre-2026.pdf", "se ha establecido una meta de 4.0 %, con un rango de tolerancia de ± 1.0 %", "Year-on-year CPI, since 2015. Spanish PDF, September 2026 report."],
   ["GBR", 2, null, null, "point", "https://www.bankofengland.co.uk/monetary-policy/inflation", "the Government sets us an inflation target of 2%", "Set by the Government. The quote does not name the index."],
   ["GEO", 3, null, null, "point", "https://nbg.gov.ge/en/page/inflation-target", "The inflation target is 3%", "Long-term target. The bank's What We Do page says the target for 2027-2029 is set at 3%."],
   ["GHA", 8, 6, 10, "band", "https://www.bog.gov.gh/monetary-policy/revised-monetary-policy-framework/", "The current target is 8 percent with a symmetric band of ±2 percentage points", "Medium-term target, set jointly with the Government."],
   ["GTM", 4, 3, 5, "band", "https://www.banguat.gob.gt/en/preguntas-frecuentes", "La meta de inflación vigente es de 4.0% anual, con un rango de +/- 1 punto porcentual", "Spanish text (FAQ page). The September 2026 policy report repeats 4.00% +/- 1 point."],
   ["HUN", 3, 2, 4, "band", "https://www.mnb.hu/en/monetary-policy/monetary-policy-framework/inflation-targeting", "Regular reviews maintained the medium-term inflation target at 3 per cent, however, a ±1 percentage point tolerance band has been designated around the inflation target in 2015", "CPI. In force until the end of 2027: the same page says the target becomes 2.5% (same band) from 1 January 2028."],
   ["IND", 4, 2, 6, "band", "https://www.rbi.org.in/Scripts/BS_SpeechesView.aspx?Id=1557", "renewing the existing inflation target of 4 per cent with ±2 per cent tolerance band for five more years", "CPI. Government notification of 25 March 2026, valid to 31 March 2031. Speech page; https://www.rbi.org.in/Scripts/FS_Overview.aspx?fn=2752 gives the same target and the renewal."],
-  ["ISL", 2.5, null, null, "point", "https://www.cb.is/library?itemid=391735d2-e7f9-4974-942a-debafc264a6e&type=pdf", "an average rate of inflation, measured as the 12-month increase in the CPI, of as close to 2½% as possible", "12-month CPI, since 27 March 2001. PDF of Monetary Bulletin 2026/2 (written 2½%, elsewhere in it 2.5%). The HTML pages are empty without JavaScript."],
   ["ISR", null, 1, 3, "range", "https://boi.org.il/en/economic-roles/monetary-policy/conducting-monetary-policy/", "The current target is between 1 percent and 3 percent a year", "CPI. In effect since 2003, set by the Government. No centre stated."],
   ["JAM", null, 4, 6, "range", "https://boj.org.jm/wp-content/uploads/2026/11/November-2026-QMPR.pdf", "to achieve an inflation target of 4 to 6 per cent per annum over the current three-year period", "Annual point-to-point CPI. PDF, November 2026 report. No centre stated."],
   ["JPN", 2, null, null, "point", "https://www.boj.or.jp/en/mopo/outline/target.htm", "at 2 percent in terms of the year-on-year rate of change in the consumer price index (CPI) in January 2013", "CPI, since January 2013."],
-  ["KAZ", 5, null, null, "point", "https://nationalbank.kz/en/links/dkp", "to maintain annual inflation near 5% in the medium term", "Medium term, since 2023 (Monetary Policy Strategy 2030)."],
   ["KOR", 2, null, null, "point", "https://www.bok.or.kr/eng/main/contents.do?menuNo=400015", "The inflation target for 2019 onwards has been set at 2 percent", "Year-on-year CPI, since 2019."],
   ["LKA", 5, 3, 7, "band", "https://www.cbsl.gov.lk/en/news/SLs-inflation-target-is-set-at-5-for-the-next-three-years-20261002", "maintain quarterly headline inflation rate at 5% Accountability margin: A margin of ±2 percentage points", "Colombo CPI, quarterly average of year-on-year rates. Agreement of 1 October 2026, for three years. The margin is for accountability."],
   ["MDA", 5, 3.5, 6.5, "band", "https://www.bnm.md/en/content/direct-inflation-targeting", "at the level of 5.0 percent annually with a possible deviation of ± 1.5 percentage points", "CPI, medium term."],
@@ -89,6 +86,13 @@ const add = (iso3, share, source, locator, method, note) => {
   const ok = share >= 0 && share <= 0.2;
   checks.push([iso3, 'inflation_target', '', 'range', '', '', '', ok ? 'no_second_source' : 'differs_open', 'researcher-2', READ, ok ? 'Between 0% and 20% a year; read on one page of the central bank, no second source read' : 'Outside 0% to 20% a year'].map(q).join(','));
 };
+// These observations have a fixed year and their own source checks in bank_rules.mjs.
+for (const [iso, [share, locator, note]] of Object.entries(targets)) {
+  const id = 'cb_target_' + iso.toLowerCase();
+  sources.push(sourceCells(id));
+  facts.push([iso, 'inflation_target', '', String(share), 'share', '2026', id, locator, 'measured', '', note].map(q).join(','));
+  checks.push([iso, 'inflation_target', '', 'range', '', '', '', 'no_second_source', 'lead', '2027-01-02', 'Dated price objective. The 2026 observation is kept separately from interest rates.'].map(q).join(','));
+}
 for (const [iso, c, lo, hi, , url, quote, note] of TARGETS) {
   const text = pageText(iso, url);
   if (!text || !text.includes(norm(quote))) {

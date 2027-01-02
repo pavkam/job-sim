@@ -349,9 +349,9 @@ export const canada = countryModel({
       target: measured(
         share(0.02),
         from.cbTargetCan.at(
-          'Central bank page: "The inflation target will continue to be 2%, the midpoint of the 1% to 3% inflation‑control range, with inflation measured as the 12‑month rate of change in the consumer price index"',
+          'Global News, 24 November 2026, updated 25 November. The governor reaffirmed the 2% target.',
           2026,
-          'Band 1% to 3%. CPI. Renewed November 2026 for January 2027 to December 2031, unchanged. The bank calls 1-3% the control range.',
+          'The midpoint for prices, distinct from the policy interest rate.',
         ),
       ),
     },

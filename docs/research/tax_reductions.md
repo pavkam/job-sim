@@ -41,6 +41,14 @@ That illustration omits third-party levies, sector additions, vacation supplemen
 
 A national average must identify ordinary full-time earnings for the same year, the payment count and the employer regime weights. [IBGE's rolling all-jobs real earnings](https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Mensal/Fasciculos_Indicadores_IBGE/pnadc_202611_Publicacao.pdf#page=9) include other workers and a price adjustment. They cannot directly set nominal annual thresholds. The example salaries are checks only.
 
+### In code
+
+[The Brazilian case](../../scripts/data/lib/pay/brazil.ts) gives every row of the table above. It settles thirteenth pay apart and returns the worker's FGTS deposit apart from what the state gets. Third-party levies have no default, and a firm whose charge is inside the unified Simples payment gets no charge on pay.
+
+[Receita Federal, question 332, notes 1 and 2](https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/dirpf/p-r-irpf-2026-v1-00-2026-04-23.pdf#page=170) confirms that the employer takes the more favourable deduction on the thirteenth payment alone. The monthly reduction follows under Law 9,250, art. 3-A § 3. At R$5,000 the R$607.20 deduction leaves no tax. At R$6,000 the actual contribution of R$641.51 is higher and the tax is R$385.10.
+
+**Reference pay remains open.** IBGE gives the earnings of private employees with a signed card in prices of the latest quarter, part-time jobs included. Nominal full-time pay for all of 2026 and the exchange rate of that year aren't published yet.
+
 ## India in financial year 2025–26
 
 Use **April 2025 through March 2026**, assessed in 2026–27. Consider a resident individual with one salary, no special-rate income and the default regime. The [income tax portal](https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1), [salary deductions](https://wm.incometaxindia.gov.in/w/various-deductions-under-the-income-tax-act) and [section 87A guidance](https://wm.incometaxindia.gov.in/w/resident-benefits-allowable) give the following checks, before rounding to filing units.
@@ -73,6 +81,13 @@ For a covered employee [ESI](https://esic.gov.in/attachments/citizens_charter/48
 ### The later change is real
 
 [Order 2702(E) of 29 May 2026](https://www.labour.gov.in/static/uploads/2026/06/1dbfa6f5ef9510c30fa6c32008d1f816.pdf#page=2) still used ₹15,000. [EPFO's announcement identifying S.O. 5109(E)](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2313829&lang=2&reg=3) confirms a new ceiling of ₹25,000 effective **17 September 2026**. [The ministry explains](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2314111&lang=1&reg=3) the resulting eligibility and increased contribution base for previously capped workers, including EPS when applicable. At an unchanged ordinary 12% rate the monthly ceiling on each main contribution rises from ₹1,800 to ₹3,000. This later change cannot be applied to 2025–26.
+
+### In code
+
+[The Indian case](../../scripts/data/lib/pay/india.ts) covers tax, funds and health insurance for dates from April 2025 to March 2026 and refuses others. Its twelve steps hold the tax before cess, so none takes more than a whole rupee of the next. The engine adds the 4% to the bill of a person and of a group alike. Where the same amount is left at several salaries, the lowest counts.
+
+- **Wages by day.** The definition changes on 21 November 2025. A payroll for that month has to say how it splits it.
+- **ESI.** A worker covered at the start of a period stays so to its end and pays on all wages. The regulation wasn't open to programs, so this rests on [a commentary](https://taxguru.in/corporate-law/esi-contribution-salary-exceeds-rs-21-000-social-security-code.html). That falling wages bring somebody in at once is our reading.
 
 ### Pay denominator
 

@@ -297,7 +297,7 @@ export const japan = countryModel({
     ),
     invests: by.state.invests.oecdGovernmentAccounts.of(0.03791, 2024),
     budgetRule: by.state.budgetRule.imfFiscalRulesWb.of({ unread: 1 }, 2021, {
-      note: note.budgetRuleState2,
+      note: note.budgetRuleState3,
     }),
   },
 
