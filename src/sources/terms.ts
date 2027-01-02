@@ -281,6 +281,16 @@ export const TERMS: readonly Terms[] = [
       'We counted the households short of money and what they owe ourselves, from the open data of the survey.',
   },
   {
+    id: 'statfin',
+    name: 'Statistics Finland',
+    publisher: /^Statistics Finland$/,
+    licence: BY,
+    url: 'https://stat.fi/en/about-us/get-to-know-statistics-finland/legislation/terms-of-use',
+    asks: ANY_USE,
+    credit: 'Source: Statistics Finland, Employment, CC BY 4.0',
+    changed: CHANGED,
+  },
+  {
     id: 'scb',
     name: 'Statistics Sweden',
     publisher: /^Statistics Sweden \(SCB\)$/,

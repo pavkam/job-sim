@@ -190,7 +190,7 @@ The first step reads a run and changes nothing in it ([payBeside.ts](../../src/e
 
 - **Few jobs go and pay falls, because others come in.** If nobody changed their kind of work and places filled at once, new carers in the United States would be paid 2% less after five years and 1% less after ten, in Germany nothing.
 - **In the United States it is most.** Jobs change hands three times as often there as in Germany, and many more are out of work than before.
-- **What the law closes:** no care worker needs more than two weeks of training by law in these four. Closed are doctors and nurses, in Germany teachers and electricians too. Of the work with a degree in care 31% is closed in the United States, 97% in Germany, 21% in Brazil and 17% in India. Over ten years more people leave that work than come in.
+- **What the law closes:** our records close no work of care workers in these four. In the United States the law asks some aides for training, by who hires them. Closed are doctors and nurses, in Germany teachers and electricians too. Of the work with a degree in care 31% is closed in the United States, 97% in Germany, 21% in Brazil and 17% in India. Over ten years more people leave that work than come in.
 - **In India most of this kind are guards and police**, 1.1 of 1.4 in a hundred at work. So its row says little of care.
 
 *What it can't say yet:* who employs whom, so the state sets no pay here and nothing is shown for teachers and nurses. Informal work isn't counted among what people have without this job, though in India and Brazil it is what they fall back on. The jobs of the run have answered today's wage curve already. And who changes work goes by this rule, not by the run's own.

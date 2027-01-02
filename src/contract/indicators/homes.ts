@@ -205,7 +205,7 @@ export const HOMES = [
     by: '',
     topic: 'economy',
     need: 'app',
-    what: 'Months from the start of the case until a home is sold or taken back because the loan was not paid',
+    what: 'Months from the claim in court until a home is taken back because the loan was not paid, for the middle case. The time before the claim and up to the sale is not in it',
   },
   {
     id: 'home_tax_gdp',

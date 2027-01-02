@@ -107,7 +107,7 @@ export const trainingByLaw: readonly Check[] = [
     'Read in the law or in what the office in charge says of it. No second source was opened',
   )
     .own()
-    .of({ 'BRA IND': every(2), CHN: 'nurses', USA: 'care_personal' }),
+    .of({ 'BRA IND': every(2), CHN: 'nurses' }),
   check(
     'second_source',
     'differs_explained',

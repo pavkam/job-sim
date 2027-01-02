@@ -212,18 +212,7 @@ export const usa = countryModel({
     ),
     pay: withRest(table.jobs.pay.USA, estimatedBy(method.oewsArmed)),
     hours: withRest(table.jobs.hours.USA, estimatedBy(method.hoursFill, method.hoursOfGroup)),
-    trainingByLaw: withRest(
-      measured(
-        years({ care_personal: 0.0361 }),
-        from.usaAides.at(
-          '42 CFR 484.80 (b): at least 75 hours. The same for aides in nursing homes, 42 CFR 483.152 (a)',
-          2026,
-          'Aides of agencies and nursing homes that Medicare or Medicaid pays: 75 hours, about two weeks. Families may hire anybody. Some states ask for more. Child care has its own rules',
-        ),
-        method.trainingByLaw,
-      ),
-      estimatedBy(method.trainingStandIn),
-    ),
+    trainingByLaw: estimatedBy(method.trainingStandIn),
     byIsco: by.jobs.byIsco.of(
       {
         '1': 19_867_047,
@@ -744,7 +733,7 @@ export const usa = countryModel({
     soldToHouseholds: table.industries.soldToHouseholds.USA,
     soldToTheState: table.industries.soldToTheState.USA,
     stateOrItsInsurancePays: measured(
-      share({ health: 0.467, social_care: 0.708 }),
+      share({ health: 0.465, social_care: 0.71 }),
       from.cmsHealthAccounts.at(
         words(
           'Table by type of service and source of funds: ',
@@ -756,11 +745,12 @@ export const usa = countryModel({
           },
           ' Care',
         ),
-        2024,
+        2025,
         {
-          health: 'Medicines and devices that people buy in shops are left out',
+          health:
+            'Medicines and devices that people buy in shops are left out. The year before it was 46.71%',
           social_care:
-            'Care homes, homes for people with disabilities and care at home paid by Medicaid. Child care and social work are not in these accounts, and families pay most of child care themselves',
+            'People of every age, not only the old: care homes, homes for people with disabilities, schools, and care at home paid by Medicaid. Child care and social work are not in these accounts, and families pay most of child care themselves. Without the smaller programmes of the state it is 63.00%. The year before it was 70.80%',
         },
       ),
       method.statePaysWithInsurance,

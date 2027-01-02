@@ -42,7 +42,8 @@ function lendingOf(given: NonNullable<HousingPlan['credit']>, inputs: ReadFacts)
     given.withLoan ??
     inputs.optionalFact('mortgaged_households') ??
     inputs.optionalFact('home_tenure_share', 'own_mortgage');
-  const monthsToSale = given.monthsToSale ?? inputs.optionalFact('home_sale_months');
+  // No country counts from the first missed payment. `home_sale_months` ends when a court case does, so only the experiment can say it.
+  const { monthsToSale } = given;
   const soldAYear = given.soldAYear ?? inputs.optionalFact('homes_sold_share');
   if (withLoan === undefined) {
     inputs.missing('mortgaged_households', 'no forced sales');

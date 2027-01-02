@@ -17,7 +17,7 @@ Under the [pre-action protocol](https://www.justice.gov.uk/courts/procedure-rule
 - In the first half of the term the threshold is 3% of original principal. Twelve monthly instalments or the equivalent suffice to meet it.
 - In the second half it is 7%, with fifteen monthly instalments or the equivalent sufficient.
 
-The percentage can be reached sooner. Check transitional provision 1(4) for earlier contracts, more favourable terms invoked by the debtor and prior acceleration. None of these dates establishes an auction date.
+The percentage can be reached sooner. Check transitional provision 1(4) for earlier contracts, more favourable terms invoked by the debtor and prior acceleration. None of these dates establishes an auction date. From 25 January 2027 a new article 25 ter requires a policy of seeking renegotiated terms, where appropriate, before such a claim.
 
 ## Japan
 

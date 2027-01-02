@@ -978,7 +978,7 @@ export const unitedKingdom = countryModel({
       from.mojPossession2026.at(
         'Median time from claim to mortgage repossession, April to June 2026, 49.1 weeks',
         2026,
-        'England and Wales, the middle case, up to the day the home is taken back. The sale comes later.',
+        'England and Wales, the middle case of April to June 2026, from the claim up to the day the home is taken back. The missed payments before the claim and the sale after it are not in it. From July to September it was 52.0 weeks, 11.96 months.',
       ),
       method.homeSaleMonths,
     ),

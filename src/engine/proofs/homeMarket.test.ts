@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { emptyScenario, factOf } from '../../contract';
 import { beginHomeStock, type HousingPlan } from '../model/homeMarket';
+import { forcedSales } from '../model/homeMoney';
 import { expectedHome } from '../model/homeWorth';
 import { aiStory, openProofs } from './cases';
 
@@ -206,5 +207,34 @@ describe('new leases, the price of a home and how many are built', () => {
     const moved = run.housing!.tax!.base * 0.25 * valued;
     expect(tax[37]! / moved).toBeCloseTo(1, 6);
     expect(tax.at(-1)! / moved).toBeCloseTo(1, 6);
+  });
+  it('the time from claim to possession is no time to a sale: without one in the experiment no home is sold by force', async () => {
+    const { monthsToSale, ...silent } = credit;
+    const country = await library.country('GBR');
+    expect(factOf(country, 'home_sale_months')!.value).toBeCloseTo(11.29, 9);
+    const on = (terms: NonNullable<HousingPlan['credit']>) =>
+      runOf(aiStory('GBR'), country, {
+        rate: 'is learned',
+        housing: { value: 'rents and rates', credit: terms },
+      });
+    const [known, unknown, slower] = await Promise.all([
+      on(credit),
+      on(silent),
+      on({ ...credit, monthsToSale: 2 * monthsToSale }),
+    ]);
+    const gap = (run: typeof known) =>
+      run.factGaps?.some(one => one.indicator === 'home_sale_months');
+    expect([gap(known), gap(unknown)]).toEqual([false, true]);
+    // The arrears of the month before, as a rate: double the delay halves what comes to the market. No single home has a date.
+    const unpaid = known.metrics.mortgageDefaults.values;
+    const first = unpaid.findIndex(x => x > unpaid[0]!) + 1;
+    expect(first).toBeGreaterThan(1);
+    const sold = (months: number) =>
+      forcedSales({ ...credit, monthsToSale: months }, unpaid[first - 1]! - unpaid[0]!);
+    const [fast, slow, none] = [known, slower, unknown].map(run => run.housing!.ceiling!);
+    expect(fast![first - 1]).toBe(none![first - 1]);
+    expect(none![first]! / fast![first]!).toBeCloseTo(1 + sold(monthsToSale), 9);
+    expect(none![first]! / slow![first]!).toBeCloseTo(1 + sold(2 * monthsToSale), 9);
+    expect(sold(2 * monthsToSale)).toBeCloseTo(sold(monthsToSale) / 2, 12);
   });
 });

@@ -62,6 +62,10 @@ Two distinctions matter here.
 - Section 2 expressly covers private organisations with at least 15 employees and provides a participation route for those with fewer than three and for the self-employed. [A commission account](https://pencom.gov.ng/wp-content/uploads/2023/10/Nigerias-Pension-Reform-Journey-Aisha-Dahir-Umar.pdf#page=183) describes compulsory coverage from three. The [review committee](https://sec.gov.ng/wp-content/uploads/2016/12/Report-of-the-Committee-to-review-the-Pension-Reform-Act-Financial-Reporting-Council-of-Nigeria-Act-the-Warehouse-receipt-and-Other-Related-Matters-Bill.pdf#page=52) flags the drafting gap. Do not infer the treatment of 3–14 employees without the applicable binding rule. Retain the section 5 exceptions.
 - If the employer assumes the whole contribution, section 4(4)(b) states a 20% minimum. The [older FAQ](https://www.pencom.gov.ng/wp-content/uploads/2018/04/FAQ-CPS-reviewed.-17-Apr.-2018.pdf#page=3) says 18% in this case. Use the signed provision for that distinct option, pending any later amendment. Section 4(5) also requires group life cover. Its insured amount is not a payroll premium.
 
+### In code
+
+[The Nigerian case](../../scripts/data/lib/pay/nigeria.ts) splits the 18% that the model already holds, and tests that the parts add up to it. Firms with 3 to 14 employees come back as unresolved.
+
 ### One check
 
 Take a covered worker at a firm with at least 15 employees, ₦300,000 monthly cash pay all pensionable, no additional relief except the employee pension, and no voluntary housing deduction. Annual employee and employer pensions are ₦288,000 and ₦360,000. Taxable income is ₦3,312,000. Tax is ₦330,000 plus 18% of ₦312,000, or ₦386,160. With ₦1.2 million qualifying annual rent, a ₦240,000 deduction lowers tax to ₦342,960.

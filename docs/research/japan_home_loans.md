@@ -16,7 +16,7 @@ The [FY2025 housing market survey](https://www.mlit.go.jp/report/press/content/0
 | Existing house | 61.9% | 48.6% |
 | Existing flat | 60.0% | 49.5% |
 
-Custom builds cover Japan. The other four groups cover the three largest metropolitan areas. Even the first row uses different groups in the two columns. For the cash estimate we use 74.1% for **all** custom builds, including rebuilds. The middle of those five household shares is 55.9%. Taking the complement gives 44.1% and counts missing replies as cash. The 32.4 years comes separately from the middle of the five means in §2.4.3(4).
+Custom builds cover Japan. The other four groups cover the three largest metropolitan areas. Even the first row uses different groups in the two columns. For the cash estimate we use 74.1% for **all** custom builds, including rebuilds. The middle of those five household shares is 55.9%. Taking the complement gives 44.1% and counts missing replies as cash. Those were 7.3% for custom builds, 22.6% and 27.8% for new houses and flats, and 28.5% and 25.6% for existing ones. Among households that answered, the middle share without a loan is 22.6%. The 32.4 years comes separately from the middle of the five means in §2.4.3(4).
 
 Why not divide the two columns? For new houses built by developers, ¥37.35 million borrowed divided by ¥50.99 million of purchase funds gives about 73.3%. Dividing again by 66.8% gives about 110%. That calculation silently assigns all borrowing to mortgage users and assumes the same average price for borrowers and everyone else. Even if both held, larger purchases would still carry more weight than smaller ones.
 

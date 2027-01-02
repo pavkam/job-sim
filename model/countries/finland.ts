@@ -129,6 +129,7 @@ export const finland = countryModel({
         method.occupationSplitOwn,
         method.detailPublishedLowered,
         method.detailPublishedNurses,
+        method.carersOwnCount,
         method.detailSplitUs,
       ),
     ),

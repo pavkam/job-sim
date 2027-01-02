@@ -322,6 +322,11 @@ export const chile = countryModel({
           },
           ' of the taxes, applied to tax_revenue',
         ),
+        note: {
+          other:
+            'Income tax without a known payer: 2953.89 billion CLP in 2024 for the whole state, published by the OECD under heading 1300. That is 4.55% of all taxes, by our calculation. Repayments and corrections (heading 6000) are below zero, so the amount here is smaller than that. Nobody says whether people or companies paid it, so it stays here',
+          rest: '',
+        },
       },
     ),
   }),

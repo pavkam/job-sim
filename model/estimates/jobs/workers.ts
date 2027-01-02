@@ -2191,6 +2191,30 @@ export const workers = {
     listWorldBank.of({ nurses: 0.012021 }, 2021, {
       note: 'Lowered by us: worked out from the published count it is 2.52% of all workers, we show 1.20%. It would be more than 90% of the occupation above, as the ILO counts it. The source counts nursing and midwifery professionals and associates; the US ratio between ISCO 222 professionals (BLS OEWS) and the published figure is applied to every country, which is wrong where associates are a different share.',
     }),
+    estimated(
+      share({ child_carers: 0.02285, health_carers: 0.056209 }),
+      method.carersOwnCount,
+      from.statfin115r.at(
+        words(
+          '115r, both sexes, all ages, 2024: ',
+          { child_carers: '531', health_carers: '532' },
+          ' over 53',
+        ),
+        2025,
+        {
+          child_carers:
+            '61,362 of 212,305 carers aged 18 to 74 in the last week of 2024. Childcare workers and teaching aides',
+          health_carers:
+            '150,943 of 212,305 carers aged 18 to 74 in the last week of 2024. Health care assistants, home care and other personal care in health',
+        },
+      ),
+    ).between(
+      {
+        child_carers: { low: 0.02285, high: 0.024633 },
+        health_carers: { low: 0.054426, high: 0.056209 },
+      },
+      'The same division with the count of the end of 2023',
+    ),
     listTeamLabourGroups.of(
       row(columns4)([
         0.030914, 0.013507, 0.008627, 0.018133, 0.013534, 0.003155, 0.012106, 0.020175, 0.008027,
@@ -4332,6 +4356,25 @@ export const workers = {
       },
     ),
     listWorldBank.of({ nurses: 0.025981 }, 2023),
+    estimated(
+      share({ child_carers: 0.034546, health_carers: 0.058292 }),
+      method.carersOwnCount,
+      from.ssbCare12542.at(
+        words(
+          'Statistics Norway, table 12542, fourth quarter 2025, both sexes, all hours (P000-100). Group ',
+          { child_carers: '531 (5311 and 5312)', health_carers: '532 (5321, 5322 and 5329)' },
+          ' within 53.',
+        ),
+        2025,
+        'We split the model total by the national count of 105,748 childcare workers and teaching aides and 178,438 health carers among 284,186 workers. Statistics Norway masks counts of one and two. The health group gets the rounding remainder. We used the reading of 1 January 2027.',
+      ),
+    ).between(
+      {
+        child_carers: { low: 0.034457, high: 0.034546 },
+        health_carers: { low: 0.058292, high: 0.058381 },
+      },
+      'The alternative uses the fourth quarter of 2024, when group 531 accounted for 105,563 out of 284,418.',
+    ),
     listTeamLabourGroups.of(
       row(columns4)([
         0.024833, 0.013818, 0.007361, 0.019927, 0.014874, 0.001879, 0.009906, 0.016509, 0.006325,
@@ -5740,6 +5783,11 @@ export const workers = {
     2025,
     {
       at: 'EMP_TEMP_SEX_OC2_NB_A (survey BA:453, 2025) inside each group; group totals as in employment_by_group',
+      note: words('Each labour group spread over its occupations with the survey of this ', {
+        care_personal:
+          'country. The census of 2025 (B24114) has jobs that make 4.1% of all at work, about twice this. The survey behind our number has 2.1% itself, so our scaling is not the reason. Which jobs each list counts as care is not known, and child care would be 19.7% to 53.1% of them by where the line is drawn. So they are not divided',
+        rest: 'country.',
+      }),
     },
   ),
   UZB: joined(

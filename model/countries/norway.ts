@@ -132,7 +132,12 @@ export const norway = countryModel({
           note: 'The newest count of each, from two different years: 51,889 primary teachers in 2024 and 13,992 pre-primary teachers in 2018, divided by all workers. The year of this record is the newer one. Teaching assistants and private-school teachers are counted differently between countries.',
         }),
       ),
-      estimatedBy(method.occupationSplitOwn, method.detailPublishedNurses, method.detailSplitUs),
+      estimatedBy(
+        method.occupationSplitOwn,
+        method.detailPublishedNurses,
+        method.carersOwnCount,
+        method.detailSplitUs,
+      ),
     ),
     pay: withRest(
       by.jobs.pay.of({ doctors: 1.87, nurses: 1.02 }, 2024, {

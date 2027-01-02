@@ -82,6 +82,8 @@ Most of the rise in defaults comes from borrowers with work whose homes lost val
 ## What it leaves out
 
 - How much of their homes people own, which isn't known for most countries.
+- Homes that banks sell because a loan wasn't paid. We know [no time to such a sale](home-loan-numbers.md), and [what the law asks of lenders](arrears.md) doesn't give it.
+- Homes valued by their rents. An experiment can ask for it, and [this page](home-inputs.md) says which country has what it takes. [What a typical rent would change](typical-returns.md) elsewhere is a trial of its own.
 - What the law lets a lender lend. It is [an experiment for one borrower](loan-rules.md) beside the runs.
 - Loans to companies, except those on offices, and a bank crash like 2008. What the state pays when too many loans fail is in [The state](state.md#rescuing-banks).
 - Homes worth less don't make their owners spend less yet. The study is there (`wealth_effect_housing`, see [Spending](spending.md)), but it counts per dollar of housing wealth, and that figure for each country isn't in the data yet.

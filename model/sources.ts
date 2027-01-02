@@ -5438,6 +5438,15 @@ export const solomonStance2026 = source({
   read: '2026-12-31',
   licence: 'quoted for single findings, single sentences of an official text',
 });
+export const ssbCare12542 = source({
+  id: 'ssb_care_12542',
+  title:
+    'Employed persons by four-digit occupation, sex and working hours, fourth quarter. Table 12542',
+  publisher: 'Statistics Norway (SSB)',
+  url: 'https://www.ssb.no/en/statbank/table/12542',
+  read: '2027-01-01',
+  licence: 'CC BY 4.0. Statistics Norway. Shares calculated from published counts.',
+});
 export const ssbLoanRates = source({
   id: 'ssb_loan_rates',
   title:
@@ -8400,6 +8409,14 @@ export const lcaStrategyDates = source({
   read: '2027-01-02',
   licence: 'quoted for an individual finding. No table reproduced.',
 });
+export const lbnFinance2024 = source({
+  id: 'lbn_finance_2024',
+  title: 'Public Finance Annual Review 2024',
+  publisher: 'Ministry of Finance, Lebanon',
+  url: 'https://finance.gov.lb/en-us/Finance/Rep-Pub/DRI-MOF/PFR/Public%20Finance%20Monitor/Annual%202024.pdf',
+  read: '2027-01-02',
+  licence: 'No terms found. Only single figures are quoted, source named',
+});
 export const fedShortTime = source({
   id: 'fed_short_time',
   title: 'Short-Time Compensation: An Alternative to Layoffs during COVID-19',
@@ -11349,14 +11366,6 @@ export const indNursingFaq = source({
   read: '2026-12-31',
   licence: 'quoted for single figures from a law or an official report',
 });
-export const usaAides = source({
-  id: 'usa_aides',
-  title: 'Code of Federal Regulations, title 42, section 484.80: Home health aide services',
-  publisher: 'U.S. Government Publishing Office',
-  url: 'https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-484/subpart-C/section-484.80',
-  read: '2026-12-31',
-  licence: 'Public domain (US government work)',
-});
 export const usaCaliforniaNurses = source({
   id: 'usa_california_nurses',
   title: 'California Code of Regulations, title 16, section 1426: Required curriculum',
@@ -11386,7 +11395,7 @@ export const cmsHealthAccounts = source({
   title: 'National health expenditures by type of service and source of funds, 1960 to 2025',
   publisher: 'U.S. Centers for Medicare & Medicaid Services',
   url: 'https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/historical',
-  read: '2026-12-31',
+  read: '2027-01-02',
   licence: 'Public domain (the agency calls its site "a public domain web site")',
 });
 export const cnbCommitment = source({
@@ -11520,6 +11529,14 @@ export const statfiDecember2024 = source({
   title: 'Labour Force Survey, December 2024',
   publisher: 'Statistics Finland',
   url: 'https://stat.fi/en/publication/cm0xjna1i7d8a07vwumbn4ap0',
+  read: '2027-01-02',
+  licence: 'CC BY 4.0',
+});
+export const statfin115r = source({
+  id: 'statfin_115r',
+  title: 'Employment, 115r: employed persons by occupational group, sex and age, 2010 to 2024',
+  publisher: 'Statistics Finland',
+  url: 'https://statfin.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__tyokay/115r.px/',
   read: '2027-01-02',
   licence: 'CC BY 4.0',
 });
@@ -11929,6 +11946,95 @@ export const nbsTermLimit = source({
   title: 'Limit on maturity',
   publisher: 'Národná banka Slovenska',
   url: 'https://nbs.sk/en/financial-stability/fs-instruments/maturity/',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const mojPossession2026Q3 = source({
+  id: 'moj_possession_2026_q3',
+  title: 'Mortgage and landlord possession statistics, July to September 2026',
+  publisher: 'Ministry of Justice, United Kingdom',
+  url: 'https://www.gov.uk/government/statistics/mortgage-and-landlord-possession-statistics-july-to-september-2026/mortgage-and-landlord-possession-statistics-july-to-september-2026',
+  read: '2027-01-02',
+  licence: 'quoted for figures; Open Government Licence v3.0',
+});
+export const usRegulationX = source({
+  id: 'us_regulation_x',
+  title: 'Regulation X, 12 CFR part 1024, edition of 1 January 2026',
+  publisher: 'U.S. Government Publishing Office',
+  url: 'https://www.govinfo.gov/content/pkg/CFR-2026-title12-vol8/pdf/CFR-2026-title12-vol8-part1024.pdf',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const esProcedureLaw = source({
+  id: 'es_procedure_law',
+  title: 'Ley 1/2000 de Enjuiciamiento Civil (in Spanish)',
+  publisher: 'Boletín Oficial del Estado, Spain',
+  url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2000-323',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const esCreditLaw = source({
+  id: 'es_credit_law',
+  title: 'Ley 5/2019 reguladora de los contratos de crédito inmobiliario (in Spanish)',
+  publisher: 'Boletín Oficial del Estado, Spain',
+  url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const bdeStability2026 = source({
+  id: 'bde_stability_2026',
+  title: 'Financial Stability Report, spring 2026',
+  publisher: 'Banco de España',
+  url: 'https://www.bde.es/f/webbe/Secciones/Publicaciones/InformesBoletinesRevistas/InformesEstabilidadFinancera/26/FSR_Spring2026.pdf',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const finanstilsynetLoans2026 = source({
+  id: 'finanstilsynet_loans_2026',
+  title: 'Home loan survey 2026 (in Norwegian)',
+  publisher: 'Financial Supervisory Authority of Norway',
+  url: 'https://www.finanstilsynet.no/publikasjoner-og-analyser/boliglansundersokelser/2026/boliglansundersokelsen-2026/belaningsgrad/',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const mnbStability2026 = source({
+  id: 'mnb_stability_2026',
+  title: 'Financial Stability Report, November 2026',
+  publisher: 'Magyar Nemzeti Bank',
+  url: 'https://www.mnb.hu/letoltes/financial-stability-report-november-2026.pdf',
+  read: '2027-01-02',
+  licence: 'quoted for a single figure; the central bank keeps all rights',
+});
+export const onsMortgages2025 = source({
+  id: 'ons_mortgages_2025',
+  title: 'Mortgage statistics, UK: 2025',
+  publisher: 'Office for National Statistics, United Kingdom',
+  url: 'https://www.ons.gov.uk/peoplepopulationandcommunity/housing/bulletins/mortgagestatisticsuk/2025',
+  read: '2027-01-02',
+  licence: 'quoted for figures, under the Open Government Licence v3.0',
+});
+export const bankaSlovenijeStability2026 = source({
+  id: 'banka_slovenije_stability_2026',
+  title: 'Financial Stability Review, October 2026',
+  publisher: 'Banka Slovenije',
+  url: 'https://www.bsi.si/en/publications/p/financial-stability-review-october-2026',
+  read: '2027-01-02',
+  licence: 'quoted for figures; free to use with the source named and changes said',
+});
+export const bankaSlovenijeStability2025 = source({
+  id: 'banka_slovenije_stability_2025',
+  title: 'Financial Stability Review, October 2025',
+  publisher: 'Banka Slovenije',
+  url: 'https://www.bsi.si/en/publications/p/financial-stability-review-october-2025',
+  read: '2027-01-02',
+  licence: 'quoted for figures; free to use with the source named and changes said',
+});
+export const centralBankIrelandWorkbook2025 = source({
+  id: 'central_bank_ireland_workbook_2025',
+  title:
+    'Macroprudential measures and Irish mortgage lending: an overview of new lending in 2025 (workbook)',
+  publisher: 'Central Bank of Ireland',
+  url: 'https://www.centralbank.ie/docs/default-source/financial-system/financial-stability/macroprudential-policy/mortgage-measures/data-on-new-mortgage-lending/new-mortgage-lending-data-2025.xlsx?sfvrsn=c37d701a_4',
   read: '2027-01-02',
   licence: 'quoted for single figures from a law or an official page',
 });

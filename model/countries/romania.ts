@@ -309,6 +309,11 @@ export const romania = countryModel({
           },
           ' of the taxes, applied to tax_revenue',
         ),
+        note: {
+          other:
+            'Income tax without a known payer: the OECD has a small correction below zero under heading 1300 for 2024, no tax',
+          rest: '',
+        },
       },
     ),
   }),

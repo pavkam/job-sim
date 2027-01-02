@@ -139,6 +139,11 @@ export const liechtenstein = placeOnMap({
           },
           ' of the taxes, applied to tax_revenue',
         ),
+        note: {
+          other:
+            'Income tax without a known payer: 38.1 million CHF in 2023 for the whole state, published by the OECD under heading 1300. That is 2.38% of all taxes, by our calculation. Nobody says whether people or companies paid it, so it stays here',
+          rest: '',
+        },
       },
     ),
   },

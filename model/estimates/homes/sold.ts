@@ -29,7 +29,7 @@ export const sold = {
   LUX: list.of(0.02558, 2025),
   LVA: list.of(0.02558, 2025),
   MEX: list.of(0.02558, 2025, {
-    note: 'Nothing was found for this country. We took the middle value of 14 countries (Lower-middle income or Upper-middle income or High income).',
+    note: 'Nothing was found for this country. We took the middle value of 14 countries (Lower-middle income or Upper-middle income or High income). Homes sold in 2025, over homes counted in 2021.',
   }),
   POL: list.of(0.02558, 2025),
   ROU: list.of(0.02558, 2025),

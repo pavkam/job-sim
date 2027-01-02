@@ -297,6 +297,11 @@ export const saintLucia = countryModel({
           },
           ' of the taxes, applied to tax_revenue',
         ),
+        note: {
+          other:
+            'Income tax without a known payer: 25.5 million XCD in 2024 for the central government, published by the OECD under heading 1300. That is 1.94% of all taxes, by our calculation. Nobody says whether people or companies paid it, so it stays here',
+          rest: '',
+        },
       },
     ),
   }),

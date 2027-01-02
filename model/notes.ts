@@ -2053,11 +2053,11 @@ export const homeTaxShare =
 export const homeTaxShare2 =
   'The country reports only the tax of all owners, firms too. We gave homes 41% of it, the middle share of 16 countries that report both. Land is all land of households, so a little farmland and garden is in it.';
 export const homeLoanYears =
-  'Nothing was found for this country. We took the middle value of 8 countries (Europe and Central Asia, High income).';
+  'Nothing was found for this country. We took the middle value of 8 countries (Europe and Central Asia, High income). Ten countries have a number, the fewest that we fill from: nine published ones and an estimate of ours for Japan.';
 export const homesSoldShare =
-  'Nothing was found for this country. We took the middle value of 14 countries (Europe and Central Asia, High income).';
+  'Nothing was found for this country. We took the middle value of 14 countries (Europe and Central Asia, High income). Homes sold in 2025, over homes counted in 2021.';
 export const homesSoldShare2 =
-  'Nothing was found for this country. We took the middle value of 14 countries (High income).';
+  'Nothing was found for this country. We took the middle value of 14 countries (High income). Homes sold in 2025, over homes counted in 2021.';
 export const homesSoldShare3 = 'Only homes that households bought.';
 export const governmentBondYield10y =
   "Yearly average of the market yield on the state's bonds of about 10 years, the rate it would pay on new long-term debt";

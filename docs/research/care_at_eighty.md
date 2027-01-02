@@ -22,6 +22,8 @@ We repeated the sum for 2024 and 2025 for 237 UN areas and the world separately.
 
 The codes match 235 country or territory records plus the world. That covers all 181 simulations and all 217 entries with a population. ALA, ATF, HMD, IOT, NFK, PCN and SGS have no separate match. BES and MYT occur only on the UN side. Do not assign their counts to another place.
 
+**Not in the app yet.** On 2 January 2027 the site's rules for programs answered with a redirect, so the table couldn't be read again and there is no record of people aged 80 and over. [The calculation](../../scripts/data/lib/age/from80.ts) is ready and refuses a missing or a second age.
+
 ## Why the denominator matters
 
 The model and UN all-age totals differ by more than 5% of the UN number in 15 of 217 cases, including 11 simulations. Use the same year for the comparison, 2025 except Taiwan in 2024. The five differences above 10% are the US Virgin Islands, Moldova, Curaçao, Albania and Togo. Check the territory and population definition before combining any two series.

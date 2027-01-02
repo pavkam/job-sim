@@ -144,6 +144,7 @@ $$
 | Goods that last (furniture, appliances, cars) | `spending_cut_goods_durable_lower` 2.52 (1.55 to 3.14) | `spending_cut_goods_durable_upper` 2.38 (1.56 to 3.24) |
 | Everything else | `spending_cut_other_lower` 1.55 (1.21 to 2.07) | `spending_cut_other_upper` 1.18 (0.94 to 1.47) |
 
+- **How sure the middle of each is** is another question than how much places differ: [How sure the 24 spending responses are](spending-uncertainty.md).
 - **Rent is not among them.** The homes stay and people go on living in them, so less income makes homes cheaper and no landlord sells less. See [Rents](#rents).
 - $m_{k,s}$: the share of kind $k$ that goes to kind of business $s$ (data/taxonomy/spending_kinds.csv). The input-output table says how much households buy from each kind of business at home, imports already out ($h_s$); the budgets only say how a buyer's dollar differs from the average household's there, $B_s = \sum_k \bar w_k m_{k,s}$.
 - The $c_{b,k}$ add up to 1, so what a buyer stops buying adds up to the same as before. Each row is then passed on to the suppliers and scaled so that GDP moves by the part of a dollar that is made at home: GDP moves as much as without the rule; only which businesses lose the sales changes.

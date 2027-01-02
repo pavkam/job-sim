@@ -1,0 +1,333 @@
+{
+  "source": "CMS, National Health Expenditures by type of service and source of funds, millions of dollars, public domain",
+  "url": "https://www.cms.gov/files/zip/national-health-expenditures-type-service-source-funds-cy-1960-2025.zip",
+  "read": "2027-01-02",
+  "amounts": {
+    "2024": {
+      "Total Hospital Expenditures": {
+        "all": 1656738,
+        "payers": {
+          "Medicare": 441523,
+          "Medicaid (Title XIX)": 331878,
+          "CHIP (Title XIX and Title XXI)": 7745,
+          "Department of Defense": 18164,
+          "Department of Veterans Affairs": 95412,
+          "Indian Health Services": 3351,
+          "General Assistance": 3509,
+          "Maternal/Child Health": 177,
+          "Vocational Rehabilitation": 219,
+          "Other Federal Programs*": 2396,
+          "SAMHSA": 186,
+          "Other State and Local Programs**": 17185,
+          "School Health": 0,
+          "Out of pocket": 39370,
+          "Private Health Insurance": 554563,
+          "Worksite Health Care": 0,
+          "Other Private Revenues": 126233,
+          "Workers' Compensation": 14827
+        }
+      },
+      "Total Physician and Clinical Expenditures": {
+        "all": 1122479,
+        "payers": {
+          "Medicare": 247403,
+          "Medicaid (Title XIX)": 114390,
+          "CHIP (Title XIX and Title XXI)": 6810,
+          "Department of Defense": 19595,
+          "Department of Veterans Affairs": 28085,
+          "Indian Health Services": 1858,
+          "General Assistance": 968,
+          "Maternal/Child Health": 134,
+          "Vocational Rehabilitation": 264,
+          "Other Federal Programs*": 9089,
+          "SAMHSA": 1423,
+          "Other State and Local Programs**": 85,
+          "School Health": 0,
+          "Out of pocket": 94930,
+          "Private Health Insurance": 508775,
+          "Worksite Health Care": 0,
+          "Other Private Revenues": 73232,
+          "Workers' Compensation": 15439
+        }
+      },
+      "Total Dental Services Expenditures": {
+        "all": 184906,
+        "payers": {
+          "Medicare": 12562,
+          "Medicaid (Title XIX)": 14560,
+          "CHIP (Title XIX and Title XXI)": 3480,
+          "Department of Defense": 1778,
+          "Department of Veterans Affairs": 1695,
+          "Indian Health Services": 442,
+          "General Assistance": 224,
+          "Maternal/Child Health": 20,
+          "Vocational Rehabilitation": 0,
+          "Other Federal Programs*": 0,
+          "SAMHSA": 0,
+          "Other State and Local Programs**": 0,
+          "School Health": 0,
+          "Out of pocket": 70470,
+          "Private Health Insurance": 76333,
+          "Worksite Health Care": 0,
+          "Other Private Revenues": 3341,
+          "Workers' Compensation": 0
+        }
+      },
+      "Total Other Professional Services Expenditures": {
+        "all": 176821,
+        "payers": {
+          "Medicare": 47344,
+          "Medicaid (Title XIX)": 13020,
+          "CHIP (Title XIX and Title XXI)": 766,
+          "Department of Defense": 0,
+          "Department of Veterans Affairs": 0,
+          "Indian Health Services": 0,
+          "General Assistance": 98,
+          "Maternal/Child Health": 695,
+          "Vocational Rehabilitation": 0,
+          "Other Federal Programs*": 0,
+          "SAMHSA": 0,
+          "Other State and Local Programs**": 14,
+          "School Health": 0,
+          "Out of pocket": 43222,
+          "Private Health Insurance": 55099,
+          "Worksite Health Care": 0,
+          "Other Private Revenues": 14706,
+          "Workers' Compensation": 1856
+        }
+      },
+      "Total Home Health Care Expenditures": {
+        "all": 164991,
+        "payers": {
+          "Medicare": 55857,
+          "Medicaid (Title XIX)": 36580,
+          "CHIP (Title XIX and Title XXI)": 84,
+          "Department of Defense": 0,
+          "Department of Veterans Affairs": 1989,
+          "Indian Health Services": 0,
+          "General Assistance": 327,
+          "Maternal/Child Health": 0,
+          "Vocational Rehabilitation": 0,
+          "Other Federal Programs*": 0,
+          "SAMHSA": 0,
+          "Other State and Local Programs**": 734,
+          "School Health": 0,
+          "Out of pocket": 29060,
+          "Private Health Insurance": 35685,
+          "Worksite Health Care": 0,
+          "Other Private Revenues": 4676,
+          "Workers' Compensation": 0
+        }
+      },
+      "Total Nursing Care Facilities and Continuing Care Retirement Communities": {
+        "all": 220607,
+        "payers": {
+          "Medicare": 47152,
+          "Medicaid (Title XIX)": 71952,
+          "CHIP (Title XIX and Title XXI)": 15,
+          "Department of Defense": 0,
+          "Department of Veterans Affairs": 8673,
+          "Indian Health Services": 0,
+          "General Assistance": 465,
+          "Maternal/Child Health": 0,
+          "Vocational Rehabilitation": 0,
+          "Other Federal Programs*": 0,
+          "SAMHSA": 0,
+          "Other State and Local Programs**": 3348,
+          "School Health": 0,
+          "Out of pocket": 52265,
+          "Private Health Insurance": 20667,
+          "Worksite Health Care": 0,
+          "Other Private Revenues": 16070,
+          "Workers' Compensation": 0
+        }
+      },
+      "Total Other Health, Residential, and Personal Care Expenditures": {
+        "all": 326046,
+        "payers": {
+          "Medicare": 4586,
+          "Medicaid (Title XIX)": 206114,
+          "CHIP (Title XIX and Title XXI)": 2649,
+          "Department of Defense": 0,
+          "Department of Veterans Affairs": 1258,
+          "Indian Health Services": 817,
+          "General Assistance": 1057,
+          "Maternal/Child Health": 989,
+          "Vocational Rehabilitation": 0,
+          "Other Federal Programs*": 6320,
+          "SAMHSA": 5463,
+          "Other State and Local Programs**": 18043,
+          "School Health": 8147,
+          "Out of pocket": 10959,
+          "Private Health Insurance": 20109,
+          "Worksite Health Care": 10011,
+          "Other Private Revenues": 29526,
+          "Workers' Compensation": 0
+        }
+      }
+    },
+    "2025": {
+      "Total Hospital Expenditures": {
+        "all": 1817680,
+        "payers": {
+          "Medicare": 474423,
+          "Medicaid (Title XIX)": 370028,
+          "CHIP (Title XIX and Title XXI)": 9065,
+          "Department of Defense": 18626,
+          "Department of Veterans Affairs": 101643,
+          "Indian Health Services": 3009,
+          "General Assistance": 3963,
+          "Maternal/Child Health": 179,
+          "Vocational Rehabilitation": 240,
+          "Other Federal Programs*": 2420,
+          "SAMHSA": 187,
+          "Other State and Local Programs**": 18161,
+          "School Health": 0,
+          "Out of pocket": 42987,
+          "Private Health Insurance": 621359,
+          "Worksite Health Care": 0,
+          "Other Private Revenues": 135943,
+          "Workers' Compensation": 15447
+        }
+      },
+      "Total Physician and Clinical Expenditures": {
+        "all": 1203608,
+        "payers": {
+          "Medicare": 262554,
+          "Medicaid (Title XIX)": 124995,
+          "CHIP (Title XIX and Title XXI)": 8408,
+          "Department of Defense": 20442,
+          "Department of Veterans Affairs": 29269,
+          "Indian Health Services": 1644,
+          "General Assistance": 1081,
+          "Maternal/Child Health": 134,
+          "Vocational Rehabilitation": 276,
+          "Other Federal Programs*": 8392,
+          "SAMHSA": 1432,
+          "Other State and Local Programs**": 85,
+          "School Health": 0,
+          "Out of pocket": 101636,
+          "Private Health Insurance": 548501,
+          "Worksite Health Care": 0,
+          "Other Private Revenues": 79267,
+          "Workers' Compensation": 15493
+        }
+      },
+      "Total Dental Services Expenditures": {
+        "all": 191644,
+        "payers": {
+          "Medicare": 12299,
+          "Medicaid (Title XIX)": 15723,
+          "CHIP (Title XIX and Title XXI)": 4040,
+          "Department of Defense": 1840,
+          "Department of Veterans Affairs": 2203,
+          "Indian Health Services": 393,
+          "General Assistance": 237,
+          "Maternal/Child Health": 20,
+          "Vocational Rehabilitation": 0,
+          "Other Federal Programs*": 0,
+          "SAMHSA": 0,
+          "Other State and Local Programs**": 0,
+          "School Health": 0,
+          "Out of pocket": 72533,
+          "Private Health Insurance": 78879,
+          "Worksite Health Care": 0,
+          "Other Private Revenues": 3477,
+          "Workers' Compensation": 0
+        }
+      },
+      "Total Other Professional Services Expenditures": {
+        "all": 189184,
+        "payers": {
+          "Medicare": 52442,
+          "Medicaid (Title XIX)": 14361,
+          "CHIP (Title XIX and Title XXI)": 965,
+          "Department of Defense": 0,
+          "Department of Veterans Affairs": 0,
+          "Indian Health Services": 0,
+          "General Assistance": 111,
+          "Maternal/Child Health": 689,
+          "Vocational Rehabilitation": 0,
+          "Other Federal Programs*": 0,
+          "SAMHSA": 0,
+          "Other State and Local Programs**": 14,
+          "School Health": 0,
+          "Out of pocket": 45447,
+          "Private Health Insurance": 57962,
+          "Worksite Health Care": 0,
+          "Other Private Revenues": 15313,
+          "Workers' Compensation": 1880
+        }
+      },
+      "Total Home Health Care Expenditures": {
+        "all": 183275,
+        "payers": {
+          "Medicare": 60093,
+          "Medicaid (Title XIX)": 39107,
+          "CHIP (Title XIX and Title XXI)": 103,
+          "Department of Defense": 0,
+          "Department of Veterans Affairs": 2251,
+          "Indian Health Services": 0,
+          "General Assistance": 354,
+          "Maternal/Child Health": 0,
+          "Vocational Rehabilitation": 0,
+          "Other Federal Programs*": 0,
+          "SAMHSA": 0,
+          "Other State and Local Programs**": 850,
+          "School Health": 0,
+          "Out of pocket": 33579,
+          "Private Health Insurance": 41533,
+          "Worksite Health Care": 0,
+          "Other Private Revenues": 5405,
+          "Workers' Compensation": 0
+        }
+      },
+      "Total Nursing Care Facilities and Continuing Care Retirement Communities": {
+        "all": 234460,
+        "payers": {
+          "Medicare": 50680,
+          "Medicaid (Title XIX)": 76648,
+          "CHIP (Title XIX and Title XXI)": 19,
+          "Department of Defense": 0,
+          "Department of Veterans Affairs": 8821,
+          "Indian Health Services": 0,
+          "General Assistance": 507,
+          "Maternal/Child Health": 0,
+          "Vocational Rehabilitation": 0,
+          "Other Federal Programs*": 0,
+          "SAMHSA": 0,
+          "Other State and Local Programs**": 3550,
+          "School Health": 0,
+          "Out of pocket": 55334,
+          "Private Health Insurance": 21880,
+          "Worksite Health Care": 0,
+          "Other Private Revenues": 17020,
+          "Workers' Compensation": 0
+        }
+      },
+      "Total Other Health, Residential, and Personal Care Expenditures": {
+        "all": 353786,
+        "payers": {
+          "Medicare": 4736,
+          "Medicaid (Title XIX)": 225009,
+          "CHIP (Title XIX and Title XXI)": 3474,
+          "Department of Defense": 0,
+          "Department of Veterans Affairs": 1221,
+          "Indian Health Services": 728,
+          "General Assistance": 990,
+          "Maternal/Child Health": 997,
+          "Vocational Rehabilitation": 0,
+          "Other Federal Programs*": 6486,
+          "SAMHSA": 5576,
+          "Other State and Local Programs**": 19409,
+          "School Health": 8603,
+          "Out of pocket": 11899,
+          "Private Health Insurance": 21348,
+          "Worksite Health Care": 10661,
+          "Other Private Revenues": 32649,
+          "Workers' Compensation": 0
+        }
+      }
+    }
+  }
+}

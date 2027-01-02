@@ -806,6 +806,7 @@ export const portugal = countryModel({
       from.bancoPortugalLoans2025.at(
         'Executive summary: "the weighted average maturity of new credit for house purchase stood at 31 years"',
         2024,
+        'December 2024, all new loans to buy a home. Larger loans weigh more.',
       ),
     ),
     loanToPrice: measured(
@@ -813,6 +814,7 @@ export const portugal = countryModel({
       from.bancoPortugalLoans2025.at(
         'Executive summary: "The weighted average LTV ratio stabilised at 69%"',
         2024,
+        'All of 2024, homes to live in. Divided by the price or the appraisal, whichever is lower.',
       ),
     ),
     loansWithMovingRate: by.homes.loansWithMovingRate.of(0.1918, 2026, {

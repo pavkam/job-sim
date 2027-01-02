@@ -321,6 +321,11 @@ export const slovenia = countryModel({
           },
           ' of the taxes, applied to tax_revenue',
         ),
+        note: {
+          other:
+            'Income tax without a known payer: 3.2 million EUR in 2024 for the whole state, published by the OECD under heading 1300. That is 0.01% of all taxes, by our calculation. Nobody says whether people or companies paid it, so it stays here',
+          rest: '',
+        },
       },
     ),
   }),
@@ -877,15 +882,15 @@ export const slovenia = countryModel({
       from.bankaSlovenijeLoans2025.at(
         'Text of the page: "The average maturity of housing loans hovers around the 18-year mark"',
         2024,
-        'The bank says around 18 years.',
+        'The bank says around 18 years, for all housing loans. Not only for homes to live in.',
       ),
     ),
     loanToPrice: measured(
-      share(0.67),
-      from.bankaSlovenijeLoans2025.at(
-        'Text of the page: "The average LTV on loans for primary properties stood at approximately 67%"',
-        2024,
-        'Homes to live in, last quarter of 2024. For second homes it is 58%.',
+      share(0.63),
+      from.bankaSlovenijeStability2026.at(
+        'Chapter 5, text on table 5.2: "The average LTV for loans for primary residences stood at approximately 63% in the second quarter of 2026"',
+        2026,
+        'Homes to live in, April to June 2026 alone. It was about 67% at the end of 2024 and 65% in the spring of 2025. For second homes it is 54%.',
       ),
     ),
     loansWithMovingRate: by.homes.loansWithMovingRate.of(0.01614, 2026, {

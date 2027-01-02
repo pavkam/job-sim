@@ -1,0 +1,382 @@
+{
+  "from": [
+    {
+      "source": "eurostat_hbs",
+      "table": "hbs_str_t223",
+      "read": "2027-01-02"
+    },
+    {
+      "source": "eurostat_hbs_levels",
+      "table": "hbs_exp_t133",
+      "read": "2027-01-02"
+    },
+    {
+      "source": "ons_family_spending",
+      "table": "workbook 1, table 3.1E5, years ending 2024 and 2025",
+      "read": "2027-01-02"
+    }
+  ],
+  "countries": [
+    "BE 2020",
+    "BG 2020",
+    "CZ 2015",
+    "DK 2020",
+    "DE 2020",
+    "EE 2020",
+    "IE 2020",
+    "EL 2020",
+    "ES 2020",
+    "FR 2020",
+    "HR 2020",
+    "CY 2020",
+    "LV 2020",
+    "LT 2020",
+    "LU 2020",
+    "HU 2020",
+    "MT 2020",
+    "NL 2020",
+    "AT 2020",
+    "PL 2020",
+    "PT 2015",
+    "RO 2015",
+    "SI 2020",
+    "SK 2020",
+    "FI 2020",
+    "SE 2015",
+    "NO 2020",
+    "UK 2015",
+    "ME 2020",
+    "MK 2015",
+    "RS 2020",
+    "TR 2020",
+    "XK 2015"
+  ],
+  "draws": 50000,
+  "seed": 20270101,
+  "rows": [
+    {
+      "id": "spending_cut_food_home_lower",
+      "countries": 33,
+      "steps": 66,
+      "median": 0.65605729,
+      "stepsLow": 0.50769548,
+      "stepsHigh": 0.90547246,
+      "error": 0.051119794,
+      "low": 0.58057257,
+      "high": 0.79156439,
+      "unsupported": 0
+    },
+    {
+      "id": "spending_cut_food_home_upper",
+      "countries": 33,
+      "steps": 66,
+      "median": 0.38066938,
+      "stepsLow": 0.20977133,
+      "stepsHigh": 0.52408452,
+      "error": 0.029135517,
+      "low": 0.33218294,
+      "high": 0.44106061,
+      "unsupported": 0
+    },
+    {
+      "id": "spending_cut_eat_out_cheap_lower",
+      "ofEatingOut": {
+        "countries": 33,
+        "steps": 66,
+        "median": 1.7123166,
+        "stepsLow": 1,
+        "stepsHigh": 2.6085887,
+        "error": 0.20519595,
+        "low": 1.4574927,
+        "high": 2.202924,
+        "unsupported": 0
+      },
+      "factor": {
+        "between": [0.90278702, 0.905],
+        "british": 0.83049809
+      },
+      "error": [0.18524824, 0.18570234],
+      "low": [1.3158055, 1.3190309],
+      "high": [1.9887712, 1.9936462]
+    },
+    {
+      "id": "spending_cut_eat_out_full_lower",
+      "ofEatingOut": {
+        "countries": 33,
+        "steps": 66,
+        "median": 1.7123166,
+        "stepsLow": 1,
+        "stepsHigh": 2.6085887,
+        "error": 0.20519595,
+        "low": 1.4574927,
+        "high": 2.202924,
+        "unsupported": 0
+      },
+      "factor": {
+        "between": [1.0676271, 1.0714606],
+        "british": 1.1131076
+      },
+      "error": [0.21907276, 0.21985938],
+      "low": [1.5560587, 1.561646],
+      "high": [2.3519014, 2.3603463]
+    },
+    {
+      "id": "spending_cut_eat_out_cheap_upper",
+      "ofEatingOut": {
+        "countries": 33,
+        "steps": 66,
+        "median": 2.0721961,
+        "stepsLow": 1.4934689,
+        "stepsHigh": 2.6692776,
+        "error": 0.20751044,
+        "low": 1.6576756,
+        "high": 2.5026186,
+        "unsupported": 0
+      },
+      "factor": {
+        "between": [0.76987122, 0.77336727],
+        "british": 0.75089541
+      },
+      "error": [0.15975632, 0.16048178],
+      "low": [1.2761968, 1.2819921],
+      "high": [1.9266941, 1.9354433]
+    },
+    {
+      "id": "spending_cut_eat_out_full_upper",
+      "ofEatingOut": {
+        "countries": 33,
+        "steps": 66,
+        "median": 2.0721961,
+        "stepsLow": 1.4934689,
+        "stepsHigh": 2.6692776,
+        "error": 0.20751044,
+        "low": 1.6576756,
+        "high": 2.5026186,
+        "unsupported": 0
+      },
+      "factor": {
+        "between": [1.1819677, 1.1847334],
+        "british": 1.1375236
+      },
+      "error": [0.24527065, 0.24584456],
+      "low": [1.9593191, 1.9639038],
+      "high": [2.9580145, 2.964936]
+    },
+    {
+      "id": "spending_cut_travel_lower",
+      "countries": 33,
+      "steps": 66,
+      "median": 1.7972244,
+      "stepsLow": 1,
+      "stepsHigh": 3.035328,
+      "error": 0.29243824,
+      "low": 1.3885021,
+      "high": 2.4587105,
+      "unsupported": 0
+    },
+    {
+      "id": "spending_cut_travel_upper",
+      "countries": 33,
+      "steps": 66,
+      "median": 2.6462594,
+      "stepsLow": 1.8018712,
+      "stepsHigh": 3.1592162,
+      "error": 0.11501711,
+      "low": 2.4289963,
+      "high": 2.8925625,
+      "unsupported": 0
+    },
+    {
+      "id": "spending_cut_leisure_lower",
+      "countries": 31,
+      "steps": 61,
+      "median": 1,
+      "stepsLow": 0.41121815,
+      "stepsHigh": 1.8895107,
+      "error": 0.11244221,
+      "low": 0.75809941,
+      "high": 1.3974812,
+      "unsupported": 0
+    },
+    {
+      "id": "spending_cut_leisure_upper",
+      "countries": 32,
+      "steps": 63,
+      "median": 1.6831647,
+      "stepsLow": 1,
+      "stepsHigh": 2.6753318,
+      "error": 0.2525603,
+      "low": 1.1452721,
+      "high": 2.1222284,
+      "unsupported": 0
+    },
+    {
+      "id": "spending_cut_care_lower",
+      "countries": 7,
+      "steps": 11,
+      "median": 1.9848149,
+      "stepsLow": 1,
+      "stepsHigh": 2.3557101,
+      "error": 1.18901,
+      "low": 1,
+      "high": 8.0915693,
+      "unsupported": 10
+    },
+    {
+      "id": "spending_cut_care_upper",
+      "countries": 11,
+      "steps": 19,
+      "median": 2.4238434,
+      "stepsLow": 0.42476426,
+      "stepsHigh": 4.7604217,
+      "error": 0.97730899,
+      "low": 0.71238213,
+      "high": 4.7000214,
+      "unsupported": 0
+    },
+    {
+      "id": "spending_cut_rent_lower",
+      "countries": 32,
+      "steps": 64,
+      "median": 0.41397768,
+      "stepsLow": -0.54435613,
+      "stepsHigh": 0.72276836,
+      "error": 0.1283105,
+      "low": 0.086498723,
+      "high": 0.61200215,
+      "unsupported": 0
+    },
+    {
+      "id": "spending_cut_rent_upper",
+      "countries": 32,
+      "steps": 64,
+      "median": 0.37364972,
+      "stepsLow": -0.46609066,
+      "stepsHigh": 0.67309634,
+      "error": 0.15621167,
+      "low": -0.012021979,
+      "high": 0.58709039,
+      "unsupported": 0
+    },
+    {
+      "id": "spending_cut_energy_lower",
+      "countries": 33,
+      "steps": 66,
+      "median": 0.22928772,
+      "stepsLow": -0.15551365,
+      "stepsHigh": 0.58448621,
+      "error": 0.092607674,
+      "low": 0.041673089,
+      "high": 0.3968344,
+      "unsupported": 0
+    },
+    {
+      "id": "spending_cut_energy_upper",
+      "countries": 33,
+      "steps": 66,
+      "median": 0.12870942,
+      "stepsLow": -0.24225291,
+      "stepsHigh": 0.35795345,
+      "error": 0.059349476,
+      "low": -0.0021409816,
+      "high": 0.24731583,
+      "unsupported": 0
+    },
+    {
+      "id": "spending_cut_home_repair_lower",
+      "countries": 31,
+      "steps": 56,
+      "median": 1.6084855,
+      "stepsLow": 0.57508529,
+      "stepsHigh": 2.7043214,
+      "error": 0.48754929,
+      "low": 1,
+      "high": 2.408241,
+      "unsupported": 0
+    },
+    {
+      "id": "spending_cut_home_repair_upper",
+      "countries": 32,
+      "steps": 63,
+      "median": 1.351518,
+      "stepsLow": 0.17493065,
+      "stepsHigh": 2.7539617,
+      "error": 0.28709174,
+      "low": 1,
+      "high": 1.8839724,
+      "unsupported": 0
+    },
+    {
+      "id": "spending_cut_goods_everyday_lower",
+      "countries": 33,
+      "steps": 66,
+      "median": 1.2057527,
+      "stepsLow": 0.82367151,
+      "stepsHigh": 1.4840994,
+      "error": 0.080351136,
+      "low": 1,
+      "high": 1.323391,
+      "unsupported": 0
+    },
+    {
+      "id": "spending_cut_goods_everyday_upper",
+      "countries": 33,
+      "steps": 66,
+      "median": 1.0930123,
+      "stepsLow": 0.80342543,
+      "stepsHigh": 1.3529003,
+      "error": 0.082698793,
+      "low": 0.97019134,
+      "high": 1.2521256,
+      "unsupported": 0
+    },
+    {
+      "id": "spending_cut_goods_durable_lower",
+      "countries": 33,
+      "steps": 66,
+      "median": 2.5234055,
+      "stepsLow": 1.5527458,
+      "stepsHigh": 3.1367256,
+      "error": 0.13420137,
+      "low": 2.2000049,
+      "high": 2.7481742,
+      "unsupported": 0
+    },
+    {
+      "id": "spending_cut_goods_durable_upper",
+      "countries": 33,
+      "steps": 66,
+      "median": 2.3800374,
+      "stepsLow": 1.5569969,
+      "stepsHigh": 3.2394151,
+      "error": 0.20918506,
+      "low": 1.8347313,
+      "high": 2.5556793,
+      "unsupported": 0
+    },
+    {
+      "id": "spending_cut_other_lower",
+      "countries": 33,
+      "steps": 66,
+      "median": 1.5495838,
+      "stepsLow": 1.2121745,
+      "stepsHigh": 2.0661632,
+      "error": 0.08767498,
+      "low": 1.3869168,
+      "high": 1.7552019,
+      "unsupported": 0
+    },
+    {
+      "id": "spending_cut_other_upper",
+      "countries": 33,
+      "steps": 66,
+      "median": 1.1812255,
+      "stepsLow": 0.93586455,
+      "stepsHigh": 1.469968,
+      "error": 0.063763851,
+      "low": 1.0880151,
+      "high": 1.3402255,
+      "unsupported": 0
+    }
+  ]
+}

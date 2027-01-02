@@ -43,6 +43,7 @@ Looked up on 2026-12-29 and 2026-12-30. This is a guide, not legal advice. If yo
 | Ministry of Finance of Russia (size of the fund) | CC BY 4.0 | We quote one figure |
 | US Treasury, US Department of Health and Human Services | Public domain, as works of the US government | |
 | UNdata, the United Nations Statistics Division (national accounts) | "[may be copied freely, duplicated and further distributed](https://data.un.org/Host.aspx?Content=UNdataUse) provided that UN data is cited as the reference" | We read the UN's national accounts there, not at unstats.un.org, whose [site terms](https://www.un.org/en/about-us/terms-of-use) allow no resale, redistribution or derived works |
+| Central Bank of Ireland, open data (new home loans) | [CC BY 4.0](https://opendata.centralbank.ie/about): “Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence” | We averaged two groups of buyers. Its workbook on the main site is quoted for single figures only |
 | UN Population Division (World Population Prospects 2024) | CC BY 3.0 IGO, as its files say | |
 | Extractive Industries Transparency Initiative | "Unless otherwise noted, you may republish our content for free", with [the source named](https://eiti.org/open-data) | |
 | European Commission (MISSOC and other tables of its own) | CC BY 4.0 unless otherwise indicated, by its [legal notice](https://commission.europa.eu/legal-notice_en) | |

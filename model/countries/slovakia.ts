@@ -327,6 +327,11 @@ export const slovakia = countryModel({
           },
           ' of the taxes, applied to tax_revenue',
         ),
+        note: {
+          other:
+            'Income tax without a known payer: 529.2 million EUR in 2024 for the whole state, published by the OECD under heading 1300. That is 1.13% of all taxes, by our calculation. Nobody says whether people or companies paid it, so it stays here',
+          rest: '',
+        },
       },
     ),
   }),

@@ -389,6 +389,11 @@ export const singapore = countryModel({
           },
           ' of the taxes, applied to tax_revenue',
         ),
+        note: {
+          other:
+            'Income tax without a known payer: 2.37 billion SGD in 2024 for the central government, published by the OECD under heading 1300. That is 2.28% of all taxes, by our calculation. Nobody says whether people or companies paid it, so it stays here',
+          rest: '',
+        },
       },
     ),
   }),

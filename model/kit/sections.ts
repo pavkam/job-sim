@@ -861,7 +861,7 @@ export interface Homes {
   readonly loanToPrice?: Known<'share'>;
   /** Share of the homes sold in a year that are bought without a loan. */
   readonly boughtWithCash?: Known<'share'>;
-  /** Months from the start of the case until a home is sold or taken back because the loan was not paid. */
+  /** Months from the claim in court until a home is taken back because the loan was not paid, for the middle case. The time before the claim and up to the sale is not in it. */
   readonly saleTakes?: Known<'months'>;
   /** New home loans whose rate can change within a year. */
   readonly loansWithMovingRate?: Known<'share'>;

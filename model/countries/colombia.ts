@@ -304,6 +304,11 @@ export const colombia = countryModel({
           },
           ' of the taxes, applied to tax_revenue',
         ),
+        note: {
+          other:
+            'Income tax without a known payer: the OECD has no row for it (heading 1300) for 2024, which is not a zero',
+          rest: '',
+        },
       },
     ),
   }),

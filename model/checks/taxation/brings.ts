@@ -7189,6 +7189,22 @@ export const brings: readonly Check[] = [
     ZMB: { other: [0.0230952, 0] },
   }),
   check(
+    'second_source',
+    'differs_open',
+    'job-shock-dev',
+    '2027-01-02',
+    "Wages alone at the ministry, as a part of its taxes, times all taxes here. Our record should hold more than wages and has a twentieth of it. The return to the IMF behind it wasn't open to programs, so its units, year and headings are not traced",
+    from.lbnFinance2024,
+  ).with(['value', 'off', 'year'], { LBN: { income: [0.0048817, 2029, 2024] } }),
+  check(
+    'second_source',
+    'agrees',
+    'job-shock-dev',
+    '2027-01-02',
+    'Income tax on profits at the ministry, as a part of its taxes, times all taxes here',
+    from.lbnFinance2024,
+  ).with(['value', 'off', 'year'], { LBN: { profit: [0.0089387, 0, 2024] } }),
+  check(
     'source_reread',
     'agrees',
     'reviewer-2',

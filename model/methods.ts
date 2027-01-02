@@ -2430,12 +2430,15 @@ export const hoursRatio: Method = {
 };
 export const homeSaleMonths: Method = {
   id: 'm_home_sale_months',
-  title: 'How long a forced sale takes',
+  title: 'From the claim in court until the home is taken back',
   explanation:
-    'The months from the start of the case until the bank has the home or its money. The case starts only after several missed payments, and how many is not in these numbers. So from the first missed payment it takes longer.',
-  formula: 'months = days or weeks of the case / length of a month',
+    'Half of the cases in which the home was taken back took longer than this, and half less. It counts from the claim in court, for all orders of the court, also those that were put off at first.\n\nWhat it is not\nIt leaves out the time from the first missed payment to the claim, and from the day the home is taken back to its sale. Most people who miss a payment never get that far. So no run takes it for the time to a forced sale.',
+  formula: 'months = weeks * 7 / (365.25 / 12)',
   inputs: ['home_sale_months'],
-  maths: { tex: String.raw`m = \dfrac{12\, d}{365.25}`, where: ['d: days of the case'] },
+  maths: {
+    tex: String.raw`m = \dfrac{12\, d}{365.25}`,
+    where: ['d: days from the claim until the home is taken back, seven for each week'],
+  },
 };
 export const homeTaxGdp: Method = {
   id: 'm_home_tax_gdp',
@@ -6047,6 +6050,24 @@ export const capitalScar: Method = {
     ],
   },
 };
+export const carersOwnCount: Method = {
+  id: 'm_carers_own_count',
+  title: 'Carers of children and of old and sick people, by the count of the country',
+  explanation:
+    'We have one number for all carers of a country. Its own statistics count each job in there by name. So we divide our number as they do: childcare workers and teaching aides on one side, those who care for old and sick people on the other.\n\nWhat to keep in mind\nThe two counts are of different years and take in different people, so only the parts are used and our total stays as it was. They say nothing of who needs a diploma for this work.',
+  formula:
+    'people in one kind of care = all carers × (its workers in the count / carers in the count)',
+  inputs: ['employment_by_occupation'],
+  maths: {
+    tex: String.raw`c = a\,\frac{s}{t}`,
+    where: [
+      'c: people in one kind of care',
+      'a: all carers [employment_by_occupation]',
+      's: its workers in the count of the country',
+      't: all carers in that count',
+    ],
+  },
+};
 export const carersSplit: Method = {
   id: 'm_carers_split',
   title: 'Carers of children and carers of old and sick people',
@@ -6923,7 +6944,7 @@ export const statePaysWithInsurance: Method = {
   id: 'm_state_pays_with_insurance',
   title: 'What the state pays of health and care, its insurance included',
   explanation:
-    'Tables of who buys what count care as bought by households, even when a public insurance pays the bill. Here we count who pays.\n\nWe add up what Medicare, Medicaid, the insurance for children, the army, the office for veterans and smaller programmes of the state pay, and divide it by all that is spent. What people pay themselves, private insurance, employers and gifts are not the state.',
+    'Tables of who buys what count care as bought by households, even when a public insurance pays the bill. Here we count who pays.\n\nWe add up what Medicare, Medicaid, the insurance for children, the army, the office for veterans and smaller programmes of the state pay, and divide it by all that is spent. What people pay themselves, private insurance, employers and gifts are not the state.\n\nWhat to keep in mind\nThis is who pays in the end. It does not say that the state orders this care or runs the places that give it.',
   formula: 'share = what all public programmes pay / all that is spent',
   inputs: [],
   maths: {

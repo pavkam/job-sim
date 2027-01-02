@@ -17,9 +17,11 @@ The [2024 employer survey](https://www2.census.gov/programs-surveys/aies/data/20
 
 Within child day care, 33.06% of the job proxy comes from nonemployer businesses. Employer revenue is $65.547 billion and nonemployer receipts $11.698 billion. [The employer source changed](https://www.census.gov/newsroom/press-releases/2026/2024-aies-data-release.html), so the small difference from 2023 is a poor measure of growth. The existing [23.3% public share](child_care.md) uses [2021 spending on childcare](https://webfs.oecd.org/Els-com/Family_Database/PF3_1_Public_spending_on_childcare_and_early_education.pdf#page=1) and revenue in that same year. Retain the joint year and the separate Head Start sensitivity. Changing only the denominator to 2024 would create an artificial fall.
 
+The model still has the jobs of 2023 and the sales of 2022. On 2 January 2027 the census site refused programs, so the files of 2024 with their flags couldn't be read again. [The parts](../../scripts/data/lib/care/us_providers.ts) are worked out and wait.
+
 ### Does public insurance pay for much of the rest?
 
-Yes. From [CMS national health expenditures by payer and service, 1960–2025](https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/historical) we repeated the [existing definition](../../scripts/data/licences_and_hiring.mjs). Sum the 13 public funding lines once. Medicaid and CHIP each include their federal and state components. Independently subtract the five remaining payers from the total. The largest difference across the seven service lines was $2 million in 2024 and $1 million in 2025, within rounding.
+Yes. From [CMS national health expenditures by payer and service, 1960–2025](https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/historical) we repeated the [existing definition](../../scripts/data/care_funding.mjs), which the model now uses with the year 2025. Sum the 13 public funding lines once. Medicaid and CHIP each include their federal and state components. Independently subtract the five remaining payers from the total. The largest difference across the seven service lines was $2 million in 2024 and $1 million in 2025, within rounding.
 
 | Selected services | 2024 public share | 2025 public / total, $ millions | 2025 public share |
 | --- | ---: | ---: | ---: |

@@ -12,7 +12,7 @@ const listFhfaNmdb = guesses(
   'median of USA JPN FRA ITA PRT SVN LVA FIN ESP IRL',
   {
     error: noneKnown,
-    note: 'Nothing was found for this country. We took the middle value of 10 countries (High income).',
+    note: 'Nothing was found for this country. We took the middle value of 10 countries (High income). Ten countries have a number, the fewest that we fill from: nine published ones and an estimate of ours for Japan.',
     method: method.homeLendingMedian,
   },
 );
@@ -44,14 +44,14 @@ export const loanYears = {
     from.mlitHousingSurvey.at(
       'Report for fiscal 2025, section 2.4.3 (4), length of loans',
       2025,
-      'The middle one of five kinds of home, from 28.5 years for used flats to 34.4 for homes built to order.',
+      'The middle one of five averages, from 28.5 years for used flats to 34.4 for homes built to order. Those built to order are of the whole country, the others of the three largest city regions. It is the length of home loans and says nothing about their size.',
     ),
   ),
   KOR: listFhfaNmdb.of(25, 2026),
   LTU: listAcprHomeLoans2025.of(24.16, 2026),
   LUX: listAcprHomeLoans2025.of(24.16, 2026),
   MEX: listFhfaNmdb.of(25, 2026, {
-    note: 'Nothing was found for this country. We took the middle value of 10 countries (Lower-middle income or Upper-middle income or High income).',
+    note: 'Nothing was found for this country. We took the middle value of 10 countries (Lower-middle income or Upper-middle income or High income). Ten countries have a number, the fewest that we fill from: nine published ones and an estimate of ours for Japan.',
   }),
   NLD: listAcprHomeLoans2025.of(24.16, 2026),
   POL: listAcprHomeLoans2025.of(24.16, 2026),

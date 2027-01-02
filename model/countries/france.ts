@@ -878,11 +878,19 @@ export const france = countryModel({
     }),
     loanYears: measured(
       years(22.41),
-      from.acprHomeLoans2025.at('Table of key figures: "Durée moyenne 22,25 ans 22,41 ans"', 2025),
+      from.acprHomeLoans2025.at(
+        'Table of key figures: "Durée moyenne 22,25 ans 22,41 ans"',
+        2025,
+        'Of new loans, when they were granted.',
+      ),
     ),
     loanToPrice: measured(
       share(0.799),
-      from.acprHomeLoans2025.at('Table of key figures: "LTV moyenne 77,7% 79,9%"', 2025),
+      from.acprHomeLoans2025.at(
+        'Table of key figures: "LTV moyenne 77,7% 79,9%"',
+        2025,
+        'Of new loans, when they were granted.',
+      ),
     ),
     loansWithMovingRate: by.homes.loansWithMovingRate.of(0.03086, 2026, {
       at: 'RAI.M.FR.SVLHPHH.EUR.MIR.Z, mean of 2025-11 to 2026-10',

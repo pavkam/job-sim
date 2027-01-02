@@ -251,6 +251,11 @@ export const lebanon = countryModel({
           },
           ' of the taxes, applied to tax_revenue',
         ),
+        note: {
+          income:
+            "The ministry of finance has 4.1% of its taxes of 2024 from wages alone, and this is 0.2%. Nobody has explained the gap. The IMF's record is of a mixed central government",
+          rest: '',
+        },
       },
     ),
   }),
