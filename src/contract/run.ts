@@ -444,6 +444,18 @@ export interface TakenByPriority {
  * The usual losses on the loans that are still there are in the interest that these pay, so nobody is poorer for them.
  */
 export interface RunLost {
+  /** All non-property lenders together, even where who lent is unknown. */
+  readonly all?: Float64Array;
+  /** A breakdown of others. Never add these to banks and others a second time. */
+  readonly abroad?: Float64Array;
+  readonly othersHere?: Float64Array;
+  /** Extra loans lost on takeovers when the bank share cannot be assigned. */
+  readonly unassignedTaken?: {
+    readonly lendersFirst: Float64Array;
+    readonly staffFirst: Float64Array;
+  };
+  /** What prevents a comparable split, if anything. */
+  readonly combinedBecause?: string;
   /** Upper end only. Kept apart from ordinary losses since each business could instead shrink. Absent without staff or lender facts. */
   readonly taken?: RunTaken;
   /** Banks here, and all others: funds, who holds bonds, other companies and lenders abroad. Absent where facts are missing. */

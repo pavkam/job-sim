@@ -448,10 +448,10 @@ export const model: readonly Effect[] = [
     unit: 'share of a failed loan that the bank loses',
     lagMonths: 0,
     appliesTo: 'WLD',
-    locator: 'docs/MODEL.md, Our own rules',
+    locator: 'docs/MODEL.md, Our own rules; compared with EBA 2025, Table 1',
     confidence: 'low',
-    note: 'Our judgement, awaiting a study.',
-    sources: [from.teamModel],
+    note: 'Our judgement for all failed loans, not taken from a study. For comparison: of loans to companies in the EU on which banks went to court, 37.6% came back after costs by the third quarter of 2023 (the average of the countries, 289,573 loans, ended and still open cases). So 62.4% of those was lost, a little above our range. Loans that were settled without a court, home loans and countries outside the EU are not in it, so it does not set our number.',
+    sources: [from.teamModel, from.ebaInsolvency2025],
   }),
   effect({
     id: 'credit_tightening',

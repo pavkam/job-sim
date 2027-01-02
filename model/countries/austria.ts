@@ -237,6 +237,7 @@ export const austria = countryModel({
       at: 'IMF Fiscal Monitor April 2026, Methodological and Statistical Appendix, Table A23, Average Term to Maturity, 2026 (years), Austria',
       note: note.debtMaturity,
     }),
+    dueWithinYear: by.state.dueWithinYear.of(0.149366, 2025),
     rateOnNewDebt: by.state.rateOnNewDebt.of(0.0299075, 2025),
     trusted: by.state.trusted.of(0.258, 2021),
     fund: by.state.fund.usIcs2025Measured.of(0, 2025, {
@@ -514,6 +515,11 @@ export const austria = countryModel({
   companies: {
     debt: by.companies.debt.of(0.89, 2024),
     bankLoans: by.companies.bankLoans.of(0.4682, 2025),
+    loansFromMonetaryInstitutions: by.companies.loansFromMonetaryInstitutions.of(
+      0.4907510484871342,
+      2024,
+    ),
+    borrowingFromAbroad: by.companies.borrowingFromAbroad.of(0.23925726670877276, 2024),
     bankLoansWithMovingRate: estimatedBy(method.loansMovingRate),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.4566, 2025),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0367, 2025),

@@ -639,6 +639,16 @@ export const greece = countryModel({
     bankLoans: by.companies.bankLoans.of(0.3278, 2025, {
       at: 'ECB BSI.M.GR.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
+    loansFromMonetaryInstitutions: by.companies.loansFromMonetaryInstitutions.of(
+      0.5386508784672924,
+      2024,
+      {
+        at: 'Eurostat, GRC, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 129854.9 and bonds 6854.8. Local monetary institutions lent 73638.8 in loans. Their holdings of bonds stay with other lenders.',
+      },
+    ),
+    borrowingFromAbroad: by.companies.borrowingFromAbroad.of(0.31259596063776013, 2024, {
+      at: 'Eurostat, GRC, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 129854.9 and bonds 6854.8. Deduct loans of 88725 and bonds of 5249.8 held here from the combined total.',
+    }),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.4389, 2021),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0417, 2025, {
       at: 'ECB MIR.M.GR.B.A2I.AM.R.A.2240.EUR.N, cost of borrowing for corporations, new business, mean of 12 months of 2025',

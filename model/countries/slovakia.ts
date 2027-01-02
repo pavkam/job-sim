@@ -273,6 +273,9 @@ export const slovakia = countryModel({
       at: 'IMF Fiscal Monitor April 2026, Methodological and Statistical Appendix, Table A23, Average Term to Maturity, 2026 (years), Slovak Republic',
       note: note.debtMaturity,
     }),
+    dueWithinYear: by.state.dueWithinYear.of(0.064725, 2025, {
+      at: '2025 Q4, ECB GD.TS, provisional (P). Consolidated general government debt at face value, all original terms. Original and longer debt with at most a year left, as a share of the total.',
+    }),
     rateOnNewDebt: by.state.rateOnNewDebt.of(0.0343081, 2025),
     trusted: by.state.trusted.of(0.315, 2023),
     assetsAbroad: by.state.assetsAbroad.of(0.0522, 2025, {
@@ -614,6 +617,16 @@ export const slovakia = countryModel({
     debt: by.companies.debt.of(0.4494, 2024),
     bankLoans: by.companies.bankLoans.of(0.182, 2025, {
       at: 'ECB BSI.M.SK.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
+    }),
+    loansFromMonetaryInstitutions: by.companies.loansFromMonetaryInstitutions.of(
+      0.37997433453953294,
+      2024,
+      {
+        at: 'Eurostat, SVK, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 57716.6 and bonds 2831.7. Local monetary institutions lent 23006.8 in loans. Their holdings of bonds stay with other lenders.',
+      },
+    ),
+    borrowingFromAbroad: by.companies.borrowingFromAbroad.of(0.30064262745609704, 2024, {
+      at: 'Eurostat, SVK, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 57716.6 and bonds 2831.7. Deduct loans of 41508.5 and bonds of 836.4 held here from the combined total.',
     }),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.8, 2025),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0431, 2025, {

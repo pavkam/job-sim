@@ -241,6 +241,7 @@ export const sweden = countryModel({
       at: 'IMF Fiscal Monitor April 2026, Methodological and Statistical Appendix, Table A23, Average Term to Maturity, 2026 (years), Sweden',
       note: note.debtMaturity,
     }),
+    dueWithinYear: by.state.dueWithinYear.of(0.28159, 2025),
     rateOnNewDebt: by.state.rateOnNewDebt.of(0.0247675, 2025),
     trusted: by.state.trusted.of(0.429, 2023),
     fund: by.state.fund.usIcs2025Measured.of(0, 2025, {
@@ -614,6 +615,16 @@ export const sweden = countryModel({
     debt: by.companies.debt.of(1.6387, 2024),
     bankLoans: by.companies.bankLoans.of(0.463, 2025, {
       at: 'ECB BSI.M.SE.N.A.A20.A.1.U6.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
+    }),
+    loansFromMonetaryInstitutions: by.companies.loansFromMonetaryInstitutions.of(
+      0.2652940457353344,
+      2024,
+      {
+        at: 'Eurostat, SWE, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 793129 and bonds 130388.9. Local monetary institutions lent 245003.8 in loans. Their holdings of bonds stay with other lenders.',
+      },
+    ),
+    borrowingFromAbroad: by.companies.borrowingFromAbroad.of(0.2801317657188886, 2024, {
+      at: 'Eurostat, SWE, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 793129 and bonds 130388.9. Deduct loans of 613548.6 and bonds of 51262.6 held here from the combined total.',
     }),
     bankLoansWithMovingRate: estimatedBy(method.loansFollowNordic),
     bankLoansSetAnew: estimatedBy(method.loansSetAnewDue),

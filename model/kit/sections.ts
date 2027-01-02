@@ -384,6 +384,8 @@ export interface State {
   readonly interestPaid: Known<'share'>;
   /** Average time until the state's debt falls due, in years: government securities, weighted by amount. */
   readonly yearsUntilRepaid: Known<'years'>;
+  /** Remaining term of at most a year for the whole opening stock of general government debt. */
+  readonly dueWithinYear?: Known<'share'>;
   /** Share of its debt whose interest follows the rate of the day, without debt tied to prices. No number means that none was found. */
   readonly owesAtRateOfTheDay?: Known<'share'>;
   /** Yearly interest the market asks on the state's 10-year bonds: what new long-term debt costs. */
@@ -486,6 +488,9 @@ export interface Companies {
   readonly debt?: Known<'of GDP'>;
   /** What companies outside finance owe to banks, as a share of GDP. */
   readonly bankLoans: Known<'of GDP'>;
+  /** Of corporate loan and bond liabilities on a single balance sheet. */
+  readonly loansFromMonetaryInstitutions?: Known<'share'>;
+  readonly borrowingFromAbroad?: Known<'share'>;
   /** Part of all that companies owe to banks whose rate moves with the central bank’s, or that runs for up to a year. */
   readonly bankLoansWithMovingRate?: Known<'share'>;
   /** Part of the loans of companies with a rate that stays which gets a new rate within a year. */

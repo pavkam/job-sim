@@ -3865,7 +3865,7 @@ export const householdKind: Method = {
   id: 'm_household_kind',
   title: 'In which kind of household people live',
   explanation:
-    'Of all people aged 25 to 54, the shares who live alone, with a partner, with a partner and children, alone with children, or in a wider household, for example with parents or grown-up brothers and sisters.\n\nWe leave out surveys that show almost nobody alone or in a couple, since they did not ask who belongs to whom.',
+    'Of all people aged 25 to 54, the shares who live alone, with a partner, with a partner and children, alone with children, or in a wider household, for example with parents or grown-up brothers and sisters.\n\nWith children means the parents: who heads the household and their partner, with a child of any age at home. A grown child who still lives there is not counted as one of them.\n\nWe leave out surveys that show almost nobody alone or in a couple, since they did not ask who belongs to whom.',
   formula: 'people in this kind of household / people in all five kinds',
   inputs: [],
   maths: {
@@ -6781,6 +6781,23 @@ export const companyCosts: Method = {
       'c: part of sales that goes to this cost [company_cost_rent]',
       'K: what the companies of a kind pay for it',
       'Y: their sales',
+    ],
+  },
+};
+export const companyCreditorShare: Method = {
+  id: 'm_company_creditor_share',
+  title: 'Who lent to companies on one balance sheet',
+  explanation:
+    'Use loans and debt securities of the same companies at the end of one year. Divide loans from local monetary institutions by that total. The part from abroad is the total less what lenders here hold, divided by the same total. We leave that part open where the residence of lenders is missing.',
+  formula: 'Share = amount held by the lenders / (loans + debt securities)',
+  inputs: [],
+  maths: {
+    tex: String.raw`s=H/(L+B)`,
+    where: [
+      's: share of corporate borrowing',
+      'H: amount owed to this group of lenders',
+      'L: total loans',
+      'B: debt securities outstanding',
     ],
   },
 };

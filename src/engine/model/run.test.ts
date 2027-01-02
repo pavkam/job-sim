@@ -768,7 +768,11 @@ describe('the host', () => {
     // Both branches matter. The monthly schedule replaces the single rate only
     // when the country supplies a final payment and the following zero.
     expect(read.has('benefit_steps')).toBe(false);
+    // A floating share is relevant only when this country's opening debt has a maturity schedule.
+    expect(read.has('state_debt_floating')).toBe(false);
     const scheduled = exampleCountry(country.iso3, {
+      state_debt_due_year: 0.2,
+      state_debt_floating: 0.1,
       benefit_paid_months: 6,
       'benefit_steps:m1': 0.6,
       'benefit_steps:m4': 0.45,
@@ -776,6 +780,7 @@ describe('the host', () => {
     });
     exampleRun({ ...country, facts: record(scheduled.facts) }, shocked({ created: 0.01 }));
     expect(read.has('benefit_steps')).toBe(true);
+    expect(read.has('state_debt_floating')).toBe(true);
     // Read only where all countries run together.
     linkOwners([{ ...country, facts }]);
     // A rate is read only where the kind of money is known, and this country says nothing of it.

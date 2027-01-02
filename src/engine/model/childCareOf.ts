@@ -2,11 +2,12 @@
  * What the rule for child care (needOfCare.ts) takes from the facts of a country: who the children live with, who of the
  * parents works, how much of social care it is, and who pays.
  * Nothing is filled in here. A country that lacks a fact can't turn the rule on. See docs/model/need.md.
+ * Whom these facts count as a parent, and why other tables can't fill a gap, is in familyBasis.ts.
  */
 import { factOf, type Country, type IndicatorId } from '../../contract';
 import type { Families } from './needOfCare';
 
-/** Each part of `Families` and the fact that says it. */
+/** Each part of `Families` and the fact that says it. `MEANS` in familyBasis.ts has each in words. */
 const OF_FAMILIES = {
   couples: ['household_kind', 'couple_children'],
   alone: ['household_kind', 'parent_alone'],

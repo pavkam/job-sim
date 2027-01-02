@@ -268,6 +268,7 @@ export const italy = countryModel({
       at: 'IMF Fiscal Monitor April 2026, Methodological and Statistical Appendix, Table A23, Average Term to Maturity, 2026 (years), Italy',
       note: note.debtMaturity,
     }),
+    dueWithinYear: by.state.dueWithinYear.of(0.192119, 2025),
     rateOnNewDebt: by.state.rateOnNewDebt.of(0.0358893, 2025),
     trusted: by.state.trusted.of(0.359, 2023),
     assetsAbroad: by.state.assetsAbroad.of(0.05886, 2025, {
@@ -570,6 +571,16 @@ export const italy = countryModel({
     debt: by.companies.debt.of(0.5921, 2024),
     bankLoans: by.companies.bankLoans.of(0.2738, 2025, {
       at: 'ECB BSI.M.IT.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
+    }),
+    loansFromMonetaryInstitutions: by.companies.loansFromMonetaryInstitutions.of(
+      0.46272915444934554,
+      2024,
+      {
+        at: 'Eurostat, ITA, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 1098585 and bonds 195684. Local monetary institutions lent 598896 in loans. Their holdings of bonds stay with other lenders.',
+      },
+    ),
+    borrowingFromAbroad: by.companies.borrowingFromAbroad.of(0.23604675689520493, 2024, {
+      at: 'Eurostat, ITA, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 1098585 and bonds 195684. Deduct loans of 923574 and bonds of 65187 held here from the combined total.',
     }),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.148, 2025),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0377, 2025, {

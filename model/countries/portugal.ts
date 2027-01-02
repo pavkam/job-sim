@@ -252,6 +252,7 @@ export const portugal = countryModel({
       at: 'IMF Fiscal Monitor April 2026, Methodological and Statistical Appendix, Table A23, Average Term to Maturity, 2026 (years), Portugal',
       note: note.debtMaturity,
     }),
+    dueWithinYear: by.state.dueWithinYear.of(0.27362200000000003, 2025),
     rateOnNewDebt: by.state.rateOnNewDebt.of(0.0307833, 2025),
     trusted: by.state.trusted.of(0.315, 2023),
     fund: by.state.fund.usIcs2025Measured.of(0, 2025, {
@@ -551,6 +552,16 @@ export const portugal = countryModel({
     debt: by.companies.debt.of(0.7722, 2024),
     bankLoans: by.companies.bankLoans.of(0.2451, 2025, {
       at: 'ECB BSI.M.PT.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
+    }),
+    loansFromMonetaryInstitutions: by.companies.loansFromMonetaryInstitutions.of(
+      0.32223896634283145,
+      2024,
+      {
+        at: 'Eurostat, PRT, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 180249.3 and bonds 44041.7. Local monetary institutions lent 72275.3 in loans. Their holdings of bonds stay with other lenders.',
+      },
+    ),
+    borrowingFromAbroad: by.companies.borrowingFromAbroad.of(0.27388571097369036, 2024, {
+      at: 'Eurostat, PRT, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 180249.3 and bonds 44041.7. Deduct loans of 139331 and bonds of 23529.9 held here from the combined total.',
     }),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.7914, 2025),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0394, 2025, {

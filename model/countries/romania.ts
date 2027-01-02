@@ -223,6 +223,7 @@ export const romania = countryModel({
       note: "Interest bill 2.6% of GDP over gross debt, general government, after the interest the state receives. The World Bank's interest payments of the central government give less (4.08% in 2024)",
     }),
     yearsUntilRepaid: by.state.yearsUntilRepaid.of(6.4, 2026),
+    dueWithinYear: by.state.dueWithinYear.of(0.163553, 2025),
     rateOnNewDebt: by.state.rateOnNewDebt.of(0.0693833, 2025),
     trusted: estimatedBy(method.gapMedianPeers),
     assetsAbroad: by.state.assetsAbroad.of(0.05171, 2025, {
@@ -739,6 +740,16 @@ export const romania = countryModel({
     debt: by.companies.debt.of(0.1193, 2024),
     bankLoans: by.companies.bankLoans.of(0.1106, 2025, {
       at: 'ECB BSI.M.RO.N.A.A20.A.1.U6.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
+    }),
+    loansFromMonetaryInstitutions: by.companies.loansFromMonetaryInstitutions.of(
+      0.411780953477795,
+      2024,
+      {
+        at: 'Eurostat, ROU, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 101432.7 and bonds 1025.9. Local monetary institutions lent 42190.5 in loans. Their holdings of bonds stay with other lenders.',
+      },
+    ),
+    borrowingFromAbroad: by.companies.borrowingFromAbroad.of(0.43615762854460244, 2024, {
+      at: 'Eurostat, ROU, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 101432.7 and bonds 1025.9. Deduct loans of 57554.9 and bonds of 215.6 held here from the combined total.',
     }),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0852, 2025),
     cash: by.companies.cash.eurostatFinAccounts.of(0.1695, 2024),

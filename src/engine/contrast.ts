@@ -60,6 +60,10 @@ export const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
   finding: ['job_finding_rate', 'unemployment_rate', 'working_age_death_rate'],
   // All that people and companies owe, what they could fall back on, and what makes loans fail.
   homeLoans: [
+    'company_debt',
+    'bank_loans_companies',
+    'company_monetary_loan_share',
+    'company_foreign_creditor_share',
     'mortgage_debt',
     'consumer_debt',
     'mortgage_default_rate',
@@ -83,6 +87,8 @@ export const FACTS: Readonly<Record<ContrastCause, readonly IndicatorId[]>> = {
     'public_debt',
     'interest_rate_debt',
     'debt_maturity',
+    'state_debt_due_year',
+    'state_debt_floating',
     'public_debt_held_by',
   ],
   // With the money that they are billed in, and how much of what is sold and bought has one price in the whole world.

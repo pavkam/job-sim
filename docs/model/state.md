@@ -35,7 +35,7 @@ The taxes of each country are split by type, as the OECD and IMF publish them, a
 
 ## What the debt costs, and who gets it
 
-Each loan keeps its original rate until it falls due. In an ordinary run the state refinances at the starting rate. A run with the optional `rate` rule uses what lenders expect the central bank to do over the life of each new loan.
+Each fixed-rate loan keeps its original rate until it falls due. In an ordinary run the state refinances at the starting rate. A run with the optional `rate` rule uses what lenders expect the central bank to do over the life of each new loan.
 
 $$
 \Delta\text{interest} = r\,(D - D^0) + \sum_{\text{loans}} L\,\Delta r_L, \qquad \Delta r_{\text{new}} = \max\big(\Delta i^e,\ -r\big), \qquad \text{due} = \frac{1}{12\,\tau}
@@ -45,6 +45,10 @@ $$
 - $\Delta i^e$: how far the rate that lenders expect of the central bank, on average over the years of a loan, has moved since the start. See [Prices, the central bank and interest rates](money.md). Nobody pays a state to borrow from it, so the rate of a new loan never falls below zero.
 - $\tau$: `debt_maturity`, the mean years until a loan falls due. Where it isn't known, one year.
 - **Inflation takes a part of the debt.** Interest is paid in money, and the app counts in prices of the start. So what was borrowed since the start loses $\pi^e / (1 + \pi^e)$ of its worth a year, with $\pi^e$ = `inflation_expected`. That is a cause of its own in the debt. The debt of the start is left as it is: without a shock every country stands still.
+
+**The opening year.** In 22 countries the [calendar of repayments](../research/debt_due.md) covers the whole opening balance in the same year. We divide `state_debt_due_year` into twelve equal amounts. For example, Portugal replaces 27.36% of its opening stock over the year. If that share is $q$, month $m$ takes $q/(12-(m-1)q)$ of the opening loans still outstanding. Early repayments lower later payments. Replacements retain their rate for the rest of the first year. Additional borrowing follows the mean term immediately. From month 13 the ordinary rule applies to the whole balance. Where the year or scope differs, the mean term applies from month one.
+
+Interest on the floating share of a scheduled balance moves with the current rate. This changes no principal. The model uses the same floating share across the lenders outside the central bank and across issues, since the contractual reset calendar is missing. In Poland the Treasury figure of 23.6% is a proxy for this share. Without a recorded share, the model leaves this immediate response out and lists the gap. The cost of the central bank's reserves remains separate.
 
 **Who gets it.** `public_debt_held_by` says who holds the debt: lenders abroad, the central bank, banks, pension funds and insurers, and others here. Each gets the interest on its part. New debt is lent by all of them in the same shares, but for the central bank, which buys bonds by its own rule only. Where nobody publishes the holders, all of it counts as held abroad, so nobody here is said to get it.
 

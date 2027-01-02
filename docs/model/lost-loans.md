@@ -6,7 +6,7 @@ When [whole workplaces close](closing.md#who-loses-what-nobody-pays), the model 
 
 A shop closes and still owes the bank. The bank sells what is left in it and loses the rest. If somebody else takes the shop over, the bank forgives what the shop can't bear and gets the rest as before. Banks know that some loans fail, and ask for interest that covers it. So only what fails beyond the usual makes them poorer.
 
-And it isn't only banks. In the United States about a quarter of what companies owe is owed to banks, by our estimate. The rest are bonds and loans of funds, of other companies and from abroad.
+In the United States the directly identified loans of depository institutions make up 9.26% of corporate loans and bonds at the end of 2024. The figure excludes separately classified mortgages, including any held by banks. It gives a lower bound. We keep all other lenders together.
 
 ## The rule
 
@@ -18,7 +18,7 @@ $$
 
 - $C_0$ and $W_0$ are those of a normal month **on the loans that are still there**: each times the part of its leases that is left, by kind of business and size. Who is gone fails no more, but pays no interest either that would cover the usual losses. Below them lenders lose less than usual, and $V$ is below 0: where the weak ones failed early, fewer fail later, and that gain is real.
 - $\lambda$ is the part that lenders don't get back of what a closed place owed. It is measured as it is, so after everybody who is paid before them. It doesn't count for $W$: what a place can't bear is gone in full, and the rest is paid on.
-- $b$ is what companies owe to banks here against all that they owe, `bank_loans_companies` over `company_debt`. $a$ is the same for lenders abroad. Where nobody knows $a$, the sum isn't told apart from the others.
+- $b$ is `company_monetary_loan_share`, the share held as loans by local monetary institutions on [one balance sheet](company-creditors.md). $a$ is `company_foreign_creditor_share` on that same sheet. Without a residence split all other lenders stay together.
 
 ## What we assume
 
@@ -31,9 +31,9 @@ $$
 
 | | What we have |
 | --- | --- |
-| $\lambda$ | `bank_loss_given_default`, 0.4 from 0.2 to 0.6 for every country, our own judgement. A fact by country is asked for |
+| $\lambda$ | `bank_loss_given_default`, 0.4 from 0.2 to 0.6 for every country, our own judgement. [Loans before a court](bank-enforcement.md) test it and don't set it |
 | $b$ | both facts in 191 countries, both measured in 30. In the middle 0.58. United States 0.26, Germany 0.34, Brazil 0.36, Japan 0.42. In 21 countries it is above 1, which can't be: there the two are estimated apart, and the function refuses them |
-| $a$ | nothing yet |
+| $a$ | for 27 countries of the EU from [one balance sheet](company-creditors.md). No run reads it yet |
 
 ## Proofs
 
@@ -50,7 +50,7 @@ In [lostToLenders.test.ts](../../src/engine/proofs/lostToLenders.test.ts), for 2
 
 ## In a run
 
-A run whose places close as a whole tells it by month in `places.lost`: banks here, and all others together. Where a fact is missing, or banks here would have lent more than all that companies owe, nobody is said to lose, and the facts are named.
+A run with whole workplaces closing keeps their monthly losses in `places.lost.all`, excluding property. When their balance sheet supports a split, `banks` and `others` add up to this amount. Where residence is known, `othersHere` and `abroad` divide the second amount. A missing or inconsistent split leaves the original total visible, with the reason. The optional credit rule only assigns verified shares to banks.
 
 **Landlords are told apart.** A run already counts loans on empty offices, by how many desks are empty ([finance.ts](../../src/engine/model/finance.ts)). What companies that let buildings can't pay is the same money, seen from who owes it. So what their lenders lose stands by itself and is in neither of the two sums. Only one of the two ways may ever reach a bank.
 
@@ -72,7 +72,7 @@ The ordinary rule for [bank rescues](state.md#rescuing-banks) follows bad loans.
 
 ## How far this explains 2008–12
 
-The [historical check](../../src/engine/proofs/companyLoansThen.ts) starts from 2007 output and industries in the US and Spain. Each year supplies exports, public purchases and homebuilding. The run lets whole places close and leaves the self-employed in charge of their own jobs. It sums additional losses on non-property company loans each month, excluding the separate upper estimate for workplaces taken by the shock. The denominator is opening GDP times the country's recent share of bank lending to companies. We lack the matched 2007 loan book.
+The [historical check](../../src/engine/proofs/companyLoansThen.ts) starts from 2007 output and industries in the US and Spain. Each year supplies exports, public purchases and homebuilding. The run lets whole places close and leaves the self-employed in charge of their own jobs. It sums additional losses on non-property company loans each month, excluding the separate upper estimate for workplaces taken by the shock. The denominator is opening GDP times the recorded debt ratio times the monetary loan share for that same year. We lack the matched 2007 loan book.
 
 - **United States.** The [Federal Reserve](https://www.federalreserve.gov/releases/chargeoff/chgallsa.htm) reports net charge-offs on commercial and industrial loans relative to the average balance outstanding. We average four seasonally adjusted annual rates per year and subtract 2007. In 2009 the increase was **1.83 percentage points**. The model gives **0.03 points** of its opening book. The difference remains large in 2010, when the model already shows smaller losses than usual.
 - **Spain.** We lack a matching series of net losses. The [Banco de España, table 1](https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/InformesBoletinesRevistas/BoletinEconomico/13/Nov/Files/be1311e.pdf#page=22) reports a 5.5-point fall in non-financial company debt relative to GDP from the end of 2010 Q2 to the end of 2012. That includes transfers to Sareb and changes in securities. Over those 30 months the model's excess losses across all lenders, including lenders to landlords, were −0.034 points of opening GDP. A change in the debt ratio and a loss to lenders measure different things.

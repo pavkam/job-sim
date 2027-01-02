@@ -1,123 +1,298 @@
-/**
- * Holds the years until state debt falls due (debt_maturity) against what really falls due within a year. The engine renews one part in
- * that many years each year, so a debt of which 15% falls due within a year should have about 7 years. Only checks, no number changes.
- * The ECB counts all debt of the state (Maastricht), the World Bank securities and loans, the IMF, where our years are from, only securities.
- * Files: data/raw/second, read through the door on the day below. Run: node scripts/data/debt_due.mjs
+/** Reproduce the comparisons of 30 December and keep the opening balance schedule separately.
+ * Usage: node scripts/data/debt_due.mjs [--verify]. Requires the archived GFS and six QPSD files in data/raw/second.
  */
+import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { keep, records } from '../world/records.mjs';
-
-const read = '2026-12-30';
-const FACT = 'debt_maturity';
+import { parseLine } from './lib/csv.mjs';
+import { keepEach, records } from '../world/records.mjs';
+const date = '2027-01-02';
+const mean = 'debt_maturity';
+const opening = 'state_debt_due_year';
 const RAW = 'data/raw/second/';
-const YEAR = 2025;
-/** Securities and loans have to be at least this part of the public debt that we have. Korea reports next to none, so its row says nothing. */
-const COVERED = 0.6;
-/** Closer than this the two say the same. They measure different things, so it is wide. */
-const CLOSE = 0.25;
-const ISO = {
-  AT: 'AUT', BE: 'BEL', BG: 'BGR', CY: 'CYP', CZ: 'CZE', DE: 'DEU', DK: 'DNK', EE: 'EST', ES: 'ESP', FI: 'FIN', FR: 'FRA', GR: 'GRC', HR: 'HRV', HU: 'HUN',
-  IE: 'IRL', IT: 'ITA', LT: 'LTU', LU: 'LUX', LV: 'LVA', MT: 'MLT', NL: 'NLD', PL: 'POL', PT: 'PRT', RO: 'ROU', SE: 'SWE', SI: 'SVN', SK: 'SVK',
+const ecb = 'ecb_gfs_debt_due';
+const wb = 'wb_qpsd_due';
+const codes = {
+  AT: 'AUT',
+  BE: 'BEL',
+  BG: 'BGR',
+  CY: 'CYP',
+  CZ: 'CZE',
+  DE: 'DEU',
+  DK: 'DNK',
+  EE: 'EST',
+  ES: 'ESP',
+  FI: 'FIN',
+  FR: 'FRA',
+  GR: 'GRC',
+  HR: 'HRV',
+  HU: 'HUN',
+  IE: 'IRL',
+  IT: 'ITA',
+  LT: 'LTU',
+  LU: 'LUX',
+  LV: 'LVA',
+  MT: 'MLT',
+  NL: 'NLD',
+  PL: 'POL',
+  PT: 'PRT',
+  RO: 'ROU',
+  SE: 'SWE',
+  SI: 'SVN',
+  SK: 'SVK',
 };
-
-/** The part of all state debt that falls due within a year, by country, at the end of the year. */
-function ofEcb() {
-  const [head, ...lines] = readFileSync(RAW + 'gfs_state.csv', 'utf8').trim().split('\n');
-  const names = head.split(',');
-  // The cells up to the number hold no comma.
-  const cell = (line, name) => line.split(',')[names.indexOf(name)];
-  const due = new Map();
-  for (const line of lines) {
-    const iso = ISO[cell(line, 'REF_AREA')];
-    const isIt = cell(line, 'INSTR_ASSET') === 'GD' && cell(line, 'MATURITY') === 'TS' && cell(line, 'TIME_PERIOD') === String(YEAR);
-    if (iso && isIt && cell(line, 'OBS_VALUE') !== '') {
-      if (due.has(iso)) {
-        throw new Error('the ECB gives two figures for ' + iso);
-      }
-      due.set(iso, { share: Number(cell(line, 'OBS_VALUE')) / 100, year: YEAR });
-    }
+const status = { A: 'normal', P: 'provisional', E: 'estimated' };
+const percent = x => Number((100 * x).toFixed(6)) + '%';
+const original = await records('facts');
+const our = indicator =>
+  new Map(
+    original
+      .filter(r => r.indicator === indicator && r.iso3 !== 'WLD' && !r.category)
+      .map(row => [row.iso3, row]),
+  );
+const terms = our(mean);
+const debts = our('public_debt');
+const [header, ...lines] = readFileSync(RAW + 'gfs_state.csv', 'utf8')
+  .trim()
+  .split(/\r?\n/);
+const cols = parseLine(header);
+const allDebt = new Map();
+for (const line of lines) {
+  const fields = parseLine(line);
+  const field = k => fields[cols.indexOf(k)];
+  const place = field('REF_AREA');
+  const iso3 = codes[place];
+  if (
+    !iso3 ||
+    field('TIME_PERIOD') !== '2025' ||
+    field('MATURITY') !== 'TS' ||
+    !field('OBS_VALUE')?.trim()
+  ) {
+    continue;
   }
-  return due;
+  assert.equal(
+    field('KEY'),
+    'GFS.A.N.' + place + '.W0.S13.S1.C.L.LE.GD.TS._Z.XDC_R_GD._T.F.V.N._T',
+  );
+  const share = Number(field('OBS_VALUE')) / 100;
+  const flag = field('OBS_STATUS');
+  assert.ok(
+    status[flag] && !field('PRE_BREAK_VALUE') && share > 0 && share <= 1 && !allDebt.has(iso3),
+    iso3,
+  );
+  assert.equal(debts.get(iso3)?.year, '2025', 'Check the opening year for ' + iso3);
+  assert.ok(
+    ['imf_weo', 'eurostat_edp'].includes(debts.get(iso3).source_id),
+    'Check definition of general government for ' + iso3,
+  );
+  allDebt.set(iso3, {
+    share,
+    year: 2025,
+    flag,
+    scope:
+      '2025 Q4, ECB GD.TS, ' +
+      status[flag] +
+      ' (' +
+      flag +
+      '). Consolidated general government debt at face value, all original terms.',
+  });
 }
 
-/** A series of the World Bank: % of GDP by country and quarter. */
-function series(code) {
-  const out = new Map();
-  for (const { countryiso3code: iso, date, value } of JSON.parse(readFileSync(RAW + 'DP.DOD.' + code + '.Z1.json', 'utf8'))[1]) {
-    if (value !== null) {
-      out.set(iso, (out.get(iso) ?? new Map()).set(date, value));
+// Six series in the same quarter. Short-term debt is already in the two totals.
+const components = [
+  'DSDS.CR.GG',
+  'DSLO.CR.GG',
+  'DLDS.CR.L1.GG',
+  'DLLO.CR.L1.GG',
+  'DLDS.CR.GG',
+  'DLLO.CR.GG',
+];
+const values = new Map();
+for (const part of components) {
+  const code = 'DP.DOD.' + part + '.Z1';
+  const [info, rows] = JSON.parse(readFileSync(RAW + code + '.json', 'utf8'));
+  assert.equal(info.sourceid, '20');
+  assert.equal(info.lastupdated, '2026-11-13');
+  assert.equal(info.pages, 1);
+  for (const { countryiso3code: iso3, indicator, date: period, value, obs_status: flag } of rows) {
+    assert.equal(indicator.id, code);
+    if (value === null) {
+      continue;
     }
+    assert.ok(Number.isFinite(value) && /^\d{4}Q[1-4]$/.test(period));
+    if (!values.has(iso3)) {
+      values.set(iso3, new Map());
+    }
+    const place = values.get(iso3);
+    if (!place.has(period)) {
+      place.set(period, new Map());
+    }
+    assert.ok(!place.get(period).has(part), 'Duplicate ' + iso3 + ' ' + period + ' ' + part);
+    place.get(period).set(part, { value, flag });
   }
-  return out;
 }
-
-/** Securities and loans: sold for a year or less, and longer ones with a year or less to go, over those of any length. The last quarter with all six. */
-function ofWorldBank(debtOf) {
-  const short = ['DSDS.CR.GG', 'DSLO.CR.GG'].map(series);
-  // By the publisher's own names these two are "all maturities", so the short ones are in them.
-  const all = ['DLDS.CR.GG', 'DLLO.CR.GG'].map(series);
-  const lastYear = ['DLDS.CR.L1.GG', 'DLLO.CR.L1.GG'].map(series);
-  const every = [...short, ...all, ...lastYear];
-  const due = new Map();
-  for (const [iso, first] of short[0]) {
-    const quarter = [...first.keys()].filter((date) => every.every((one) => one.get(iso)?.has(date))).sort().at(-1);
-    if (!quarter || quarter < '2024') {
-      continue;
-    }
-    const sum = (list) => list.reduce((so, one) => so + one.get(iso).get(quarter), 0);
-    const [within, whole] = [sum([...short, ...lastYear]), sum(all)];
-    if (within > whole * 1.001) {
-      throw new Error(iso + ': more falls due within a year than there is');
-    }
-    if (!debtOf.has(iso)) {
-      continue;
-    }
-    const covered = whole / 100 / debtOf.get(iso);
-    if (!(covered >= COVERED)) {
-      console.log(iso + ' left out: securities and loans are ' + (100 * covered).toFixed(0) + '% of its public debt');
-      continue;
-    }
-    // Without a figure for long securities with a year to go, the rest says nothing.
-    if (lastYear[0].get(iso).get(quarter) > 0) {
-      due.set(iso, { share: within / whole, year: Number(quarter.slice(0, 4)) });
-    }
+function instrumentsAt(iso3, period, screener) {
+  const row = values.get(iso3)?.get(period);
+  const debt = debts.get(iso3);
+  if (row?.size !== components.length || !debt || period < '2024Q1') {
+    return;
   }
-  return due;
+  const amounts = components.map(c => row.get(c).value);
+  const [shortNotes, shortLoans, lastNotes, lastLoans, notes, loans] = amounts;
+  const whole = notes + loans;
+  const soon = shortNotes + shortLoans + lastNotes + lastLoans;
+  const coverage = whole / 100 / Number(debt.value);
+  assert.ok(soon <= whole * 1.001, iso3);
+  if (whole <= 0 || (screener && (!(coverage >= 0.6) || lastNotes <= 0))) {
+    return;
+  }
+  const flags =
+    [...new Set([...row.values()].map(item => item.flag).filter(Boolean))].join(', ') || 'no flag';
+  const scope =
+    period +
+    ', QPSD (13 November 2026, ' +
+    flags +
+    '). General government securities and loans only. These amount to ' +
+    percent(coverage) +
+    ' of reported ' +
+    debt.year +
+    ' public debt' +
+    (screener ? ' against a 60% minimum.' : '.');
+  return { share: soon / whole, year: Number(period.slice(0, 4)), scope };
 }
-
-const all = await records('facts');
-const ours = new Map(all.filter((row) => row.indicator === FACT && row.iso3 !== 'WLD').map((row) => [row.iso3, row]));
-const debtOf = new Map(all.filter((row) => row.indicator === 'public_debt' && row.category === '').map((row) => [row.iso3, Number(row.value)]));
-const COUNTED = { ecb_gfs_debt_due: 'of all state debt', wb_qpsd_due: 'of the state\'s securities and loans' };
+const partial = new Map();
+for (const [iso3, dates] of values) {
+  const latest = [...dates.keys()]
+    .filter(q => dates.get(q).size === components.length)
+    .sort()
+    .at(-1);
+  if (!latest) {
+    continue;
+  }
+  const observed = instrumentsAt(iso3, latest, true);
+  if (observed && terms.has(iso3)) {
+    partial.set(iso3, observed);
+  }
+}
 const checks = [];
-for (const [source, due] of [['ecb_gfs_debt_due', ofEcb()], ['wb_qpsd_due', ofWorldBank(debtOf)]]) {
-  for (const [iso3, { share, year }] of [...due].sort(([a], [b]) => (a < b ? -1 : 1))) {
-    const own = ours.get(iso3);
-    if (!own) {
-      continue;
-    }
+for (const [source, table] of [
+  [ecb, allDebt],
+  [wb, partial],
+]) {
+  for (const [iso3, { share, scope, year }] of table) {
     const years = 1 / share;
-    const off = years / Number(own.value) - 1;
-    const isClose = Math.abs(off) <= CLOSE;
+    const current = Number(terms.get(iso3).value);
+    const off = years / current - 1;
+    // Keep the original reviewer and date of d564f9b30. Only the precision and description have changed.
     checks.push({
-      iso3, indicator: FACT, category: '', check: 'second_source', second_source_id: source, second_value: years.toFixed(1), second_year: String(year),
-      difference_pct: (100 * off).toFixed(1), result: isClose ? 'agrees' : 'differs_open', checked_by: 'researcher-1', checked_on: read,
-      note: (100 * share).toFixed(1) + '% ' + COUNTED[source] + ' falls due within a year. Renewed at that pace it takes ' + years.toFixed(1) + ' years.'
-        + (isClose ? '' : ' Our years are of securities alone and an average, so the two can differ. We don\'t know how much of the gap that is'),
+      iso3,
+      indicator: mean,
+      category: '',
+      check: 'second_source',
+      second_source_id: source,
+      second_year: year,
+      second_value: years,
+      difference_pct: 100 * off,
+      result: Math.abs(off) <= 0.25 ? 'agrees' : 'differs_open',
+      checked_by: 'researcher-1',
+      checked_on: '2026-12-30',
+      note:
+        scope +
+        ' ' +
+        percent(share) +
+        ' falls due within one year. Its reciprocal assumes constant renewals. It is an indirect comparison with the mean term of securities. The screen allows a 25% difference. Reproduced on 2 January 2027.',
     });
   }
 }
-await keep({
-  by: 'researcher-1',
-  mine: (row) => row.indicator === FACT,
-  checks,
-  sources: [
-    { source_id: 'ecb_gfs_debt_due', title: 'Government finance statistics: government debt with a year or less until it falls due, % of government debt', publisher: 'European Central Bank', url: 'https://data-api.ecb.europa.eu/service/data/GFS/A.N..W0.S13.S1.C.L.LE.GD.TS._Z.XDC_R_GD._T.F.V.N._T?startPeriod=2023&format=csvdata', accessed: read, licence: 'ECB statistics: free to reuse with attribution' },
-    { source_id: 'wb_qpsd_due', title: 'Quarterly Public Sector Debt: general government, debt securities and loans by time until they fall due', publisher: 'World Bank', url: 'https://datacatalog.worldbank.org/search/dataset/0037906/quarterly-public-sector-debt', accessed: read, licence: 'CC BY 4.0' },
-  ],
-});
-const count = (result) => checks.filter((row) => row.result === result).length;
-console.log(checks.length + ' checks, ' + count('agrees') + ' agree, ' + count('differs_open') + ' differ');
-for (const { iso3, second_source_id: source, second_value: years, difference_pct: off, result } of checks) {
-  console.log([iso3, source, ours.get(iso3).value, years, off, result].join(' '));
+assert.equal(allDebt.size, 22);
+assert.equal(partial.size, 22);
+const overlap = [...allDebt.keys()].filter(k => partial.has(k));
+assert.deepEqual(overlap.sort(), ['BGR', 'DEU', 'ITA', 'LTU', 'MLT', 'ROU', 'SVK', 'SWE']);
+assert.equal(new Set(checks.map(r => r.iso3)).size, 36);
+assert.equal(checks.filter(c => c.result === 'agrees').length, 18);
+
+const facts = [];
+const shareChecks = [];
+for (const [iso3, { share, scope, flag, year }] of allDebt) {
+  facts.push({
+    iso3,
+    indicator: opening,
+    category: '',
+    value: share,
+    unit: 'share',
+    year,
+    source_id: ecb,
+    locator: scope + ' Original and longer debt with at most a year left, as a share of the total.',
+    quality: flag === 'E' ? 'modelled' : 'measured',
+    note: 'We spread this opening principal evenly over twelve months. The size of each monthly repayment is an estimate.',
+  });
+  const common = overlap.includes(iso3) ? instrumentsAt(iso3, '2025Q4', false) : undefined;
+  const base = { iso3, indicator: opening, category: '', checked_by: 'lead', checked_on: date };
+  if (common) {
+    const off = common.share / share - 1;
+    shareChecks.push({
+      ...base,
+      check: 'second_source',
+      second_source_id: wb,
+      second_value: common.share,
+      second_year: year,
+      difference_pct: 100 * off,
+      result: Math.abs(off) <= 0.25 ? 'agrees' : 'differs_open',
+      note:
+        common.scope +
+        ' ' +
+        percent(common.share) +
+        ' falls due in a year. A partial comparison for the same quarter with a 25% tolerance. Coverage differs.',
+    });
+  } else {
+    shareChecks.push({
+      ...base,
+      check: 'range',
+      result: 'no_second_source',
+      note: 'Between zero and one. No matching second series in the two screened sets for this quarter.',
+    });
+  }
 }
+assert.equal(shareChecks.filter(r => r.check === 'second_source').length, 8);
+const match = row => row.indicator === opening;
+if (process.argv.includes('--verify')) {
+  const stored = await records('checks');
+  const same = (actual, expected) => {
+    assert.equal(actual.length, expected.length);
+    for (const row of expected) {
+      const found = actual.find(
+        r =>
+          r.iso3 === row.iso3 &&
+          (!row.check ||
+            (r.check === row.check && r.second_source_id === (row.second_source_id ?? ''))),
+      );
+      assert.ok(found, row.iso3);
+      for (const [key, val] of Object.entries(row)) {
+        if (typeof val === 'number') {
+          assert.ok(
+            Math.abs(Number(found[key]) - val) < 1e-8,
+            row.iso3 + ' ' + key + ' ' + found[key] + ' vs ' + val,
+          );
+        } else {
+          assert.equal(found[key], val, row.iso3 + ' ' + key);
+        }
+      }
+    }
+  };
+  same(original.filter(match), facts);
+  same(
+    stored.filter(r => match(r) && r.checked_by === 'lead'),
+    shareChecks,
+  );
+  same(
+    stored.filter(r => r.indicator === mean && [ecb, wb].includes(r.second_source_id)),
+    checks,
+  );
+} else {
+  await keepEach([
+    { by: 'researcher-1', mine: r => r.indicator === mean, checks },
+    { by: 'lead', mine: match, facts, checks: shareChecks },
+  ]);
+}
+console.log(
+  '44 comparisons in 36 countries, 8 overlaps, 18 inside and 26 outside. 22 opening schedules, 8 partial same-quarter comparisons.',
+);

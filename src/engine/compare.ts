@@ -38,6 +38,7 @@ const MONEY = [
   'tax_revenue',
   'government_spending',
   'public_debt',
+  'policy_rate',
   'gini',
   'bad_loans',
   'benefit_coverage',

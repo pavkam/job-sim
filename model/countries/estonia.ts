@@ -236,6 +236,7 @@ export const estonia = countryModel({
       at: 'IMF Fiscal Monitor April 2026, Methodological and Statistical Appendix, Table A23, Average Term to Maturity, 2026 (years), Estonia',
       note: note.debtMaturity,
     }),
+    dueWithinYear: by.state.dueWithinYear.of(0.007943, 2025),
     rateOnNewDebt: by.state.rateOnNewDebt.of(0.0331917, 2025),
     trusted: by.state.trusted.of(0.378, 2023),
     assetsAbroad: by.state.assetsAbroad.of(0.1154, 2025, {
@@ -669,6 +670,16 @@ export const estonia = countryModel({
     debt: by.companies.debt.of(0.8435, 2024),
     bankLoans: by.companies.bankLoans.of(0.2937, 2025, {
       at: 'ECB BSI.M.EE.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
+    }),
+    loansFromMonetaryInstitutions: by.companies.loansFromMonetaryInstitutions.of(
+      0.3125561461575883,
+      2024,
+      {
+        at: 'Eurostat, EST, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 32778.2 and bonds 728.1. Local monetary institutions lent 10472.6 in loans. Their holdings of bonds stay with other lenders.',
+      },
+    ),
+    borrowingFromAbroad: by.companies.borrowingFromAbroad.of(0.26210294780384574, 2024, {
+      at: 'Eurostat, EST, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 32778.2 and bonds 728.1. Deduct loans of 24557.9 and bonds of 166.3 held here from the combined total.',
     }),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.1829, 2025),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0493, 2025, {

@@ -268,6 +268,7 @@ export const poland = countryModel({
       note: "Interest bill 2.5% of GDP over gross debt, general government, after the interest the state receives. The World Bank's interest payments of the central government give less (3.64% in 2024)",
     }),
     yearsUntilRepaid: by.state.yearsUntilRepaid.of(5.3, 2026),
+    dueWithinYear: by.state.dueWithinYear.of(0.10296200000000001, 2025),
     owesAtRateOfTheDay: measured(
       share(0.236),
       from.plMfDebtNewsletter.at(
@@ -714,6 +715,16 @@ export const poland = countryModel({
     debt: by.companies.debt.of(0.3553, 2024),
     bankLoans: by.companies.bankLoans.of(0.1136, 2025, {
       at: 'ECB BSI.M.PL.N.A.A20.A.1.U6.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
+    }),
+    loansFromMonetaryInstitutions: by.companies.loansFromMonetaryInstitutions.of(
+      0.31470110002118584,
+      2024,
+      {
+        at: 'Eurostat, POL, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 285974.6 and bonds 18946.8. Local monetary institutions lent 95959.1 in loans. Their holdings of bonds stay with other lenders.',
+      },
+    ),
+    borrowingFromAbroad: by.companies.borrowingFromAbroad.of(0.3812546446395694, 2024, {
+      at: 'Eurostat, POL, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 285974.6 and bonds 18946.8. Deduct loans of 174056.3 and bonds of 14612.4 held here from the combined total.',
     }),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.6358, 2025),
     loanRate: estimatedBy(method.loanRateUsualGap),

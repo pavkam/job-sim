@@ -240,6 +240,7 @@ export const bulgaria = countryModel({
       at: 'IMF Fiscal Monitor April 2026, Methodological and Statistical Appendix, Table A23, Average Term to Maturity, 2026 (years), Bulgaria',
       note: note.debtMaturity,
     }),
+    dueWithinYear: by.state.dueWithinYear.of(0.107603, 2025),
     rateOnNewDebt: by.state.rateOnNewDebt.of(0.0393, 2025),
     trusted: estimatedBy(method.gapMedianPeers),
     assetsAbroad: by.state.assetsAbroad.of(0.02284, 2025, {
@@ -602,6 +603,16 @@ export const bulgaria = countryModel({
     debt: by.companies.debt.of(0.5402, 2024),
     bankLoans: by.companies.bankLoans.of(0.2401, 2025, {
       at: 'ECB BSI.M.BG.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
+    }),
+    loansFromMonetaryInstitutions: by.companies.loansFromMonetaryInstitutions.of(
+      0.4569261231612163,
+      2024,
+      {
+        at: 'Eurostat, BGR, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 53410.6 and bonds 1890.9. Local monetary institutions lent 25268.7 in loans. Their holdings of bonds stay with other lenders.',
+      },
+    ),
+    borrowingFromAbroad: by.companies.borrowingFromAbroad.of(0.29489977667875195, 2024, {
+      at: 'Eurostat, BGR, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 53410.6 and bonds 1890.9. Deduct loans of 38132.2 and bonds of 860.9 held here from the combined total.',
     }),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0424, 2025),
     cash: by.companies.cash.eurostatFinAccounts.of(0.3737, 2024),

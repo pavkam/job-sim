@@ -97,6 +97,12 @@ export function Crises({ crises }: { readonly crises: readonly CrisisComparison[
         {fitted && (
           <p>* We set one of our own rules so that this fits. It proves nothing about the model.</p>
         )}
+        {crises.some(c => c.iso3 === 'THA' && c.from === 1997) && (
+          <p>
+            Thailand has no comparable central bank rate for 1997 or 1998. Its first record here is
+            from 2000, so the comparison uses today’s rate.
+          </p>
+        )}
         {ofToday.length > 0 && (
           <p>Taken from today, because there is no record of that time: {ofToday.join('; ')}.</p>
         )}

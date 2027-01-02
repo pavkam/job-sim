@@ -130,6 +130,18 @@ export const bankLoans = measures(
   'ECB BSI.M.AT.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December {year}, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
   { error: noneKnown, note: note.bankLoansCompanies3, method: method.bankLoansCompaniesEcb },
 );
+export const loansFromMonetaryInstitutions = measures(
+  'share',
+  from.eurostatCompanyCreditors,
+  'Eurostat, {code}, {year} Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 403913 and bonds 36245. Local monetary institutions lent 216008 in loans. Their holdings of bonds stay with other lenders.',
+  { error: noneKnown, note: note.companyMonetaryLoanShare, method: method.companyCreditorShare },
+);
+export const borrowingFromAbroad = measures(
+  'share',
+  from.eurostatCompanyCreditors,
+  'Eurostat, {code}, {year} Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 403913 and bonds 36245. Deduct loans of 326797 and bonds of 8050 held here from the combined total.',
+  { error: noneKnown, note: note.companyForeignCreditorShare, method: method.companyCreditorShare },
+);
 export const employersCloseBySize = measures(
   'share',
   from.eurostatBdSalge1Size,

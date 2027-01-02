@@ -22,7 +22,7 @@ We repeated the sum for 2024 and 2025 for 237 UN areas and the world separately.
 
 The codes match 235 country or territory records plus the world. That covers all 181 simulations and all 217 entries with a population. ALA, ATF, HMD, IOT, NFK, PCN and SGS have no separate match. BES and MYT occur only on the UN side. Do not assign their counts to another place.
 
-**Not in the app yet.** On 2 January 2027 the site's rules for programs answered with a redirect, so the table couldn't be read again and there is no record of people aged 80 and over. [The calculation](../../scripts/data/lib/age/from80.ts) is ready and refuses a missing or a second age.
+**Not in the app yet.** [The counts](../../scripts/data/lib/age/from80.json) of 237 places and the world were worked out again on 2 January 2027 from the table that the project had fetched on 31 December, since the site's rules for programs answered with a redirect that day. They stand beside the three age shares, never as a fourth one, and they say nothing of who needs care. [The calculation](../../scripts/data/lib/age/from80.ts) refuses a missing or a second age.
 
 ## Why the denominator matters
 

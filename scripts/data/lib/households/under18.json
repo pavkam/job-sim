@@ -1,0 +1,217 @@
+{
+  "source": "Eurostat lfst_hhindws, people of 25 to 54, thousands, free to reuse with the source named",
+  "basis": "children under 18 at home, so these are no stand-in for the groups of the ILO",
+  "read": "2027-01-02",
+  "rows": [
+    {
+      "geo": "DE",
+      "year": 2024,
+      "all": 31487.9,
+      "couples": {
+        "people": 10522.9,
+        "women": 5378.8,
+        "womenAtWork": 4215.1,
+        "men": 5144.2,
+        "menAtWork": 4787,
+        "flags": ""
+      },
+      "alone": {
+        "people": 1223.9,
+        "women": 1047.5,
+        "womenAtWork": 761.7,
+        "men": 176.4,
+        "menAtWork": 154.3,
+        "flags": ""
+      }
+    },
+    {
+      "geo": "DK",
+      "year": 2024,
+      "all": 2279.9,
+      "couples": {
+        "people": 715.3,
+        "women": 360.2,
+        "womenAtWork": 312,
+        "men": 355.1,
+        "menAtWork": 337.1,
+        "flags": ""
+      },
+      "alone": {
+        "people": 135.5,
+        "women": 101.6,
+        "womenAtWork": 74.6,
+        "men": 33.9,
+        "menAtWork": 31.1,
+        "flags": ""
+      }
+    },
+    {
+      "geo": "FI",
+      "year": 2024,
+      "all": 2128,
+      "couples": {
+        "people": 714.1,
+        "women": 365.5,
+        "womenAtWork": 299.6,
+        "men": 348.7,
+        "menAtWork": 319.2,
+        "flags": ""
+      },
+      "alone": {
+        "people": 73.9,
+        "women": 58.6,
+        "womenAtWork": 44.2,
+        "men": 15.3,
+        "menAtWork": 13.2,
+        "flags": ""
+      }
+    },
+    {
+      "geo": "NO",
+      "year": 2024,
+      "all": 2245.3,
+      "couples": {
+        "people": 794.7,
+        "women": 409.7,
+        "womenAtWork": 358.4,
+        "men": 385,
+        "menAtWork": 360.3,
+        "flags": ""
+      },
+      "alone": {
+        "people": 96.5,
+        "women": 79.3,
+        "womenAtWork": 47.8,
+        "men": 17.2,
+        "menAtWork": 15.5,
+        "flags": ""
+      }
+    },
+    {
+      "geo": "SE",
+      "year": 2024,
+      "all": 4079,
+      "couples": {
+        "people": 1702,
+        "women": 866.5,
+        "womenAtWork": 762.8,
+        "men": 835.5,
+        "menAtWork": 797.4,
+        "flags": ""
+      },
+      "alone": {
+        "people": 80.2,
+        "women": 51.2,
+        "womenAtWork": 41.6,
+        "men": 28.9,
+        "menAtWork": 25.9,
+        "flags": ""
+      }
+    },
+    {
+      "geo": "DE",
+      "year": 2025,
+      "all": 31370.2,
+      "couples": {
+        "people": 10513,
+        "women": 5392.9,
+        "womenAtWork": 4233.6,
+        "men": 5120.2,
+        "menAtWork": 4762.5,
+        "flags": ""
+      },
+      "alone": {
+        "people": 1214.6,
+        "women": 1045,
+        "womenAtWork": 778.5,
+        "men": 169.6,
+        "menAtWork": 143.6,
+        "flags": ""
+      }
+    },
+    {
+      "geo": "DK",
+      "year": 2025,
+      "all": 2295.8,
+      "couples": {
+        "people": 577.4,
+        "women": 296.3,
+        "womenAtWork": 257.9,
+        "men": 281,
+        "menAtWork": 267.4,
+        "flags": ""
+      },
+      "alone": {
+        "people": 125.5,
+        "women": 92.3,
+        "womenAtWork": 66.8,
+        "men": 33.1,
+        "menAtWork": 30.2,
+        "flags": ""
+      }
+    },
+    {
+      "geo": "FI",
+      "year": 2025,
+      "all": 2145.2,
+      "couples": {
+        "people": 717.2,
+        "women": 366.6,
+        "womenAtWork": 296.7,
+        "men": 350.7,
+        "menAtWork": 316.7,
+        "flags": ""
+      },
+      "alone": {
+        "people": 78.5,
+        "women": 62.1,
+        "womenAtWork": 46.9,
+        "men": 16.4,
+        "menAtWork": 13.5,
+        "flags": ""
+      }
+    },
+    {
+      "geo": "NO",
+      "year": 2025,
+      "all": 2249.9,
+      "couples": {
+        "people": 808.9,
+        "women": 413.8,
+        "womenAtWork": 361.9,
+        "men": 395.1,
+        "menAtWork": 370.5,
+        "flags": ""
+      },
+      "alone": {
+        "people": 86.7,
+        "women": 66.3,
+        "womenAtWork": 41.7,
+        "men": 20.4,
+        "menAtWork": 14,
+        "flags": ""
+      }
+    },
+    {
+      "geo": "SE",
+      "year": 2025,
+      "all": 4081.5,
+      "couples": {
+        "people": 1637.2,
+        "women": 827.6,
+        "womenAtWork": 704.9,
+        "men": 809.6,
+        "menAtWork": 761.2,
+        "flags": ""
+      },
+      "alone": {
+        "people": 89.1,
+        "women": 57.8,
+        "womenAtWork": 46,
+        "men": 31.3,
+        "menAtWork": 26.8,
+        "flags": ""
+      }
+    }
+  ]
+}

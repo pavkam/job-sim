@@ -4,7 +4,7 @@ At the end of 2025 Portugal had to repay or refinance 27.36% of its debt within 
 
 ## What the simulation renews
 
-[The monthly calculation](../../src/engine/model/stateDebt.ts) applies a share of 1 / (12 × years) each month, capped at one. With debt held constant, the **volume** renewed in a year is 1 / years for these countries. That volume can include some of the new loans more than once. The share of the **opening balance** replaced at least once is one minus the twelfth power of the monthly survival share. That is the closer comparison with a calendar of maturities.
+Without a dated calendar, [the monthly calculation](../../src/engine/model/stateDebt.ts) applies a share of 1 / (12 × years) each month, capped at one. With debt held constant, the **volume** renewed in a year is 1 / years for these countries. That volume can include some of the new loans more than once. The share of the **opening balance** replaced at least once is one minus the twelfth power of the monthly survival share. That is the closer comparison with a calendar of maturities.
 
 | Country | Mean years | Annual volume | Opening balance replaced | ECB due in one year |
 | --- | ---: | ---: | ---: | ---: |
@@ -33,6 +33,12 @@ Matching **2025 Q4** in the eight shared countries gives ECB and World Bank perc
 
 ## What to preserve
 
-The two files give 44 comparisons across 36 countries. The reciprocal of the share is within 25% of the recorded mean term 18 times and outside 26 times. [The current checks](../../model/checks/state/yearsUntilRepaid.ts) retain 36 comparisons across 30 countries. The missing eight are ECB BEL MLT PRT SWE and World Bank ISL LCA MUS TUR. Retain the raw share, date, scope and difference. The reciprocal is a comparison under a constant renewal rule. It cannot recover an average maturity from one point in a repayment schedule.
+The two files give 44 comparisons across 36 countries. The reciprocal of the share is within 25% of the recorded mean term 18 times and outside 26 times. Before 2 January, [the checks](../../model/checks/state/yearsUntilRepaid.ts) retained 36 comparisons across 30 countries. The missing eight were ECB BEL MLT PRT SWE and World Bank ISL LCA MUS TUR. Retain the raw share, date, scope and difference. The reciprocal is a comparison under a constant renewal rule. It cannot recover an average maturity from one point in a repayment schedule.
 
-Where scope matches, apply the dated share to opening principal only. Keep the dates of new borrowing, early repayments and floating-rate resets separate. A uniform spread over twelve months is itself an estimate. Report partial coverage explicitly and keep the existing approximation when the debt held in the model cannot be matched.
+## Restoring the eight comparisons on 2 January
+
+The archive contained all 44 at commit `d564f9b30`. A later migration (`9d4e12feb`) looked in the old CSV history for each check's original number. These comparisons arrived after the switch to TypeScript. Where history had no number, the migration tried to recover it from the reciprocal and its percentage difference. Both had been rounded to one decimal. Replaying the 0.5% test rejected exactly the eight above. The new records keep both at full precision. The tolerance for changes to an original number is unchanged.
+
+Run `node scripts/data/debt_due.mjs --verify` with the archived GFS file and all six QPSD series. This checks every value, period, status and comparison against the saved records. All 44 comparisons remain visible. The 22 ECB schedules are separate [opening shares](../../model/checks/state/dueWithinYear.ts). Provisional and estimated statuses stay with them. Only eight have a second, partial comparison for that same quarter. We never use the partial measure to set a repayment date.
+
+The [interest calculation](../model/state.md#what-the-debt-costs-and-who-gets-it) spreads the observed share uniformly over twelve months. That spread and the use of Treasury floating coupons as a proxy in Poland are assumptions. Interest changes neither advance nor defer a principal payment.

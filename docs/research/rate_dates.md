@@ -10,6 +10,14 @@ The seven places here follow [the annual comparisons](../../src/engine/crises.ts
 - The US target was 4.25 in 2007. The 2008 and 2009 values of 0.125 are midpoints of the target range. The Brazilian target was 11.75, 14.25 and 13.75 in 2014–16. Saudi Arabia's repo rate was 2, 2 and 3 in 2016–18.
 - Thailand has no matching rate for 1997–98. The [Bank of Thailand's account of the transition](https://www.bot.or.th/content/dam/bot/documents/en/our-roles/monetary-policy/mpc-publication/monetary-policy-report/IR_2001_Q3.pdf#page=2) and its [2000 report, p. 59](https://www.bot.or.th/content/dam/bot/documents/en/thai-economy/state-of-thai-economy/annual-report/annual-econ-report-en-2000.pdf#page=59) describe the change of regime. December 2000's 1.5 cannot stand in for the crisis.
 
+## Applying the comparison years
+
+On 2 January we read the release of 22 December and added the 19 missing December observations. [The comparison](../../src/engine/compare.ts) starts with the opening year's rate when one exists. Later readings describe the history and do not dictate the model's response. Thailand keeps the visible gap for both years and uses the same present-day fallback as other missing starting values.
+
+The [Federal Reserve's target history](https://www.federalreserve.gov/monetarypolicy/openmarket.htm) shows a single target in 2007. From 16 December 2008 the range was 0 to 0.25%, including all of 2009. The ECB's main refinancing history and the Federal Reserve's table were read independently of the BIS figures. For Saudi Arabia the reader could not access a separate central bank publication. An independent reader matched the monthly series to the final numerical daily repo rate on 29 December 2016, 31 December 2017 and 31 December 2018. Both frequencies come from the BIS.
+
+After a fresh download through the source reader, run `node scripts/data/check_policy_month.mjs path/to/WS_CBPOL_csv_flat.csv`. It checks the comparison years, lists series that have stopped and compares daily values without writing. On 2 January there were still zero monthly December 2026 observations and the same 13 differences below. The importer now rejects the whole update if any of the 39 areas is missing a monthly reading. Before changing that list, account for stopped series, the replacement instrument and the linked countries. An annual value of zero is valid. An empty field or a daily observation cannot fill a month.
+
 ## Daily observations ahead of the monthly file
 
 No **monthly** December 2026 figure was present. Of the 37 areas with a numerical daily observation in October or later, the following 13 differ from their latest monthly figure. Dates give the last numerical daily observation in the file, which can be later than the date a change took effect.

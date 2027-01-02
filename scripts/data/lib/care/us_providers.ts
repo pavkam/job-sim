@@ -32,7 +32,8 @@ export const SALES_2024 = {
 export const PENDING = {
   active: false,
   read: '2027-01-01',
-  missing: 'AIES00BASIC and NS00NONEMP of 2024 with their flags, read through the download door',
+  missing:
+    'AIES00BASIC of 2024 with its flags. Businesses without employees and both files of 2023 were read again in copies that the project had fetched before',
 } as const;
 
 const people = ({ employees, alone }: Side): number => employees + alone;

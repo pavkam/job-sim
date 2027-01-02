@@ -1,7 +1,4 @@
-/**
- * What lenders lose in a run on what companies here can't pay, month by month and by who lent it (lostToLenders.ts). Only what is beyond the
- * usual losses on the loans that are still there: below 0 they lose less. Told by a run and read by nothing yet. See docs/model/lost-loans.md.
- */
+/** Monthly losses beyond the usual on loans and bonds. The lender breakdown never sets their total. */
 import {
   factOf,
   type Country,
@@ -11,28 +8,70 @@ import {
   type RunUnpaid,
   type UnpaidByMonth,
 } from '../../contract';
-import { lostToLenders } from './lostToLenders';
+import { lostOn } from './lostToLenders';
 
 type OfLenders = Pick<RunUnpaid, 'closed' | 'runOn' | 'writtenDown'>;
+type Split =
+  | { readonly banks: number; readonly abroad?: number }
+  | { readonly missing: readonly IndicatorId[]; readonly combinedBecause: string };
 
-/** Of all that companies owe, the part that they owe to banks here, or the facts that leave it open. */
-export function owedToBanks(country: Country): number | readonly IndicatorId[] {
-  const [banks, all] = (['bank_loans_companies', 'company_debt'] as const).map(
-    id => factOf(country, id)?.value,
-  );
-  if (banks === undefined || all === undefined) {
-    return [
-      ...(banks === undefined ? ['bank_loans_companies' as const] : []),
-      ...(all === undefined ? ['company_debt' as const] : []),
-    ];
+/** Never divide a stock of bank credit by debt taken from another balance sheet. */
+export function creditorSplit(country: Country): Split {
+  const debt = factOf(country, 'company_debt');
+  const bank = factOf(country, 'bank_loans_companies');
+  const domestic = factOf(country, 'company_monetary_loan_share');
+  const external = factOf(country, 'company_foreign_creditor_share');
+  if (!debt || (!bank && !domestic)) {
+    return {
+      missing: [
+        ...(!bank && !domestic ? ['bank_loans_companies' as const] : []),
+        ...(!debt ? ['company_debt' as const] : []),
+      ],
+      combinedBecause: 'A total or a lender amount is missing.',
+    };
   }
-  // Banks can't have lent more than all that is owed: the two are estimated apart, and nobody knows which is wrong.
-  return all > 0 && banks <= all ? banks / all : ['bank_loans_companies', 'company_debt'];
+  if (!(debt.value > 0) || (bank && (bank.value > debt.value || bank.value < 0))) {
+    return {
+      missing: ['bank_loans_companies', 'company_debt'],
+      combinedBecause:
+        'There is no positive total or the bank amount falls outside it. Both records are shown as published or estimated.',
+    };
+  }
+  if (!domestic) {
+    return {
+      missing: ['company_monetary_loan_share'],
+      combinedBecause:
+        bank && bank.year !== debt.year
+          ? 'The bank amount and total debt cover different years. No matching balance sheet is available.'
+          : 'The bank amount and total debt have no confirmed common coverage.',
+    };
+  }
+  if (domestic.year !== debt.year || !(domestic.value >= 0 && domestic.value <= 1)) {
+    return {
+      missing: ['company_monetary_loan_share', 'company_debt'],
+      combinedBecause:
+        'The monetary institutions’ share cannot be matched to the recorded debt year.',
+    };
+  }
+  if (
+    external &&
+    (external.year !== debt.year || !(external.value >= 0 && domestic.value + external.value <= 1))
+  ) {
+    return {
+      missing: ['company_monetary_loan_share', 'company_foreign_creditor_share'],
+      combinedBecause:
+        'The local and foreign holdings are from different dates or exceed the total.',
+    };
+  }
+  return { banks: domestic.value, ...(external && { abroad: external.value }) };
 }
 
-/** By month: what all lenders lose, and of it what banks here do. */
-function lostBy(unpaid: OfLenders, lost: number, byBanks: number) {
-  const { closed, runOn, writtenDown } = unpaid;
+export function owedToBanks(country: Country): number | readonly IndicatorId[] {
+  const split = creditorSplit(country);
+  return 'banks' in split ? split.banks : split.missing;
+}
+
+function lostBy({ closed, runOn, writtenDown }: OfLenders, lost: number) {
   if (!closed || !runOn || !writtenDown) {
     return undefined;
   }
@@ -43,45 +82,62 @@ function lostBy(unpaid: OfLenders, lost: number, byBanks: number) {
     staff: 0,
     landlord: 0,
   });
-  const months = Array.from(closed.values, (_, m) =>
-    lostToLenders(
-      at(series => series.values[m]!),
-      at(series => series.usual[m]!),
-      { lost, byBanks },
-    ),
+  return Float64Array.from(
+    closed.values,
+    (_, m) =>
+      lostOn(
+        at(series => series.values[m]!),
+        lost,
+      ) -
+      lostOn(
+        at(series => series.usual[m]!),
+        lost,
+      ),
   );
-  return {
-    banks: Float64Array.from(months, ({ banks }) => banks),
-    others: Float64Array.from(months, ({ others }) => others),
-  };
 }
 
-/**
- * `landlords`: what companies that let buildings leave unpaid. Loans on empty offices are counted by finance.ts, so what these lose is told
- * apart: only one of the two may ever reach a bank. `lost`: of a debt in a closed place, what lenders don't get back.
- */
+/** The bank's office loans already include buildings. Keep them out of the other losses. */
 export function lostInRun(
   country: Country,
   { all, landlords }: { readonly all: OfLenders; readonly landlords: OfLenders },
   lost: number,
   taken?: (byBanks: number) => RunTaken,
 ): RunLost {
-  const byBanks = owedToBanks(country);
-  if (typeof byBanks !== 'number') {
-    return { missing: byBanks };
-  }
-  const [whole, onBuildings] = [lostBy(all, lost, byBanks), lostBy(landlords, lost, byBanks)];
+  const split = creditorSplit(country);
+  const whole = lostBy(all, lost);
+  const onBuildings = lostBy(landlords, lost);
   if (!whole || !onBuildings) {
-    // Debts are shared out by the interest of each kind (leftUnpaidHere.ts), and here that isn't known for all of them.
+    if (!factOf(country, 'company_debt') && 'missing' in split) {
+      return split;
+    }
     return { missing: ['company_cost_interest'] };
   }
-  const less = (who: 'banks' | 'others') =>
-    whole[who].map((value, m) => value - onBuildings[who][m]!);
+  const total = whole.map((v, m) => v - onBuildings[m]!);
+  if ('missing' in split) {
+    // Collect the entire loan shortfall in one column. No zero bank amount is published.
+    const extra = taken?.(0);
+    return {
+      all: total,
+      onBuildings,
+      ...split,
+      ...(extra && {
+        unassignedTaken: {
+          staffFirst: extra.staffFirst.others,
+          lendersFirst: extra.lendersFirst.others,
+        },
+      }),
+    };
+  }
+  const banks = total.map(value => value * split.banks);
+  const others = total.map((value, m) => value - banks[m]!);
+  const abroad = split.abroad === undefined ? undefined : total.map(value => value * split.abroad!);
   return {
-    ...(taken && { taken: taken(byBanks) }),
-    banks: less('banks'),
-    others: less('others'),
-    onBuildings: onBuildings.banks.map((value, m) => value + onBuildings.others[m]!),
+    all: total,
+    onBuildings,
+    banks,
+    others,
+    ...(abroad && { abroad, othersHere: others.map((value, m) => value - abroad[m]!) }),
+    ...(taken && { taken: taken(split.banks) }),
     missing: [],
   };
 }

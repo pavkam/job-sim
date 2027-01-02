@@ -146,26 +146,7 @@ for (const { name, started: people, open: places, kinds } of CANADA) {
   }
 }
 
-/** Japan, in thousands: places not filled at the end of June, and people who started in the year. Health and care only since 2021 in both reports. */
-const JAPAN = [
-  {
-    category: '', name: 'all industries',
-    years: [[2017, 1207.8, 7881.5], [2018, 1357.5, 7667.2], [2019, 1379.4, 8435.4], [2020, 934.5, 7103.4], [2021, 929.3, 7200.6], [2022, 1330.2, 7798], [2023, 1489.4, 8501.2], [2024, 1481.5, 7473.7]],
-  },
-  ...['health', 'social_care'].map(category => ({ category, name: 'health and care together', years: [[2021, 121.1, 1120.8], [2022, 228.2, 1138.1], [2023, 221.6, 1266.5], [2024, 269.5, 1158.6]] })),
-];
-for (const { category, name, years } of JAPAN) {
-  const each = years.map(([year, empty, start]) => ({ year, months: empty / (start / 12) }));
-  const [least, most] = [...each].sort((a, b) => a.months - b.months).filter((_, at, { length }) => at === 0 || at === length - 1);
-  const indicator = category ? KIND : ALL;
-  facts.push({
-    iso3: 'JPN', indicator, category, value: text(mean(each.map(({ months }) => months))), unit: 'months', year: String(years.at(-1)[0]), source_id: 'mhlw_employment_trends',
-    locator: `Reports of each year, ${name}: places not filled at the end of June (half-year report) over a twelfth of the people who started in the year (yearly report), ${years[0][0]} to ${years.at(-1)[0]}`,
-    quality: 'measured', method_id: COUNTED,
-    note: `${text(least.months)} months in ${least.year}, the shortest year, and ${text(most.months)} in ${most.year}, the longest. Workplaces with five or more regular employees.${category ? ' Published for health and care together.' : ''}`,
-  });
-  checks.push({ iso3: 'JPN', indicator, category, check: 'second_source', second_source_id: '', second_value: '', difference_pct: '', result: 'no_second_source', checked_by: ME, checked_on: READ, note: 'Nobody else counts both for Japan as far as we know.' });
-}
+// Japan is in empty_places_japan.mjs.
 
 /** Working days in a month, as the study counts them: Monday to Saturday. */
 const WORKING_DAYS = 26;
@@ -203,13 +184,12 @@ checks.push({ iso3: 'GBR', indicator: KIND, category: 'social_care', check: 'sec
 
 await keep({
   by: ME,
-  mine: ({ indicator }) => indicator === ALL || indicator === KIND,
+  mine: ({ iso3, indicator }) => iso3 !== 'JPN' && (indicator === ALL || indicator === KIND),
   facts,
   checks,
   sources: [
     { source_id: 'eurostat_open_places', title: 'Job vacancy statistics by NACE Rev. 2.1 activity (jvs_q_r21) and recent job starters (lfsi_sta_q), quarterly', publisher: 'Eurostat', url: 'https://ec.europa.eu/eurostat/databrowser/view/jvs_q_r21/default/table', accessed: READ, licence: 'Eurostat copyright notice and free re-use of data' },
     { source_id: 'statcan_open_places', title: 'Job vacancies by industry sector, monthly (14-10-0372) and job tenure by industry, monthly (14-10-0054)', publisher: 'Statistics Canada', url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410037201', accessed: READ, licence: 'Statistics Canada Open Licence' },
-    { source_id: 'mhlw_employment_trends', title: 'Survey on Employment Trends, reports of each half-year and year, 2017 to 2024 (in Japanese)', publisher: 'Ministry of Health, Labour and Welfare, Japan', url: 'https://www.mhlw.go.jp/toukei/list/9-23-1.html', accessed: READ, licence: 'quoted for figures' },
     { source_id: 'nber_16265', title: 'The Establishment-Level Behavior of Vacancies and Hiring. S. J. Davis, R. J. Faberman and J. Haltiwanger, working paper 16265', publisher: 'National Bureau of Economic Research', url: 'https://www.nber.org/papers/w16265.pdf', accessed: READ, licence: 'quoted for findings; the authors keep all rights' },
     { source_id: 'texas_care_homes_2019', title: 'Long Term Care Nurse Staffing Study 2019: recruitment and retention, table 2', publisher: 'Texas Department of State Health Services', url: 'https://www.dshs.texas.gov/sites/default/files/chs/cnws/LTCNSS/2019/2019-LTCNSS-Recruitment-and-Retention.pdf', accessed: READ, licence: 'quoted for two figures; no terms found' },
     { source_id: 'skills_for_care_2026', title: 'The size and structure of the adult social care sector and workforce in England, 2025/26', publisher: 'Skills for Care', url: 'https://www.skillsforcare.org.uk/Adult-Social-Care-Workforce-Data/workforceintelligence/resources/Reports/National/The-size-and-structure-of-the-adult-social-care-sector-and-workforce-in-England-2026.pdf', accessed: READ, licence: 'quoted for the rates of seven years; no terms found' },

@@ -106,7 +106,11 @@ describe('whose debts fail in a run', () => {
     ];
     const { bySize, ...unpaid } = run;
     expect(unpaid).toEqual(plain);
-    expect(bySize!.missing).toEqual(['small_company_loans']);
+    expect(bySize!.missing).toEqual(['small_company_loans', 'company_monetary_loan_share']);
+    // Sharing all debt like loans does not require the separate share owed to banks.
+    const shared = unpaidIn(await runOf(machines('IND'), undefined, LAST));
+    expect(shared.bySize!.missing).toEqual(['small_company_loans']);
+    expect(shared.bySize!.large).toBeUndefined();
     expect(bySize!.large).toBeUndefined();
     const { bySize: italy } = unpaidIn(await runOf(quiet('ITA'), undefined, FIRST));
     expect(italy!.cannotPay).not.toEqual([]);

@@ -225,6 +225,7 @@ export const lithuania = countryModel({
       at: 'IMF Fiscal Monitor April 2026, Methodological and Statistical Appendix, Table A23, Average Term to Maturity, 2026 (years), Lithuania',
       note: note.debtMaturity,
     }),
+    dueWithinYear: by.state.dueWithinYear.of(0.09488400000000001, 2025),
     rateOnNewDebt: by.state.rateOnNewDebt.of(0.0288, 2025),
     trusted: estimatedBy(method.gapMedianPeers),
     fund: by.state.fund.usIcs2025Measured.of(0, 2025),
@@ -567,6 +568,16 @@ export const lithuania = countryModel({
     debt: by.companies.debt.of(0.4173, 2024),
     bankLoans: by.companies.bankLoans.of(0.1708, 2025, {
       at: 'ECB BSI.M.LT.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
+    }),
+    loansFromMonetaryInstitutions: by.companies.loansFromMonetaryInstitutions.of(
+      0.3684797482623714,
+      2024,
+      {
+        at: 'Eurostat, LTU, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 30890.9 and bonds 2286.5. Local monetary institutions lent 12225.2 in loans. Their holdings of bonds stay with other lenders.',
+      },
+    ),
+    borrowingFromAbroad: by.companies.borrowingFromAbroad.of(0.20128460940278625, 2024, {
+      at: 'Eurostat, LTU, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 30890.9 and bonds 2286.5. Deduct loans of 25476 and bonds of 1023.3 held here from the combined total.',
     }),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.5112, 2025),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0476, 2025, {

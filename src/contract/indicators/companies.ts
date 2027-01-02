@@ -44,6 +44,22 @@ export const COMPANIES = [
     what: 'What companies outside finance owe to banks, as a share of GDP',
   },
   {
+    id: 'company_monetary_loan_share',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Share of company loans and bonds owed as loans to banks and other monetary institutions here',
+  },
+  {
+    id: 'company_foreign_creditor_share',
+    unit: 'share',
+    by: '',
+    topic: 'economy',
+    need: 'app',
+    what: 'Share of company loans and bonds held by lenders abroad',
+  },
+  {
     id: 'company_loans_moving_rate',
     unit: 'share',
     by: '',

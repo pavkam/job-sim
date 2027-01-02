@@ -4,6 +4,7 @@ export { budgetRule } from './budgetRule';
 export { cashTransfers } from './cashTransfers';
 export { debt } from './debt';
 export { debtHeldAbroad } from './debtHeldAbroad';
+export { dueWithinYear } from './dueWithinYear';
 export { fromResources } from './fromResources';
 export { fund } from './fund';
 export { fundAbroad } from './fundAbroad';

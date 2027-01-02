@@ -229,6 +229,7 @@ export const cyprus = countryModel({
       at: 'IMF Fiscal Monitor April 2026, Methodological and Statistical Appendix, Table A23, Average Term to Maturity, 2026 (years), Cyprus',
       note: note.debtMaturity,
     }),
+    dueWithinYear: by.state.dueWithinYear.of(0.114755, 2025),
     rateOnNewDebt: measured(
       share(0.0292614),
       from.eurostatIrtLtMcbyA.at(
@@ -661,6 +662,16 @@ export const cyprus = countryModel({
     debt: by.companies.debt.of(1.2544, 2024),
     bankLoans: by.companies.bankLoans.of(0.284, 2025, {
       at: 'ECB BSI.M.CY.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
+    }),
+    loansFromMonetaryInstitutions: by.companies.loansFromMonetaryInstitutions.of(
+      0.20919463228732113,
+      2024,
+      {
+        at: 'Eurostat, CYP, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 42602.3 and bonds 90. Local monetary institutions lent 8931 in loans. Their holdings of bonds stay with other lenders.',
+      },
+    ),
+    borrowingFromAbroad: by.companies.borrowingFromAbroad.of(0.5668164985254953, 2024, {
+      at: 'Eurostat, CYP, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 42602.3 and bonds 90. Deduct loans of 18457 and bonds of 36.6 held here from the combined total.',
     }),
     bankLoansWithMovingRate: estimatedBy(method.loansMovingRate),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0416, 2025, {

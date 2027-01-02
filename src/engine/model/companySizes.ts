@@ -8,6 +8,7 @@
 import { factOf, type Country, type IndicatorId, type Taxonomy } from '../../contract';
 import type { Sizes } from './debtsBySize';
 import type { OwedByKind } from './leftUnpaid';
+import { owedToBanks } from './lostInRun';
 import type { PlaceKind } from './openPlaces';
 
 /**
@@ -126,16 +127,16 @@ export function sizesHere(
   ends: SizeEnds,
 ): SizesHere {
   const loans = factOf(country, 'small_company_loans')?.value;
-  const byBanks = factOf(country, 'bank_loans_companies')?.value;
+  const byBanks = owedToBanks(country);
   const debt = factOf(country, 'company_debt')?.value;
   const largeClose = factOf(country, ends.closing, '500_plus')?.value;
   const alone = ends.bonds === 'of large ones';
   const lacks: IndicatorId[] = [
     ...(loans === undefined ? ['small_company_loans' as const] : []),
     ...(debt === undefined ? ['company_debt' as const] : []),
-    // Banks can't have lent more than all that is owed. Where the two facts say so, one is wrong and nobody knows which.
-    ...(alone && (byBanks === undefined || (debt !== undefined && byBanks > debt))
-      ? ['bank_loans_companies' as const]
+    // The lower end requires a bank share from a single balance sheet.
+    ...(alone && typeof byBanks !== 'number'
+      ? byBanks.filter(id => id !== 'company_debt' || debt !== undefined)
       : []),
     ...(largeClose === undefined || !(largeClose > 0) ? [ends.closing] : []),
   ];
@@ -181,7 +182,7 @@ export function sizesHere(
     sectors.map(({ id }, s) => (OWES_ON_BUILDINGS.includes(id) ? (owed[s]?.debts ?? 0) : 0)),
   );
   const more = ends.landlords === 'of large ones' ? (split + ofLandlords) / split : 1;
-  const ofBanks = byBanks !== undefined && byBanks <= debt! ? byBanks / debt! : 1;
+  const ofBanks = typeof byBanks === 'number' ? byBanks : 1;
   // From large companies owing all bonds to both owing them alike. What is left of that is the range of the country.
   const upper = loans! * more;
   const lower = upper * ofBanks;

@@ -258,6 +258,7 @@ export const hungary = countryModel({
       note: "Interest paid by the central government, 4.8% of GDP over all gross debt. Taken because it is higher than the IMF's bill after interest received (4.44% in 2025), which hides what debt costs where the state earns interest itself. What regions and towns pay is not in it",
     }),
     yearsUntilRepaid: by.state.yearsUntilRepaid.of(4.6, 2026),
+    dueWithinYear: by.state.dueWithinYear.of(0.156023, 2025),
     rateOnNewDebt: by.state.rateOnNewDebt.of(0.0693417, 2025),
     trusted: estimatedBy(method.gapMedianPeers),
     assetsAbroad: by.state.assetsAbroad.of(0.04385, 2025, {
@@ -671,6 +672,16 @@ export const hungary = countryModel({
     debt: by.companies.debt.of(0.7271, 2024),
     bankLoans: by.companies.bankLoans.of(0.1606, 2025, {
       at: 'ECB BSI.M.HU.N.A.A20.A.1.U6.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
+    }),
+    loansFromMonetaryInstitutions: by.companies.loansFromMonetaryInstitutions.of(
+      0.2032301795976731,
+      2024,
+      {
+        at: 'Eurostat, HUN, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 144941.5 and bonds 8635.1. Local monetary institutions lent 31211.4 in loans. Their holdings of bonds stay with other lenders.',
+      },
+    ),
+    borrowingFromAbroad: by.companies.borrowingFromAbroad.of(0.3583390959299789, 2024, {
+      at: 'Eurostat, HUN, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 144941.5 and bonds 8635.1. Deduct loans of 92306.8 and bonds of 6237.3 held here from the combined total.',
     }),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.5271, 2025),
     loanRate: by.companies.loanRate.wbLendingRate.of(0.0801, 2025),

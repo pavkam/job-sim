@@ -1,0 +1,1255 @@
+{
+  "from": {
+    "source": "world_bank_hotel_case",
+    "codes": ["RESLV.ISV.RCOV.RT", "RESLV.ISV.DURS.YR", "RESLV.ISV.COST.ZS", "RESLV.ISV.OTCM"],
+    "read": "2027-01-02"
+  },
+  "year": 2019,
+  "places": {
+    "AFG": {
+      "practice": true,
+      "recovery": 26.7,
+      "years": 2,
+      "cost": 25,
+      "goesOn": false
+    },
+    "AGO": {
+      "practice": false
+    },
+    "ALB": {
+      "practice": true,
+      "recovery": 44.6,
+      "years": 2,
+      "cost": 10,
+      "goesOn": false
+    },
+    "ARE": {
+      "practice": true,
+      "recovery": 27.7,
+      "years": 3.2,
+      "cost": 20,
+      "goesOn": false
+    },
+    "ARG": {
+      "practice": true,
+      "recovery": 19.2,
+      "years": 2.4,
+      "cost": 16.5,
+      "goesOn": false
+    },
+    "ARM": {
+      "practice": true,
+      "recovery": 39.2,
+      "years": 1.9,
+      "cost": 11,
+      "goesOn": false
+    },
+    "ATG": {
+      "practice": true,
+      "recovery": 37.1,
+      "years": 3,
+      "cost": 7,
+      "goesOn": false
+    },
+    "AUS": {
+      "practice": true,
+      "recovery": 82.7,
+      "years": 1,
+      "cost": 8,
+      "goesOn": true
+    },
+    "AUT": {
+      "practice": true,
+      "recovery": 79.9,
+      "years": 1.1,
+      "cost": 10,
+      "goesOn": true
+    },
+    "AZE": {
+      "practice": true,
+      "recovery": 39.7,
+      "years": 1.5,
+      "cost": 12,
+      "goesOn": false
+    },
+    "BDI": {
+      "practice": true,
+      "recovery": 7.5,
+      "years": 5,
+      "cost": 30,
+      "goesOn": false
+    },
+    "BEL": {
+      "practice": true,
+      "recovery": 89.4,
+      "years": 0.9,
+      "cost": 3.5,
+      "goesOn": true
+    },
+    "BEN": {
+      "practice": true,
+      "recovery": 23.9,
+      "years": 4,
+      "cost": 21.5,
+      "goesOn": false
+    },
+    "BFA": {
+      "practice": true,
+      "recovery": 23.6,
+      "years": 4,
+      "cost": 21,
+      "goesOn": false
+    },
+    "BGD": {
+      "practice": true,
+      "recovery": 29.1,
+      "years": 4,
+      "cost": 8,
+      "goesOn": false
+    },
+    "BGR": {
+      "practice": true,
+      "recovery": 37.7,
+      "years": 3.3,
+      "cost": 9,
+      "goesOn": false
+    },
+    "BHR": {
+      "practice": true,
+      "recovery": 41.3,
+      "years": 2.5,
+      "cost": 9.5,
+      "goesOn": false
+    },
+    "BHS": {
+      "practice": true,
+      "recovery": 64.4,
+      "years": 3,
+      "cost": 12,
+      "goesOn": true
+    },
+    "BIH": {
+      "practice": true,
+      "recovery": 39.7,
+      "years": 3.3,
+      "cost": 9,
+      "goesOn": false
+    },
+    "BLR": {
+      "practice": true,
+      "recovery": 40.2,
+      "years": 1.5,
+      "cost": 17,
+      "goesOn": false
+    },
+    "BLZ": {
+      "practice": true,
+      "recovery": 56.7,
+      "years": 2,
+      "cost": 22.5,
+      "goesOn": true
+    },
+    "BOL": {
+      "practice": true,
+      "recovery": 40.8,
+      "years": 1.8,
+      "cost": 14.5,
+      "goesOn": false
+    },
+    "BRA": {
+      "practice": true,
+      "recovery": 18.2,
+      "years": 4,
+      "cost": 12,
+      "goesOn": true
+    },
+    "BRB": {
+      "practice": true,
+      "recovery": 65.7,
+      "years": 1.8,
+      "cost": 15,
+      "goesOn": true
+    },
+    "BRN": {
+      "practice": true,
+      "recovery": 47.2,
+      "years": 2.5,
+      "cost": 3.5,
+      "goesOn": false
+    },
+    "BTN": {
+      "practice": false
+    },
+    "BWA": {
+      "practice": true,
+      "recovery": 66.3,
+      "years": 1.7,
+      "cost": 18,
+      "goesOn": true
+    },
+    "CAF": {
+      "practice": true,
+      "recovery": 0,
+      "years": 4.8,
+      "cost": 76,
+      "goesOn": false
+    },
+    "CAN": {
+      "practice": true,
+      "recovery": 86.7,
+      "years": 0.8,
+      "cost": 7,
+      "goesOn": true
+    },
+    "CHE": {
+      "practice": true,
+      "recovery": 46.7,
+      "years": 3,
+      "cost": 4.5,
+      "goesOn": false
+    },
+    "CHL": {
+      "practice": true,
+      "recovery": 41.9,
+      "years": 2,
+      "cost": 14.5,
+      "goesOn": false
+    },
+    "CHN": {
+      "practice": true,
+      "recovery": 36.9,
+      "years": 1.7,
+      "cost": 22,
+      "goesOn": false
+    },
+    "CIV": {
+      "practice": true,
+      "recovery": 36.8,
+      "years": 2.2,
+      "cost": 18,
+      "goesOn": false
+    },
+    "CMR": {
+      "practice": true,
+      "recovery": 15.8,
+      "years": 2.8,
+      "cost": 33.5,
+      "goesOn": false
+    },
+    "COD": {
+      "practice": false
+    },
+    "COG": {
+      "practice": true,
+      "recovery": 19.4,
+      "years": 3.3,
+      "cost": 25,
+      "goesOn": false
+    },
+    "COL": {
+      "practice": true,
+      "recovery": 68.7,
+      "years": 1.7,
+      "cost": 8.5,
+      "goesOn": true
+    },
+    "COM": {
+      "practice": false
+    },
+    "CPV": {
+      "practice": false
+    },
+    "CRI": {
+      "practice": true,
+      "recovery": 29.5,
+      "years": 3,
+      "cost": 14.5,
+      "goesOn": false
+    },
+    "CYP": {
+      "practice": true,
+      "recovery": 73.8,
+      "years": 1.5,
+      "cost": 14.5,
+      "goesOn": true
+    },
+    "CZE": {
+      "practice": true,
+      "recovery": 67.5,
+      "years": 2.1,
+      "cost": 17,
+      "goesOn": true
+    },
+    "DEU": {
+      "practice": true,
+      "recovery": 79.8,
+      "years": 1.2,
+      "cost": 8,
+      "goesOn": true
+    },
+    "DJI": {
+      "practice": true,
+      "recovery": 44,
+      "years": 1.5,
+      "cost": 11,
+      "goesOn": false
+    },
+    "DMA": {
+      "practice": true,
+      "recovery": 29.6,
+      "years": 4,
+      "cost": 10,
+      "goesOn": false
+    },
+    "DNK": {
+      "practice": true,
+      "recovery": 88.5,
+      "years": 1,
+      "cost": 4,
+      "goesOn": true
+    },
+    "DOM": {
+      "practice": true,
+      "recovery": 9.6,
+      "years": 3.5,
+      "cost": 38,
+      "goesOn": false
+    },
+    "DZA": {
+      "practice": true,
+      "recovery": 50.8,
+      "years": 1.3,
+      "cost": 7,
+      "goesOn": false
+    },
+    "ECU": {
+      "practice": true,
+      "recovery": 18.3,
+      "years": 5.3,
+      "cost": 18,
+      "goesOn": false
+    },
+    "EGY": {
+      "practice": true,
+      "recovery": 23.3,
+      "years": 2.5,
+      "cost": 22,
+      "goesOn": false
+    },
+    "ERI": {
+      "practice": false
+    },
+    "ESP": {
+      "practice": true,
+      "recovery": 77.5,
+      "years": 1.5,
+      "cost": 11,
+      "goesOn": true
+    },
+    "EST": {
+      "practice": true,
+      "recovery": 36.1,
+      "years": 3,
+      "cost": 9,
+      "goesOn": false
+    },
+    "ETH": {
+      "practice": true,
+      "recovery": 27.3,
+      "years": 3,
+      "cost": 14.5,
+      "goesOn": false
+    },
+    "FIN": {
+      "practice": true,
+      "recovery": 88,
+      "years": 0.9,
+      "cost": 3.5,
+      "goesOn": true
+    },
+    "FJI": {
+      "practice": true,
+      "recovery": 46.5,
+      "years": 1.8,
+      "cost": 10,
+      "goesOn": false
+    },
+    "FRA": {
+      "practice": true,
+      "recovery": 74.8,
+      "years": 1.9,
+      "cost": 9,
+      "goesOn": true
+    },
+    "FSM": {
+      "practice": true,
+      "recovery": 3.4,
+      "years": 5.3,
+      "cost": 38,
+      "goesOn": false
+    },
+    "GAB": {
+      "practice": true,
+      "recovery": 14.5,
+      "years": 5,
+      "cost": 14.5,
+      "goesOn": false
+    },
+    "GBR": {
+      "practice": true,
+      "recovery": 85.4,
+      "years": 1,
+      "cost": 6,
+      "goesOn": true
+    },
+    "GEO": {
+      "practice": true,
+      "recovery": 40.5,
+      "years": 2,
+      "cost": 10,
+      "goesOn": false
+    },
+    "GHA": {
+      "practice": true,
+      "recovery": 24,
+      "years": 1.9,
+      "cost": 22,
+      "goesOn": false
+    },
+    "GIN": {
+      "practice": true,
+      "recovery": 19.4,
+      "years": 3.8,
+      "cost": 10,
+      "goesOn": false
+    },
+    "GMB": {
+      "practice": true,
+      "recovery": 27.8,
+      "years": 2,
+      "cost": 14.5,
+      "goesOn": false
+    },
+    "GNB": {
+      "practice": false
+    },
+    "GNQ": {
+      "practice": false
+    },
+    "GRC": {
+      "practice": true,
+      "recovery": 32,
+      "years": 3.5,
+      "cost": 9,
+      "goesOn": false
+    },
+    "GRD": {
+      "practice": false
+    },
+    "GTM": {
+      "practice": true,
+      "recovery": 28.1,
+      "years": 3,
+      "cost": 14.5,
+      "goesOn": false
+    },
+    "GUY": {
+      "practice": true,
+      "recovery": 18.4,
+      "years": 3,
+      "cost": 28.5,
+      "goesOn": false
+    },
+    "HKG": {
+      "practice": true,
+      "recovery": 87.2,
+      "years": 0.8,
+      "cost": 5,
+      "goesOn": true
+    },
+    "HND": {
+      "practice": true,
+      "recovery": 19.9,
+      "years": 3.8,
+      "cost": 14.5,
+      "goesOn": false
+    },
+    "HRV": {
+      "practice": true,
+      "recovery": 35.2,
+      "years": 3.1,
+      "cost": 14.5,
+      "goesOn": false
+    },
+    "HTI": {
+      "practice": false
+    },
+    "HUN": {
+      "practice": true,
+      "recovery": 44.2,
+      "years": 2,
+      "cost": 14.5,
+      "goesOn": false
+    },
+    "IDN": {
+      "practice": true,
+      "recovery": 65.5,
+      "years": 1.1,
+      "cost": 21.6,
+      "goesOn": true
+    },
+    "IND": {
+      "practice": true,
+      "recovery": 71.6,
+      "years": 1.6,
+      "cost": 9,
+      "goesOn": true
+    },
+    "IRL": {
+      "practice": true,
+      "recovery": 86.1,
+      "years": 0.4,
+      "cost": 9,
+      "goesOn": true
+    },
+    "IRN": {
+      "practice": true,
+      "recovery": 36.1,
+      "years": 1.5,
+      "cost": 15,
+      "goesOn": false
+    },
+    "IRQ": {
+      "practice": false
+    },
+    "ISL": {
+      "practice": true,
+      "recovery": 85.5,
+      "years": 1,
+      "cost": 3.5,
+      "goesOn": true
+    },
+    "ISR": {
+      "practice": true,
+      "recovery": 62.6,
+      "years": 2,
+      "cost": 23,
+      "goesOn": true
+    },
+    "ITA": {
+      "practice": true,
+      "recovery": 65.6,
+      "years": 1.8,
+      "cost": 22,
+      "goesOn": true
+    },
+    "JAM": {
+      "practice": true,
+      "recovery": 66.4,
+      "years": 1.1,
+      "cost": 18,
+      "goesOn": true
+    },
+    "JOR": {
+      "practice": true,
+      "recovery": 27.3,
+      "years": 3,
+      "cost": 20,
+      "goesOn": false
+    },
+    "JPN": {
+      "practice": true,
+      "recovery": 92.1,
+      "years": 0.6,
+      "cost": 4.2,
+      "goesOn": true
+    },
+    "KAZ": {
+      "practice": true,
+      "recovery": 39.8,
+      "years": 1.5,
+      "cost": 15,
+      "goesOn": false
+    },
+    "KEN": {
+      "practice": true,
+      "recovery": 31.8,
+      "years": 4.5,
+      "cost": 22,
+      "goesOn": true
+    },
+    "KGZ": {
+      "practice": true,
+      "recovery": 40.6,
+      "years": 1.5,
+      "cost": 9.5,
+      "goesOn": false
+    },
+    "KHM": {
+      "practice": true,
+      "recovery": 14.6,
+      "years": 6,
+      "cost": 18,
+      "goesOn": false
+    },
+    "KIR": {
+      "practice": false
+    },
+    "KNA": {
+      "practice": false
+    },
+    "KOR": {
+      "practice": true,
+      "recovery": 84.3,
+      "years": 1.5,
+      "cost": 3.5,
+      "goesOn": true
+    },
+    "KWT": {
+      "practice": true,
+      "recovery": 32.2,
+      "years": 4.2,
+      "cost": 10,
+      "goesOn": false
+    },
+    "LAO": {
+      "practice": false
+    },
+    "LBN": {
+      "practice": true,
+      "recovery": 30.8,
+      "years": 3,
+      "cost": 15,
+      "goesOn": false
+    },
+    "LBR": {
+      "practice": true,
+      "recovery": 17.4,
+      "years": 3,
+      "cost": 30,
+      "goesOn": false
+    },
+    "LBY": {
+      "practice": false
+    },
+    "LCA": {
+      "practice": true,
+      "recovery": 43.5,
+      "years": 2,
+      "cost": 9,
+      "goesOn": false
+    },
+    "LIE": {
+      "practice": true,
+      "recovery": 47.7,
+      "years": 1.5,
+      "cost": 12.7,
+      "goesOn": false
+    },
+    "LKA": {
+      "practice": true,
+      "recovery": 43,
+      "years": 1.7,
+      "cost": 10,
+      "goesOn": false
+    },
+    "LSO": {
+      "practice": true,
+      "recovery": 28.1,
+      "years": 2.6,
+      "cost": 20,
+      "goesOn": false
+    },
+    "LTU": {
+      "practice": true,
+      "recovery": 40.3,
+      "years": 2.3,
+      "cost": 15,
+      "goesOn": false
+    },
+    "LUX": {
+      "practice": true,
+      "recovery": 43.9,
+      "years": 2,
+      "cost": 14.5,
+      "goesOn": false
+    },
+    "LVA": {
+      "practice": true,
+      "recovery": 41.4,
+      "years": 1.5,
+      "cost": 10,
+      "goesOn": false
+    },
+    "MAR": {
+      "practice": true,
+      "recovery": 28.7,
+      "years": 3.5,
+      "cost": 18,
+      "goesOn": false
+    },
+    "MDA": {
+      "practice": true,
+      "recovery": 32.1,
+      "years": 2.8,
+      "cost": 15,
+      "goesOn": false
+    },
+    "MDG": {
+      "practice": true,
+      "recovery": 12.4,
+      "years": 3,
+      "cost": 8.5,
+      "goesOn": false
+    },
+    "MDV": {
+      "practice": true,
+      "recovery": 50.2,
+      "years": 1.5,
+      "cost": 4,
+      "goesOn": false
+    },
+    "MEX": {
+      "practice": true,
+      "recovery": 63.9,
+      "years": 1.8,
+      "cost": 18,
+      "goesOn": true
+    },
+    "MHL": {
+      "practice": true,
+      "recovery": 17.1,
+      "years": 2,
+      "cost": 38,
+      "goesOn": false
+    },
+    "MKD": {
+      "practice": true,
+      "recovery": 48,
+      "years": 1.5,
+      "cost": 10,
+      "goesOn": false
+    },
+    "MLI": {
+      "practice": true,
+      "recovery": 28.3,
+      "years": 3.6,
+      "cost": 18,
+      "goesOn": false
+    },
+    "MLT": {
+      "practice": true,
+      "recovery": 39.2,
+      "years": 3,
+      "cost": 10,
+      "goesOn": false
+    },
+    "MMR": {
+      "practice": true,
+      "recovery": 14.7,
+      "years": 5,
+      "cost": 18,
+      "goesOn": false
+    },
+    "MNE": {
+      "practice": true,
+      "recovery": 50.3,
+      "years": 1.4,
+      "cost": 8,
+      "goesOn": false
+    },
+    "MNG": {
+      "practice": true,
+      "recovery": 18.2,
+      "years": 4,
+      "cost": 15,
+      "goesOn": false
+    },
+    "MOZ": {
+      "practice": true,
+      "recovery": 30.8,
+      "years": 1.5,
+      "cost": 20.5,
+      "goesOn": false
+    },
+    "MRT": {
+      "practice": false
+    },
+    "MUS": {
+      "practice": true,
+      "recovery": 67.4,
+      "years": 1.7,
+      "cost": 14.5,
+      "goesOn": true
+    },
+    "MWI": {
+      "practice": true,
+      "recovery": 15.6,
+      "years": 2.6,
+      "cost": 25,
+      "goesOn": false
+    },
+    "MYS": {
+      "practice": true,
+      "recovery": 81,
+      "years": 1,
+      "cost": 10,
+      "goesOn": true
+    },
+    "NAM": {
+      "practice": true,
+      "recovery": 33.8,
+      "years": 2.5,
+      "cost": 14.5,
+      "goesOn": false
+    },
+    "NER": {
+      "practice": true,
+      "recovery": 20.9,
+      "years": 5,
+      "cost": 18,
+      "goesOn": false
+    },
+    "NGA": {
+      "practice": true,
+      "recovery": 27.8,
+      "years": 2,
+      "cost": 22,
+      "goesOn": false
+    },
+    "NIC": {
+      "practice": true,
+      "recovery": 35.7,
+      "years": 2.2,
+      "cost": 14.5,
+      "goesOn": false
+    },
+    "NLD": {
+      "practice": true,
+      "recovery": 90.1,
+      "years": 1.1,
+      "cost": 3.5,
+      "goesOn": true
+    },
+    "NOR": {
+      "practice": true,
+      "recovery": 91.9,
+      "years": 0.9,
+      "cost": 1,
+      "goesOn": true
+    },
+    "NPL": {
+      "practice": true,
+      "recovery": 41.2,
+      "years": 2,
+      "cost": 9,
+      "goesOn": false
+    },
+    "NZL": {
+      "practice": true,
+      "recovery": 79.7,
+      "years": 1.3,
+      "cost": 3.5,
+      "goesOn": true
+    },
+    "OMN": {
+      "practice": true,
+      "recovery": 41.1,
+      "years": 3,
+      "cost": 7,
+      "goesOn": false
+    },
+    "PAK": {
+      "practice": true,
+      "recovery": 42.8,
+      "years": 2.6,
+      "cost": 4,
+      "goesOn": false
+    },
+    "PAN": {
+      "practice": true,
+      "recovery": 27,
+      "years": 2.5,
+      "cost": 25,
+      "goesOn": false
+    },
+    "PER": {
+      "practice": true,
+      "recovery": 31.3,
+      "years": 3.1,
+      "cost": 7,
+      "goesOn": false
+    },
+    "PHL": {
+      "practice": true,
+      "recovery": 21.1,
+      "years": 2.7,
+      "cost": 32,
+      "goesOn": false
+    },
+    "PLW": {
+      "practice": true,
+      "recovery": 30.4,
+      "years": 2,
+      "cost": 22.5,
+      "goesOn": false
+    },
+    "PNG": {
+      "practice": true,
+      "recovery": 24.9,
+      "years": 3,
+      "cost": 23,
+      "goesOn": false
+    },
+    "POL": {
+      "practice": true,
+      "recovery": 60.9,
+      "years": 3,
+      "cost": 15,
+      "goesOn": true
+    },
+    "PRI": {
+      "practice": true,
+      "recovery": 67.7,
+      "years": 2.5,
+      "cost": 11,
+      "goesOn": true
+    },
+    "PRT": {
+      "practice": true,
+      "recovery": 64.8,
+      "years": 3,
+      "cost": 9,
+      "goesOn": true
+    },
+    "PRY": {
+      "practice": true,
+      "recovery": 23,
+      "years": 3.9,
+      "cost": 9,
+      "goesOn": false
+    },
+    "PSE": {
+      "practice": false
+    },
+    "QAT": {
+      "practice": true,
+      "recovery": 30,
+      "years": 2.8,
+      "cost": 22,
+      "goesOn": false
+    },
+    "ROU": {
+      "practice": true,
+      "recovery": 34.4,
+      "years": 3.3,
+      "cost": 10.5,
+      "goesOn": false
+    },
+    "RUS": {
+      "practice": true,
+      "recovery": 43,
+      "years": 2,
+      "cost": 9,
+      "goesOn": false
+    },
+    "RWA": {
+      "practice": true,
+      "recovery": 19.3,
+      "years": 2.5,
+      "cost": 29,
+      "goesOn": false
+    },
+    "SAU": {
+      "practice": false
+    },
+    "SDN": {
+      "practice": true,
+      "recovery": 30.2,
+      "years": 2,
+      "cost": 20,
+      "goesOn": false
+    },
+    "SEN": {
+      "practice": true,
+      "recovery": 30,
+      "years": 3,
+      "cost": 20,
+      "goesOn": false
+    },
+    "SGP": {
+      "practice": true,
+      "recovery": 88.7,
+      "years": 0.8,
+      "cost": 4,
+      "goesOn": true
+    },
+    "SLB": {
+      "practice": true,
+      "recovery": 24.4,
+      "years": 1,
+      "cost": 38,
+      "goesOn": false
+    },
+    "SLE": {
+      "practice": true,
+      "recovery": 11.1,
+      "years": 2.3,
+      "cost": 42,
+      "goesOn": false
+    },
+    "SLV": {
+      "practice": true,
+      "recovery": 32.4,
+      "years": 3.5,
+      "cost": 12,
+      "goesOn": false
+    },
+    "SMR": {
+      "practice": true,
+      "recovery": 50.2,
+      "years": 2.3,
+      "cost": 5,
+      "goesOn": false
+    },
+    "SOM": {
+      "practice": false
+    },
+    "SRB": {
+      "practice": true,
+      "recovery": 34.5,
+      "years": 2,
+      "cost": 20,
+      "goesOn": false
+    },
+    "SSD": {
+      "practice": false
+    },
+    "STP": {
+      "practice": false
+    },
+    "SUR": {
+      "practice": true,
+      "recovery": 7.7,
+      "years": 5,
+      "cost": 30,
+      "goesOn": false
+    },
+    "SVK": {
+      "practice": true,
+      "recovery": 46.1,
+      "years": 4,
+      "cost": 18,
+      "goesOn": true
+    },
+    "SVN": {
+      "practice": true,
+      "recovery": 90,
+      "years": 0.8,
+      "cost": 4,
+      "goesOn": true
+    },
+    "SWE": {
+      "practice": true,
+      "recovery": 78.1,
+      "years": 2,
+      "cost": 9,
+      "goesOn": true
+    },
+    "SWZ": {
+      "practice": true,
+      "recovery": 37.4,
+      "years": 2,
+      "cost": 14.5,
+      "goesOn": false
+    },
+    "SYC": {
+      "practice": true,
+      "recovery": 38.8,
+      "years": 2,
+      "cost": 11,
+      "goesOn": false
+    },
+    "SYR": {
+      "practice": true,
+      "recovery": 21.1,
+      "years": 4.1,
+      "cost": 16,
+      "goesOn": false
+    },
+    "TCD": {
+      "practice": true,
+      "recovery": 0,
+      "years": 4,
+      "cost": 60,
+      "goesOn": false
+    },
+    "TGO": {
+      "practice": true,
+      "recovery": 35.1,
+      "years": 3,
+      "cost": 15,
+      "goesOn": false
+    },
+    "THA": {
+      "practice": true,
+      "recovery": 70.1,
+      "years": 1.5,
+      "cost": 18,
+      "goesOn": true
+    },
+    "TJK": {
+      "practice": true,
+      "recovery": 29.6,
+      "years": 1.7,
+      "cost": 17,
+      "goesOn": false
+    },
+    "TLS": {
+      "practice": false
+    },
+    "TON": {
+      "practice": true,
+      "recovery": 28.2,
+      "years": 2.7,
+      "cost": 22,
+      "goesOn": false
+    },
+    "TTO": {
+      "practice": true,
+      "recovery": 26.1,
+      "years": 2.5,
+      "cost": 25,
+      "goesOn": false
+    },
+    "TUN": {
+      "practice": true,
+      "recovery": 51.3,
+      "years": 1.3,
+      "cost": 7,
+      "goesOn": false
+    },
+    "TUR": {
+      "practice": true,
+      "recovery": 10.5,
+      "years": 5,
+      "cost": 14.5,
+      "goesOn": false
+    },
+    "TWN": {
+      "practice": true,
+      "recovery": 82.2,
+      "years": 1.9,
+      "cost": 4,
+      "goesOn": true
+    },
+    "TZA": {
+      "practice": true,
+      "recovery": 20.4,
+      "years": 3,
+      "cost": 22,
+      "goesOn": false
+    },
+    "UGA": {
+      "practice": true,
+      "recovery": 40.3,
+      "years": 2.2,
+      "cost": 29.5,
+      "goesOn": true
+    },
+    "UKR": {
+      "practice": true,
+      "recovery": 9,
+      "years": 2.9,
+      "cost": 40.5,
+      "goesOn": false
+    },
+    "URY": {
+      "practice": true,
+      "recovery": 44.4,
+      "years": 1.8,
+      "cost": 7,
+      "goesOn": false
+    },
+    "USA": {
+      "practice": true,
+      "recovery": 81,
+      "years": 1,
+      "cost": 10,
+      "goesOn": true
+    },
+    "UZB": {
+      "practice": true,
+      "recovery": 34.4,
+      "years": 2,
+      "cost": 10,
+      "goesOn": false
+    },
+    "VCT": {
+      "practice": false
+    },
+    "VEN": {
+      "practice": true,
+      "recovery": 5.3,
+      "years": 4,
+      "cost": 38,
+      "goesOn": false
+    },
+    "VNM": {
+      "practice": true,
+      "recovery": 21.3,
+      "years": 5,
+      "cost": 14.5,
+      "goesOn": false
+    },
+    "VUT": {
+      "practice": true,
+      "recovery": 45.8,
+      "years": 2.6,
+      "cost": 38,
+      "goesOn": true
+    },
+    "WSM": {
+      "practice": true,
+      "recovery": 18.5,
+      "years": 2,
+      "cost": 38,
+      "goesOn": false
+    },
+    "XKX": {
+      "practice": true,
+      "recovery": 39.6,
+      "years": 2,
+      "cost": 15,
+      "goesOn": false
+    },
+    "YEM": {
+      "practice": true,
+      "recovery": 21,
+      "years": 3,
+      "cost": 15,
+      "goesOn": false
+    },
+    "ZAF": {
+      "practice": true,
+      "recovery": 34.7,
+      "years": 2,
+      "cost": 18,
+      "goesOn": false
+    },
+    "ZMB": {
+      "practice": true,
+      "recovery": 51,
+      "years": 1,
+      "cost": 9,
+      "goesOn": false
+    },
+    "ZWE": {
+      "practice": true,
+      "recovery": 17.5,
+      "years": 3.3,
+      "cost": 22,
+      "goesOn": false
+    }
+  }
+}

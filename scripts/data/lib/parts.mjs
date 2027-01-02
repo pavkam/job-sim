@@ -15,6 +15,7 @@ export const PARTS = {
         'mortgage_share',
       ],
     },
+    company_creditors: { indicator: ['company_monetary_loan_share','company_foreign_creditor_share'] },
     countries_company_debt: { indicator: ['company_debt'] },
     countries_figaro: {
       'indicator source_id': [
@@ -274,6 +275,7 @@ export const PARTS = {
     },
     economy_debt_holders: { indicator: ['public_debt_held_by'] },
     economy_debt_maturity: { 'indicator source_id': ['debt_maturity|imf_fm_2026apr'] },
+    debt_due: { 'indicator source_id': ['state_debt_due_year|ecb_gfs_debt_due'] },
     economy_debt_service: {
       indicator: ['company_debt_service_ratio', 'household_debt_service_ratio'],
     },
@@ -1066,6 +1068,7 @@ export const PARTS = {
       indicator: ['employment_by_isco', 'long_term_unemployed_share'],
     },
     labour_contract_length: { indicator: ['temporary_months'] },
+    crisis_policy: { 'indicator source_id': ['policy_rate|bis_cbpol'] },
     labour_crises: {
       'by place': {
         'employment|ilostat_modelled_2026nov|': 'BRA DEU NGA SAU THA',
@@ -1082,12 +1085,14 @@ export const PARTS = {
         'bad_loans|wb_wdi_2|': 'BRA NGA SAU',
       },
       'indicator source_id': [
+        'policy_rate|imf_mfs_ir',
+        'policy_rate|ecb_mrr',
         'bad_loans|kawai_takayasu_2000',
         'bad_loans|wb_gfdd',
         'employment_by_sector|ilostat_modelled_2026nov',
         'inflation|wb_wdi_2',
       ],
-      indicator: ['informal_share', 'policy_rate'],
+      indicator: ['informal_share'],
     },
     labour_crisis_demand: {
       'indicator source_id': [

@@ -105,10 +105,11 @@ describe('small and large companies in a country', () => {
     const cases = withSizes();
     expect(cases.length).toBeGreaterThan(0);
     for (const { read, ends, sizes, seen } of cases) {
-      const of = (id: 'small_company_loans' | 'bank_loans_companies' | 'company_debt'): number =>
-        factOf(read.country, id)!.value;
-      const byBanks = of('bank_loans_companies') / of('company_debt');
-      const asked = of('small_company_loans') * (ends.bonds === 'as the loans' ? 1 : byBanks);
+      const bankPart =
+        ends.bonds === 'as the loans'
+          ? 1
+          : factOf(read.country, 'company_monetary_loan_share')!.value;
+      const asked = factOf(read.country, 'small_company_loans')!.value * bankPart;
       let [small, large, sum] = [0, 0, 0];
       TAXONOMY.sectors.forEach(({ id }, s) => {
         const [own, kind, owed] = [sizes.kinds[s], read.kinds[s], read.owed.kinds[s]];
@@ -288,7 +289,9 @@ describe('small and large companies in a country', () => {
       'bank_loans_companies',
       1.1 * factOf(usa.country, 'company_debt')!.value,
     );
-    expect(sizesOf(more, ENDS[0]!)).toMatchObject({ lacks: ['bank_loans_companies'] });
+    expect(sizesOf(more, ENDS[0]!)).toMatchObject({
+      lacks: ['bank_loans_companies', 'company_debt'],
+    });
     expect(sizesOf(more, LOANS).ratio).toBe(sizesOf(usa, LOANS).ratio);
   });
 

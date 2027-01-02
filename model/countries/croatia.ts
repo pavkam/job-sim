@@ -249,6 +249,7 @@ export const croatia = countryModel({
       at: 'IMF Fiscal Monitor April 2026, Methodological and Statistical Appendix, Table A23, Average Term to Maturity, 2026 (years), Croatia',
       note: note.debtMaturity,
     }),
+    dueWithinYear: by.state.dueWithinYear.of(0.166137, 2025),
     rateOnNewDebt: by.state.rateOnNewDebt.of(0.03005, 2025),
     trusted: estimatedBy(method.gapMedianPeers),
     assetsAbroad: by.state.assetsAbroad.of(0.02358, 2025, {
@@ -552,6 +553,16 @@ export const croatia = countryModel({
     debt: by.companies.debt.of(0.5681, 2024),
     bankLoans: by.companies.bankLoans.of(0.1885, 2025, {
       at: 'ECB BSI.M.HR.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
+    }),
+    loansFromMonetaryInstitutions: by.companies.loansFromMonetaryInstitutions.of(
+      0.3154883358036803,
+      2024,
+      {
+        at: 'Eurostat, HRV, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 45262.4 and bonds 2031.9. Local monetary institutions lent 14920.8 in loans. Their holdings of bonds stay with other lenders.',
+      },
+    ),
+    borrowingFromAbroad: by.companies.borrowingFromAbroad.of(0.30878773974876467, 2024, {
+      at: 'Eurostat, HRV, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 45262.4 and bonds 2031.9. Deduct loans of 32085.2 and bonds of 605.2 held here from the combined total.',
     }),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.5886, 2025),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0366, 2025, {

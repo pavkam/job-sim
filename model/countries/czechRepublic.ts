@@ -1,6 +1,6 @@
 import { countryModel } from '../kit/country';
 import { estimatedBy, withRest } from '../kit/estimate';
-import { calendarYear, joined, measured, months, share, words } from '../kit/number';
+import { calendarYear, joined, measured, modelled, months, share, words } from '../kit/number';
 import * as method from '../methods';
 import { floatingCurrency } from '../money/currency';
 import * as note from '../notes';
@@ -246,6 +246,14 @@ export const czechRepublic = countryModel({
       at: 'IMF Fiscal Monitor April 2026, Methodological and Statistical Appendix, Table A23, Average Term to Maturity, 2026 (years), Czech Republic',
       note: note.debtMaturity,
     }),
+    dueWithinYear: modelled(
+      share(0.12044700000000001),
+      from.ecbGfsDebtDue.at(
+        '2025 Q4, ECB GD.TS, estimated (E). Consolidated general government debt at face value, all original terms. Original and longer debt with at most a year left, as a share of the total.',
+        2025,
+        note.stateDebtDueYear,
+      ),
+    ),
     rateOnNewDebt: by.state.rateOnNewDebt.of(0.0431494, 2025),
     trusted: by.state.trusted.of(0.186, 2023),
     fund: by.state.fund.usIcs2025Measured.of(0, 2025, {

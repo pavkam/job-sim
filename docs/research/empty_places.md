@@ -14,7 +14,7 @@ With steady hiring, 100 open places and 50 starts a month imply an average wait 
 | --- | --- | --- |
 | 30 countries of Europe | Eurostat: open places (`jvs_q_r21`) over a third of the people who started in the last three months (`lfsi_sta_q`) | every quarter from 2015 to 2026 |
 | Canada, all work and 20 kinds of business | Statistics Canada: open places (14-10-0372) over a third of the people in their job for one to three months (14-10-0054) | matching months from April 2015 to October 2026 |
-| Japan, all work, and health and care | Survey on Employment Trends: places not filled at the end of June over a twelfth of the people who started in the year | 2017 to 2024, health and care from 2021 |
+| Japan, all work, and health and care | Survey on Employment Trends: places not filled at the end of June over a twelfth of the people who started in the year | 2017 to 2025, health and care from 2021 |
 | United States | Davis, Faberman and Haltiwanger, NBER 16265, table 3: 20.0 working days, and 35.4 in health, care and education | 2001 to 2006 |
 | Elder and other adult care in England | Skills for Care: part of places empty, part of staff who started in a year | 2019/20 to 2025/26 |
 
@@ -30,8 +30,8 @@ The rule was written down before the numbers were chosen: the mean of every quar
 | Spain | 0.3 | 0.2 | 0.4 |
 | Canada | 1.6 | 1.0 | 2.4 |
 | Health and care in Canada | 2.5 | 1.2 | 3.9 |
-| Japan | 1.9 | 1.6 | 2.4 |
-| Health and care in Japan | 2.1 | 1.3 | 2.8 |
+| Japan | 2.0 | 1.6 | 2.4 |
+| Health and care in Japan | 2.2 | 1.3 | 2.8 |
 | Elder care in England | 3.2 | 2.5 | 4.3 |
 | United States | 0.8 | | |
 | Health, care and education in the United States | 1.4 | | |

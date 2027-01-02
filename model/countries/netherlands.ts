@@ -627,6 +627,16 @@ export const netherlands = countryModel({
     bankLoans: by.companies.bankLoans.of(0.3585, 2025, {
       at: 'ECB BSI.M.NL.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
+    loansFromMonetaryInstitutions: by.companies.loansFromMonetaryInstitutions.of(
+      0.14650731589342578,
+      2024,
+      {
+        at: 'Eurostat, NLD, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 1797419 and bonds 187301. Local monetary institutions lent 290776 in loans. Their holdings of bonds stay with other lenders.',
+      },
+    ),
+    borrowingFromAbroad: by.companies.borrowingFromAbroad.of(0.3502957596033697, 2024, {
+      at: 'Eurostat, NLD, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 1797419 and bonds 187301. Deduct loans of 1279160 and bonds of 10321 held here from the combined total.',
+    }),
     bankLoansWithMovingRate: estimatedBy(method.loansMovingRate),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.2854, 2025),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0318, 2025, {

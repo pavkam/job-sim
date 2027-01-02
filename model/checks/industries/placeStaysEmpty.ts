@@ -32,6 +32,15 @@ export const placeStaysEmpty: readonly Check[] = [
   check(
     'second_source',
     'no_second_source',
+    'job-shock-dev',
+    '2027-01-02',
+    'Nobody else counts both for Japan as far as we know. The counts of 2024 and 2025 were read in both reports of 2025, those of earlier years stand as they were',
+  )
+    .own()
+    .of({ JPN: every(2) }),
+  check(
+    'second_source',
+    'no_second_source',
     'researcher-1',
     '2026-12-31',
     'The statistics office doesn’t let programs read its tables.',

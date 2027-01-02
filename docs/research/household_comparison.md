@@ -2,6 +2,8 @@
 
 Checked 1 January 2027 against the child care rule. Of 181 places, 52 countries and territories and the world lack at least one of five household inputs. The rule takes two shares of people aged 25–54, employment by sex for couples with children, and the rate for women raising children alone as a proxy for all lone parents. Men's rate is a separate check. Jobs, sales, solo providers and the public share of payments are four further requirements.
 
+[The code](../../src/engine/model/familyBasis.ts) says whom each of the five inputs counts and refuses a number that was counted another way. The [figures of Eurostat](../../scripts/data/lib/households/under18.json) for Germany and the Nordic countries stand apart under their own name.
+
 ## What the sources measure
 
 Re-reading the ILO [population](https://rplumber.ilo.org/data/indicator/?id=GED_TWAP_HHT_NB_A&format=.csv&timefrom=2010) and [employment](https://rplumber.ilo.org/data/indicator/?id=GED_PEPR_SEX_HHT_CHL_RT_A&format=.csv&timefrom=2010) series from 2010 reproduced both source files. Of the 52, 49 are absent from both. Norway's BA:2250 puts all 2.245 million in 2024 in one-person households. Finland's BA:2486 ends in 2020 without a usable couples-with-children group.

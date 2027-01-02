@@ -51,6 +51,9 @@ it.each(['USA', 'ESP'] as const)(
     expect(years.map(row => row.year)).toEqual([2008, 2009, 2010, 2011, 2012]);
     expect(gdp).toBe(history.get('gdp', 2007));
     expect(loans / gdp).toBeCloseTo(share.value, 10);
+    if (iso3 === 'USA') {
+      expect(share.value).toBeCloseTo((0.7377 * 1290265) / (5907511 + 8030242), 10);
+    }
     for (const row of years) {
       for (const [id, path] of [
         ['crisis_exports', paths.exports],

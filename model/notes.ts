@@ -2107,8 +2107,14 @@ export const rentContractMonths2 = 'In the words of the OECD: "3 years".';
 export const budgetRuleYears =
   'Four years and three more, for a country that commits to reforms and investment';
 export const budgetRuleYears2 = 'Years to bring debt onto a path down';
+export const stateDebtDueYear =
+  'We spread this opening principal evenly over twelve months. The size of each monthly repayment is an estimate.';
 export const foreignProfitOwner =
   'Holdings and funds often have their seat there, and the books may end with them. So part of this can go on to other countries';
+export const companyMonetaryLoanShare =
+  'The same balance sheet supplies the numerator and denominator. We use the shares to divide losses and leave the recorded total debt unchanged.';
+export const companyForeignCreditorShare =
+  'The same balance sheet supplies the numerator and denominator. We use the shares to divide losses and leave the recorded total debt unchanged.';
 export const businessesClosing =
   'All businesses, people who work alone too. Mean of 2022, 2023, years without a slump';
 export const businessesClosing2 =

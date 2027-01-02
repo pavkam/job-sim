@@ -200,6 +200,7 @@ export const SECTIONS = {
     debtHeldAbroad: 'public_debt_held_abroad',
     interestPaid: 'interest_rate_debt',
     yearsUntilRepaid: 'debt_maturity',
+    dueWithinYear: 'state_debt_due_year',
     owesAtRateOfTheDay: 'state_debt_floating',
     rateOnNewDebt: 'government_bond_yield_10y',
     trusted: 'trust_in_government',
@@ -252,6 +253,8 @@ export const SECTIONS = {
   companies: {
     debt: 'company_debt',
     bankLoans: 'bank_loans_companies',
+    loansFromMonetaryInstitutions: 'company_monetary_loan_share',
+    borrowingFromAbroad: 'company_foreign_creditor_share',
     bankLoansWithMovingRate: 'company_loans_moving_rate',
     bankLoansSetAnew: 'company_loans_set_anew',
     bankLoansRateByLaw: 'company_loans_rate_by_law',

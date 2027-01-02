@@ -39,6 +39,10 @@ export interface StateDebtSetup {
   readonly grows?: number | undefined;
   /** Mean years until a loan falls due. */
   readonly years: number;
+  /** Share of opening principal due in the first twelve months. Zero is observed. */
+  readonly dueWithinYear?: number;
+  /** Share that resets without replacing principal. Applies only to a dated schedule. */
+  readonly floating?: number;
   /** Who holds it at the start. Adds up to 1. */
   readonly heldBy: Readonly<Record<Holder, number>>;
 }
@@ -72,12 +76,31 @@ export interface InterestNow {
 export interface StateDebt {
   /** What is paid on the loans taken so far. `bankMoved`: how far the central bank's rate stands from its start. */
   interest(bankMoved: number): InterestNow;
+  /** Remaining principal by holder after the last payment. */
+  principal(): Readonly<Record<Holder, number>>;
   /** Ends a month: some loans fall due, others are taken. */
   borrow(month: DebtMonth): void;
   /** What rising prices take this month from the debt added since the start, dollars. The debt of the start is kept as it is. */
   wornAway(): number;
   /** What it owes to those who live here more than at the start, dollars, and what a year takes from that. */
   toHere(): { readonly owed: number; readonly worn: number };
+}
+
+/** Only a complete schedule for the year of the opening debt can replace the mean-term rule. */
+export function openingSchedule(
+  country: Country,
+  inputs = readFacts(country),
+): Pick<StateDebtSetup, 'dueWithinYear' | 'floating'> {
+  const dueWithinYear = inputs.whenKnown('state_debt_due_year', 'the average term of public debt');
+  if (dueWithinYear === undefined) {
+    return {};
+  }
+  const year = country.facts.state_debt_due_year?.year;
+  if (year === undefined || year !== country.facts.public_debt?.year) {
+    inputs.missing('state_debt_due_year', 'the average term because the debt dates differ');
+    return {};
+  }
+  return { dueWithinYear, floating: inputs.or(0, 'state_debt_floating') };
 }
 
 export function beginStateDebt(setup: StateDebtSetup): StateDebt {
@@ -89,10 +112,20 @@ export function beginStateDebt(setup: StateDebtSetup): StateDebt {
     setup.grows === undefined ? wears : 1 - 1 / ((1 + setup.inflation) * (1 + setup.grows));
   const due = 1 / Math.max(1, setup.years * 12);
   const others = 1 - heldBy.central_bank;
+  const firstYear = setup.dueWithinYear;
+  const floating = firstYear === undefined ? 0 : (setup.floating ?? 0);
+  if ([firstYear, floating].some(n => n !== undefined && !(n >= 0 && n <= 1))) {
+    throw new Error('Public debt shares must lie between zero and one.');
+  }
+  let months = 0;
   const loans = HOLDERS.map(id => ({
     id,
     start: owed0 * heldBy[id],
     owed: owed0 * heldBy[id],
+    // During year one only. Net new loans have their usual renewal schedule immediately.
+    opening: owed0 * heldBy[id],
+    replaced: 0,
+    onReplacements: 0,
     // The central bank buys bonds by its own rule only, never because the state borrows more.
     ofNew: id === 'central_bank' ? 0 : others > 0 ? heldBy[id] / others : Number(id === 'abroad'),
     /** What these loans cost above the rate of the start, dollars a year. */
@@ -105,16 +138,25 @@ export function beginStateDebt(setup: StateDebtSetup): StateDebt {
     sum(one => (one.id === 'funds' || one.id === 'others' ? one.owed - one.start : 0));
 
   return {
+    principal: () =>
+      Object.fromEntries(loans.map(one => [one.id, one.owed])) as Record<Holder, number>,
     interest(bankMoved) {
+      // A floating coupon responds once to today's rate. The cost of funding the central
+      // bank's own holdings is in onReserves independently of their issue dates.
+      const move = Math.max(bankMoved, -Math.max(0, rate0));
+      const extra = (one: (typeof loans)[number]) =>
+        one.id === 'central_bank' || floating === 0
+          ? one.byBank
+          : (1 - floating) * one.byBank + floating * one.owed * move;
       const gets = (one: (typeof loans)[number]): number =>
-        (one.owed - one.start) * rate0 + one.byBank;
+        (one.owed - one.start) * rate0 + extra(one);
       const bank = loans.find(({ id }) => id === 'central_bank')!;
       return {
         byHolder: Object.fromEntries(loans.map(one => [one.id, gets(one)])) as Record<
           Holder,
           number
         >,
-        byBank: sum(one => one.byBank),
+        byBank: sum(extra),
         // It made as much money as it holds of the debt, and pays its own rate on it.
         onReserves: (bank.owed - bank.start) * rate0 + bank.owed * bankMoved,
         toSpend: owedToPeople() * (rate0 - wears),
@@ -130,14 +172,35 @@ export function beginStateDebt(setup: StateDebtSetup): StateDebt {
     borrow({ borrows, weighsMore, expectedMoved }) {
       // Nobody pays a state to borrow from it: in money the rate of a new loan stays at zero or above.
       const byBank = Math.max(expectedMoved, -Math.max(0, rate0));
+      // Divide the original amount evenly. The surviving opening stock shrinks each
+      // month, so its conditional share rises. Early repayments reduce future amounts.
+      const scheduled =
+        firstYear !== undefined && months < 12 ? firstYear / (12 - months * firstYear) : undefined;
+      months++;
       for (const one of loans) {
         const before = one.owed;
         one.owed = before * weighsMore - ((before - one.start) * wearsAll) / 12;
         const keeps = before > 0 ? one.owed / before : 1;
         one.byBank *= keeps;
-        const fallsDue = Math.max(0, one.owed) * due;
+        let fallsDue: number;
+        if (scheduled === undefined) {
+          fallsDue = Math.max(0, one.owed) * due;
+          one.byBank *= 1 - due;
+        } else {
+          one.opening *= keeps;
+          one.replaced *= keeps;
+          one.onReplacements *= keeps;
+          const original = one.opening * scheduled;
+          const ordinary = Math.max(0, one.owed - one.opening - one.replaced);
+          fallsDue = original + ordinary * due;
+          one.opening -= original;
+          // Prior replacements keep their own coupons until the opening calendar ends.
+          one.byBank -= (one.byBank - one.onReplacements) * due;
+          const renewed = Math.min(original, Math.max(0, fallsDue + borrows * one.ofNew));
+          one.replaced += renewed;
+          one.onReplacements += renewed * byBank;
+        }
         const taken = fallsDue + borrows * one.ofNew;
-        one.byBank *= 1 - due;
         if (taken >= 0) {
           one.byBank += taken * byBank;
         } else {
@@ -145,6 +208,11 @@ export function beginStateDebt(setup: StateDebtSetup): StateDebt {
           const left = Math.max(1e-9, one.owed - fallsDue);
           const stays = Math.max(0, 1 + taken / left);
           one.byBank *= stays;
+          if (scheduled !== undefined) {
+            one.opening *= stays;
+            one.replaced *= stays;
+            one.onReplacements *= stays;
+          }
         }
         one.owed += borrows * one.ofNew;
       }

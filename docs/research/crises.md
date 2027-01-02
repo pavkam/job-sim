@@ -24,8 +24,8 @@ Units: jobs and GDP are the change from the year before in %; the rest are level
 | NGA 2016 | +2.6 | 4.5 | −1.6 | 15.7 | 14.00 | 17 | 6.9 | 3.6 | 44.8 | – |
 | NGA 2017 | +2.6 | 4.8 | +0.8 | 16.5 | 14.00 | 18 | 8.5 | 4.7 | 44.6 | – |
 | SAU 2015 | +3.9 | 5.6 | +4.7 | 1.2 | – | 5 | 38.5 | 23.6 | 4.4 | – |
-| SAU 2016 | +4.5 | 5.6 | +1.7 | 2.9 | – | 12 | 33.3 | 20.1 | 4.2 | – |
-| SAU 2017 | −0.5 | 5.9 | +1.2 | −0.9 | – | 16 | 30.9 | 22.4 | 3.9 | – |
+| SAU 2016 | +4.5 | 5.6 | +1.7 | 2.9 | 2.00 | 12 | 33.3 | 20.1 | 4.2 | – |
+| SAU 2017 | −0.5 | 5.9 | +1.2 | −0.9 | 2.00 | 16 | 30.9 | 22.4 | 3.9 | – |
 
 \* Brazil's informal share changes survey in 2016 (PNAD, then PNAD Contínua). The drop from 40.4 to 36.9 is that break; from 2016 to 2018 it rises 1.8 points within one survey.
 
@@ -35,7 +35,7 @@ Sources:
 - World Bank GDP at constant prices and consumer prices.
 - IMF WEO spending, revenue and debt.
 - OECD Global Revenue Statistics for taxes.
-- IMF MFS policy rates; for Germany the ECB rate at year end (`m_policy_rate_year_end`).
+- Brazil and Nigeria use IMF MFS policy rates. Germany uses the ECB rate at year end (`m_policy_rate_year_end`). Greece, Spain, the US and Saudi Arabia use the [December policy rates](rate_dates.md) published by the BIS.
 - World Bank bad loans (FB.AST.NPER.ZS, nonperforming loans to gross loans) for Brazil, Nigeria and Saudi Arabia, checked only for range.
 - Bad loans for Germany 2007-11 and Thailand 1998-2000 from the World Bank's Global Financial Development Database (GFDD.SI.02), because WDI has none.
   - Thailand peaks at 42.9% in 1998, then 38.6% and 17.7%. Kawai and Takayasu's monthly table gives 38.5% for December 1999 (agrees) and 44.0% for January 1999.
@@ -125,7 +125,7 @@ The first form takes the same share of jobs from every kind of business. That is
   - informal share for Germany, Thailand, Nigeria and Saudi Arabia, and for Brazil before 2013;
   - pay for Thailand 1996-99 and Nigeria;
   - taxes for Thailand before 2000 and for Saudi Arabia;
-  - policy rate for Thailand (the IMF starts in 2001; the money market rate, 15.7% in 1997, is not used in its place) and for Saudi Arabia;
+  - policy rate for Thailand (the IMF starts in 2001; the money market rate, 15.7% in 1997, is not used in its place). The earlier Saudi years before 2016 also lack a rate.
   - household consumption for Nigeria;
   - bad loans for Germany and Thailand: WDI has none, and the IMF's financial soundness table of today starts in 2022 for Germany;
   - poverty, which is also not a contract indicator. The World Bank's $2.15 line has Brazil (4.8% in 2014 to 7.0% in 2017) and Thailand 1998 (5.7%), but no survey for Nigeria in 2016-17 or for Saudi Arabia.

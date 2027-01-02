@@ -248,6 +248,9 @@ export const spain = countryModel({
       at: 'IMF Fiscal Monitor April 2026, Methodological and Statistical Appendix, Table A23, Average Term to Maturity, 2026 (years), Spain',
       note: note.debtMaturity,
     }),
+    dueWithinYear: by.state.dueWithinYear.of(0.141122, 2025, {
+      at: '2025 Q4, ECB GD.TS, provisional (P). Consolidated general government debt at face value, all original terms. Original and longer debt with at most a year left, as a share of the total.',
+    }),
     rateOnNewDebt: by.state.rateOnNewDebt.of(0.0321964, 2025),
     trusted: by.state.trusted.of(0.368, 2023),
     assetsAbroad: by.state.assetsAbroad.of(0.03582, 2025, {
@@ -636,6 +639,16 @@ export const spain = countryModel({
     debt: by.companies.debt.of(0.8028, 2024),
     bankLoans: by.companies.bankLoans.of(0.2894, 2025, {
       at: 'ECB BSI.M.ES.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
+    }),
+    loansFromMonetaryInstitutions: by.companies.loansFromMonetaryInstitutions.of(
+      0.3293834445320844,
+      2024,
+      {
+        at: 'Eurostat, ESP, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 1223513 and bonds 144458. Local monetary institutions lent 450587 in loans. Their holdings of bonds stay with other lenders.',
+      },
+    ),
+    borrowingFromAbroad: by.companies.borrowingFromAbroad.of(0.3014098983092478, 2024, {
+      at: 'Eurostat, ESP, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 1223513 and bonds 144458. Deduct loans of 908844 and bonds of 46807 held here from the combined total.',
     }),
     bankLoansWithMovingRate: estimatedBy(method.loansMovingRate),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.4428, 2025),

@@ -276,6 +276,7 @@ export const france = countryModel({
       at: 'IMF Fiscal Monitor April 2026, Methodological and Statistical Appendix, Table A23, Average Term to Maturity, 2026 (years), France',
       note: note.debtMaturity,
     }),
+    dueWithinYear: by.state.dueWithinYear.of(0.163739, 2025),
     rateOnNewDebt: by.state.rateOnNewDebt.of(0.0336981, 2025),
     trusted: by.state.trusted.of(0.343, 2023),
     assetsAbroad: by.state.assetsAbroad.of(0.03453, 2025, {
@@ -581,6 +582,16 @@ export const france = countryModel({
     debt: by.companies.debt.of(1.5494, 2024),
     bankLoans: by.companies.bankLoans.of(0.4839, 2025, {
       at: 'ECB BSI.M.FR.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
+    }),
+    loansFromMonetaryInstitutions: by.companies.loansFromMonetaryInstitutions.of(
+      0.2998260684691112,
+      2024,
+      {
+        at: 'Eurostat, FRA, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 3805431 and bonds 691166. Local monetary institutions lent 1348197 in loans. Their holdings of bonds stay with other lenders.',
+      },
+    ),
+    borrowingFromAbroad: by.companies.borrowingFromAbroad.of(0.2001384602622828, 2024, {
+      at: 'Eurostat, FRA, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 3805431 and bonds 691166. Deduct loans of 3293737 and bonds of 302918 held here from the combined total.',
     }),
     bankLoansWithMovingRate: estimatedBy(method.loansMovingRate),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.3437, 2025),

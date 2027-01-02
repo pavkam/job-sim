@@ -251,6 +251,7 @@ export const finland = countryModel({
       at: 'IMF Fiscal Monitor April 2026, Methodological and Statistical Appendix, Table A23, Average Term to Maturity, 2026 (years), Finland',
       note: note.debtMaturity,
     }),
+    dueWithinYear: by.state.dueWithinYear.of(0.137683, 2025),
     rateOnNewDebt: by.state.rateOnNewDebt.of(0.0300923, 2025, {
       at: 'OECD DSD_STES@DF_FINMARK IRLT, 2025, percent a year divided by 100',
     }),
@@ -624,6 +625,16 @@ export const finland = countryModel({
     debt: by.companies.debt.of(1.174, 2024),
     bankLoans: by.companies.bankLoans.of(0.3909, 2025, {
       at: 'ECB BSI.M.FI.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
+    }),
+    loansFromMonetaryInstitutions: by.companies.loansFromMonetaryInstitutions.of(
+      0.21508243512224434,
+      2024,
+      {
+        at: 'Eurostat, FIN, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 283808 and bonds 35716. Local monetary institutions lent 68724 in loans. Their holdings of bonds stay with other lenders.',
+      },
+    ),
+    borrowingFromAbroad: by.companies.borrowingFromAbroad.of(0.293761970931761, 2024, {
+      at: 'Eurostat, FIN, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 283808 and bonds 35716. Deduct loans of 212711 and bonds of 12949 held here from the combined total.',
     }),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.5732, 2025, {
       note: 'Each country says for itself what a small or medium-sized company is, some by staff or sales, some by the size of the loan. So countries can’t be held against each other. Counted in another way since 2020',

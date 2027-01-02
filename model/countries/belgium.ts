@@ -257,6 +257,9 @@ export const belgium = countryModel({
       at: 'IMF Fiscal Monitor April 2026, Methodological and Statistical Appendix, Table A23, Average Term to Maturity, 2026 (years), Belgium',
       note: note.debtMaturity,
     }),
+    dueWithinYear: by.state.dueWithinYear.of(0.137972, 2025, {
+      at: '2025 Q4, ECB GD.TS, provisional (P). Consolidated general government debt at face value, all original terms. Original and longer debt with at most a year left, as a share of the total.',
+    }),
     rateOnNewDebt: by.state.rateOnNewDebt.of(0.0318417, 2025),
     trusted: by.state.trusted.of(0.472, 2023),
     assetsAbroad: by.state.assetsAbroad.of(0.07165, 2025, {
@@ -628,6 +631,16 @@ export const belgium = countryModel({
     debt: by.companies.debt.of(1.2248, 2024),
     bankLoans: by.companies.bankLoans.of(0.2992, 2025, {
       at: 'ECB BSI.M.BE.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
+    }),
+    loansFromMonetaryInstitutions: by.companies.loansFromMonetaryInstitutions.of(
+      0.19965328431407925,
+      2024,
+      {
+        at: 'Eurostat, BEL, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 720361 and bonds 55606.2. Local monetary institutions lent 154924.4 in loans. Their holdings of bonds stay with other lenders.',
+      },
+    ),
+    borrowingFromAbroad: by.companies.borrowingFromAbroad.of(0.34990976422714776, 2024, {
+      at: 'Eurostat, BEL, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 720361 and bonds 55606.2. Deduct loans of 489702.1 and bonds of 14746.6 held here from the combined total.',
     }),
     bankLoansWithMovingRate: estimatedBy(method.loansMovingRate),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.6818, 2025, {

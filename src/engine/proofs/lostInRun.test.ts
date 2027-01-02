@@ -4,6 +4,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { emptyScenario, factKey, factOf, type Country, type Scenario } from '../../contract';
 import { SIZE_ENDS } from '../model/companySizes';
+import { creditorSteps } from '../explain';
+import { creditorSplit } from '../model/lostInRun';
 import { readEffects } from '../model/effects';
 import { beginOpenDoors } from '../model/openDoors';
 import { employedOf } from '../model/ownWork';
@@ -58,8 +60,7 @@ describe('who loses in a run what companies can not pay', () => {
     async where => {
       const country = await library.country(where);
       const part = readEffects(await library.effects(), country).of('bank_loss_given_default');
-      const byBanks =
-        factOf(country, 'bank_loans_companies')!.value / factOf(country, 'company_debt')!.value;
+      const byBanks = factOf(country, 'company_monetary_loan_share')?.value;
       for (const rules of [CLOSING, BY_SIZE]) {
         const { lost, unpaid } = await places(machines(where), rules);
         const { closed, writtenDown, runOn } = unpaid;
@@ -67,8 +68,29 @@ describe('who loses in a run what companies can not pay', () => {
         closed!.values.forEach((value, m) => {
           const gone =
             part * (value - closed!.usual[m]!) + writtenDown!.values[m]! - writtenDown!.usual[m]!;
-          const [banks, others] = [lost.banks![m]!, lost.others![m]!];
           const seen = `month ${m}`;
+          expect(Math.abs(lost.all![m]! + lost.onBuildings![m]! - gone) / usual, seen).toBeLessThan(
+            1e-12,
+          );
+          if (byBanks === undefined) {
+            expect(where).toBe('BRA');
+            expect(lost.banks).toBeUndefined();
+            expect(lost.others).toBeUndefined();
+            expect(lost.combinedBecause).toMatch(/different years/);
+            expect(creditorSteps(lost, m)).toHaveLength(1);
+            return;
+          }
+          const [banks, others] = [lost.banks![m]!, lost.others![m]!];
+          if (where === 'DEU') {
+            const steps = creditorSteps(lost, m);
+            expect(steps).toHaveLength(4);
+            expect(
+              (steps.slice(1).reduce((n, s) => n + s.value!, 0) - steps[0]!.value!) / usual,
+            ).toBeCloseTo(0, 10);
+            expect(Math.abs(others - lost.abroad![m]! - lost.othersHere![m]!) / usual).toBeLessThan(
+              1e-12,
+            );
+          }
           expect(
             Math.abs(banks + others + lost.onBuildings![m]! - gone) / usual,
             seen,
@@ -153,20 +175,36 @@ describe('who loses in a run what companies can not pay', () => {
   });
 
   // Nothing is filled in.
-  it('LL12 where a fact is missing or two can not both be true, nobody is said to lose, and the facts are named', async () => {
+  it('LL12 unavailable or conflicting figures leave the total intact and name the gap', async () => {
     const usa = await library.country('USA');
-    const { [factKey('bank_loans_companies')]: banks, ...others } = usa.facts;
+    const {
+      [factKey('bank_loans_companies')]: banks,
+      [factKey('company_monetary_loan_share')]: share,
+      ...others
+    } = usa.facts;
+    expect(share!.value).toBeCloseTo(1290265 / (5907511 + 8030242), 10);
     const facts = { ...usa, facts: others };
-    expect((await places(quiet('USA'), CLOSING, facts)).lost).toEqual({
-      missing: ['bank_loans_companies'],
-    });
+    const missing = (await places(machines('USA'), CLOSING, facts)).lost;
+    expect(missing.missing).toEqual(['bank_loans_companies']);
+    expect(missing.banks).toBeUndefined();
+    expect(missing.all!.some(v => v > 0)).toBe(true);
+    expect(missing.all).toEqual((await places(machines('USA'), CLOSING, usa)).lost.all);
+    expect(missing.unassignedTaken?.lendersFirst).toBeDefined();
     const value = 2 * factOf(usa, 'company_debt')!.value;
     const more = {
       ...usa,
       facts: { ...others, [factKey('bank_loans_companies')]: { ...banks!, value } },
     };
-    expect((await places(quiet('USA'), CLOSING, more)).lost).toEqual({
-      missing: ['bank_loans_companies', 'company_debt'],
+    const conflict = (await places(machines('USA'), CLOSING, more)).lost;
+    expect(conflict.missing).toEqual(['bank_loans_companies', 'company_debt']);
+    expect(conflict.all).toEqual(missing.all);
+    expect(conflict.combinedBecause).toMatch(/outside/);
+    const changed = {
+      ...usa,
+      facts: { ...usa.facts, company_monetary_loan_share: { ...share!, year: 1990 } },
+    };
+    expect(creditorSplit(changed)).toMatchObject({
+      missing: ['company_monetary_loan_share', 'company_debt'],
     });
     const estonia = await library.country('EST');
     const key = factKey('employment_by_sector', 'insurance');

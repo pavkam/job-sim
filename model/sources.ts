@@ -1613,6 +1613,22 @@ export const ilostatStateEmploys = source({
   read: '2026-12-31',
   licence: 'CC BY 4.0',
 });
+export const ecbMainDates = source({
+  id: 'ecb_main_dates',
+  title: 'Key ECB rates, main refinancing operations by effective date',
+  publisher: 'European Central Bank',
+  url: 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html',
+  read: '2027-01-02',
+  licence: 'quoted for comparison of the published year-end interest rates',
+});
+export const fedTargetDates = source({
+  id: 'fed_target_dates',
+  title: 'Open market operations, changes in the federal funds target and target range',
+  publisher: 'Federal Reserve Board',
+  url: 'https://www.federalreserve.gov/monetarypolicy/openmarket.htm',
+  read: '2027-01-02',
+  licence: 'Public domain (work of the US government)',
+});
 export const ecbMrr = source({
   id: 'ecb_mrr',
   title:
@@ -4946,6 +4962,14 @@ export const usCensusMobility = source({
   read: '2026-12-30',
   licence: 'Public domain (work of the US government)',
 });
+export const usFedCreditors = source({
+  id: 'us_fed_creditors',
+  title: 'Financial Accounts of the United States, S11.1.s and F4.2.s, corporate borrowing',
+  publisher: 'Board of Governors of the Federal Reserve System',
+  url: 'https://www.federalreserve.gov/releases/z1/',
+  read: '2027-01-02',
+  licence: 'Public domain (work of the US government)',
+});
 export const ukEhs2025 = source({
   id: 'uk_ehs_2025',
   title:
@@ -7597,11 +7621,12 @@ export const mexProfessions = source({
 export const mhlwEmploymentTrends = source({
   id: 'mhlw_employment_trends',
   title:
-    'Survey on Employment Trends, reports of each half-year and year, 2017 to 2024 (in Japanese)',
+    'Survey on Employment Trends, reports of each half-year and year, 2017 to 2025 (in Japanese)',
   publisher: 'Ministry of Health, Labour and Welfare, Japan',
   url: 'https://www.mhlw.go.jp/toukei/list/9-23-1.html',
-  read: '2026-12-31',
-  licence: 'quoted for figures',
+  read: '2027-01-02',
+  licence:
+    'quoted for figures. The site lets anyone use its contents under the Public Data License 1.0, with the source named and changes said',
 });
 export const mhlwWageStructure2025 = source({
   id: 'mhlw_wage_structure_2025',
@@ -12037,4 +12062,29 @@ export const centralBankIrelandWorkbook2025 = source({
   url: 'https://www.centralbank.ie/docs/default-source/financial-system/financial-stability/macroprudential-policy/mortgage-measures/data-on-new-mortgage-lending/new-mortgage-lending-data-2025.xlsx?sfvrsn=c37d701a_4',
   read: '2027-01-02',
   licence: 'quoted for single figures from a law or an official page',
+});
+export const ebaInsolvency2025 = source({
+  id: 'eba_insolvency_2025',
+  title: 'Report on Insolvency Benchmarks (October 2025)',
+  publisher: 'European Banking Authority',
+  url: 'https://www.eba.europa.eu/sites/default/files/2025-10/9734d851-6f6e-4c52-a519-9524ca6b724d/EBA%20Report%20on%20Insolvency%20Benchmarks.pdf',
+  read: '2027-01-02',
+  licence: 'EBA, reuse with attribution',
+});
+export const worldBankHotelCase = source({
+  id: 'world_bank_hotel_case',
+  title: 'Doing Business 2020, resolving insolvency (discontinued in 2021)',
+  publisher: 'World Bank',
+  url: 'https://datacatalog.worldbank.org/search/dataset/0038564/doing-business',
+  read: '2027-01-02',
+  licence: 'CC BY 4.0',
+});
+export const eurostatCompanyCreditors = source({
+  id: 'eurostat_company_creditors',
+  title:
+    'Financial balance sheets by counterpart, quarterly and annual (nasq_10_f_bs, nasq_10_f_cp, nasa_10_f_bs)',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/nasq_10_f_cp/default/table',
+  read: '2027-01-02',
+  licence: 'CC BY 4.0',
 });

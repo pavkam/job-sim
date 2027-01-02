@@ -789,6 +789,15 @@ export const usa = countryModel({
   companies: {
     debt: by.companies.debt.of(0.7377, 2024),
     bankLoans: estimatedBy(method.bankLoansCompaniesCredit),
+    loansFromMonetaryInstitutions: measured(
+      share(0.09257338682928302),
+      from.usFedCreditors.at(
+        'Financial Accounts, S11.1.s, 2024:Q4, lines 35, 34 and 30, millions of dollars. Depository loans 1290265 over loans 5907511 plus securities 8030242.',
+        2024,
+        'Only depository loans outside mortgages and other separately classified instruments. This is a lower bound for banks. The remaining lenders include any based abroad.',
+      ),
+      method.companyCreditorShare,
+    ),
     bankLoansWithMovingRate: estimatedBy(method.companyLoansFollow),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.2034, 2021),
     loanRate: estimatedBy(method.loanRateOwnGap),

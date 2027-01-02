@@ -5,7 +5,7 @@ import type { Labour } from '../labour';
 import type { PeopleNow, Wanted, Work } from '../month';
 import type { Output } from '../output';
 import { beginState } from '../state';
-import { beginStateDebt } from '../stateDebt';
+import { beginStateDebt, openingSchedule } from '../stateDebt';
 import type { Households } from './households';
 import type { Prices } from './money';
 import type { Setting } from './setting';
@@ -43,6 +43,7 @@ export function beginStateBooks(
   const taxesAtWork = definition.taxation.rule({ brings: taxes, onPay: taxOnPay });
   const debtYears = setting.inputs.or(1, 'debt_maturity');
   const stateDebt = beginStateDebt({
+    ...openingSchedule(country, setting.inputs),
     owed0: base.debtOwed,
     rate0: fact('interest_rate_debt'),
     inflation: setting.inputs.or(0, 'inflation_expected'),

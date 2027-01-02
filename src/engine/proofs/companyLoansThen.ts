@@ -73,7 +73,12 @@ export async function companyLoansThen(
     newRules: { ownWork: 'nobody lays them off', closing: 'whole places' },
   });
   const lost = run.places?.lost;
-  const share = factOf(country, 'bank_loans_companies');
+  const debt = factOf(country, 'company_debt');
+  const held = factOf(country, 'company_monetary_loan_share');
+  const share =
+    held && held.year === debt?.year
+      ? { year: debt.year, value: debt.value * held.value }
+      : undefined;
   const gdp = history.get('gdp', BEFORE);
   if (!lost || !share || !(share.value > 0) || !(gdp > 0)) {
     throw new Error('No opening company loan book or losses for ' + iso3);

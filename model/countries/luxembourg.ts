@@ -698,6 +698,16 @@ export const luxembourg = countryModel({
     bankLoans: by.companies.bankLoans.of(0.708, 2025, {
       at: 'ECB BSI.M.LU.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
+    loansFromMonetaryInstitutions: by.companies.loansFromMonetaryInstitutions.of(
+      0.0649442792014651,
+      2024,
+      {
+        at: 'Eurostat, LUX, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 333660 and bonds 35896.8. Local monetary institutions lent 24000.6 in loans. Their holdings of bonds stay with other lenders.',
+      },
+    ),
+    borrowingFromAbroad: by.companies.borrowingFromAbroad.of(0.4549628095058729, 2024, {
+      at: 'Eurostat, LUX, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 333660 and bonds 35896.8. Deduct loans of 166246.7 and bonds of 35175.5 held here from the combined total.',
+    }),
     bankLoansWithMovingRate: estimatedBy(method.loansMovingRate),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.379, 2025),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0329, 2025, {

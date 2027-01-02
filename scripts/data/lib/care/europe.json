@@ -1,0 +1,529 @@
+{
+  "source": "Eurostat sbs_ovw_act, lfsa_egan22d, hlth_sha11_hchf and hlth_sha11_hphf, free to reuse with the source named",
+  "read": "2027-01-02",
+  "year": 2024,
+  "places": {
+    "AT": {
+      "flags": "",
+      "money": {
+        "HC3": {
+          "flags": "",
+          "all": 8299.08,
+          "byLaw": 6298.36,
+          "state": 6271.13,
+          "schemes": 27.23
+        },
+        "HC34": {
+          "flags": "",
+          "all": 3625.69,
+          "byLaw": 3179.73,
+          "state": 3152.5,
+          "schemes": 27.23
+        },
+        "HP2": { "flags": "", "all": 5120.05, "byLaw": 3142.42, "state": 3142.42 }
+      },
+      "homes": { "jobs": 46017, "sales": 3467.64, "atWork": 84200 },
+      "help": { "jobs": 77569, "sales": 4203.34, "atWork": 104000 },
+      "children": { "jobs": 1992, "sales": 63.66 }
+    },
+    "BA": {
+      "flags": "u",
+      "money": {
+        "HC3": { "flags": "", "all": 40.24, "byLaw": 40.24, "state": 34.17, "schemes": 6.07 },
+        "HC34": { "flags": "", "all": 33.5, "byLaw": 33.5, "state": 33.5, "schemes": 0 },
+        "HCR1": { "flags": "", "all": 42.04, "byLaw": 21.61, "state": 21.61, "schemes": 0 },
+        "HP2": { "flags": "", "all": 3.14, "byLaw": 0.73, "state": 0.56, "schemes": 0.17 }
+      },
+      "homes": { "jobs": 2952, "sales": 51.22, "atWork": 7300 },
+      "help": { "jobs": 504, "sales": 6, "atWork": 1900 },
+      "children": { "jobs": 300, "sales": 3.46 }
+    },
+    "BE": {
+      "flags": "",
+      "money": {
+        "HC3": {
+          "flags": "",
+          "all": 15727.65,
+          "byLaw": 12945.51,
+          "state": 9747.09,
+          "schemes": 3198.41
+        },
+        "HC34": {
+          "flags": "",
+          "all": 5647.02,
+          "byLaw": 5223.78,
+          "state": 2633.88,
+          "schemes": 2589.9
+        },
+        "HCR1": { "flags": "", "all": 3941.27, "byLaw": 335.85, "state": 255.3, "schemes": 80.55 },
+        "HP2": { "flags": "", "all": 9459.77, "byLaw": 7104.26, "state": 7097.94, "schemes": 6.32 }
+      },
+      "homes": { "jobs": 156877, "sales": 7673.1, "atWork": 173800 },
+      "help": { "jobs": 134790, "sales": 2736.79, "atWork": 192400 },
+      "children": { "jobs": 29586, "sales": 733.24 }
+    },
+    "BG": {
+      "flags": "bb",
+      "money": {
+        "HC3": { "flags": "", "all": 552.1, "byLaw": 538.67, "state": 536.73, "schemes": 1.94 },
+        "HC34": { "flags": "", "all": 526.13, "byLaw": 526.13, "state": 526.13, "schemes": 0 },
+        "HP2": { "flags": "", "all": 31.31, "byLaw": 17.88, "state": 17.88, "schemes": 0 }
+      },
+      "homes": { "jobs": 2272, "sales": 57.96, "atWork": 14900 },
+      "help": { "jobs": 1901, "sales": 40.98, "atWork": 50700 },
+      "children": { "jobs": 613, "sales": 10.01 }
+    },
+    "CH": {
+      "flags": "",
+      "money": {
+        "HC3": {
+          "flags": "pp",
+          "all": 21919.48,
+          "byLaw": 15074.61,
+          "state": 9509.86,
+          "schemes": 5564.75
+        },
+        "HC34": {
+          "flags": "pp",
+          "all": 4814.33,
+          "byLaw": 4381.8,
+          "state": 1838.37,
+          "schemes": 2543.43
+        },
+        "HCR1": {
+          "flags": "pp",
+          "all": 1554.21,
+          "byLaw": 1276.74,
+          "state": 1221.75,
+          "schemes": 54.99
+        },
+        "HP2": {
+          "flags": "pp",
+          "all": 16623.21,
+          "byLaw": 10307.84,
+          "state": 7452,
+          "schemes": 2855.84
+        }
+      },
+      "homes": { "jobs": 113810, "sales": 9733.97, "atWork": 170000 },
+      "help": { "jobs": 48890, "sales": 2115.83, "atWork": 139200 }
+    },
+    "CY": {
+      "flags": "",
+      "money": {
+        "HC3": { "flags": "dd", "all": 135.07, "byLaw": 53.21, "state": 46.98, "schemes": 6.24 },
+        "HC34": { "flags": "dd", "all": 84.63, "byLaw": 36.92, "state": 35.76, "schemes": 1.16 },
+        "HCR1": { "flags": "", "all": 27.37, "byLaw": 20.85, "state": 20.85 },
+        "HP2": { "flags": "", "all": 47.62, "byLaw": 13.48, "state": 8.4, "schemes": 5.08 }
+      },
+      "homes": { "jobs": 730, "sales": 30.02, "atWork": 2000 },
+      "help": { "jobs": 851, "sales": 15.77, "atWork": 2700 },
+      "children": { "jobs": 711, "sales": 13.79 }
+    },
+    "CZ": {
+      "flags": "",
+      "money": {
+        "HC3": {
+          "flags": "",
+          "all": 3753.71,
+          "byLaw": 3668.2,
+          "state": 2561.52,
+          "schemes": 1106.68
+        },
+        "HC34": { "flags": "", "all": 618.42, "byLaw": 535.81, "state": 312.07, "schemes": 223.74 },
+        "HCR1": { "flags": "", "all": 2383.49, "byLaw": 1442.47, "state": 1442.47 },
+        "HP2": {
+          "flags": "",
+          "all": 2240.26,
+          "byLaw": 2237.36,
+          "state": 2056.67,
+          "schemes": 180.69
+        }
+      },
+      "homes": { "jobs": 6221, "sales": 237.54, "atWork": 85600 },
+      "help": { "jobs": 2462, "sales": 60.79, "atWork": 53300 },
+      "children": { "jobs": 422, "sales": 12.32 }
+    },
+    "DE": {
+      "flags": "",
+      "money": {
+        "HC3": { "flags": "dd", "all": 115632, "byLaw": 84033, "state": 8084, "schemes": 75949 },
+        "HC34": { "flags": "", "all": 63313, "byLaw": 51897, "state": 2364, "schemes": 49534 },
+        "HP2": { "flags": "", "all": 52245, "byLaw": 32062, "state": 5721, "schemes": 26341 }
+      },
+      "homes": { "jobs": 1074404, "sales": 63895.63, "atWork": 1086500 },
+      "help": { "jobs": 1186402, "sales": 55133.86, "atWork": 1727500 },
+      "children": { "jobs": 49212, "sales": 1816.68 }
+    },
+    "DK": {
+      "flags": "",
+      "money": {
+        "HC3": { "flags": "", "all": 7910.75, "byLaw": 7206.18, "state": 7206.18, "schemes": 0 },
+        "HC34": { "flags": "", "all": 3614.59, "byLaw": 3275.48, "state": 3275.48, "schemes": 0 },
+        "HCR1": { "flags": "", "all": 4519.42, "byLaw": 4375.41, "state": 4375.41, "schemes": 0 },
+        "HP2": { "flags": "pp", "all": 4329.63, "byLaw": 3919.1, "state": 3919.1, "schemes": 0 }
+      },
+      "homes": { "jobs": 25840, "sales": 1925.49, "atWork": 143000 },
+      "help": { "jobs": 21986, "sales": 1568.1, "atWork": 204700 },
+      "children": { "jobs": 1476, "sales": 110.76 }
+    },
+    "EE": {
+      "flags": "",
+      "money": {
+        "HC3": { "flags": "", "all": 364.56, "byLaw": 242.65, "state": 149.88, "schemes": 92.77 },
+        "HC34": { "flags": "", "all": 44.98, "byLaw": 41.41, "state": 13.83, "schemes": 27.57 },
+        "HCR1": { "flags": "", "all": 28.42, "byLaw": 23.31, "state": 23.31, "schemes": 0 },
+        "HP2": { "flags": "", "all": 269.17, "byLaw": 156.75, "state": 128, "schemes": 28.75 }
+      },
+      "homes": { "jobs": 2573, "sales": 121.81, "atWork": 8700 },
+      "help": { "jobs": 1087, "sales": 31.92, "atWork": 4100 },
+      "children": { "jobs": 645, "sales": 17.23 }
+    },
+    "EL": {
+      "flags": "",
+      "money": {
+        "HC3": { "flags": "", "all": 434.87, "byLaw": 417.8, "state": 60, "schemes": 357.8 },
+        "HC34": { "flags": "", "all": 60, "byLaw": 60, "state": 60, "schemes": 0 },
+        "HCR1": { "flags": "", "all": 38.45, "byLaw": 37.66, "state": 37.66, "schemes": 0 },
+        "HP2": { "flags": "", "all": 473.8, "byLaw": 456.73, "state": 98.93, "schemes": 357.8 }
+      },
+      "homes": { "jobs": 4779, "sales": 103.61, "atWork": 10700 },
+      "help": { "jobs": 18388, "sales": 312.36, "atWork": 47900 },
+      "children": { "jobs": 14756, "sales": 248.36 }
+    },
+    "ES": {
+      "flags": "dd",
+      "money": {
+        "HC3": {
+          "flags": "",
+          "all": 14920.58,
+          "byLaw": 11461.27,
+          "state": 10238.44,
+          "schemes": 1222.83
+        },
+        "HC34": {
+          "flags": "",
+          "all": 3946.6,
+          "byLaw": 3520.92,
+          "state": 2335.59,
+          "schemes": 1185.33
+        },
+        "HCR1": { "flags": "", "all": 1305.4, "byLaw": 1088.27, "state": 1088.27, "schemes": 0 },
+        "HP2": { "flags": "", "all": 6766.09, "byLaw": 5640.66, "state": 5640.66, "schemes": 0 }
+      },
+      "homes": { "jobs": 238340, "sales": 8830.95, "atWork": 395100 },
+      "help": { "jobs": 181013, "sales": 5234.87, "atWork": 313000 },
+      "children": { "jobs": 8080, "sales": 187.22 }
+    },
+    "FI": {
+      "flags": "",
+      "money": {
+        "HC3": { "flags": "pp", "all": 5916.95, "byLaw": 5151.63, "state": 5151.63 },
+        "HC34": { "flags": "pp", "all": 5271.11, "byLaw": 4573.69, "state": 4573.69 },
+        "HCR1": {
+          "flags": "pp",
+          "all": 2966.42,
+          "byLaw": 2858.51,
+          "state": 2189.05,
+          "schemes": 669.46
+        },
+        "HP2": {
+          "flags": "pp",
+          "all": 5193.84,
+          "byLaw": 4558.97,
+          "state": 4187.08,
+          "schemes": 371.89
+        }
+      },
+      "homes": { "jobs": 58489, "sales": 4053.35, "atWork": 105000 },
+      "help": { "jobs": 33521, "sales": 1406.4, "atWork": 154200 },
+      "children": { "jobs": 10725, "sales": 498.74 }
+    },
+    "FR": {
+      "flags": "bdbd",
+      "money": {
+        "HC3": {
+          "flags": "",
+          "all": 52024.32,
+          "byLaw": 38160.22,
+          "state": 6392.76,
+          "schemes": 31767.47
+        },
+        "HC34": {
+          "flags": "",
+          "all": 10356.79,
+          "byLaw": 9793.7,
+          "state": 5563.82,
+          "schemes": 4229.88
+        },
+        "HCR1": {
+          "flags": "",
+          "all": 19037.69,
+          "byLaw": 15965.56,
+          "state": 13832.12,
+          "schemes": 2133.43
+        },
+        "HP2": {
+          "flags": "",
+          "all": 40149.79,
+          "byLaw": 26949.6,
+          "state": 817.46,
+          "schemes": 26132.15
+        }
+      },
+      "homes": { "jobs": 158434, "sales": 10778.45, "atWork": 702400 },
+      "help": { "jobs": 245567, "sales": 7745.52, "atWork": 1247200 },
+      "children": { "jobs": 83897, "sales": 2920.21 }
+    },
+    "HR": {
+      "flags": "",
+      "money": {
+        "HC3": { "flags": "", "all": 185.35, "byLaw": 180.65, "state": 43.21, "schemes": 137.45 },
+        "HC34": { "flags": "", "all": 68.37, "byLaw": 66.45, "state": 0.73, "schemes": 65.71 },
+        "HP2": { "flags": "", "all": 41.64, "byLaw": 40.69, "state": 40.69, "schemes": 0 }
+      },
+      "homes": { "jobs": 5802, "sales": 175.27, "atWork": 18500 },
+      "help": { "jobs": 1568, "sales": 32.91, "atWork": 19500 },
+      "children": { "jobs": 545, "sales": 11.95 }
+    },
+    "HU": {
+      "flags": "",
+      "money": {
+        "HC3": { "flags": "", "all": 517.32, "byLaw": 460.68, "state": 340.22, "schemes": 120.46 },
+        "HC34": { "flags": "", "all": 4.32, "byLaw": 4.27, "schemes": 4.27 },
+        "HP2": { "flags": "", "all": 408.48, "byLaw": 351.88, "state": 306.58, "schemes": 45.3 }
+      },
+      "homes": { "jobs": 2967, "sales": 64.7, "atWork": 70300 },
+      "help": { "jobs": 3735, "sales": 78.81, "atWork": 76500 },
+      "children": { "jobs": 744, "sales": 21.25 }
+    },
+    "IE": {
+      "flags": "",
+      "money": {
+        "HC3": { "flags": "", "all": 7908.03, "byLaw": 6733.8, "state": 6669.87, "schemes": 63.93 },
+        "HC34": {
+          "flags": "dd",
+          "all": 2794.97,
+          "byLaw": 2736.34,
+          "state": 2672.41,
+          "schemes": 63.93
+        },
+        "HCR1": { "flags": "", "all": 253, "byLaw": 253, "state": 253 },
+        "HP2": { "flags": "", "all": 6205.12, "byLaw": 4974.77, "state": 4974.77, "schemes": 0 }
+      },
+      "homes": { "jobs": 46404, "sales": 2722.65, "atWork": 41100 },
+      "help": { "jobs": 81819, "sales": 2577.08, "atWork": 113500 },
+      "children": { "jobs": 24879, "sales": 824.23 }
+    },
+    "IS": {
+      "flags": "",
+      "money": {
+        "HC3": { "flags": "", "all": 540.62, "byLaw": 540.62, "state": 540.62, "schemes": 0 },
+        "HC34": { "flags": "", "all": 51.46, "byLaw": 51.46, "state": 51.46, "schemes": 0 },
+        "HCR1": { "flags": "", "all": 21.88, "byLaw": 21.88, "state": 21.88 },
+        "HP2": { "flags": "", "all": 397.92, "byLaw": 397.92, "state": 397.92, "schemes": 0 }
+      },
+      "homes": { "jobs": 1392, "sales": 101.89, "atWork": 8100 },
+      "help": { "jobs": 1539, "sales": 133.28, "atWork": 6100 },
+      "children": { "jobs": 275, "sales": 11.92 }
+    },
+    "IT": {
+      "flags": "",
+      "money": {
+        "HC3": { "flags": "", "all": 19406, "byLaw": 14315, "state": 14315, "schemes": 0 },
+        "HC34": { "flags": "", "all": 3843, "byLaw": 3668, "state": 3668, "schemes": 0 },
+        "HP2": { "flags": "", "all": 11205, "byLaw": 6751, "state": 6751, "schemes": 0 }
+      },
+      "homes": { "jobs": 211460, "sales": 10587.73, "atWork": 306200 },
+      "help": { "jobs": 249312, "sales": 8853.57, "atWork": 254100 },
+      "children": { "jobs": 51424, "sales": 1512.91 }
+    },
+    "LI": {
+      "flags": "",
+      "money": {
+        "HC3": { "flags": "", "all": 73.5, "byLaw": 52.29, "state": 31.87, "schemes": 20.42 },
+        "HC34": { "flags": "", "all": 21.88, "byLaw": 21.23, "state": 14.65, "schemes": 6.58 },
+        "HP2": { "flags": "", "all": 48.38, "byLaw": 30.76, "state": 17.18, "schemes": 13.58 }
+      }
+    },
+    "LT": {
+      "flags": "",
+      "money": {
+        "HC3": { "flags": "", "all": 490.74, "byLaw": 451.33, "state": 214.07, "schemes": 237.25 },
+        "HC34": { "flags": "", "all": 212.42, "byLaw": 209.63, "state": 162.63, "schemes": 47 },
+        "HCR1": { "flags": "", "all": 608.78, "byLaw": 474.56, "state": 473.99, "schemes": 0.57 },
+        "HP2": { "flags": "", "all": 105.17, "byLaw": 74.61, "state": 37.33, "schemes": 37.28 }
+      },
+      "homes": { "jobs": 2272, "sales": 65.51, "atWork": 14700 },
+      "help": { "jobs": 4280, "sales": 79.47, "atWork": 12400 },
+      "children": { "jobs": 593, "sales": 9.37 }
+    },
+    "LU": {
+      "flags": "",
+      "money": {
+        "HC3": { "flags": "", "all": 936, "byLaw": 837.64, "state": 8.85, "schemes": 828.79 },
+        "HC34": { "flags": "", "all": 282.51, "byLaw": 281.72, "state": 0, "schemes": 281.72 },
+        "HCR1": { "flags": "", "all": 257.19, "byLaw": 168.32, "state": 5.32, "schemes": 163 },
+        "HP2": { "flags": "", "all": 416.83, "byLaw": 320.33, "state": 2.96, "schemes": 317.36 }
+      },
+      "homes": { "jobs": 7859, "sales": 752.24, "atWork": 5200 },
+      "help": { "jobs": 12446, "sales": 863.96, "atWork": 16200 },
+      "children": { "jobs": 6638, "sales": 374.83 }
+    },
+    "LV": {
+      "flags": "",
+      "money": {
+        "HC3": { "flags": "dd", "all": 305.46, "byLaw": 277.38, "state": 277.38, "schemes": 0 },
+        "HC34": { "flags": "", "all": 38.78, "byLaw": 38.25, "state": 38.25, "schemes": 0 },
+        "HCR1": { "flags": "dd", "all": 174.29, "byLaw": 139.89, "state": 139.89, "schemes": 0 },
+        "HP2": { "flags": "dd", "all": 100.6, "byLaw": 91.53, "state": 91.53, "schemes": 0 }
+      },
+      "homes": { "jobs": 1532, "sales": 28.79, "atWork": 9100 },
+      "help": { "jobs": 5430, "sales": 55.02, "atWork": 16300 },
+      "children": { "jobs": 414, "sales": 4.88 }
+    },
+    "MD": {
+      "flags": "",
+      "money": {
+        "HC3": { "flags": "", "all": 4.01, "byLaw": 4.01, "state": 0, "schemes": 4.01 },
+        "HP2": { "flags": "", "all": 3, "byLaw": 3, "state": 3, "schemes": 0 }
+      }
+    },
+    "ME": { "flags": "u", "money": {}, "homes": { "atWork": 1700 } },
+    "MK": {
+      "flags": "",
+      "money": {},
+      "homes": { "jobs": 835, "sales": 10.73, "atWork": 1800 },
+      "help": { "jobs": 349, "sales": 4.45, "atWork": 8500 },
+      "children": { "jobs": 338, "sales": 4.34 }
+    },
+    "MT": {
+      "flags": "",
+      "money": {
+        "HC3": { "flags": "pp", "all": 390.47, "byLaw": 313.38, "state": 312.25, "schemes": 1.13 },
+        "HC34": { "flags": "pp", "all": 382.15, "byLaw": 305.06, "state": 303.93, "schemes": 1.13 },
+        "HP2": { "flags": "pp", "all": 401.54, "byLaw": 324.45, "state": 323.22, "schemes": 1.23 }
+      },
+      "homes": { "jobs": 3449, "sales": 141.41, "atWork": 9500 },
+      "help": { "jobs": 1837, "sales": 51.27, "atWork": 4800 },
+      "children": { "jobs": 1755, "sales": 49.68 }
+    },
+    "NL": {
+      "flags": "",
+      "money": {
+        "HC3": { "flags": "", "all": 33196, "byLaw": 31187, "state": 317, "schemes": 30869 },
+        "HC34": { "flags": "", "all": 7771, "byLaw": 7647, "state": 0, "schemes": 7647 },
+        "HCR1": { "flags": "", "all": 13997, "byLaw": 13571, "state": 7259, "schemes": 6312 },
+        "HP2": { "flags": "", "all": 31822, "byLaw": 29809, "state": 510, "schemes": 29300 }
+      },
+      "homes": { "jobs": 551306, "sales": 36983.41, "atWork": 523700 },
+      "help": { "jobs": 395880, "sales": 22936.11, "atWork": 404800 },
+      "children": { "jobs": 141016, "sales": 7311.77 }
+    },
+    "NO": {
+      "flags": "",
+      "money": {},
+      "homes": { "jobs": 10993, "sales": 922.17, "atWork": 145200 },
+      "help": { "jobs": 67172, "sales": 4127.35, "atWork": 180200 },
+      "children": { "jobs": 43236, "sales": 2598.16 }
+    },
+    "PL": {
+      "flags": "",
+      "money": {
+        "HC3": {
+          "flags": "",
+          "all": 5598.97,
+          "byLaw": 5445.14,
+          "state": 3711.28,
+          "schemes": 1733.86
+        },
+        "HC34": {
+          "flags": "",
+          "all": 4402.53,
+          "byLaw": 4378.36,
+          "state": 3597.71,
+          "schemes": 780.66
+        },
+        "HP2": { "flags": "", "all": 995.71, "byLaw": 871.19, "state": 105.86, "schemes": 765.33 }
+      },
+      "homes": { "jobs": 7486, "sales": 405.27, "atWork": 120200 },
+      "help": { "jobs": 29714, "sales": 1289.44, "atWork": 177600 },
+      "children": { "jobs": 22631, "sales": 470.6 }
+    },
+    "PT": {
+      "flags": "",
+      "money": {
+        "HC3": { "flags": "", "all": 1517.84, "byLaw": 842.49, "state": 174.33, "schemes": 668.16 },
+        "HC34": { "flags": "", "all": 394.67, "byLaw": 298.18, "state": 12.91, "schemes": 285.27 },
+        "HCR1": { "flags": "", "all": 1613.15, "byLaw": 644.72, "state": 30.97, "schemes": 613.75 },
+        "HP2": { "flags": "", "all": 568.67, "byLaw": 420.06, "state": 240.54, "schemes": 179.52 }
+      },
+      "homes": { "jobs": 24584, "sales": 759.04, "atWork": 109800 },
+      "help": { "jobs": 11835, "sales": 289.36, "atWork": 70400 },
+      "children": { "jobs": 4785, "sales": 99.98 }
+    },
+    "RO": {
+      "flags": "",
+      "money": {
+        "HC3": { "flags": "", "all": 1169.5, "byLaw": 1039.01, "state": 244.55, "schemes": 794.45 },
+        "HC34": { "flags": "", "all": 212.84, "byLaw": 198.16, "state": 14.07, "schemes": 184.09 },
+        "HCR1": { "flags": "", "all": 65.08, "byLaw": 11.94, "state": 11.94 },
+        "HP2": { "flags": "", "all": 254.17, "byLaw": 138.36, "state": 138.36 }
+      },
+      "homes": { "jobs": 3807, "sales": 118.11, "atWork": 29300 },
+      "help": { "jobs": 2608, "sales": 62.51, "atWork": 46600 },
+      "children": { "jobs": 1682, "sales": 37.09 }
+    },
+    "RS": {
+      "flags": "",
+      "money": {},
+      "homes": { "jobs": 2174, "sales": 38.3, "atWork": 15900 },
+      "help": { "jobs": 1664, "sales": 81.54, "atWork": 13800 },
+      "children": { "jobs": 230, "sales": 5.25 }
+    },
+    "SE": {
+      "flags": "",
+      "money": {
+        "HC3": { "flags": "", "all": 17375.99, "byLaw": 16268.53, "state": 16268.53, "schemes": 0 },
+        "HC34": { "flags": "", "all": 5291.93, "byLaw": 5025.5, "state": 5025.5, "schemes": 0 },
+        "HCR1": { "flags": "dd", "all": 3206.47, "byLaw": 3044.39, "state": 3044.39 },
+        "HP2": { "flags": "", "all": 12078.72, "byLaw": 11237.7, "state": 11237.7, "schemes": 0 }
+      },
+      "homes": { "jobs": 68568, "sales": 3753.62, "atWork": 203500 },
+      "help": { "jobs": 99077, "sales": 3824.49, "atWork": 183800 },
+      "children": { "jobs": 1989, "sales": 79.94 }
+    },
+    "SI": {
+      "flags": "",
+      "money": {
+        "HC3": { "flags": "", "all": 767.44, "byLaw": 741.18, "state": 348.88, "schemes": 392.3 },
+        "HC34": { "flags": "", "all": 368.91, "byLaw": 362.6, "state": 289.43, "schemes": 73.18 },
+        "HCR1": { "flags": "", "all": 267.86, "byLaw": 74.59, "state": 74.59, "schemes": 0 },
+        "HP2": { "flags": "", "all": 377.61, "byLaw": 356.56, "state": 59.46, "schemes": 297.1 }
+      },
+      "homes": { "jobs": 12126, "sales": 529.59, "atWork": 18200 },
+      "help": { "jobs": 1136, "sales": 29.16, "atWork": 12900 },
+      "children": { "jobs": 61, "sales": 1.11 }
+    },
+    "SK": {
+      "flags": "",
+      "money": {
+        "HC3": { "flags": "", "all": 203.4, "byLaw": 200.71, "state": 2.99, "schemes": 197.72 },
+        "HC34": { "flags": "", "all": 44.75, "byLaw": 44.75, "state": 2.85, "schemes": 41.91 },
+        "HCR1": { "flags": "", "all": 611, "byLaw": 377.73, "state": 377.73 },
+        "HP2": { "flags": "", "all": 6.58, "byLaw": 6.58, "state": 0.14, "schemes": 6.44 }
+      },
+      "homes": { "jobs": 385, "sales": 10.04, "atWork": 36500 },
+      "help": { "jobs": 1834, "sales": 45.87, "atWork": 29800 },
+      "children": { "jobs": 586, "sales": 13.89 }
+    },
+    "TR": { "flags": "", "money": {}, "homes": { "atWork": 59000 }, "help": { "atWork": 632300 } },
+    "UA": {
+      "flags": "",
+      "money": {},
+      "homes": { "jobs": 2507, "sales": 11.16 },
+      "help": { "jobs": 6617, "sales": 4.08 },
+      "children": { "jobs": 3031, "sales": 1.07 }
+    }
+  }
+}

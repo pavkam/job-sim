@@ -50,10 +50,10 @@ export const japan = countryModel({
     }),
     findWorkInAMonth: estimatedBy(method.jobFindingFromLongTerm),
     placeStaysEmpty: measured(
-      months(1.95),
+      months(1.97),
       from.mhlwEmploymentTrends.at(
-        'Reports of each year, all industries: places not filled at the end of June (half-year report) over a twelfth of the people who started in the year (yearly report), 2017 to 2024',
-        2024,
+        'Reports of each year, all industries: places not filled at the end of June (half-year report) over a twelfth of the people who started in the year (yearly report), 2017 to 2025',
+        2025,
         '1.55 months in 2021, the shortest year, and 2.38 in 2024, the longest. Workplaces with five or more regular employees.',
       ),
       method.placesOverStarts,
@@ -667,11 +667,11 @@ export const japan = countryModel({
       estimatedBy(method.kindPayGroup),
     ),
     placeStaysEmpty: measured(
-      months({ health: 2.15, social_care: 2.15 }),
+      months({ health: 2.21, social_care: 2.21 }),
       from.mhlwEmploymentTrends.at(
-        'Reports of each year, health and care together: places not filled at the end of June (half-year report) over a twelfth of the people who started in the year (yearly report), 2021 to 2024',
-        2024,
-        '1.3 months in 2021, the shortest year, and 2.79 in 2024, the longest. Workplaces with five or more regular employees. Published for health and care together.',
+        'Reports of each year, health and care together: places not filled at the end of June (half-year report) over a twelfth of the people who started in the year (yearly report), 2021 to 2025',
+        2025,
+        '1.3 months in 2021, the shortest year, and 2.79 in 2024, the longest. Workplaces with five or more regular employees. Published for health and care together, so both kinds of business have the same number.',
       ),
       method.placesOverStarts,
     ),

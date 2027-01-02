@@ -3,9 +3,9 @@
 // and the World Bank country list for two-letter codes, and writes data/facts/economy_policy_rate.csv and
 // data/checks/economy_policy_rate.csv (the source row is data/sources/economy_policy_rate.csv). Euro members get the euro
 // area's rate, as the BIS publishes it for the area.
-import { createReadStream, mkdirSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { createInterface } from 'node:readline';
+import { readPolicyFile, requireMonth } from './lib/policyPeriods.ts';
 import { curl } from './lib/download.mjs';
 import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
@@ -21,6 +21,9 @@ if (!existsSync(RAW)) {
   get('https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip', 'data/raw/money/WS_CBPOL_csv_flat.zip');
   execFileSync('unzip', ['-o', '-q', 'data/raw/money/WS_CBPOL_csv_flat.zip', '-d', 'data/raw/money/bis']);
 }
+const release = await readPolicyFile(RAW, LAST);
+requireMonth(release, LAST);
+const latest = release.monthly;
 if (!existsSync(COUNTRIES)) {
   get('https://api.worldbank.org/v2/country?format=json&per_page=400', COUNTRIES);
 }
@@ -28,55 +31,6 @@ const iso2to3 = new Map(JSON.parse(readFileSync(COUNTRIES, 'utf8'))[1].map((c) =
 // The euro area's members, from the World Bank's own grouping (EMU).
 const members = JSON.parse(curl(['-s', '-f', '-m', '120', '-A', UA, 'https://api.worldbank.org/v2/region/EMU/country?format=json&per_page=100']).toString())[1].map((c) => c.id);
 
-/** One CSV line into fields, quotes allowed. */
-function fields(line) {
-  const out = [];
-  let f = '';
-  let inq = false;
-  for (let i = 0; i < line.length; i++) {
-    const c = line[i];
-    if (inq) {
-      if (c === '"') {
-        if (line[i + 1] === '"') {
-          f += '"';
-          i++;
-        } else {
-          inq = false;
-        }
-      } else {
-        f += c;
-      }
-    } else if (c === '"') {
-      inq = true;
-    } else if (c === ',') {
-      out.push(f);
-      f = '';
-    } else {
-      f += c;
-    }
-  }
-  out.push(f);
-  return out;
-}
-
-const latest = new Map();
-const lines = createInterface({ input: createReadStream(RAW, 'utf8'), crlfDelay: Infinity });
-for await (const line of lines) {
-  if (!line.startsWith('dataflow,') || !line.includes(',M: Monthly,')) {
-    continue;
-  }
-  const f = fields(line);
-  const area = (f[4] ?? '').split(':')[0];
-  const period = f[5] ?? '';
-  const value = f[6] ?? '';
-  if (value === '' || period > LAST) {
-    continue;
-  }
-  const seen = latest.get(area);
-  if (!seen || period > seen.period) {
-    latest.set(area, { period, value: Number(value), name: (f[4] ?? '').split(': ')[1] ?? area });
-  }
-}
 const facts = [];
 const checks = [];
 const add = (iso3, o, how) => {

@@ -101,6 +101,8 @@ export const STATE_DEBT = [
   'interest_rate_debt',
   'inflation_expected',
   'debt_maturity',
+  'state_debt_due_year',
+  'state_debt_floating',
   'public_debt_held_by',
 ] as const satisfies readonly IndicatorId[];
 

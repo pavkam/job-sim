@@ -614,6 +614,16 @@ export const denmark = countryModel({
     bankLoans: by.companies.bankLoans.of(0.524, 2025, {
       at: 'ECB BSI.M.DK.N.A.A20.A.1.U6.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
     }),
+    loansFromMonetaryInstitutions: by.companies.loansFromMonetaryInstitutions.of(
+      0.37852019778865664,
+      2024,
+      {
+        at: 'Eurostat, DNK, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 508220.7 and bonds 32093.4. Local monetary institutions lent 204519.8 in loans. Their holdings of bonds stay with other lenders.',
+      },
+    ),
+    borrowingFromAbroad: by.companies.borrowingFromAbroad.of(0.25706639897052475, 2024, {
+      at: 'Eurostat, DNK, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 508220.7 and bonds 32093.4. Deduct loans of 398871 and bonds of 2546.5 held here from the combined total.',
+    }),
     loanRate: estimatedBy(method.loanRateUsualGap),
     cash: by.companies.cash.eurostatFinAccounts.of(0.2333, 2024),
     profitsOwnedAbroad: by.companies.profitsOwnedAbroad.of(0.0976, 2023, {

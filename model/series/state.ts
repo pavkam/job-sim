@@ -365,3 +365,9 @@ export const ruleYears = measures(
     method: method.budgetRules,
   },
 );
+export const dueWithinYear = measures(
+  'share',
+  from.ecbGfsDebtDue,
+  '{year} Q4, ECB GD.TS, normal (A). Consolidated general government debt at face value, all original terms. Original and longer debt with at most a year left, as a share of the total.',
+  { error: noneKnown, note: note.stateDebtDueYear },
+);

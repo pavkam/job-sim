@@ -1,0 +1,931 @@
+{
+  "from": [
+    {
+      "source": "eurostat_company_creditors",
+      "tables": ["nasq_10_f_bs", "nasq_10_f_cp", "nasa_10_f_bs"],
+      "read": "2027-01-02"
+    }
+  ],
+  "unit": "million euros",
+  "sector": "S11, not consolidated",
+  "rows": [
+    {
+      "iso3": "BEL",
+      "year": 2024,
+      "loans": {
+        "owed": 720361,
+        "residents": 489702.1,
+        "monetary": 154924.4,
+        "annual": 720361
+      },
+      "bonds": {
+        "owed": 55606.2,
+        "residents": 14746.6,
+        "monetary": 8830.4,
+        "annual": 55606.2,
+        "abroad": 40859.6
+      }
+    },
+    {
+      "iso3": "BEL",
+      "year": 2025,
+      "loans": {
+        "owed": 702466.5,
+        "residents": 496658.9,
+        "monetary": 159103.8,
+        "annual": 702466.5
+      },
+      "bonds": {
+        "owed": 60626.9,
+        "residents": 14600.3,
+        "monetary": 8697.5,
+        "annual": 60626.9,
+        "abroad": 46026.6
+      }
+    },
+    {
+      "iso3": "BGR",
+      "year": 2024,
+      "loans": {
+        "owed": 53410.6,
+        "residents": 38132.2,
+        "monetary": 25268.7,
+        "annual": 53410.6
+      },
+      "bonds": {
+        "owed": 1890.9,
+        "residents": 860.9,
+        "monetary": 391.3,
+        "annual": 1890.9,
+        "abroad": 1030
+      }
+    },
+    {
+      "iso3": "BGR",
+      "year": 2025,
+      "loans": {
+        "owed": 58684.7,
+        "residents": 42512.3,
+        "monetary": 27770,
+        "annual": 58684.7
+      },
+      "bonds": {
+        "owed": 2246.2,
+        "residents": 1132.5,
+        "monetary": 532.5,
+        "annual": 2246.2,
+        "abroad": 1113.7
+      }
+    },
+    {
+      "iso3": "CZE",
+      "year": 2024,
+      "loans": {
+        "owed": 165327,
+        "residents": 121092.1,
+        "monetary": 57218.1,
+        "annual": 164923.8
+      },
+      "bonds": {
+        "owed": 15765.8,
+        "residents": 5265.5,
+        "monetary": 1578.9,
+        "annual": 15848,
+        "abroad": 10500.3
+      }
+    },
+    {
+      "iso3": "CZE",
+      "year": 2025,
+      "loans": {
+        "owed": 171038,
+        "residents": 127399.6,
+        "monetary": 62450.4,
+        "annual": 172404.2
+      },
+      "bonds": {
+        "owed": 18925,
+        "residents": 5789.2,
+        "monetary": 1614.1,
+        "annual": 18984.9,
+        "abroad": 13135.7
+      }
+    },
+    {
+      "iso3": "DNK",
+      "year": 2024,
+      "loans": {
+        "owed": 508220.7,
+        "residents": 398871,
+        "monetary": 204519.8,
+        "annual": 508220.4
+      },
+      "bonds": {
+        "owed": 32093.4,
+        "residents": 2546.5,
+        "monetary": 129.3,
+        "annual": 32093.1,
+        "abroad": 29546.9
+      }
+    },
+    {
+      "iso3": "DNK",
+      "year": 2025,
+      "loans": {
+        "owed": 540957.6,
+        "residents": 423345.1,
+        "monetary": 212345.2,
+        "annual": 540956.8
+      },
+      "bonds": {
+        "owed": 42507.5,
+        "residents": 2501.4,
+        "monetary": 140.9,
+        "annual": 42507.3,
+        "abroad": 40006
+      }
+    },
+    {
+      "iso3": "DEU",
+      "year": 2024,
+      "loans": {
+        "owed": 3552118,
+        "residents": 2577209,
+        "monetary": 1069957,
+        "annual": 3552118
+      },
+      "bonds": {
+        "owed": 259001,
+        "residents": 99347,
+        "monetary": 45441,
+        "annual": 259001,
+        "abroad": 159655
+      }
+    },
+    {
+      "iso3": "DEU",
+      "year": 2025,
+      "loans": {
+        "owed": 3619865,
+        "residents": 2621931,
+        "monetary": 1086942,
+        "annual": 3619865
+      },
+      "bonds": {
+        "owed": 304791,
+        "residents": 105157,
+        "monetary": 45440,
+        "annual": 304791,
+        "abroad": 199634
+      }
+    },
+    {
+      "iso3": "EST",
+      "year": 2024,
+      "loans": {
+        "owed": 32778.2,
+        "residents": 24557.9,
+        "monetary": 10472.6,
+        "annual": 32778.2
+      },
+      "bonds": {
+        "owed": 728.1,
+        "residents": 166.3,
+        "monetary": 4.9,
+        "annual": 728.1,
+        "abroad": 561.7
+      }
+    },
+    {
+      "iso3": "EST",
+      "year": 2025,
+      "loans": {
+        "owed": 34466.1,
+        "residents": 26322.6,
+        "monetary": 11535,
+        "annual": 34466.1
+      },
+      "bonds": {
+        "owed": 808.6,
+        "residents": 257.3,
+        "monetary": 9.9,
+        "annual": 808.6,
+        "abroad": 551.3
+      }
+    },
+    {
+      "iso3": "IRL",
+      "year": 2024,
+      "loans": {
+        "owed": 602378.2,
+        "residents": 292641.2,
+        "monetary": 29129.2,
+        "annual": 559045
+      },
+      "bonds": {
+        "owed": 60770.7,
+        "residents": 6581.7,
+        "monetary": 198.7,
+        "annual": 62484,
+        "abroad": 54189
+      }
+    },
+    {
+      "iso3": "IRL",
+      "year": 2025,
+      "loans": {
+        "owed": 526470.1,
+        "residents": 243582.1,
+        "monetary": 29365.1,
+        "annual": 525023
+      },
+      "bonds": {
+        "owed": 58499.5,
+        "residents": 6071.5,
+        "monetary": 481.4,
+        "annual": 58160,
+        "abroad": 52428
+      }
+    },
+    {
+      "iso3": "GRC",
+      "year": 2024,
+      "loans": {
+        "owed": 129854.9,
+        "residents": 88725,
+        "monetary": 73638.8,
+        "annual": 129854.9
+      },
+      "bonds": {
+        "owed": 6854.8,
+        "residents": 5249.8,
+        "monetary": 1219.1,
+        "annual": 6854.8,
+        "abroad": 1605
+      }
+    },
+    {
+      "iso3": "GRC",
+      "year": 2025,
+      "loans": {
+        "owed": 143011.3,
+        "residents": 98475.5,
+        "monetary": 81198.6,
+        "annual": 143011.3
+      },
+      "bonds": {
+        "owed": 8320.5,
+        "residents": 6127.7,
+        "monetary": 958.2,
+        "annual": 8320.5,
+        "abroad": 2192.9
+      }
+    },
+    {
+      "iso3": "ESP",
+      "year": 2024,
+      "loans": {
+        "owed": 1223513,
+        "residents": 908844,
+        "monetary": 450587,
+        "annual": 1223513
+      },
+      "bonds": {
+        "owed": 144458,
+        "residents": 46807,
+        "monetary": 30403,
+        "annual": 144458,
+        "abroad": 97650
+      }
+    },
+    {
+      "iso3": "ESP",
+      "year": 2025,
+      "loans": {
+        "owed": 1222623,
+        "residents": 919769,
+        "monetary": 463308,
+        "annual": 1222623
+      },
+      "bonds": {
+        "owed": 144393,
+        "residents": 44682,
+        "monetary": 26767,
+        "annual": 144393,
+        "abroad": 99711
+      }
+    },
+    {
+      "iso3": "FRA",
+      "year": 2024,
+      "loans": {
+        "owed": 3805431,
+        "residents": 3293737,
+        "monetary": 1348197,
+        "annual": 3805431
+      },
+      "bonds": {
+        "owed": 691166,
+        "residents": 302918,
+        "monetary": 140036,
+        "annual": 691166,
+        "abroad": 388248
+      }
+    },
+    {
+      "iso3": "FRA",
+      "year": 2025,
+      "loans": {
+        "owed": 3975981,
+        "residents": 3441734,
+        "monetary": 1366811,
+        "annual": 3975981
+      },
+      "bonds": {
+        "owed": 717710,
+        "residents": 298011,
+        "monetary": 130345,
+        "annual": 717710,
+        "abroad": 419699
+      }
+    },
+    {
+      "iso3": "HRV",
+      "year": 2024,
+      "loans": {
+        "owed": 45262.4,
+        "residents": 32085.2,
+        "monetary": 14920.8,
+        "annual": 45262.4
+      },
+      "bonds": {
+        "owed": 2031.9,
+        "residents": 605.2,
+        "monetary": 376.8,
+        "annual": 2031.9,
+        "abroad": 1426.8
+      }
+    },
+    {
+      "iso3": "HRV",
+      "year": 2025,
+      "loans": {
+        "owed": 50155.1,
+        "residents": 35992.7,
+        "monetary": 16856.5,
+        "annual": 50155.1
+      },
+      "bonds": {
+        "owed": 985.9,
+        "residents": 734.8,
+        "monetary": 498,
+        "annual": 985.9,
+        "abroad": 251.1
+      }
+    },
+    {
+      "iso3": "ITA",
+      "year": 2024,
+      "loans": {
+        "owed": 1098585,
+        "residents": 923574,
+        "monetary": 598896,
+        "annual": 1098585
+      },
+      "bonds": {
+        "owed": 195684,
+        "residents": 65187,
+        "monetary": 29133,
+        "annual": 195684,
+        "abroad": 130496
+      }
+    },
+    {
+      "iso3": "ITA",
+      "year": 2025,
+      "loans": {
+        "owed": 1105355,
+        "residents": 915005,
+        "monetary": 606040,
+        "annual": 1105355
+      },
+      "bonds": {
+        "owed": 218151,
+        "residents": 67567,
+        "monetary": 27205,
+        "annual": 218151,
+        "abroad": 150584
+      }
+    },
+    {
+      "iso3": "CYP",
+      "year": 2024,
+      "loans": {
+        "owed": 42602.3,
+        "residents": 18457,
+        "monetary": 8931,
+        "annual": 42602.3
+      },
+      "bonds": {
+        "owed": 90,
+        "residents": 36.6,
+        "monetary": 2,
+        "annual": 90,
+        "abroad": 53.4
+      }
+    },
+    {
+      "iso3": "CYP",
+      "year": 2025,
+      "loans": {
+        "owed": 41618.1,
+        "residents": 17932,
+        "monetary": 8951,
+        "annual": 41618.1
+      },
+      "bonds": {
+        "owed": 170.8,
+        "residents": 38,
+        "monetary": 2,
+        "annual": 170.8,
+        "abroad": 132.8
+      }
+    },
+    {
+      "iso3": "LVA",
+      "year": 2024,
+      "loans": {
+        "owed": 19008.7,
+        "residents": 14401.2,
+        "monetary": 5671.1,
+        "annual": 19009
+      },
+      "bonds": {
+        "owed": 882.7,
+        "residents": 258.4,
+        "monetary": 10,
+        "annual": 883,
+        "abroad": 624.2
+      }
+    },
+    {
+      "iso3": "LVA",
+      "year": 2025,
+      "loans": {
+        "owed": 20992.9,
+        "residents": 16041.3,
+        "monetary": 6934.4,
+        "annual": 20993
+      },
+      "bonds": {
+        "owed": 1298.5,
+        "residents": 328.5,
+        "monetary": 22.2,
+        "annual": 1298,
+        "abroad": 970
+      }
+    },
+    {
+      "iso3": "LTU",
+      "year": 2024,
+      "loans": {
+        "owed": 30890.9,
+        "residents": 25476,
+        "monetary": 12225.2,
+        "annual": 30890.9
+      },
+      "bonds": {
+        "owed": 2286.5,
+        "residents": 1023.3,
+        "monetary": 89,
+        "annual": 2286.5,
+        "abroad": 1263.2
+      }
+    },
+    {
+      "iso3": "LTU",
+      "year": 2025,
+      "loans": {
+        "owed": 35936.4,
+        "residents": 30498,
+        "monetary": 14295,
+        "annual": 35936.4
+      },
+      "bonds": {
+        "owed": 2237.8,
+        "residents": 994,
+        "monetary": 59,
+        "annual": 2237.8,
+        "abroad": 1243.8
+      }
+    },
+    {
+      "iso3": "LUX",
+      "year": 2024,
+      "loans": {
+        "owed": 333660,
+        "residents": 166246.7,
+        "monetary": 24000.6,
+        "annual": 333660.1
+      },
+      "bonds": {
+        "owed": 35896.8,
+        "residents": 35175.5,
+        "monetary": 69.6,
+        "annual": 35896.8,
+        "abroad": 721.3
+      }
+    },
+    {
+      "iso3": "LUX",
+      "year": 2025,
+      "loans": {
+        "owed": 334766.5,
+        "residents": 185173.2,
+        "monetary": 22703.5,
+        "annual": 334766.4
+      },
+      "bonds": {
+        "owed": 37458.2,
+        "residents": 36556.8,
+        "monetary": 79.5,
+        "annual": 37458.2,
+        "abroad": 901.4
+      }
+    },
+    {
+      "iso3": "HUN",
+      "year": 2024,
+      "loans": {
+        "owed": 144941.5,
+        "residents": 92306.8,
+        "monetary": 31211.4,
+        "annual": 144941.5
+      },
+      "bonds": {
+        "owed": 8635.1,
+        "residents": 6237.3,
+        "monetary": 5338.3,
+        "annual": 8635.1,
+        "abroad": 2397.8
+      }
+    },
+    {
+      "iso3": "HUN",
+      "year": 2025,
+      "loans": {
+        "owed": 153596,
+        "residents": 100941.4,
+        "monetary": 34463.9,
+        "annual": 153596
+      },
+      "bonds": {
+        "owed": 10303.3,
+        "residents": 8022.8,
+        "monetary": 6347.5,
+        "annual": 10303.3,
+        "abroad": 2280.5
+      }
+    },
+    {
+      "iso3": "MLT",
+      "year": 2024,
+      "loans": {
+        "owed": 36322.6,
+        "residents": 32918.9,
+        "monetary": 4860,
+        "annual": 36322.6
+      },
+      "bonds": {
+        "owed": 859.6,
+        "residents": 790.6,
+        "monetary": 72.8,
+        "annual": 859.6,
+        "abroad": 69.1
+      }
+    },
+    {
+      "iso3": "MLT",
+      "year": 2025,
+      "loans": {
+        "owed": 39831.5,
+        "residents": 36363.2,
+        "monetary": 5453.6,
+        "annual": 39831.5
+      },
+      "bonds": {
+        "owed": 976.2,
+        "residents": 905.3,
+        "monetary": 64,
+        "annual": 976.2,
+        "abroad": 70.9
+      }
+    },
+    {
+      "iso3": "NLD",
+      "year": 2024,
+      "loans": {
+        "owed": 1797419,
+        "residents": 1279160,
+        "monetary": 290776,
+        "annual": 1797419
+      },
+      "bonds": {
+        "owed": 187301,
+        "residents": 10321,
+        "monetary": 1167,
+        "annual": 187301,
+        "abroad": 176980
+      }
+    },
+    {
+      "iso3": "NLD",
+      "year": 2025,
+      "loans": {
+        "owed": 1798575,
+        "residents": 1290035,
+        "monetary": 300415,
+        "annual": 1798575
+      },
+      "bonds": {
+        "owed": 184741,
+        "residents": 13302,
+        "monetary": 2067,
+        "annual": 184741,
+        "abroad": 171439
+      }
+    },
+    {
+      "iso3": "AUT",
+      "year": 2024,
+      "loans": {
+        "owed": 403913,
+        "residents": 326797,
+        "monetary": 216008,
+        "annual": 403913.3
+      },
+      "bonds": {
+        "owed": 36245,
+        "residents": 8050,
+        "monetary": 2753,
+        "annual": 36244.6,
+        "abroad": 28196
+      }
+    },
+    {
+      "iso3": "AUT",
+      "year": 2025,
+      "loans": {
+        "owed": 398093,
+        "residents": 328352,
+        "monetary": 218431,
+        "annual": 398092.7
+      },
+      "bonds": {
+        "owed": 35689,
+        "residents": 7509,
+        "monetary": 2651,
+        "annual": 35689.2,
+        "abroad": 28181
+      }
+    },
+    {
+      "iso3": "POL",
+      "year": 2024,
+      "loans": {
+        "owed": 285974.6,
+        "residents": 174056.3,
+        "monetary": 95959.1,
+        "annual": 285974.5
+      },
+      "bonds": {
+        "owed": 18946.8,
+        "residents": 14612.4,
+        "monetary": 3671.5,
+        "annual": 18946.9,
+        "abroad": 4334.5
+      }
+    },
+    {
+      "iso3": "POL",
+      "year": 2025,
+      "loans": {
+        "owed": 297989.9,
+        "residents": 187053.2,
+        "monetary": 105712.7,
+        "annual": 297989.8
+      },
+      "bonds": {
+        "owed": 24016.1,
+        "residents": 17784.5,
+        "monetary": 4526,
+        "annual": 24016.1,
+        "abroad": 6231.6
+      }
+    },
+    {
+      "iso3": "PRT",
+      "year": 2024,
+      "loans": {
+        "owed": 180249.3,
+        "residents": 139331,
+        "monetary": 72275.3,
+        "annual": 180249.3
+      },
+      "bonds": {
+        "owed": 44041.7,
+        "residents": 23529.9,
+        "monetary": 17178.3,
+        "annual": 44041.7,
+        "abroad": 20511.8
+      }
+    },
+    {
+      "iso3": "PRT",
+      "year": 2025,
+      "loans": {
+        "owed": 180678.1,
+        "residents": 140409,
+        "monetary": 74277.1,
+        "annual": 180678.1
+      },
+      "bonds": {
+        "owed": 48187,
+        "residents": 24352.3,
+        "monetary": 19057.1,
+        "annual": 48187,
+        "abroad": 23834.7
+      }
+    },
+    {
+      "iso3": "ROU",
+      "year": 2024,
+      "loans": {
+        "owed": 101432.7,
+        "residents": 57554.9,
+        "monetary": 42190.5,
+        "annual": 101432.8
+      },
+      "bonds": {
+        "owed": 1025.9,
+        "residents": 215.6,
+        "monetary": 37.2,
+        "annual": 1025.9,
+        "abroad": 810.3
+      }
+    },
+    {
+      "iso3": "ROU",
+      "year": 2025,
+      "loans": {
+        "owed": 107931.7,
+        "residents": 59602.3,
+        "monetary": 42651.1,
+        "annual": 107931.6
+      },
+      "bonds": {
+        "owed": 2336,
+        "residents": 367.9,
+        "monetary": 78.1,
+        "annual": 2336,
+        "abroad": 1968.1
+      }
+    },
+    {
+      "iso3": "SVN",
+      "year": 2024,
+      "loans": {
+        "owed": 24631.3,
+        "residents": 17319.2,
+        "monetary": 10071.3,
+        "annual": 24631
+      },
+      "bonds": {
+        "owed": 575.3,
+        "residents": 464.2,
+        "monetary": 112.6,
+        "annual": 575,
+        "abroad": 111.1
+      }
+    },
+    {
+      "iso3": "SVN",
+      "year": 2025,
+      "loans": {
+        "owed": 26099,
+        "residents": 18471.8,
+        "monetary": 10608.3,
+        "annual": 26099
+      },
+      "bonds": {
+        "owed": 517.9,
+        "residents": 400.4,
+        "monetary": 72.7,
+        "annual": 518,
+        "abroad": 117.5
+      }
+    },
+    {
+      "iso3": "SVK",
+      "year": 2024,
+      "loans": {
+        "owed": 57716.6,
+        "residents": 41508.5,
+        "monetary": 23006.8,
+        "annual": 57716
+      },
+      "bonds": {
+        "owed": 2831.7,
+        "residents": 836.4,
+        "monetary": 219.9,
+        "annual": 2832.4,
+        "abroad": 1995.3
+      }
+    },
+    {
+      "iso3": "SVK",
+      "year": 2025,
+      "loans": {
+        "owed": 58448.2,
+        "residents": 44095.1,
+        "monetary": 24346.7,
+        "annual": 58470.9
+      },
+      "bonds": {
+        "owed": 3640.7,
+        "residents": 821.7,
+        "monetary": 222.6,
+        "annual": 3630.4,
+        "abroad": 2819.1
+      }
+    },
+    {
+      "iso3": "FIN",
+      "year": 2024,
+      "loans": {
+        "owed": 283808,
+        "residents": 212711,
+        "monetary": 68724,
+        "annual": 283808
+      },
+      "bonds": {
+        "owed": 35716,
+        "residents": 12949,
+        "monetary": 4047,
+        "annual": 35716,
+        "abroad": 22767
+      }
+    },
+    {
+      "iso3": "FIN",
+      "year": 2025,
+      "loans": {
+        "owed": 291704,
+        "residents": 220565,
+        "monetary": 69552,
+        "annual": 291704
+      },
+      "bonds": {
+        "owed": 35374,
+        "residents": 11664,
+        "monetary": 3514,
+        "annual": 35374,
+        "abroad": 23710
+      }
+    },
+    {
+      "iso3": "SWE",
+      "year": 2024,
+      "loans": {
+        "owed": 793129,
+        "residents": 613548.6,
+        "monetary": 245003.8,
+        "annual": 793129
+      },
+      "bonds": {
+        "owed": 130388.9,
+        "residents": 51262.6,
+        "monetary": 5235.3,
+        "annual": 130388.9,
+        "abroad": 79126.3
+      }
+    },
+    {
+      "iso3": "SWE",
+      "year": 2025,
+      "loans": {
+        "owed": 758125.2,
+        "residents": 579141.3,
+        "monetary": 265489.6,
+        "annual": 758125.2
+      },
+      "bonds": {
+        "owed": 134760.2,
+        "residents": 55855.7,
+        "monetary": 5082.3,
+        "annual": 134760.2,
+        "abroad": 78904.6
+      }
+    }
+  ]
+}

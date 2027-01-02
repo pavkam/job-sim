@@ -258,6 +258,7 @@ export const slovenia = countryModel({
       at: 'IMF Fiscal Monitor April 2026, Methodological and Statistical Appendix, Table A23, Average Term to Maturity, 2026 (years), Slovenia',
       note: note.debtMaturity,
     }),
+    dueWithinYear: by.state.dueWithinYear.of(0.118651, 2025),
     rateOnNewDebt: by.state.rateOnNewDebt.of(0.0311333, 2025),
     trusted: by.state.trusted.of(0.279, 2023),
     fund: by.state.fund.usIcs2025Measured.of(0, 2025),
@@ -604,6 +605,16 @@ export const slovenia = countryModel({
     debt: by.companies.debt.of(0.3763, 2024),
     bankLoans: by.companies.bankLoans.of(0.1631, 2025, {
       at: 'ECB BSI.M.SI.N.A.A20.A.1.U2.2240.Z01.E, loans to companies by banks, December 2025, over GDP (Eurostat nama_10_gdp, B1GQ, CP_MEUR)',
+    }),
+    loansFromMonetaryInstitutions: by.companies.loansFromMonetaryInstitutions.of(
+      0.3995501178262836,
+      2024,
+      {
+        at: 'Eurostat, SVN, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 24631.3 and bonds 575.3. Local monetary institutions lent 10071.3 in loans. Their holdings of bonds stay with other lenders.',
+      },
+    ),
+    borrowingFromAbroad: by.companies.borrowingFromAbroad.of(0.29449429911213726, 2024, {
+      at: 'Eurostat, SVN, 2024 Q4. Non-consolidated S11, nasq_10_f_bs and nasq_10_f_cp, million euros. Loans 24631.3 and bonds 575.3. Deduct loans of 17319.2 and bonds of 464.2 held here from the combined total.',
     }),
     bankLoansOfSmall: by.companies.bankLoansOfSmall.of(0.5313, 2025),
     loanRate: by.companies.loanRate.ecbMirCompanies.of(0.0394, 2025, {

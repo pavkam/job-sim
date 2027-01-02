@@ -1,0 +1,612 @@
+{
+  "from": {
+    "source": "eba_insolvency_2025",
+    "tables": {
+      "corporate": {
+        "net": "Table 10",
+        "years": "Table 11"
+      },
+      "small": {
+        "net": "Table 14",
+        "years": "Table 15"
+      }
+    },
+    "read": "2027-01-02",
+    "how": "Read by eye: the tables are pictures in the PDF"
+  },
+  "period": "2023Q3",
+  "corporate": {
+    "net": {
+      "AUT": {
+        "loans": 142,
+        "each": 58.1,
+        "byAmount": 54.4,
+        "median": 79.6
+      },
+      "BEL": {
+        "loans": 59,
+        "each": 31.2,
+        "byAmount": 50.6,
+        "median": 28.6
+      },
+      "BGR": {
+        "loans": 2246,
+        "each": 11.2,
+        "byAmount": 29.5,
+        "median": 0
+      },
+      "CYP": {
+        "loans": 0
+      },
+      "CZE": {
+        "loans": 5,
+        "each": 16.7,
+        "byAmount": 77.3,
+        "median": 0.4
+      },
+      "DEU": {
+        "loans": 1359,
+        "each": 49.7,
+        "byAmount": 38.9,
+        "median": 52
+      },
+      "DNK": {
+        "loans": 0
+      },
+      "EST": {
+        "loans": 0
+      },
+      "ESP": {
+        "loans": 4155,
+        "each": 8.5,
+        "byAmount": 17.2,
+        "median": 0
+      },
+      "FIN": {
+        "loans": 160,
+        "each": 41.5,
+        "byAmount": 48.1,
+        "median": 0
+      },
+      "FRA": {
+        "loans": 144,
+        "each": 41.5,
+        "byAmount": 34.9,
+        "median": 28.7
+      },
+      "GRC": {
+        "loans": 295,
+        "each": 15.8,
+        "byAmount": 12.3,
+        "median": 0.5
+      },
+      "HRV": {
+        "loans": 23,
+        "each": 30.8,
+        "byAmount": 8.9,
+        "median": 0
+      },
+      "HUN": {
+        "loans": 0
+      },
+      "IRL": {
+        "loans": 0
+      },
+      "ITA": {
+        "loans": 13793,
+        "each": 11.8,
+        "byAmount": 9.5,
+        "median": 1.7
+      },
+      "LTU": {
+        "loans": 12,
+        "each": 93.6,
+        "byAmount": 91.8,
+        "median": 93.9
+      },
+      "LUX": {
+        "loans": 0
+      },
+      "LVA": {
+        "loans": null
+      },
+      "MLT": {
+        "loans": 0
+      },
+      "NLD": {
+        "loans": 15,
+        "each": 20,
+        "byAmount": 38.9,
+        "median": 0
+      },
+      "POL": {
+        "loans": 679,
+        "each": 26.5,
+        "byAmount": 29,
+        "median": 1
+      },
+      "PRT": {
+        "loans": 540,
+        "each": 7.9,
+        "byAmount": 9.3,
+        "median": 0
+      },
+      "ROU": {
+        "loans": 54,
+        "each": 36.7,
+        "byAmount": 50.9,
+        "median": 23.7
+      },
+      "SWE": {
+        "loans": null
+      },
+      "SVN": {
+        "loans": 9,
+        "each": 29.7,
+        "byAmount": 46,
+        "median": 21.3
+      },
+      "SVK": {
+        "loans": 9,
+        "each": 28.2,
+        "byAmount": 50.1,
+        "median": 0
+      }
+    },
+    "years": {
+      "AUT": {
+        "loans": 116,
+        "each": 2.6,
+        "byAmount": 3.9,
+        "median": 1.7
+      },
+      "BEL": {
+        "loans": 45,
+        "each": 4.1,
+        "byAmount": 3.6,
+        "median": 4.8
+      },
+      "BGR": {
+        "loans": 2238,
+        "each": 4.7,
+        "byAmount": 6.4,
+        "median": 2.9
+      },
+      "CYP": {
+        "loans": 0
+      },
+      "CZE": {
+        "loans": 5,
+        "each": 13.4,
+        "byAmount": 3.9,
+        "median": 8.1
+      },
+      "DEU": {
+        "loans": 642,
+        "each": 1.7,
+        "byAmount": 2.8,
+        "median": 0.8
+      },
+      "DNK": {
+        "loans": 0
+      },
+      "EST": {
+        "loans": 0
+      },
+      "ESP": {
+        "loans": 1691,
+        "each": 1,
+        "byAmount": 1.8,
+        "median": 0
+      },
+      "FIN": {
+        "loans": 68,
+        "each": 1.8,
+        "byAmount": 1.5,
+        "median": 1.2
+      },
+      "FRA": {
+        "loans": 115,
+        "each": 6.1,
+        "byAmount": 6.5,
+        "median": 5.9
+      },
+      "GRC": {
+        "loans": 276,
+        "each": 2.6,
+        "byAmount": 1.5,
+        "median": 2.6
+      },
+      "HRV": {
+        "loans": 9,
+        "each": 3.9,
+        "byAmount": 9.5,
+        "median": 2.1
+      },
+      "HUN": {
+        "loans": 0
+      },
+      "IRL": {
+        "loans": 0
+      },
+      "ITA": {
+        "loans": 12552,
+        "each": 3.3,
+        "byAmount": 3.4,
+        "median": 2.8
+      },
+      "LTU": {
+        "loans": 12,
+        "each": 1.9,
+        "byAmount": 0.9,
+        "median": 1.5
+      },
+      "LUX": {
+        "loans": 0
+      },
+      "LVA": {
+        "loans": null
+      },
+      "MLT": {
+        "loans": 0
+      },
+      "NLD": {
+        "loans": 10,
+        "each": 1.4,
+        "byAmount": 1.7,
+        "median": 1.8
+      },
+      "POL": {
+        "loans": 157,
+        "each": 2.5,
+        "byAmount": 6.2,
+        "median": 1.5
+      },
+      "PRT": {
+        "loans": 241,
+        "each": 4.2,
+        "byAmount": 5.8,
+        "median": 3.1
+      },
+      "ROU": {
+        "loans": 110,
+        "each": 1.2,
+        "byAmount": 3.1,
+        "median": 0.5
+      },
+      "SWE": {
+        "loans": null
+      },
+      "SVN": {
+        "loans": null
+      },
+      "SVK": {
+        "loans": null
+      }
+    }
+  },
+  "small": {
+    "net": {
+      "AUT": {
+        "loans": 3177,
+        "each": 62,
+        "byAmount": 59.7,
+        "median": 82
+      },
+      "BEL": {
+        "loans": 12684,
+        "each": 52.9,
+        "byAmount": 30,
+        "median": 56
+      },
+      "BGR": {
+        "loans": 1190,
+        "each": 27.4,
+        "byAmount": 38.8,
+        "median": 13.1
+      },
+      "CYP": {
+        "loans": 245,
+        "each": 46.5,
+        "byAmount": 49.2,
+        "median": 38.3
+      },
+      "CZE": {
+        "loans": 4931,
+        "each": 34.6,
+        "byAmount": 28.5,
+        "median": 11.6
+      },
+      "DEU": {
+        "loans": 7429,
+        "each": 44.5,
+        "byAmount": 23,
+        "median": 32.8
+      },
+      "DNK": {
+        "loans": 2089,
+        "each": 51,
+        "byAmount": 76.8,
+        "median": 53
+      },
+      "EST": {
+        "loans": 31,
+        "each": 76.2,
+        "byAmount": 67.5,
+        "median": 100
+      },
+      "ESP": {
+        "loans": 38204,
+        "each": 11.8,
+        "byAmount": 16.7,
+        "median": 0
+      },
+      "FIN": {
+        "loans": 6363,
+        "each": 66.3,
+        "byAmount": 57.5,
+        "median": 95.7
+      },
+      "FRA": {
+        "loans": 11900,
+        "each": 39.9,
+        "byAmount": 35.9,
+        "median": 31.1
+      },
+      "GRC": {
+        "loans": 21686,
+        "each": 9.9,
+        "byAmount": 13.5,
+        "median": 0.5
+      },
+      "HRV": {
+        "loans": 1992,
+        "each": 29.4,
+        "byAmount": 28.4,
+        "median": 4.6
+      },
+      "HUN": {
+        "loans": 7043,
+        "each": 25.4,
+        "byAmount": 42.3,
+        "median": 3.3
+      },
+      "IRL": {
+        "loans": 2171,
+        "each": 40.8,
+        "byAmount": 24.6,
+        "median": 21
+      },
+      "ITA": {
+        "loans": 75526,
+        "each": 11.4,
+        "byAmount": 9.8,
+        "median": 0.2
+      },
+      "LTU": {
+        "loans": 504,
+        "each": 60.8,
+        "byAmount": 53.3,
+        "median": 68.8
+      },
+      "LUX": {
+        "loans": 8,
+        "each": 60.4,
+        "byAmount": 53,
+        "median": 80
+      },
+      "LVA": {
+        "loans": 80,
+        "each": 59.6,
+        "byAmount": 47.1,
+        "median": 71
+      },
+      "MLT": {
+        "loans": null
+      },
+      "NLD": {
+        "loans": 6515,
+        "each": 41.6,
+        "byAmount": 46.3,
+        "median": 35.7
+      },
+      "POL": {
+        "loans": 24742,
+        "each": 29.8,
+        "byAmount": 29.9,
+        "median": 6
+      },
+      "PRT": {
+        "loans": 21444,
+        "each": 14.1,
+        "byAmount": 20.8,
+        "median": 0
+      },
+      "ROU": {
+        "loans": 8752,
+        "each": 23.6,
+        "byAmount": 19.9,
+        "median": 0.1
+      },
+      "SWE": {
+        "loans": 4902,
+        "each": 51.4,
+        "byAmount": 46.9,
+        "median": 50.4
+      },
+      "SVN": {
+        "loans": 977,
+        "each": 26.9,
+        "byAmount": 61.6,
+        "median": 1.8
+      },
+      "SVK": {
+        "loans": 1283,
+        "each": 27.8,
+        "byAmount": 36.1,
+        "median": 0.8
+      }
+    },
+    "years": {
+      "AUT": {
+        "loans": 2646,
+        "each": 2,
+        "byAmount": 2.6,
+        "median": 1.5
+      },
+      "BEL": {
+        "loans": 7005,
+        "each": 3.5,
+        "byAmount": 4.6,
+        "median": 2.3
+      },
+      "BGR": {
+        "loans": 1075,
+        "each": 5.7,
+        "byAmount": 7,
+        "median": 5.3
+      },
+      "CYP": {
+        "loans": 257,
+        "each": 7.2,
+        "byAmount": 7.2,
+        "median": 7.5
+      },
+      "CZE": {
+        "loans": 4845,
+        "each": 1.9,
+        "byAmount": 5.2,
+        "median": 0.9
+      },
+      "DEU": {
+        "loans": 3332,
+        "each": 1.8,
+        "byAmount": 3.5,
+        "median": 1
+      },
+      "DNK": {
+        "loans": 2090,
+        "each": 3.5,
+        "byAmount": 4,
+        "median": 3.1
+      },
+      "EST": {
+        "loans": 21,
+        "each": 2.6,
+        "byAmount": 2.4,
+        "median": 2.2
+      },
+      "ESP": {
+        "loans": 14584,
+        "each": 1.9,
+        "byAmount": 2.6,
+        "median": 0.7
+      },
+      "FIN": {
+        "loans": 5170,
+        "each": 2.6,
+        "byAmount": 4.2,
+        "median": 1.3
+      },
+      "FRA": {
+        "loans": 10431,
+        "each": 7.2,
+        "byAmount": 7.6,
+        "median": 7
+      },
+      "GRC": {
+        "loans": 20557,
+        "each": 1.8,
+        "byAmount": 1.6,
+        "median": 0
+      },
+      "HRV": {
+        "loans": 837,
+        "each": 2.4,
+        "byAmount": 4.7,
+        "median": 0
+      },
+      "HUN": {
+        "loans": 1939,
+        "each": 4.1,
+        "byAmount": 6.1,
+        "median": 3.2
+      },
+      "IRL": {
+        "loans": 1900,
+        "each": 10.1,
+        "byAmount": 10,
+        "median": 10.2
+      },
+      "ITA": {
+        "loans": 72957,
+        "each": 4,
+        "byAmount": 4.1,
+        "median": 3.5
+      },
+      "LTU": {
+        "loans": 489,
+        "each": 3.4,
+        "byAmount": 5.2,
+        "median": 2.9
+      },
+      "LUX": {
+        "loans": 6,
+        "each": 24.8,
+        "byAmount": 26.3,
+        "median": 29.1
+      },
+      "LVA": {
+        "loans": 55,
+        "each": 4,
+        "byAmount": 6.3,
+        "median": 1.9
+      },
+      "MLT": {
+        "loans": null
+      },
+      "NLD": {
+        "loans": 6591,
+        "each": 1.5,
+        "byAmount": 2.1,
+        "median": 1.3
+      },
+      "POL": {
+        "loans": 11648,
+        "each": 2.8,
+        "byAmount": 0.8,
+        "median": 1.6
+      },
+      "PRT": {
+        "loans": 11939,
+        "each": 3.9,
+        "byAmount": 5,
+        "median": 3
+      },
+      "ROU": {
+        "loans": 8609,
+        "each": 4.3,
+        "byAmount": 5.8,
+        "median": 3.2
+      },
+      "SWE": {
+        "loans": 4094,
+        "each": 1.3,
+        "byAmount": 2.3,
+        "median": 0.3
+      },
+      "SVN": {
+        "loans": 1175,
+        "each": 2.4,
+        "byAmount": 3.2,
+        "median": 0
+      },
+      "SVK": {
+        "loans": 707,
+        "each": 3.2,
+        "byAmount": 4,
+        "median": 2.7
+      }
+    }
+  }
+}

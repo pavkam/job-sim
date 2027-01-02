@@ -9,6 +9,7 @@
  */
 export const ENTERED = {
   facts: {
+    'lead': ['debt_due','company_creditors'],
     'architect': [
       'economy_inflation_expected', 'economy_monetary_regime', 'economy_policy_rate',
     ],
@@ -61,6 +62,7 @@ export const ENTERED = {
     ],
   },
   episodes: {
+    'lead': ['crisis_policy'],
     'architect': [
       'price_crises',
     ],

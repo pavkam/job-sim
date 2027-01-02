@@ -37,6 +37,12 @@ We checked 191 pairs in the 1 January 2027 build. In 21 countries the bank estim
 
 **A check before filling both together.** Leave each of the 30 countries with two reported figures out in turn. Take the other 29 countries' median debt relative to GDP and multiply by their median bank share of debt. The typical error on bank loans, measured by the larger of estimate divided by observation and its reciprocal, is a factor of 1.45. Using the median bank loans alone gives 1.48. Both miss by more than a factor of two in five countries. Knowing total debt first lowers the typical factor to 1.24. All 30 pairs have different years and the sample is mostly European. A joint estimate would make the numbers add up but has little evidence behind it for the 16 countries. For now [the loan calculation](../model/lost-loans.md) declines the split.
 
+## Creditor shares and credit conditions on 2 January
+
+The 191 pairs include one world aggregate. The [replay](../../scripts/data/creditor_shares.mjs) confirms 21 excess estimates and five reported totals among them. All 30 pairs of reported amounts use different years. The [creditor calculation](../model/company-creditors.md) now uses shares from one dated sheet for 25 of the reported pairs. Five stay combined. The US lower bound comes from a separate matched account and sits outside the 30. All previous reported amounts remain available.
+
+Run `CREDIT_TRIAL=1 npx vitest run --project logic src/engine/proofs/creditorBasis.test.ts` after building the data. The trial compares the old ratio with the new rule for all 30 economies. It removes 8% of work in each of two years. With the lending response off, the total losses to all lenders and the property amounts stayed identical in every month. With the same illustrative bank in each economy, a zero profit margin and a 17-month adjustment period, minimum lending rose in 26 cases and fell in four. The largest absolute change was 0.4643 percentage points of starting loans. These are sensitivity results. In the five combined cases the separate bank loss channel is unavailable.
+
 ## Brazil
 The tables of Brazil's central bank are under the Open Database License, which passes on to every table made from them. So none is taken, and no median reads its numbers. Three figures of November 2026 are quoted, for Brazil alone: loans for homes and all loans to people (31%), and loans to companies (20.28% of GDP). BIS, World Bank and OECD don't have them.
 

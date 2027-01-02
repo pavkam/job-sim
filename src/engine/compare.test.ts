@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { emptyScenario, GROUP_IDS } from '../contract';
+import { emptyScenario, GROUP_IDS, INDICATORS } from '../contract';
 import { compareCrisis, countryIn, History } from './compare';
 import { EXAMPLE_EFFECTS, exampleCountry } from './example';
 import type { PackedEpisode } from './files';
@@ -66,6 +66,25 @@ const episodes = [
   record('public_debt', 2029, publicDebt.values[36]!),
 ];
 const source = { id: 'known', title: 'Known', publisher: '', url: '', accessed: '', licence: '' };
+it('uses only the opening year rate and identifies a gap instead of copying a later year', () => {
+  const today = exampleCountry('USA', { policy_rate: 0.03 });
+  const past = new History(
+    'USA',
+    [record('policy_rate', 2007, 0.0425), record('policy_rate', 2008, 0.00125)],
+    { sources: { known: source }, methods: {} },
+  );
+  expect(countryIn(today, 2007, past).country.facts.policy_rate).toEqual({
+    value: 0.0425,
+    year: 2007,
+    quality: 'measured',
+  });
+  expect(countryIn(today, 2008, past).country.facts.policy_rate?.value).toBe(0.00125);
+  expect(countryIn(today, 2008, past).ofToday).not.toContain('policy_rate');
+  const earlier = countryIn(today, 2006, past);
+  expect(earlier.ofToday).toContain('policy_rate');
+  expect(earlier.country.facts.policy_rate).toEqual(today.facts.policy_rate);
+});
+
 it('prefers a historical benefit amount over a current monthly schedule', () => {
   const today = exampleCountry('USA', {
     benefit_paid_months: 6,
@@ -108,5 +127,6 @@ it('says where a figure comes from, what was fitted and what is missing', () => 
   ]);
   expect(result.figures.filter(({ fitted }) => fitted).map(({ id }) => id)).toEqual(['gini']);
   expect(figure('badLoans').real).toBeUndefined();
-  expect(result.ofToday).toHaveLength(14);
+  expect(result.ofToday).toContain(INDICATORS.find(one => one.id === 'policy_rate')!.what);
+  expect(result.ofToday).toHaveLength(15);
 });

@@ -36,6 +36,7 @@ import {
   type Quality,
   type Question,
   type Run,
+  type RunLost,
   type SimulatedFigure,
   type Unit,
 } from '../contract';
@@ -598,6 +599,7 @@ export function explainRun(
   const hasArriving =
     figure.id === 'consumption' &&
     (country.iso3 === WORLD || causes.some(({ cause }) => cause.id === 'profitsAbroad'));
+  const loss = figure.id === 'bankLosses' ? run.places?.lost : undefined;
   const steps: ExplanationStep[] = isAdded
     ? addedByYear(values, month, run.scenario.from)
     : [
@@ -611,6 +613,7 @@ export function explainRun(
           ? []
           : [{ text: 'Change since then', value: value - before, unit }]),
         ...(figure.of === 'gap' ? fifthsAt(run, month) : []),
+        ...creditorSteps(loss, month),
         {
           text: 'In this month, each number rounded',
           ...(figure.of === 'gap' && { formula: 'highest ÷ lowest' }),
@@ -661,7 +664,13 @@ export function explainRun(
               ] as const)
             : []),
           ...(run.banks && (figure.id === 'bankLosses' || figure.id === 'bankRescue')
-            ? (['bank_capital_to_risk_assets', 'bank_loans_companies'] as const)
+            ? ([
+                'bank_capital_to_risk_assets',
+                'bank_loans_companies',
+                'company_debt',
+                'company_monetary_loan_share',
+                'company_foreign_creditor_share',
+              ] as const)
             : []),
           ...(isPrices ? USUAL_PRICES : []),
           // The level is the sum of the lines where they are known.
@@ -698,6 +707,10 @@ export function explainRun(
     }),
     limits: [
       OF_A_PLACE[figure.id],
+      loss?.combinedBecause,
+      loss?.all
+        ? 'The lender breakdown covers failures beyond an ordinary month, before any extra closures caused by machines. Property loans are counted separately.'
+        : undefined,
       figure.id === 'profits' || figure.id === 'taxRevenue' || figure.id === 'priceLevel'
         ? run.materials
           ? 'Fuel, ores and food have a common world price. It changes with the orders of the countries in this run.'
@@ -1093,4 +1106,32 @@ function pick(run: Run, figure: SimulatedFigure, isWorld: boolean): Picked {
         run.sectors.find(({ id }) => id === figure.id)?.people,
       );
   }
+}
+
+/** A separate breakdown. Only the local monetary share can enter bank losses. */
+export function creditorSteps(loss: RunLost | undefined, month: number): ExplanationStep[] {
+  if (!loss?.all) {
+    return [];
+  }
+  const step = (text: string, values: Float64Array): ExplanationStep => ({
+    text,
+    whole: true,
+    value: values[month]! * 12,
+    unit: 'usd_per_year',
+  });
+  const steps = [step('Company losses across all lenders, excluding property', loss.all)];
+  if (loss.banks && loss.others) {
+    steps.push(
+      step('Of which, on loans from banks and other monetary institutions here', loss.banks),
+    );
+    if (loss.abroad && loss.othersHere) {
+      steps.push(
+        step('Of which, owed abroad', loss.abroad),
+        step('Of which, owed to other lenders here', loss.othersHere),
+      );
+    } else {
+      steps.push(step('Of which, owed to remaining lenders here and abroad', loss.others));
+    }
+  }
+  return steps;
 }
