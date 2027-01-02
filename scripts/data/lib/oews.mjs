@@ -1,14 +1,18 @@
 // US occupations from BLS OEWS (May 2025) mapped to ISCO-08 through the BLS crosswalks, summed into our occupations. Shared by labour_oews.mjs and labour_occupation_fill.mjs.
 import { readXlsx, readXls } from './office.mjs';
+import { localFile } from './releases.mjs';
 import { readTable } from './csv.mjs';
 
 export function usOccupations() {
-  const oews = readXlsx('data/raw/bls/oesm25nat/oesm25nat/national_M2025_dl.xlsx');
+  const [book,isco,soc] = ['oews','isco','soc'].map(key=>localFile(key));
+  const oews = readXlsx(book);
+  for(const name of ['O_GROUP','OCC_CODE','TOT_EMP','A_MEAN']) {if(!oews[0]?.includes(name)) {throw new Error('Missing national OEWS column '+name);}}
   const H = oews[0]; const ix = (n) => H.indexOf(n);
   const jobs = oews.slice(1).filter((r) => r[ix('O_GROUP')] === 'detailed').map((r) => ({ soc: r[ix('OCC_CODE')].trim(), emp: +r[ix('TOT_EMP')], mean: +r[ix('A_MEAN')], hasMean: /^[0-9.]+$/.test(r[ix('A_MEAN')]) }));
   const all = oews.slice(1).find((r) => r[ix('O_GROUP')] === 'total'); const allEmp = +all[ix('TOT_EMP')]; const allMean = +all[ix('A_MEAN')];
-  const iscoRows = readXls('data/raw/bls/ISCO_SOC_Crosswalk.xls').filter((r) => /^\d{4}$/.test(r[0].trim()) && /^\d\d-\d{4}$/.test(r[3].trim()));
-  const soc10to18 = readXlsx('data/raw/bls/soc_2010_to_2018_crosswalk.xlsx').filter((r) => /^\d\d-\d{4}$/.test(r[0].trim()) && /^\d\d-\d{4}$/.test(r[2].trim()));
+  const iscoRows = readXls(isco).filter((r) => /^\d{4}$/.test(r[0].trim()) && /^\d\d-\d{4}$/.test(r[3].trim()));
+  const soc10to18 = readXlsx(soc).filter((r) => /^\d\d-\d{4}$/.test(r[0].trim()) && /^\d\d-\d{4}$/.test(r[2].trim()));
+  if(!iscoRows.length || !soc10to18.length){throw new Error('Both ISCO-08 and 2010 to 2018 SOC crosswalks are required');}
   const iscoOf10 = new Map(); for (const r of iscoRows) { const k = r[3].trim(); (iscoOf10.get(k) ?? iscoOf10.set(k, new Set()).get(k)).add(r[0].trim()); }
   const old = new Map(); for (const r of soc10to18) { const k = r[2].trim(); (old.get(k) ?? old.set(k, new Set()).get(k)).add(r[0].trim()); }
   // SOC 2018 > ISCO-08 4-digit

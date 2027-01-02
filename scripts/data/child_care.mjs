@@ -4,9 +4,12 @@ import { spawn } from 'node:child_process';
 import { createReadStream, existsSync, mkdirSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { keep } from '../world/records.mjs';
+import { localFile } from './lib/releases.mjs';
 import { curl } from './lib/download.mjs';
 import { readXlsx } from './lib/office.mjs';
 
+// https://apps.bea.gov/national/Release/TXT/NipaDataA.txt
+const nipa = localFile('nipaChecks');
 const RAW = 'data/raw/child_care';
 /** The day the files were fetched. It changes when they are fetched again, not when this runs again. */
 const FETCHED = '2026-12-31';
@@ -20,8 +23,6 @@ const FILES = {
   'nes21.zip': `${CENSUS}/nonemployer-statistics/data/2021/NS2100NONEMP.zip`,
   'sas_Table2.xlsx': `${CENSUS}/sas/tables/time-series/sas-latest/Table2.xlsx`,
   'pf31.xlsx': 'https://webfs.oecd.org/Els-com/Family_Database/PF3_1_Public_spending_on_childcare_and_early_education.xlsx',
-  // All annual series of the national accounts, 30 MB.
-  'NipaDataA.txt': 'https://apps.bea.gov/national/Release/TXT/NipaDataA.txt',
 };
 mkdirSync(RAW, { recursive: true });
 for (const [name, url] of Object.entries(FILES)) {
@@ -77,7 +78,7 @@ function sales(year) {
 }
 /** Millions of dollars in the national accounts. */
 const accounts = {};
-for await (const line of lines(createReadStream(`${RAW}/NipaDataA.txt`))) {
+for await (const line of lines(createReadStream(nipa))) {
   const [, series, year, value] = /^(A191RC|DCHCRC|DNSCRC),(\d{4}),"?([\d,]+)/.exec(line) ?? [];
   if (series) {
     accounts[`${series} ${year}`] = Number(value.replaceAll(',', ''));

@@ -34,6 +34,18 @@ export function priorHold(url) {
         'IMF update unavailable until explicit authority for automated bulk transfer and reuse of this release is documented',
     };
   }
+  if (
+    /(^|\.)bls\.gov$/.test(domain) ||
+    domain === 'dataverse.nl' ||
+    domain === 'bulks-faostat.fao.org' ||
+    (domain === 'apps.bea.gov' &&
+      /^\/(?:international\/xls|national\/release\/txt)\//i.test(new URL(url).pathname))
+  ) {
+    return {
+      state: 'refused',
+      reason: 'this release requires a verified local file, not a network request',
+    };
+  }
   return null;
 }
 

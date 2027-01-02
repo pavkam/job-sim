@@ -8,9 +8,12 @@ import { mkdirSync } from 'node:fs';
 import { parseLine, toCsv } from './lib/csv.mjs';
 import { donors, median } from './lib/fill.mjs';
 import { pdfText, quoteFrom } from './lib/pdf.mjs';
+import { housingRelease } from '../sources/housing.mjs';
 import { curl } from './lib/download.mjs';
 import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
+// One verified BEA release supplies both tax ratios and upkeep.
+const usa = housingRelease();
 const RAW = 'data/raw/home_lending';
 const READ = '2026-12-30';
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) research-data-reader';
@@ -30,9 +33,6 @@ const FILES = {
   irl_loans: ['national/irl_loans.csv', 'https://opendata.centralbank.ie/dataset/19a3f8f6-d20d-421f-8818-591780225567/resource/0c86bb22-83c4-47ee-973e-07736b36a021/download/newmortgagelendingoverview.csv'],
   mlit: ['jpn/rep3.pdf', 'https://www.mlit.go.jp/report/press/content/002012180.pdf'],
   revenue: ['tax/rev.csv', 'https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_COMP_GLOBAL@DF_RSGLOBAL,/..S13.T_4100+T_4110+T_4120._T.XDC+PT_B1GQ.A?dimensionAtObservation=AllDimensions&startPeriod=2020&endPeriod=2025'],
-  // Not fetched: the robots file of apps.bea.gov bars the path. A person saves it from
-  // https://apps.bea.gov/national/Release/TXT/NipaDataA.txt to data/raw/home_lending/usa/NipaDataA.txt.
-  bea: ['usa/NipaDataA.txt', undefined],
 };
 const path = (id) => {
   const [name, url] = FILES[id];
@@ -178,8 +178,7 @@ for (const iso3 of places) {
     put(iso3, 'home_tax_gdp', all.v * half, all.y, 'oecd_revenue_homes', 'Revenue Statistics, 4100 recurrent taxes on immovable property, share of GDP, ' + all.y, 'estimated', 'm_home_tax_gdp', 'The country reports only the tax of all owners, firms too. We gave homes ' + Math.round(100 * half) + '% of it, the middle share of ' + split.size + ' countries that report both.');
   }
 }
-const bea = new Map(readFileSync(path('bea'), 'utf8').split('\n').map((l) => parseLine(l)).filter((r) => ['A191RC', 'B1031C'].includes(r[0])).map((r) => [r[0] + '|' + r[1], Number(r[2].replaceAll(',', ''))]));
-put('USA', 'home_tax_gdp', bea.get('B1031C|2025') / bea.get('A191RC|2025'), 2025, 'bea_housing_sector', 'Table 7.4.5, line 15, taxes on production and imports of the housing sector, over GDP (table 1.1.5, line 1), 2025', 'measured', '', 'All taxes on housing, nearly all of them property tax.');
+put('USA', 'home_tax_gdp', usa.home_tax_gdp, usa.year, 'bea_housing_sector', 'Table 7.4.5, line 15, taxes on production and imports of the housing sector, over GDP (table 1.1.5, line 1), 2025', 'measured', '', 'All taxes on housing, nearly all of them property tax.');
 
 // Gaps, for the countries where we know what homes earn and cost
 const FILL = { home_loan_to_price: 'loan', home_loan_years: 'length', home_cash_share: 'share', homes_sold_share: 'share', home_sale_months: 'time', home_tax_gdp: 'tax' };

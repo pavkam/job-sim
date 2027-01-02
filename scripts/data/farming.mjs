@@ -1,12 +1,13 @@
 // Who works on the farms of a country, how much of their crop farm households eat themselves, and how much capital stands behind each worker.
 // Run: node scripts/data/farming.mjs (RESUME=1 reuses the downloads in data/raw/farming)
-import { execFileSync } from 'node:child_process';
+import { localFile } from './lib/releases.mjs';
+import { capitalAmount, countryCodes, farmTables, surveyAmount } from '../sources/farms.mjs';
 import { mkdirSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { parseLine, quote } from './lib/csv.mjs';
 import { pdfText } from './lib/pdf.mjs';
 import { curl } from './lib/download.mjs';
-import { existsSync, readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
+import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
@@ -24,18 +25,9 @@ const facts = [];
 const checks = [];
 const check = (iso, indicator, category, kind, source, second, difference, result, note, year = '', compared = '') =>
   checks.push([iso, indicator, category, kind, source, second, difference, result, WHO, READ, note, year, compared]);
-const table = (path, keep) => {
-  const [head, ...lines] = readFileSync(path, 'utf8').replace(/^\uFEFF/, '').trim().split(/\r?\n/);
-  const names = parseLine(head);
-  return lines.filter(keep).map((l) => Object.fromEntries(parseLine(l).map((x, i) => [names[i], x])));
-};
-// The FAO's bulk files are zipped.
-const unzip = (code, name) => {
-  fetchTo('https://bulks-faostat.fao.org/production/' + name + '_E_All_Data_(Normalized).zip', code + '.zip');
-  mkdirSync(RAW + code, { recursive: true });
-  execFileSync('unzip', ['-qo', RAW + code + '.zip', '-d', RAW + code]);
-  return RAW + code + '/' + readdirSync(RAW + code).find((f) => f.includes('Normalized'));
-};
+const { capital, work, surveys } = farmTables();
+// https://unstats.un.org/unsd/methodology/m49/overview/
+const M49 = countryCodes(readFileSync(localFile('m49'),'utf8'));
 
 // ---- who works there
 const STATUS = ['employees', 'employers', 'alone', 'helping'];
@@ -114,7 +106,6 @@ for (const set of ['lfsa_eegan2', 'lfsa_egan2']) {
   }
 }
 // The FAO's own reading of household surveys, for poorer countries
-const surveys = table(unzip('RLIS', 'Rural_Livelihoods_Indicators'), (l) => /Value of crop used for own consumption|Employees in agriculture, share|Share of hired non-family/.test(l)).filter((r) => r.Qualifier === 'National' && r.Element === 'Value');
 const UN = Object.fromEntries(readTable('data/taxonomy/countries.csv').map((c) => [c.name, c.iso3]));
 const NAMES = { 'Bolivia (Plurinational State of)': 'BOL', 'United Republic of Tanzania': 'TZA', 'Viet Nam': 'VNM', "Côte d'Ivoire": 'CIV', Kyrgyzstan: 'KGZ' };
 const place = (survey) => {
@@ -130,12 +121,13 @@ const rulis = {};
 const rounds = {};
 for (const r of surveys) {
   const [iso, year] = place(r.Survey);
-  const kind = r.Indicator.startsWith('Value') ? 'eaten' : r.Indicator.startsWith('Employees') ? 'employees' : 'hired';
+  const kind = r['Indicator Code'] === '24254' ? 'eaten' : 'employees';
+  const survey = surveyAmount(r);
   if (kind === 'eaten') {
-    (rounds[iso] ??= []).push([year, Number(r.Value) / 100]);
+    (rounds[iso] ??= []).push([year, survey.value]);
   }
   if (!((rulis[iso] ??= {})[kind]?.year > year)) {
-    rulis[iso][kind] = { year, value: Number(r.Value) / 100, survey: r.Survey };
+    rulis[iso][kind] = { year, ...survey };
   }
 }
 for (const [iso, { key, newest, left, shares }] of Object.entries(status)) {
@@ -181,7 +173,7 @@ for (const [iso, { key, newest, left, shares }] of Object.entries(status)) {
 // ---- how much of their crop farm households use themselves
 for (const [iso, { eaten }] of Object.entries(rulis)) {
   if (eaten && COUNTRIES.has(iso)) {
-    facts.push([iso, 'farm_eaten_share', '', round(eaten.value), 'share', eaten.year, 'fao_rulis', 'Value of crop used for own consumption, share of total value of crop production, ' + eaten.survey + ', National', 'modelled', '', 'The average over farm households, where a small farm counts as much as a large one. Of the whole harvest of the country a smaller part is eaten at home']);
+    facts.push([iso, 'farm_eaten_share', '', round(eaten.value), 'share', eaten.year, 'fao_rulis', 'Value of crop used for own consumption, share of total value of crop production, ' + eaten.survey + ', National', 'modelled', '', 'FAO estimates the average across farm households (flag E). A small farm counts as much as a large one. The share of the national harvest used at home weights larger producers more heavily.']);
     const [before] = rounds[iso].filter(([y]) => y < eaten.year).sort((a, b) => (a[0] < b[0] ? 1 : -1));
     if (before) {
       const steady = Math.abs(before[1] - eaten.value) < 0.1;
@@ -193,16 +185,6 @@ for (const [iso, { eaten }] of Object.entries(rulis)) {
 }
 // ---- capital behind each worker
 // The FAO's area codes are the numbers of the UN, whose own list has both. Kosovo isn't in it.
-const M49 = { 412: 'XKX' };
-for (const [, line] of readFileSync(fetchTo('https://unstats.un.org/unsd/methodology/m49/overview/', 'm49_overview.html'), 'utf8').matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)) {
-  const cells = [...line.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1].replace(/<[^>]*>/g, '').trim());
-  if (/^[A-Z]{3}$/.test(cells[11] ?? '')) {
-    M49[String(Number(cells[9]))] = cells[11];
-  }
-}
-if (Object.keys(M49).length < 240) {
-  throw new Error('The list of country codes is too short');
-}
 const code = (r) => M49[String(Number(r['Area Code (M49)'].replace(/'/g, '')))];
 const latest = (rows) => {
   const out = {};
@@ -214,18 +196,16 @@ const latest = (rows) => {
   }
   return out;
 };
-const capital = table(unzip('CS', 'Investment_CapitalStock'), (l) => l.includes('Net Capital Stocks'));
-const FLAGS = { A: 'official', E: 'estimated', I: 'filled in by the FAO', X: 'from another organization' };
+const FLAGS = { A: 'reports an official stock', E: 'estimates the stock', F: 'flags the stock as a forecast', I: 'filled in the stock', X: 'uses another publisher for the stock' };
 const stock = latest(capital.filter((r) => r.Element === 'Value US$'));
 const real = latest(capital.filter((r) => r.Element === 'Value US$, 2015 prices'));
-const work = table(unzip('OEA', 'Employment_Indicators_Agriculture'), (l) => /ILO modelled estimates|value added per worker/i.test(l));
 const added = latest(work.filter((r) => r.Indicator.startsWith('Agriculture value added per worker') && r.Sex === 'Total'));
 const hands = latest(work.filter((r) => r.Indicator === 'Employment in agriculture - ILO modelled estimates' && r.Sex === 'Total' && r.Unit === '1000 No'));
 for (const [iso, years] of Object.entries(stock)) {
   const year = Object.keys(years).sort().reverse().find((y) => hands[iso]?.[y] && Number(hands[iso][y].Value) > 0);
   if (year) {
-    const value = (Number(years[year].Value) * 1000) / Number(hands[iso][year].Value);
-    facts.push([iso, 'farm_capital_per_worker', '', round(value), 'usd', year, 'fao_farm_capital', 'Net Capital Stocks (Agriculture, Forestry and Fishing), Value US$, ' + year + ', and Employment in agriculture - ILO modelled estimates, ' + year, 'estimated', 'm_farm_capital', 'Machines, buildings, herds and planted trees, without the land. The FAO marks the figure for the capital as ' + (FLAGS[years[year].Flag] ?? 'unclear')]);
+    const {value,stockFlag,workerFlag} = capitalAmount(years[year],hands[iso][year]);
+    facts.push([iso, 'farm_capital_per_worker', '', round(value), 'usd', year, 'fao_farm_capital', 'Net Capital Stocks (Agriculture, Forestry and Fishing), Value US$, ' + year + ', and Employment in agriculture - ILO modelled estimates, ' + year, 'estimated', 'm_farm_capital', 'Machines, buildings, herds and planted trees, without land. FAO ' + FLAGS[stockFlag] + ' (' + stockFlag + '). Worker counts come from ILO estimates (' + workerFlag + ').']);
     const ratio = Number(real[iso]?.[year]?.Value) * 1000 / Number(hands[iso][year].Value) / Number(added[iso]?.[year]?.Value);
     const odd = !(ratio >= 0.3 && ratio <= 10);
     check(iso, 'farm_capital_per_worker', '', 'range', '', '', '', odd ? 'differs_open' : 'no_second_source', Number.isFinite(ratio) ? 'The capital is ' + ratio.toFixed(1) + ' times what farming adds in a year, both in the prices of 2015. In most countries it is between 0.6 and 4.3 times' + (odd ? '. This one is far outside' : '') : 'We have no value added to set it against');

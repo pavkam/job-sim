@@ -1,0 +1,265 @@
+{
+  "pwt11": {
+    "source": "pwt_110",
+    "file": "pwt110.xlsx",
+    "publisher": "Groningen Growth and Development Centre",
+    "edition": "Feenstra, Inklaar and Timmer, Penn World Table 11.0, Dataverse file 554105",
+    "terms": "CC BY 4.0, credit the publisher and describe the changes",
+    "scope": "Data sheet, rnna and rgdpna at 2021 national prices, annual delta",
+    "read": "2026-12-29",
+    "sha256": null
+  },
+  "pwt10": {
+    "source": "pwt_1001",
+    "file": "pwt1001.dta",
+    "publisher": "Groningen Growth and Development Centre",
+    "edition": "Feenstra, Inklaar and Timmer, Penn World Table 10.01, Dataverse file 354098",
+    "terms": "CC BY 4.0, credit the publisher and describe the changes",
+    "scope": "countrycode, year and labsh, share of labour compensation",
+    "read": "2026-12-29",
+    "sha256": null
+  },
+  "wiod": {
+    "source": "wiod_2016",
+    "file": "NIOTS.zip",
+    "publisher": "Groningen Growth and Development Centre",
+    "edition": "Timmer and coauthors, WIOD national tables, November 2016, Dataverse file 199099",
+    "terms": "CC BY 4.0, credit the publisher and describe the changes",
+    "scope": "43 national workbooks, 2014, CONS_h and GO, millions of current US dollars",
+    "read": "2026-12-29",
+    "sha256": "ac0b35c89a09e99e67ea67324b0f7c107b0ffb709b27d4088fe548215e64c583"
+  },
+  "cs": {
+    "source": "fao_farm_capital",
+    "file": "CS.zip",
+    "publisher": "FAO, FAOSTAT",
+    "edition": "Investment CapitalStock, table dated 2025-06-12",
+    "terms": "CC BY 4.0, credit the publisher and describe the changes",
+    "scope": "Net Capital Stocks (Agriculture, Forestry and Fishing), current million USD",
+    "read": "2026-12-30",
+    "sha256": "f41889a16f4d97a45b51f2fbe6bf20aa1e7d008a7067b29c3fdecb50a6408047"
+  },
+  "oea": {
+    "source": "fao_farm_capital",
+    "file": "OEA.zip",
+    "publisher": "FAO, FAOSTAT",
+    "edition": "Employment Indicators Agriculture, table dated 2026-06-16",
+    "terms": "CC BY 4.0, credit the publisher and describe the changes, retain ILO credit and its conditions",
+    "scope": "ILO modelled employment, total, thousands of people",
+    "read": "2026-12-30",
+    "sha256": "6853b41f9f965f4a605ed57b42e39a8a9617344161b2e14aedb1bfd7f6cb90fc"
+  },
+  "rlis": {
+    "source": "fao_rulis",
+    "file": "RLIS.zip",
+    "publisher": "FAO, FAOSTAT",
+    "edition": "Rural Livelihoods Indicators, table dated 2026-07-23",
+    "terms": "CC BY 4.0, credit the publisher and describe the changes, published aggregates only",
+    "scope": "Household crop use and labour survey estimates, national, percent",
+    "read": "2026-12-30",
+    "sha256": "9c46c83b2ea5830e46c41747a2d478bb7087b7f49c9120396064f1df850b1629"
+  },
+  "nipa": {
+    "source": "bea_housing_sector",
+    "file": "NipaDataA.txt",
+    "publisher": "U.S. Bureau of Economic Analysis",
+    "edition": "Annual NIPA series through 2025, snapshot read 2026-12-30",
+    "terms": "US government work, retain attribution and exclude third-party material",
+    "scope": "B1031C, B1027C, A191RC, million USD",
+    "read": "2026-12-30",
+    "sha256": "ee5f1db60c96fa17784a6efe7c728f57a993187318b2989bea2fd296fd7f5b3c"
+  },
+  "nipaChecks": {
+    "source": "bea_nipa_annual",
+    "file": "NipaDataA.txt",
+    "publisher": "U.S. Bureau of Economic Analysis",
+    "edition": "Annual NIPA series, snapshot cited 2026-12-29",
+    "terms": "US government work, retain attribution and exclude third-party material",
+    "scope": "Child care 2021 and 2022 and national accounts 2007 and 2009, million USD",
+    "read": "2026-12-29",
+    "sha256": "ee5f1db60c96fa17784a6efe7c728f57a993187318b2989bea2fd296fd7f5b3c"
+  },
+  "table9b": {
+    "source": "oecd_balance_sheets",
+    "file": "t9b_homes.csv",
+    "publisher": "OECD",
+    "edition": "Annual table 9B, version 1.1 through 2025",
+    "terms": "CC BY 4.0, credit the publisher and describe the changes, preserve source notices",
+    "scope": "USA, N111N and N211N, total economy and households, current million USD",
+    "read": "2026-12-30",
+    "sha256": "8de9f5c14236f3317f00c45efd1a423253451ba3fb85f033668e4a79939eb065"
+  },
+  "inward": {
+    "source": null,
+    "file": "fdius-ubo-detailed-country-position-2020-2025.xlsx",
+    "publisher": "U.S. Bureau of Economic Analysis",
+    "edition": "Direct investment, 2020–25",
+    "terms": "US government work, retain attribution and exclude third-party material",
+    "scope": "Inward historical-cost position by ultimate owner, million USD",
+    "read": null,
+    "sha256": null
+  },
+  "income": {
+    "source": null,
+    "file": "fdius-ubo-ctry-by-ind-income-2020-2025.xlsx",
+    "publisher": "U.S. Bureau of Economic Analysis",
+    "edition": "Direct investment, 2020–25",
+    "terms": "US government work, retain attribution and exclude third-party material",
+    "scope": "Inward income by ultimate owner and industry, without current-cost adjustment, million USD",
+    "read": null,
+    "sha256": null
+  },
+  "outward": {
+    "source": null,
+    "file": "usdia-detailedcountry-2020-2025.xlsx",
+    "publisher": "U.S. Bureau of Economic Analysis",
+    "edition": "Direct investment, 2020–25",
+    "terms": "US government work, retain attribution and exclude third-party material",
+    "scope": "Corrected outward income by host, without current-cost adjustment, million USD",
+    "read": null,
+    "sha256": null
+  },
+  "deciles": {
+    "source": "bls_ce_2023",
+    "file": "ce_deciles_2023.xlsx",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "edition": "CE 2023 Table 1110",
+    "terms": "US government work, retain attribution and exclude third-party material",
+    "scope": "Annual expenditure by tenth of income before tax, USD",
+    "read": "2026-12-29",
+    "sha256": null
+  },
+  "quintiles": {
+    "source": "bls_ce_quintiles_2023",
+    "file": "ce_quintiles_2023.xlsx",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "edition": "CE 2023 Table 1101",
+    "terms": "US government work, retain attribution and exclude third-party material",
+    "scope": "Annual expenditure by fifth of income before tax, USD",
+    "read": "2026-12-30",
+    "sha256": null
+  },
+  "cx": {
+    "source": "bls_ce_series",
+    "file": "cx.data.1.AllData",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "edition": "CE, 2023 observations",
+    "terms": "US government work, retain attribution and exclude third-party material",
+    "scope": "CXU annual means in USD by fifth of income before tax, LB0102–LB0106",
+    "read": "2026-12-30",
+    "sha256": null
+  },
+  "cxSeries": {
+    "source": "bls_ce_series",
+    "file": "cx.series",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "edition": "CE, 2023 definitions",
+    "terms": "US government work, retain attribution and exclude third-party material",
+    "scope": "Series definitions for the CXU means",
+    "read": "2026-12-30",
+    "sha256": null
+  },
+  "rent": {
+    "source": "bls_api_ce",
+    "file": "bls_rent.json",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "edition": "CE 2022–24, annual means",
+    "terms": "US government work, retain attribution and exclude third-party material",
+    "scope": "2023 rented dwellings, expenditure, pensions and contributions in USD by fifth",
+    "read": "2026-12-30",
+    "sha256": "8da45296db80dc898dc38c4237f55cbbf1c9697cbff1bbc13379a49055805f55"
+  },
+  "cxApi": {
+    "source": "bls_api_ce",
+    "file": "ce_annual.json",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "edition": "CE 2006–25, annual means",
+    "terms": "US government work, retain attribution and exclude third-party material",
+    "scope": "CXU annual amounts in USD, fifths before tax, response series combined once",
+    "read": "2026-12-30",
+    "sha256": null
+  },
+  "cpi": {
+    "source": "bls_cpi",
+    "file": "cpi.json",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "edition": "CPI-U 2006–15",
+    "terms": "US government work, retain attribution and exclude third-party material",
+    "scope": "CUUR0000SA0, all items index, twelve months per year",
+    "read": "2026-12-30",
+    "sha256": null
+  },
+  "flows": {
+    "source": "bls_cps_flows",
+    "file": "bls_LNS17100000.json",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "edition": "CPS monthly 2026",
+    "terms": "US government work, retain attribution and exclude third-party material",
+    "scope": "LNS17100000, unemployed to employed, seasonally adjusted, thousands",
+    "read": "2026-12-29",
+    "sha256": null
+  },
+  "stock": {
+    "source": "bls_cps_flows",
+    "file": "bls_LNS13000000.json",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "edition": "CPS monthly 2026",
+    "terms": "US government work, retain attribution and exclude third-party material",
+    "scope": "LNS13000000, unemployment in preceding month, seasonally adjusted, thousands",
+    "read": "2026-12-29",
+    "sha256": null
+  },
+  "compensation": {
+    "source": "bls_ecec_mfg",
+    "file": "bls_ecec_mfg.json",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "edition": "ECEC 2026",
+    "terms": "US government work, retain attribution and exclude third-party material",
+    "scope": "CMU2013000000000D, compensation per hour, manufacturing, USD",
+    "read": "2026-12-30",
+    "sha256": null
+  },
+  "oews": {
+    "source": "bls_oews_2025",
+    "file": "national_M2025_dl.xlsx",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "edition": "OEWS May 2025, national",
+    "terms": "US government work, retain attribution and exclude third-party material",
+    "scope": "SOC 2018 detailed occupations, TOT_EMP people and A_MEAN annual USD",
+    "read": "2026-12-29",
+    "sha256": null,
+    "previousCopy": "852250997ceff9b721ff68f63e877d818f9c1ec8b1b69dd367958faedd5282b2"
+  },
+  "soc": {
+    "source": "bls_soc_crosswalks",
+    "file": "soc_2010_to_2018_crosswalk.xlsx",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "edition": "SOC 2010 to 2018",
+    "terms": "US government work, retain attribution and exclude third-party material",
+    "scope": "Map 2018 through 2010, preserve splits",
+    "read": "2026-12-29",
+    "sha256": null,
+    "previousCopy": "f3a847561562d3e5a30eb848f2902a5f7b02e9c48b3d7f2cc8879899fbc242a7"
+  },
+  "isco": {
+    "source": "bls_soc_crosswalks",
+    "file": "ISCO_SOC_Crosswalk.xls",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "edition": "ISCO-08 to SOC 2010",
+    "terms": "US government work, retain attribution and exclude third-party material",
+    "scope": "Map SOC 2010 to ISCO-08, credit ILO classification",
+    "read": "2026-12-29",
+    "sha256": null,
+    "previousCopy": "0936c78c4ab2cb0b61d7cfe3dcf0f94d943a4e30b11dade1f11676307e2c0aae"
+  },
+  "m49": {
+    "source": null,
+    "file": "m49_overview.html",
+    "publisher": "United Nations Statistics Division",
+    "edition": "M49 country and area codes, 2026-12-30 snapshot",
+    "scope": "Codes used to join area numbers with three-letter codes",
+    "read": "2026-12-30",
+    "terms": "Country identifiers only, credit UNSD",
+    "sha256": "b9048114f6e7f2abda83bf03d4263c9d7cd1bd7230e3d0461025ee7839a7a1fb"
+  }
+}

@@ -5,6 +5,7 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { quote } from './lib/csv.mjs';
+import { localBls } from './lib/releases.mjs';
 import { curl } from './lib/download.mjs';
 import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
@@ -28,11 +29,11 @@ const must = (t, who, s) => {
   return s;
 };
 
+// https://api.bls.gov/publicAPI/v1/timeseries/data/CMU2013000000000D
+const latest=localBls('compensation',['CMU2013000000000D'],/^Q0[1-4]$/)[0].data[0];
 const fo = html('https://fortune.com/2026/10/16/when-will-physical-ai-robots-pay-off/', 'fortune_2026.html');
 const F1 = must(fo, 'Fortune', 'Consider a $90,000 industrial robot amortized over five years. At 2,000 working hours per year, the hardware contributes about $9 to each operating hour. Add maintenance and other expenses, and the total might approach $12.');
 const F2 = must(fo, 'Fortune', 'a robot costs $2 an hour, according to a Roland Berger study earlier this year; $10 to $12 , according to JPMorgan or more than $35, according to reports on early industrial deployments');
-const bls = JSON.parse(readFileSync(fetchTo('https://api.bls.gov/publicAPI/v1/timeseries/data/CMU2013000000000D', 'bls_ecec_mfg.json'), 'utf8'));
-const latest = bls.Results.series[0].data[0];
 const pay = Number(latest.value);
 const share = (perHour) => Number((perHour / pay).toFixed(2));
 const sv = pdf('https://digitaleconomy.stanford.edu/wp-content/uploads/2024/02/2024-01-18Beyond_AI_Exposure.pdf', 'svanberg.pdf');

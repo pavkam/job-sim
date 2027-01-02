@@ -11,6 +11,7 @@
   },
   "scripts": {
     "sources:audit": "node scripts/sources/audit.mjs",
+    "sources:replay": "node scripts/sources/replay.mjs",
     "derive": "node scripts/data/derive.mjs",
     "data": "node scripts/build-data/main.ts",
     "predev": "npm run data --silent || echo 'model/ has the problems above. Going on with the last good files.'",

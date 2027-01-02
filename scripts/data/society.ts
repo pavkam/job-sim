@@ -3,7 +3,8 @@
 // Raw downloads go to data/raw/society/ (not in Git). Downloads are parsed as JSON, never executed.
 import { mkdir } from 'node:fs/promises';
 import { fetchOpen } from './lib/download.mjs';
-import { readFile, save, writeFile } from './lib/tables.mjs';
+import { localBls } from './lib/releases.mjs';
+import { save, writeFile } from './lib/tables.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; research-client/1.0)';
 const RAW = 'data/raw/society';
@@ -32,8 +33,9 @@ async function getJson(url: string, name: string): Promise<unknown> {
       const res = await fetchOpen(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(240_000) });
       if (!res.ok) {throw new Error(url + ' -> HTTP ' + String(res.status));}
       const text = await res.text();
+      const value:unknown = JSON.parse(text);
       await writeFile(RAW + '/' + name + '.json', text);
-      return JSON.parse(text) as unknown;
+      return value;
     } catch (error) {
       last = error;
     }
@@ -98,15 +100,13 @@ function addWb(indicator: string, unit: string, data: Map<string, { value: numbe
 }
 
 // ---------- job finding rate ----------
-interface BlsSeries { seriesID: string; data: { year: string; period: string; value: string }[] }
-async function usJobFinding(): Promise<{ value: number; year: string; months: number } | undefined> {
-  const flows = (await getJson('https://api.bls.gov/publicAPI/v1/timeseries/data/LNS17100000', 'bls_LNS17100000')) as { Results?: { series: BlsSeries[] } };
-  const stock = (await getJson('https://api.bls.gov/publicAPI/v1/timeseries/data/LNS13000000', 'bls_LNS13000000')) as { Results?: { series: BlsSeries[] } };
-  if (!flows.Results?.series || !stock.Results?.series) {
-    throw new Error('BLS answered without data');
-  }
-  const f = flows.Results.series[0]?.data ?? [];
-  const s = new Map((stock.Results?.series[0]?.data ?? []).map((d) => [d.year + d.period, Number(d.value)]));
+// https://api.bls.gov/publicAPI/v1/timeseries/data/LNS17100000
+// https://api.bls.gov/publicAPI/v1/timeseries/data/LNS13000000
+function usJobFinding(): { value: number; year: string; months: number } {
+  const monthly = /^M(0[1-9]|1[0-2])$/;
+  const f = localBls('flows',['LNS17100000'],monthly)[0]!.data;
+  const stock = localBls('stock',['LNS13000000'],monthly)[0]!.data;
+  const s = new Map(stock.map(d=>[d.year + d.period,Number(d.value)]));
   const ratios: number[] = [];
   let year = '';
   for (const d of f.slice(0, 12)) {
@@ -117,7 +117,7 @@ async function usJobFinding(): Promise<{ value: number; year: string; months: nu
     ratios.push(Number(d.value) / u);
     if (!year) {year = d.year;}
   }
-  if (ratios.length === 0) {return undefined;}
+  if (ratios.length !== 12) {throw new Error('Need twelve matched months of CPS flows and opening stocks');}
   return { value: ratios.reduce((a, b) => a + b, 0) / ratios.length, year, months: ratios.length };
 }
 
@@ -163,19 +163,7 @@ function parseCsvLine(line: string): string[] {
   return out;
 }
 async function getText(url: string, name: string): Promise<string> {
-  let res = await fetchOpen(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(240_000) });
-  for (let attempt = 1; attempt < 3 && res.status >= 500; attempt++) {
-    await new Promise((done) => setTimeout(done, 5000 * attempt));
-    res = await fetchOpen(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(240_000) });
-  }
-  if ((res.status === 429 || res.status >= 500) && url.includes('sdmx.oecd.org')) {
-    // The OECD limits requests per hour and is sometimes down; its data change a few times a year, so the last download is read again.
-    console.log('OECD answered ' + String(res.status) + ', reading the last download of', name);
-    return readFile(RAW + '/' + name, 'utf8');
-  }
-  if (!res.ok) {
-    throw new Error(url + ' -> HTTP ' + String(res.status));
-  }
+  const res = await fetchOpen(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(240_000) });
   const text = await res.text();
   // A site under maintenance answers 200 with a web page; stop rather than drop its rows.
   if (!name.endsWith('.html') && /^\uFEFF?\s*</.test(text)) {
@@ -283,11 +271,7 @@ async function findexMonths(): Promise<Map<string, { value: number; year: string
   return out;
 }
 async function oecdLiquid(): Promise<Map<string, { value: number; year: string; below3: number; below6: number }>> {
-  // The OECD answers HTTP 500 to quick repeated requests; then the last download is read again.
-  const text = await (getText('https://sdmx.oecd.org/public/rest/data/OECD.WISE.INE,DSD_WEALTH@DF_WEALTH,/..SH_LFA_B...?dimensionAtObservation=AllDimensions&format=csvfilewithlabels', 'oecd_wealth.csv')).catch(async (error: unknown) => {
-    console.log('OECD wealth not reachable, reading the last download:', String(error));
-    return readFile(RAW + '/oecd_wealth.csv', 'utf8');
-  });
+  const text = await getText('https://sdmx.oecd.org/public/rest/data/OECD.WISE.INE,DSD_WEALTH@DF_WEALTH,/..SH_LFA_B...?dimensionAtObservation=AllDimensions&format=csvfilewithlabels', 'oecd_wealth.csv');
   const lines = text.split(/\r?\n/).filter((l) => l.length > 0);
   const h = parseCsvLine(lines[0] ?? '');
   const col = (n: string): number => h.indexOf(n);
@@ -546,6 +530,7 @@ async function episodes(iso2to3: Map<string, string>): Promise<Fact[]> {
 
 async function main(): Promise<void> {
   await mkdir(RAW, { recursive: true });
+  const us = usJobFinding();
   const { iso3, iso2to3 } = await wbCountries();
 
   const hom = await wbLatest('VC.IHR.PSRC.P5', iso3);
@@ -560,24 +545,13 @@ async function main(): Promise<void> {
   alone('suicide_rate', sui);
   alone('life_expectancy', le);
 
-  let us: Awaited<ReturnType<typeof usJobFinding>>;
-  try {
-    us = await usJobFinding();
-  } catch (error) {
-    // The BLS API allows few requests a day without a key; keep the last value this script wrote.
-    console.log('BLS not available, keeping the previous US job finding rate:', String(error));
-    const prev = (await readFile('data/facts/society.csv', 'utf8')).split('\n').map(parseCsvLine).find((r) => r[0] === 'USA' && r[1] === 'job_finding_rate');
-    us = prev ? { value: Number(prev[3]), year: prev[5] ?? '', months: 12 } : undefined;
-  }
-  if (us) {
-    facts.push({ iso3: 'USA', indicator: 'job_finding_rate', category: '', value: round(us.value), unit: 'share', year: us.year, source_id: 'bls_cps_flows', locator: 'BLS series LNS17100000 (unemployed to employed flow) / LNS13000000 (unemployed, previous month), mean of last ' + String(us.months) + ' months', quality: 'measured', method_id: 'job_finding_us_cps', note: 'Chance per month: share of unemployed people who are employed a month later' });
-  }
+  facts.push({ iso3: 'USA', indicator: 'job_finding_rate', category: '', value: round(us.value), unit: 'share', year: us.year, source_id: 'bls_cps_flows', locator: 'BLS series LNS17100000 (unemployed to employed flow) / LNS13000000 (unemployed, previous month), mean of last ' + String(us.months) + ' months', quality: 'measured', method_id: 'job_finding_us_cps', note: 'Chance per month: share of unemployed people who are employed a month later' });
   const eu = await euJobFinding(iso2to3);
   for (const [c, o] of eu) {
     facts.push({ iso3: c, indicator: 'job_finding_rate', category: '', value: round(o.value), unit: 'share', year: o.year, source_id: 'eurostat_lfsi_long_q', locator: 'Eurostat lfsi_long_q, wstatus=UNE_EMP, unit=PC_UNE, s_adj=SA, sex=T, mean of last ' + String(o.quarters) + ' quarters (quarterly ' + String(round(o.quarterly * 100, 1)) + '%)', quality: 'measured', method_id: 'job_finding_quarter_to_month', note: 'Chance per month, derived from the quarterly share of unemployed who are employed three months later' });
     checks.push({ iso3: c, indicator: 'job_finding_rate', category: '', check: 'range', second_source_id: '', second_value: '', difference_pct: '', result: o.value > 0.01 && o.value < 0.6 ? 'agrees' : 'differs_open', checked_by: CHECKER, checked_on: today, note: 'monthly rate between 1% and 60%; no independent second source with the same definition' });
   }
-  if (us) {checks.push({ iso3: 'USA', indicator: 'job_finding_rate', category: '', check: 'range', second_source_id: '', second_value: '', difference_pct: '', result: us.value > 0.1 && us.value < 0.6 ? 'agrees' : 'differs_open', checked_by: CHECKER, checked_on: today, note: 'US monthly job finding usually 0.2-0.3 in CPS flows; no second source read yet' });}
+  checks.push({ iso3: 'USA', indicator: 'job_finding_rate', category: '', check: 'range', second_source_id: '', second_value: '', difference_pct: '', result: us.value > 0.1 && us.value < 0.6 ? 'agrees' : 'differs_open', checked_by: CHECKER, checked_on: '2026-12-29', note: 'US monthly job finding usually 0.2-0.3 in CPS flows; no second source read yet' });
 
   for (const [ind, data] of [['homicide_rate', hom], ['suicide_rate', sui], ['life_expectancy', le]] as const) {
     const [lo, hi] = ind === 'life_expectancy' ? [40, 90] : [0, 150];
@@ -651,7 +625,7 @@ async function main(): Promise<void> {
   await writeFile('data/episodes/society.csv', csv(factHdr, eps as unknown as Row[]));
   console.log('episode records', eps.length);
   await writeFile('data/facts/society.csv', csv(factHdr, facts as unknown as Row[]));
-  const S = (source_id: string, title: string, publisher: string, url: string, licence: string): Row => ({ source_id, title, publisher, url, accessed: today, licence });
+  const S = (source_id: string, title: string, publisher: string, url: string, licence: string): Row => ({ source_id, title, publisher, url, accessed: source_id === 'bls_cps_flows' ? '2026-12-29' : today, licence });
   await writeFile('data/sources/society.csv', csv(['source_id', 'title', 'publisher', 'url', 'accessed', 'licence'], [
     S('wb_wdi_homicide', 'Intentional homicides (per 100,000 people), VC.IHR.PSRC.P5', 'World Bank, World Development Indicators (from UNODC)', 'https://data.worldbank.org/indicator/VC.IHR.PSRC.P5', 'CC BY 4.0'),
     S('wb_wdi_suicide', 'Suicide mortality rate (per 100,000 population), SH.STA.SUIC.P5', 'World Bank, World Development Indicators (from WHO)', 'https://data.worldbank.org/indicator/SH.STA.SUIC.P5', 'CC BY 4.0'),

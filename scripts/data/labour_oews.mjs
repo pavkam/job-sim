@@ -1,7 +1,7 @@
 // United States: employment and pay of every occupation of ours, from BLS Occupational Employment and Wage Statistics (May 2025, national table)
 // mapped from SOC 2018 to ISCO-08 through the official crosswalks (SOC 2018 > SOC 2010 > ISCO-08).
 // Writes data/facts/labour_oews.csv (pay_by_occupation, employment_by_occupation for the detailed jobs) and data/checks/labour_oews.csv.
-// Needs data/raw/bls/ (see the source rows: bls.gov refuses scripts, so the files were read from the Internet Archive's copies of the bls.gov files).
+// Requires the original national workbook and both permitted crosswalks in scripts/sources/releases.json.
 import { usOccupations } from './lib/oews.mjs';
 import { quote } from './lib/csv.mjs';
 import { readTable, save, writeFileSync } from './lib/tables.mjs';

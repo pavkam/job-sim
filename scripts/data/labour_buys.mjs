@@ -8,6 +8,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, rmSync } from 'node:fs';
+import { localBls, localFile } from './lib/releases.mjs';
 import { curl } from './lib/download.mjs';
 import { KIND_CODES } from './lib/buying.mjs';
 import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
@@ -15,24 +16,23 @@ import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs'
 const RAW = 'data/raw/buys';
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const ME = 'researcher-1';
-const today = new Date().toISOString().slice(0, 10);
-// Not fetched: bls.gov refuses programs. A person saves the three files of BLS_CX and CE_2023 to data/raw/buys, under the names below.
+const today = '2026-12-30';
+// The entire update requires the same edition of the BLS observations, definitions and workbook.
+const cxFile=localFile('cx');
+const definitions=readFileSync(localFile('cxSeries'),'utf8');
+const fifths=localFile('quintiles');
+localFile('cxApi');
+localFile('cpi');
 const BLS_CX = 'https://download.bls.gov/pub/time.series/cx/';
 const ONS_WB1 =
   'https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/personalandhouseholdfinances/expenditure/datasets/familyspendingworkbook1detailedexpenditureandtrends/';
 const FILES = {
-  'cx/cx.data.1.AllData': undefined,
-  'cx/cx.series': undefined,
   'ons_wb1_fye2025.xlsx': ONS_WB1 + 'fye2025/workbook1detailedexpenditureandtrends.xlsx',
   'ons_wb1_fye2024.xlsx': ONS_WB1 + 'fye2024/workbook1detailedexpenditureandtrends.xlsx',
 };
 mkdirSync(RAW + '/cx', { recursive: true });
 for (const [name, url] of Object.entries(FILES)) {
-  if (url === undefined) {
-    if (!existsSync(RAW + '/' + name)) {
-      throw new Error('Save ' + RAW + '/' + name + ' by hand first: see the note at its name.');
-    }
-  } else if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
+  if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
     curl(['-s', '-f', '-L', '-m', '3600', '-A', UA, '-o', RAW + '/' + name, url]);
   }
 }
@@ -75,8 +75,13 @@ const FIFTHS = [
 ];
 
 // United States: fast food (item 190400) and full-service restaurants (190500), by income fifth (LB0102-LB0106)
+for(const item of ['190400','190500']){
+  for(const fifth of ['02','03','04','05','06']){
+    if (!definitions.includes('CXU'+item+'LB01'+fifth+'M')) {throw new Error('Missing fast food or restaurant series by income fifth');}
+  }
+}
 const cx = {};
-for (const line of readFileSync(RAW + '/cx/cx.data.1.AllData', 'utf8').split('\n')) {
+for (const line of readFileSync(cxFile, 'utf8').split('\n')) {
   const m = line.match(/^CXU(190400|190500)LB010([1-6])M\s*\t(\d{4})\tA01\t\s*([\d.]+)/);
   if (m) {
     ((cx[m[1]] ??= {})[m[3]] ??= {})[m[2]] = Number(m[4]);
@@ -100,7 +105,7 @@ const us = mean2(usShare(US_YEAR), usShare('2022'));
 function xlsxSheet(file, title) {
   const dir = RAW + '/' + file.replace('.xlsx', '_x');
   rmSync(dir, { recursive: true, force: true });
-  execFileSync('unzip', ['-q', '-o', RAW + '/' + file, '-d', dir]);
+  execFileSync('unzip', ['-q', '-o', file === 'ce_quintiles_2023.xlsx' ? fifths : RAW + '/' + file, '-d', dir]);
   const read = (p) => readFileSync(dir + '/' + p, 'utf8');
   const strings = [...read('xl/sharedStrings.xml').matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) =>
     [...m[1].matchAll(/<t[^>]*>([^<]*)<\/t>/g)].map((t) => t[1]).join(''),
@@ -218,14 +223,9 @@ const MORE = {
   'hbs_exp_t133_all.json': EUROSTAT + 'hbs_exp_t133?format=JSON&lang=EN',
   'nama_cp00.json': EUROSTAT + 'nama_10_co3_p3?format=JSON&unit=CLV10_MEUR&coicop=TOTAL&sinceTimePeriod=2004&untilTimePeriod=2021&lang=EN',
   'nama_pop.json': EUROSTAT + 'nama_10_pe?format=JSON&unit=THS_PER&na_item=POP_NC&sinceTimePeriod=2004&untilTimePeriod=2021&lang=EN',
-  'ce_quintiles_2023.xlsx': undefined,
 };
 for (const [name, url] of Object.entries(MORE)) {
-  if (url === undefined) {
-    if (!existsSync(RAW + '/' + name)) {
-      throw new Error('Save ' + RAW + '/' + name + ' by hand first: see the note at its name.');
-    }
-  } else if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
+  if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
     curl(['-s', '-f', '-L', '-m', '600', '-A', UA, '-o', RAW + '/' + name, url]);
   }
 }
@@ -365,32 +365,11 @@ const CE_NAMES = {
   HHFURNSH: 'household furnishings and equipment',
 };
 const ceSeriesIds = Object.keys(CE_NAMES).flatMap((it) => FIFTH_CODES.map((f) => 'CXU' + it + 'LB01' + f + 'M'));
-const blsPost = (name, ids, y0, y1) => {
-  if (process.env.RESUME !== '1' || !existsSync(RAW + '/' + name)) {
-    const body = JSON.stringify({ seriesid: ids, startyear: String(y0), endyear: String(y1) });
-    curl(['-s', '-f', '-m', '120', '-A', UA, '-X', 'POST', '-H', 'Content-Type: application/json', '--data-binary', body, '-o', RAW + '/' + name, BLS_API]);
-  }
-  const j = JSON.parse(readFileSync(RAW + '/' + name, 'utf8'));
-  if (j.status !== 'REQUEST_SUCCEEDED') {
-    throw new Error('BLS API ' + name + ': ' + j.status + ' ' + j.message.join(' '));
-  }
-  return j.Results.series;
-};
-mkdirSync(RAW + '/cx/api', { recursive: true });
 const ceApi = {};
-for (const [span, y0, y1] of [
-  ['a', 2006, 2015],
-  ['b', 2016, 2025],
-]) {
-  for (let i = 0; i * 25 < ceSeriesIds.length; i++) {
-    for (const s of blsPost('cx/api/' + span + i + '.json', ceSeriesIds.slice(i * 25, i * 25 + 25), y0, y1)) {
-      for (const d of s.data) {
-        (ceApi[s.seriesID] ??= {})[d.year] = Number(d.value);
-      }
-    }
-  }
+for(const s of localBls('cxApi',ceSeriesIds,/^A01$/)){
+  ceApi[s.seriesID]=Object.fromEntries(s.data.map(d=>[d.year,Number(d.value)]));
 }
-const cpiMonths = blsPost('cx/api/cpi.json', ['CUUR0000SA0'], 2006, 2015)[0].data;
+const cpiMonths = localBls('cpi',['CUUR0000SA0'],/^M(0[1-9]|1[0-3])$/)[0].data;
 /** Consumer prices (CPI-U, all items, US city average), the mean of the twelve months of a year */
 const cpi = (y) => {
   const m = cpiMonths.filter((d) => d.year === String(y) && /^M(0[1-9]|1[0-2])$/.test(d.period)).map((d) => Number(d.value));

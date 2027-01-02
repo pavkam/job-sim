@@ -6,6 +6,7 @@
 // Usage: node scripts/data/slump_scar.mjs. RESUME=1 reuses the downloads in data/raw/scar.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
+import { localFile } from './lib/releases.mjs';
 import { quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
 import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
@@ -31,7 +32,8 @@ const must = (t, who, s) => {
 const r4 = (x) => Number(x.toFixed(4));
 
 // ---- Penn World Table, read from the xlsx as XML (no code in it runs)
-const XLSX = fetchTo('https://dataverse.nl/api/access/datafile/554105', 'pwt110.xlsx');
+// https://dataverse.nl/api/access/datafile/554105
+const XLSX = localFile('pwt11');
 const unzip = (part) => execFileSync('unzip', ['-p', XLSX, part], { maxBuffer: 1 << 30 }).toString();
 const strings = [...unzip('xl/sharedStrings.xml').matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => [...m[1].matchAll(/<t[^>]*>([^<]*)<\/t>/g)].map((t) => t[1]).join(''));
 const rid = /<sheet name="Data"[^>]*r:id="([^"]+)"/.exec(unzip('xl/workbook.xml'))[1];

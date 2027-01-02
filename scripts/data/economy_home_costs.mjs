@@ -6,9 +6,12 @@
 import { mkdirSync } from 'node:fs';
 import { parseLine, toCsv } from './lib/csv.mjs';
 import { donors, median } from './lib/fill.mjs';
+import { housingRelease } from '../sources/housing.mjs';
 import { curl } from './lib/download.mjs';
 import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
+// One verified BEA release supplies both tax ratios and upkeep.
+const usa = housingRelease();
 const RAW = 'data/raw/homes';
 const READ = '2026-12-30';
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) research-data-reader';
@@ -21,19 +24,13 @@ const URLS = {
   tax: ['rev.csv', OECD + 'OECD.CTP.TPS,DSD_REV_COMP_GLOBAL@DF_RSGLOBAL,/..S13.T_4100+T_4110+T_4120._T.XDC+PT_B1GQ.A' + TAIL],
   use: ['use_l68.json', 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_cp16?format=JSON&lang=EN&unit=MIO_NAC&ind_use=L68A&ind_use=L68B&prd_ava=CPA_F&stk_flow=TOTAL&sinceTimePeriod=2019'],
   ecb: ['dwa.csv', 'https://data-api.ecb.europa.eu/service/data/DWA?startPeriod=2024-Q3&format=csvdata&detail=dataonly'],
-  // Not fetched: the robots file of apps.bea.gov bars the path. A person saves it from
-  // https://apps.bea.gov/national/Release/TXT/NipaDataA.txt to data/raw/homes/bea/NipaDataA.txt.
-  bea: ['bea/NipaDataA.txt', undefined],
 };
-mkdirSync(RAW + '/bea', { recursive: true });
+mkdirSync(RAW, { recursive: true });
 const get = (id) => {
+  if (id === 'stock') {return usa.table;}
   const [name, url] = URLS[id];
   const path = RAW + '/' + name;
-  if (url === undefined) {
-    if (!existsSync(path)) {
-      throw new Error('Save ' + path + ' by hand first: see the note at its name.');
-    }
-  } else if (process.env.RESUME !== '1' || !existsSync(path)) {
+  if (process.env.RESUME !== '1' || !existsSync(path)) {
     const accept = url.startsWith(OECD) ? ['-H', 'Accept: application/vnd.sdmx.data+csv; charset=utf-8; version=2.0; labels=both'] : [];
     curl(['-s', '-f', '-L', '--compressed', '-m', '300', '-A', UA, ...accept, '-o', path, url]);
   }
@@ -62,7 +59,6 @@ for (const [k, v] of oecd('spend', ['EXPENDITURE'])) {
 const tax = oecd('tax', ['STANDARD_REVENUE', 'UNIT_MEASURE']);
 const u = JSON.parse(get('use'));
 const use = (sel) => u.value[u.id.reduce((i, d, k) => i * u.size[k] + (u.dimension[d].category.index[sel[d]] ?? (u.size[k] === 1 ? 0 : NaN)), 0)];
-const bea = new Map(get('bea').split('\n').map((l) => parseLine(l)).filter((r) => ['B1031C', 'B1027C'].includes(r[0])).map((r) => [r[0] + '|' + r[1], Number(r[2].replaceAll(',', '')) * 1e6]));
 const ecb = new Map(get('ecb').trim().split('\n').slice(1).map((l) => l.split(',')).filter((r) => r[6] === 'NUN' && r[7] === '_Z' && r[8] === 'EUR').map((r) => [r[2] + '|' + r[11], Number(r[12]) * 1e6]));
 const fed = new Map(readFileSync('data/raw/debt_holders/z1/csv/S1M_b.csv', 'utf8').trim().split('\n').map((l) => parseLine(l)).map((r) => [r[0], Number(r[4]) * 1e6]));
 const two = new Map(JSON.parse(readFileSync('data/raw/debt_holders/wb_countries.json', 'utf8'))[1].map((c) => [c.id, c.iso2Code]));
@@ -145,14 +141,14 @@ for (const r of rows) {
 }
 const half = median([...split.values()]);
 for (const r of rows) {
-  const y = taxYear(r);
+  const y = r.iso3 === 'USA' ? String(usa.year) : taxYear(r);
   if (!y) {
     continue;
   }
   const worth = at(stock, r.iso3, 'S1', 'N111N', y) * (1 + r.ratio);
   const t = taxOf(r.iso3, y);
   if (r.iso3 === 'USA') {
-    put('USA', 'home_tax_share', at(bea, 'B1031C', y) / worth, y, 'bea_housing_sector', 'Table 7.4.5, line 15, taxes on production and imports of the housing sector, ' + y, 'measured', 'm_home_worth', 'All taxes on housing, nearly all of them property tax. ' + r.landNote, r.compare(at(bea, 'B1031C', y) / worth));
+    put('USA', 'home_tax_share', usa.home_tax_share, y, 'bea_housing_sector', 'Table 7.4.5, line 15, taxes on production and imports of the housing sector, ' + y, 'measured', 'm_home_worth', 'All taxes on housing, nearly all of them property tax. ' + r.landNote, r.compare(usa.home_tax_share));
   } else if (t.home) {
     put(r.iso3, 'home_tax_share', t.home / worth, y, 'oecd_revenue_homes', 'Revenue Statistics, 4110 recurrent taxes on immovable property, households, ' + y, r.quality, 'm_home_worth', 'Over all homes, also those that companies and towns let. ' + r.landNote, r.compare(t.home / worth));
   } else {
@@ -188,7 +184,8 @@ for (const r of rows) {
 }
 {
   const r = rows.find((x) => x.iso3 === 'USA');
-  const v = at(bea, 'B1027C', r.y) / r.worth;
+  if (Number(r?.y) !== usa.year || Math.abs(r.worth / 1e6 - usa.value) > 0.01) {throw new Error('US household balance sheet and annual release do not match');}
+  const v = usa.home_upkeep_share;
   put('USA', 'home_upkeep_share', v, r.y, 'bea_housing_sector', 'Table 7.4.5, line 6, intermediate goods and services consumed by the housing sector, ' + r.y, 'measured', 'm_home_worth', 'Wider than repairs: insurance and fees that owners pay are in it. ' + r.landNote, r.compare(v));
 }
 for (const f of facts) {

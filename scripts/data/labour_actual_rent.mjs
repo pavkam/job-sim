@@ -5,9 +5,13 @@
 // RESUME=1 uses the saved downloads. Downloads are parsed, never executed.
 import { mkdirSync } from 'node:fs';
 import { toCsv } from './lib/csv.mjs';
+import { localBls } from './lib/releases.mjs';
 import { curl } from './lib/download.mjs';
 import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
+// https://api.bls.gov/publicAPI/v1/timeseries/data/
+const CODES = ['02', '03', '04', '05', '06'];
+const rents=localBls('rent',CODES.flatMap(f=>['RNTDWELL','TOTALEXP','INSPENSN','CASHCONT'].map(c=>'CXU'+c+'LB01'+f+'M')),/^A01$/);
 const RAW = 'data/raw/rents';
 const READ = '2026-12-30';
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) research-data-reader';
@@ -52,9 +56,7 @@ for (const [geo, iso3] of Object.entries(ISO)) {
   }
 }
 // The USA, Consumer Expenditure Survey 2023
-const CODES = ['02', '03', '04', '05', '06'];
-const ce = get('bls_rent.json', 'https://api.bls.gov/publicAPI/v1/timeseries/data/', ['-X', 'POST', '-H', 'Content-Type: application/json', '--data-binary', JSON.stringify({ seriesid: CODES.flatMap((f) => ['RNTDWELL', 'TOTALEXP', 'INSPENSN', 'CASHCONT'].map((c) => 'CXU' + c + 'LB01' + f + 'M')), startyear: '2022', endyear: '2024' })]);
-const us = (code, f) => Number(ce.Results.series.find((s) => s.seriesID === 'CXU' + code + 'LB01' + CODES[f - 1] + 'M').data.find((d) => d.year === '2023').value);
+const us = (code, f) => Number(rents.find((s) => s.seriesID === 'CXU' + code + 'LB01' + CODES[f - 1] + 'M').data.find((d) => d.year === '2023').value);
 put('USA', FIFTHS.map((f) => us('RNTDWELL', f) / (us('TOTALEXP', f) - us('INSPENSN', f) - us('CASHCONT', f))), '2023', 'bls_api_ce', (f) => 'BLS CE 2023 annual means, series CXU<item>LB01' + CODES[f - 1] + 'M (fifth ' + f + ' of income before taxes): rented dwellings, over average annual expenditures less personal insurance, pensions and cash contributions', 'measured', '');
 // Japan: owners count nothing in the survey, so the kind rent is actual rent already
 const ours = readTable('data/facts/' + 'labour_buys.csv').filter((r) => r.indicator === 'spending_share_by_band');

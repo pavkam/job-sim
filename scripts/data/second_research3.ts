@@ -2,6 +2,7 @@
 // suicide against Eurostat and the OECD, government health spending and household debt against Eurostat.
 // Writes data/checks/second_research3.csv and data/sources/second_research3.csv. Reads data/facts/*.csv.
 import { mkdir } from 'node:fs/promises';
+import { localFile } from './lib/releases.mjs';
 import { fetchOpen } from './lib/download.mjs';
 import { readFile, readdir, save, writeFile } from './lib/tables.mjs';
 
@@ -37,11 +38,11 @@ async function getBytes(url: string, name: string): Promise<Uint8Array> {
       }
       if (res.status !== 429 && res.status < 500) { throw new Error(url + ' -> HTTP ' + String(res.status)); }
     } catch (error) {
-      if (attempt === 2) { console.log('not reachable, reading the last download of', name, String(error)); }
+      if (attempt === 2) {throw error;}
     }
     await new Promise((done) => setTimeout(done, 4000 * (attempt + 1)));
   }
-  return new Uint8Array(await readFile(RAW + '/' + name).catch(() => Buffer.alloc(0)));
+  throw new Error('No current reading for ' + name);
 }
 const text = (b: Uint8Array): string => new TextDecoder().decode(b);
 
@@ -128,7 +129,7 @@ async function facts(): Promise<Map<string, Fact>> {
 const checks: string[] = [];
 function record(f: Fact, sourceId: string, second: number, result: string, note: string): void {
   const diff = f.value === 0 ? 0 : Math.abs((second - f.value) / f.value * 100);
-  checks.push([f.iso3, f.indicator, '', 'second_source', sourceId, String(Math.round(second * 1e6) / 1e6), diff.toFixed(1), result, CHECKER, today, note].map(q).join(','));
+  checks.push([f.iso3, f.indicator, '', 'second_source', sourceId, String(Math.round(second * 1e6) / 1e6), diff.toFixed(1), result, CHECKER, sourceId === 'pwt_1001' ? '2026-12-29' : today, note].map(q).join(','));
 }
 const pct = (a: number, b: number): number => (b === 0 ? 0 : Math.abs((a - b) / b) * 100);
 const fmt = (v: number): string => String(Math.round(v * 10000) / 10000);
@@ -142,6 +143,8 @@ const latest = (m: Map<string, number> | undefined, year: string): [string, numb
 
 async function main(): Promise<void> {
   await mkdir(RAW, { recursive: true });
+  // https://dataverse.nl/api/access/datafile/354098
+  const pwt = readDta(new Uint8Array(await readFile(localFile('pwt10'))), ['countrycode', 'year', 'labsh']);
   const F = await facts();
   const wb = JSON.parse(text(await getBytes('https://api.worldbank.org/v2/country?format=json&per_page=400', 'wb_countries.json'))) as [unknown, { id: string; iso2Code: string }[]];
   const iso2to3 = new Map(wb[1].map((c) => [c.iso2Code, c.id]));
@@ -151,7 +154,6 @@ async function main(): Promise<void> {
   const count = (i: string): void => { done[i] = (done[i] ?? 0) + 1; };
 
   // Labour share: PWT 10.01 labsh (share of labour compensation in GDP at current national prices), latest year 2019.
-  const pwt = readDta(await getBytes('https://dataverse.nl/api/access/datafile/354098', 'pwt1001.dta'), ['countrycode', 'year', 'labsh']);
   const labsh = new Map<string, Map<string, number>>();
   for (const r of pwt) { const v = r.labsh as number; if (Number.isFinite(v)) { const c = r.countrycode as string; if (!labsh.has(c)) { labsh.set(c, new Map()); } labsh.get(c)!.set(String(r.year), v); } }
   for (const f of F.values()) {
@@ -244,7 +246,7 @@ async function main(): Promise<void> {
   const header = 'iso3,indicator,category,check,second_source_id,second_value,difference_pct,result,checked_by,checked_on,note';
   await writeFile('data/checks/second_research3.csv', header + '\n' + checks.join('\n') + '\n');
   const sources = [
-    ['pwt_1001', 'Penn World Table 10.01, share of labour compensation in GDP (labsh)', 'Groningen Growth and Development Centre', 'https://doi.org/10.34894/QT5BCC', today, 'CC BY 4.0'],
+    ['pwt_1001', 'Penn World Table 10.01, share of labour compensation in GDP (labsh)', 'Groningen Growth and Development Centre', 'https://doi.org/10.34894/QT5BCC', '2026-12-29', 'CC BY 4.0'],
     ['eurostat_causes_of_death', 'Causes of death, crude death rate, intentional self-harm (hlth_cd_acdr2, ICD-10 X60-X84 and Y87.0)', 'Eurostat', 'https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_acdr2/default/table', today, 'Eurostat reuse policy, free with attribution'],
     ['oecd_causes_of_death', 'Causes of mortality, intentional self-harm, deaths per 100,000, crude rate (DSD_HEALTH_STAT@DF_COM)', 'OECD', 'https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HEALTH_STAT%40DF_COM&df[ag]=OECD.ELS.HD', today, 'OECD terms and conditions, free with attribution'],
     ['eurostat_sha_hf1', 'Health care expenditure by financing scheme, government schemes and compulsory contributory schemes, % of GDP (hlth_sha11_hf, HF1)', 'Eurostat', 'https://ec.europa.eu/eurostat/databrowser/view/hlth_sha11_hf/default/table', today, 'Eurostat reuse policy, free with attribution'],

@@ -1413,7 +1413,7 @@ export const sectorExportShare =
 export const sectorExportShare2 =
   'TiVA does not split this group: the kinds of business in it share one figure';
 export const farmCapitalPerWorker =
-  'Machines, buildings, herds and planted trees, without the land. The FAO marks the figure for the capital as unclear';
+  'Machines, buildings, herds and planted trees, without land. FAO flags the stock as a forecast (F). Worker counts come from ILO estimates (X).';
 export const employmentByOccupation =
   'Each labour group spread over its occupations with the survey of this country.';
 export const employmentByOccupation2 =
@@ -2004,7 +2004,7 @@ export const birthRate =
 export const sexRatioAtBirth =
   'Boys born for each girl born. UN population estimates that the World Bank republishes';
 export const farmEatenShare =
-  'The average over farm households, where a small farm counts as much as a large one. Of the whole harvest of the country a smaller part is eaten at home';
+  'FAO estimates the average across farm households (flag E). A small farm counts as much as a large one. The share of the national harvest used at home weights larger producers more heavily.';
 export const budgetRuleLimit = 'A reference value. A country above it gets a procedure and a date';
 export const budgetRuleLimit2 =
   'A reference value: a country above it must bring its debt down, not at once';

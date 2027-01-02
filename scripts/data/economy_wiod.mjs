@@ -5,19 +5,20 @@
 // input flows are shared by the number of ISIC divisions. Run: node scripts/data/economy_wiod.mjs. Writes data/facts/economy_wiod.csv and data/checks/economy_wiod.csv.
 import { mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { curl } from './lib/download.mjs';
-import { existsSync, readFileSync, readdirSync, save, writeFileSync } from './lib/tables.mjs';
+import { localFile } from './lib/releases.mjs';
+import { readFileSync, save, writeFileSync } from './lib/tables.mjs';
 
-const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
-const today = new Date().toISOString().slice(0, 10);
+const today = '2026-12-29';
 const q = (s) => (/[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""') + '"' : String(s));
+// https://dataverse.nl/api/access/datafile/199099. Never trust a previously extracted folder.
+const archive = localFile('wiod');
+const books = execFileSync('unzip',['-Z1',archive],{encoding:'utf8'}).trim().split(/\r?\n/);
+if (books.length !== 43 || new Set(books).size !== 43 || books.some(name=>!/^[A-Z]{3}_NIOT_nov16\.xlsx$/.test(name))) {
+  throw new Error('Expected the 43 national WIOD workbooks from November 2016');
+}
 const DIR = 'data/raw/economy/wiod/niot';
 mkdirSync(DIR, { recursive: true });
-if (!existsSync(DIR + '/USA_NIOT_nov16.xlsx')) {
-  // the national input-output tables (NIOTS.zip) of the WIOD release, Groningen Growth and Development Centre, CC BY 4.0
-  curl(['-sL', '-m', '280', '-A', UA, '-o', 'data/raw/economy/wiod/NIOTS.zip', 'https://dataverse.nl/api/access/datafile/199099']);
-  execFileSync('unzip', ['-q', '-o', 'data/raw/economy/wiod/NIOTS.zip', '-d', DIR]);
-}
+execFileSync('unzip', ['-q','-o',archive,'-d',DIR]);
 const SECTION_DIVS = { A: [1, 2, 3], B: [5, 6, 7, 8, 9], C: Array.from({ length: 24 }, (_, i) => 10 + i), D: [35], E: [36, 37, 38, 39], F: [41, 42, 43], G: [45, 46, 47], H: [49, 50, 51, 52, 53], I: [55, 56], J: [58, 59, 60, 61, 62, 63], K: [64, 65, 66], L: [68], M: [69, 70, 71, 72, 73, 74, 75], N: [77, 78, 79, 80, 81, 82], O: [84], P: [85], Q: [86, 87, 88], R: [90, 91, 92, 93], S: [94, 95, 96], T: [97, 98], U: [99] };
 const SECTOR_DIVS = {};
 for (const l of readFileSync('data/taxonomy/sectors.csv', 'utf8').split('\n').slice(1).filter(Boolean)) {
@@ -81,7 +82,7 @@ const chk = (iso, ind, cat, check, res, note) => checks.push([iso, ind, cat, che
 const done = [];
 // Countries that Eurostat's FIGARO tables of 2024 cover take their figures from there (scripts/data/figaro.mjs); only Taiwan keeps WIOD 2014.
 const FIGARO = new Set(['BGR', 'BRA', 'CHE', 'CHN', 'IDN', 'IND', 'IRL', 'JPN', 'KOR', 'MEX', 'NOR', 'ROU', 'RUS']);
-for (const file of readdirSync(DIR).filter((f) => f.endsWith('_NIOT_nov16.xlsx')).sort()) {
+for (const file of books.sort()) {
   const iso = file.slice(0, 3);
   if (covered.has(iso) || FIGARO.has(iso) || !keep.has(iso)) {
     continue;

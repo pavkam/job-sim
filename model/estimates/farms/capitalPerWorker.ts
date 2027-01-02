@@ -129,7 +129,7 @@ export const capitalPerWorker = {
   NER: list.of(194.4, 2023),
   NGA: list.of(9913, 2023),
   NIC: list.of(3246, 2022, {
-    note: 'Machines, buildings, herds and planted trees, without the land. The FAO marks the figure for the capital as filled in by the FAO',
+    note: 'Machines, buildings, herds and planted trees, without land. FAO filled in the stock (I). Worker counts come from ILO estimates (X).',
   }),
   NLD: list.of(369_600, 2023),
   NOR: list.of(382_400, 2023),
@@ -146,7 +146,7 @@ export const capitalPerWorker = {
   PRT: list.of(146_300, 2023),
   PRY: list.of(14_940, 2023),
   PSE: list.of(32_660, 2022, {
-    note: 'Machines, buildings, herds and planted trees, without the land. The FAO marks the figure for the capital as filled in by the FAO',
+    note: 'Machines, buildings, herds and planted trees, without land. FAO filled in the stock (I). Worker counts come from ILO estimates (X).',
   }),
   PYF: list.of(35_880, 2023),
   ROU: list.of(53_870, 2023),
@@ -179,7 +179,7 @@ export const capitalPerWorker = {
   TZA: list.of(613.4, 2023),
   UGA: list.of(671.9, 2023),
   UKR: list.of(12_620, 2021, {
-    note: 'Machines, buildings, herds and planted trees, without the land. The FAO marks the figure for the capital as filled in by the FAO',
+    note: 'Machines, buildings, herds and planted trees, without land. FAO filled in the stock (I). Worker counts come from ILO estimates (X).',
   }),
   URY: list.of(66_900, 2023),
   USA: list.of(354_300, 2023),
