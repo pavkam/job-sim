@@ -9,6 +9,7 @@ import { PlaceContext } from '../stage/place';
 import { usePhone, useTablet } from '../world/usePhone';
 import { oversoldWords } from '../world/whyGone';
 import styles from './deep.module.css';
+import { FarmComparison } from './FarmComparison';
 import {
   businessPlaces,
   hardestFirst,
@@ -59,7 +60,7 @@ export function BusinessView({ run, entry }: Props) {
     order.map(id => ({ id, rows: rowsBy.get(id) ?? 1 })),
     inOne,
   );
-  const { inWorld } = useAsked(run);
+  const { inWorld, scenario } = useAsked(run);
   const place = use(PlaceContext);
   // Only inside a world run do other countries buy less.
   const oversold = inWorld === undefined ? undefined : oversoldWords(run, withArticle(place));
@@ -165,6 +166,7 @@ export function BusinessView({ run, entry }: Props) {
       </div>
       {oversold && <p className={styles.theft}>{oversold}</p>}
       {inOne && crime}
+      <FarmComparison iso3={inWorld ?? scenario.where} />
     </>
   );
 }

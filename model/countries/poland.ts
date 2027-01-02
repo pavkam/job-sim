@@ -898,6 +898,7 @@ export const poland = countryModel({
           },
           ' 2025',
         ),
+        note: "People aged 25 to 54, at work or not. Handle with care: this edition (BA:432, 2025) stands for 3,418,732 people, the one of 2019 (BA:2241) for 13,689,757 people. We don't know why",
       },
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
@@ -935,6 +936,7 @@ export const poland = countryModel({
           },
           ' 2025',
         ),
+        note: "Aged 25 to 54. Handle with care: this edition (BA:432, 2025) stands for 3,418,732 people, the one of 2019 (BA:2241) for 13,689,757 people. We don't know why",
       },
     ),
     otherEarner: estimatedBy(method.otherEarner),

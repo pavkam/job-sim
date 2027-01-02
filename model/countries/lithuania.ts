@@ -740,6 +740,7 @@ export const lithuania = countryModel({
           },
           ' 2025',
         ),
+        note: "People aged 25 to 54, at work or not. Handle with care: this edition (BA:185, 2025) stands for 192,149 people, the one of 2010 (BA:2245) for 1,244,306 people. We don't know why",
       },
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
@@ -777,6 +778,7 @@ export const lithuania = countryModel({
           },
           ' 2025',
         ),
+        note: "Aged 25 to 54. Handle with care: this edition (BA:185, 2025) stands for 192,149 people, the one of 2010 (BA:2245) for 1,244,306 people. We don't know why",
       },
     ),
     otherEarner: estimatedBy(method.otherEarner),

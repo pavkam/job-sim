@@ -10,6 +10,8 @@ import { median } from './lib/fill.mjs';
 import { curl } from './lib/download.mjs';
 import { existsSync, readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
+import { compareRent } from './lib/rent-caps.mjs';
+const previous = readTable('data/facts/economy_rent_total.csv');
 const RAW = 'data/raw/rent_accounts';
 const READ = '2026-12-30';
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) research-data-reader';
@@ -128,7 +130,8 @@ for (const c of places) {
     checks.push({ ...base, check: 'second_source', ...none, result: 'no_second_source', ...CHK, note: 'Only one publisher of this was found.' });
   }
 }
-if (known.size < 38 || places.length < 230) {
+// A national estimate requires all five supported spending groups. A recorded zero is valid.
+if (known.size < 38 || places.length < 181 || previous.some(row=>!places.includes(row.iso3))) {
   throw new Error('Too few places: ' + known.size + ' known of ' + places.length);
 }
 writeFileSync('data/facts/economy_rent_total.csv', toCsv(['iso3', 'indicator', 'category', 'value', 'unit', 'year', 'source_id', 'locator', 'quality', 'method_id', 'note'], facts));
@@ -145,4 +148,4 @@ console.log(places.length + ' places, ' + known.size + ' known; times ' + TIMES.
 console.log([...known].map(([c, k]) => c + ' ' + pct(k.v) + ' ' + k.year + ' ' + k.source_id.split('_')[0] + (paid.get(c).measured ? ' survey ' : ' fill ') + pct(bySurvey(c))).join('; '));
 console.log(['BRA', 'IND', 'CHN', 'KOR', 'ZAF', 'NGA', 'CHE', 'TUR', 'RUS', 'SGP', 'HKG'].map((c) => c + ' ' + pct(facts.find((f) => f.iso3 === c).value)).join('; '));
 console.log('open:', checks.filter((x) => x.result === 'differs_open').map((x) => x.iso3 + ' ' + x.compared_value + '/' + x.second_value + ' ' + x.second_year).join(', '));
-await save();
+if(process.argv.includes('--verify')){compareRent(previous,facts);}else {await save();}

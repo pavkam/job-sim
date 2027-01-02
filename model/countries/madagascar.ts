@@ -704,6 +704,11 @@ export const madagascar = countryModel({
           },
           ' 2022',
         ),
+        note: words(
+          'People aged 25 to 54, at work or not. ',
+          { parent_alone: 'The ILO marks it as unreliable (U). Handle', rest: 'Handle' },
+          " with care: this edition (BX:220, 2022) stands for 795,024 people, the one of 2015 (BA:7423) for 6,527,011 people. We don't know why",
+        ),
       },
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
@@ -727,6 +732,7 @@ export const madagascar = countryModel({
           },
           ' 2022',
         ),
+        note: "Aged 25 to 54. Handle with care: this edition (BX:220, 2022) stands for 795,024 people, the one of 2015 (BA:7423) for 6,527,011 people. We don't know why",
       },
     ),
     otherEarner: estimatedBy(method.otherEarner),

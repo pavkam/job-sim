@@ -2167,12 +2167,12 @@ export const wholeWorld: World = {
       ),
     ),
     rent: estimated(
-      share(0.0361136),
+      share(0.0361022),
       method.worldWeighted,
       from.ourFill.at(
-        'Mean weighted by GDP of 236 countries covering 100% of world GDP, filled countries counted; 100% has a published figure',
+        'Weighted by GDP across 181 countries covering 99.88% of the recorded country GDP. 42 have national accounts, representing 57.49% of the included GDP.',
         2025,
-        'Calculated by us, not published for the world',
+        'Calculated from countries with all five rent shares. Includes estimates where a country has no paid-rent total in the national accounts.',
       ),
     ),
   },

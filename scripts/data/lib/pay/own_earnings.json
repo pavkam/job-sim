@@ -1,0 +1,301 @@
+{
+  "source": "U.S. Census Bureau, Survey of Income and Program Participation, releases of 2021 to 2024, dollars of each year, ages 20 to 62",
+  "calculated": "2027-01-02",
+  "tables": {
+    "2020": {
+      "own": {
+        "all": {
+          "people": 1988,
+          "at": [-4970, 0, 20106, 64021, 168532],
+          "mean": 68381,
+          "zero": 0.1406,
+          "loss": 0.1441
+        },
+        "full": {
+          "people": 1093,
+          "at": [-907, 6707, 40217, 102563, 241321],
+          "mean": 97750,
+          "zero": 0.0982,
+          "loss": 0.113
+        }
+      },
+      "employee": {
+        "all": {
+          "people": 19613,
+          "at": [8500, 22900, 42000, 73602, 120660],
+          "mean": 59632,
+          "zero": 0.0024,
+          "loss": 0
+        },
+        "full": {
+          "people": 13341,
+          "at": [25099, 35727, 55302, 88379, 140635],
+          "mean": 75289,
+          "zero": 0.0006,
+          "loss": 0
+        }
+      }
+    },
+    "2021": {
+      "own": {
+        "all": {
+          "people": 1489,
+          "at": [0, 103, 26867, 74760, 179496],
+          "mean": 82442,
+          "zero": 0.1519,
+          "loss": 0.0895
+        },
+        "full": {
+          "people": 885,
+          "at": [0, 12036, 42131, 110019, 248229],
+          "mean": 117646,
+          "zero": 0.1009,
+          "loss": 0.0713
+        }
+      },
+      "employee": {
+        "all": {
+          "people": 14146,
+          "at": [10881, 25762, 45883, 79029, 128008],
+          "mean": 64590,
+          "zero": 0.0012,
+          "loss": 0
+        },
+        "full": {
+          "people": 10098,
+          "at": [26825, 37607, 57353, 93757, 145244],
+          "mean": 79262,
+          "zero": 0.0002,
+          "loss": 0
+        }
+      }
+    },
+    "2022": {
+      "own": {
+        "all": {
+          "people": 1519,
+          "at": [0, 2004, 32088, 77213, 177202],
+          "mean": 85306,
+          "zero": 0.1569,
+          "loss": 0.0685
+        },
+        "full": {
+          "people": 921,
+          "at": [0, 19728, 47832, 103085, 236548],
+          "mean": 112858,
+          "zero": 0.1066,
+          "loss": 0.0574
+        }
+      },
+      "employee": {
+        "all": {
+          "people": 13467,
+          "at": [12060, 28153, 49519, 84232, 137144],
+          "mean": 69392,
+          "zero": 0.0013,
+          "loss": 0
+        },
+        "full": {
+          "people": 9738,
+          "at": [28466, 39987, 61264, 98006, 154849],
+          "mean": 83723,
+          "zero": 0,
+          "loss": 0
+        }
+      }
+    },
+    "2023": {
+      "own": {
+        "all": {
+          "people": 1338,
+          "at": [0, 761, 30085, 83123, 196537],
+          "mean": 79943,
+          "zero": 0.164,
+          "loss": 0.0745
+        },
+        "full": {
+          "people": 790,
+          "at": [0, 12960, 50040, 119331, 260706],
+          "mean": 108597,
+          "zero": 0.1176,
+          "loss": 0.0609
+        }
+      },
+      "employee": {
+        "all": {
+          "people": 12737,
+          "at": [12831, 29508, 52147, 87817, 142206],
+          "mean": 73264,
+          "zero": 0.0012,
+          "loss": 0
+        },
+        "full": {
+          "people": 9213,
+          "at": [29200, 41975, 63677, 102280, 160045],
+          "mean": 88905,
+          "zero": 0.0003,
+          "loss": 0
+        }
+      }
+    }
+  },
+  "leftOut": {
+    "2020": {
+      "no work": 6073,
+      "age": 26554,
+      "not a whole year": 1826,
+      "two kinds": 750,
+      "no weight": 68
+    },
+    "2021": {
+      "age": 19623,
+      "not a whole year": 828,
+      "two kinds": 543,
+      "no work": 4404,
+      "no weight": 37
+    },
+    "2022": {
+      "no work": 3910,
+      "age": 19769,
+      "not a whole year": 1013,
+      "two kinds": 556,
+      "no weight": 29
+    },
+    "2023": {
+      "no work": 3497,
+      "age": 17874,
+      "not a whole year": 939,
+      "two kinds": 502,
+      "no weight": 28
+    }
+  },
+  "moves": [
+    {
+      "from": 2020,
+      "to": 2021,
+      "own": {
+        "stayed": 428,
+        "all": {
+          "people": 311,
+          "byHeads": 0.4341,
+          "byDecember": 0.4375
+        },
+        "full": {
+          "people": 175,
+          "byHeads": 0.3943,
+          "byDecember": 0.3771
+        },
+        "earnedInBoth": {
+          "people": 264,
+          "byHeads": 0.3333,
+          "byDecember": 0.3292
+        }
+      },
+      "employee": {
+        "stayed": 4418,
+        "all": {
+          "people": 4408,
+          "byHeads": 0.1565,
+          "byDecember": 0.159
+        },
+        "full": {
+          "people": 2841,
+          "byHeads": 0.1024,
+          "byDecember": 0.1045
+        },
+        "earnedInBoth": {
+          "people": 4403,
+          "byHeads": 0.1556,
+          "byDecember": 0.1581
+        }
+      }
+    },
+    {
+      "from": 2021,
+      "to": 2022,
+      "own": {
+        "stayed": 705,
+        "all": {
+          "people": 537,
+          "byHeads": 0.4302,
+          "byDecember": 0.425
+        },
+        "full": {
+          "people": 292,
+          "byHeads": 0.4041,
+          "byDecember": 0.4206
+        },
+        "earnedInBoth": {
+          "people": 462,
+          "byHeads": 0.3377,
+          "byDecember": 0.3437
+        }
+      },
+      "employee": {
+        "stayed": 7342,
+        "all": {
+          "people": 7332,
+          "byHeads": 0.1649,
+          "byDecember": 0.1614
+        },
+        "full": {
+          "people": 4848,
+          "byHeads": 0.1213,
+          "byDecember": 0.1193
+        },
+        "earnedInBoth": {
+          "people": 7323,
+          "byHeads": 0.1639,
+          "byDecember": 0.1604
+        }
+      }
+    },
+    {
+      "from": 2022,
+      "to": 2023,
+      "own": {
+        "stayed": 590,
+        "all": {
+          "people": 473,
+          "byHeads": 0.463,
+          "byDecember": 0.4408
+        },
+        "full": {
+          "people": 268,
+          "byHeads": 0.459,
+          "byDecember": 0.418
+        },
+        "earnedInBoth": {
+          "people": 394,
+          "byHeads": 0.3553,
+          "byDecember": 0.3446
+        }
+      },
+      "employee": {
+        "stayed": 6385,
+        "all": {
+          "people": 6381,
+          "byHeads": 0.1602,
+          "byDecember": 0.162
+        },
+        "full": {
+          "people": 4278,
+          "byHeads": 0.1134,
+          "byDecember": 0.1138
+        },
+        "earnedInBoth": {
+          "people": 6374,
+          "byHeads": 0.1592,
+          "byDecember": 0.1613
+        }
+      }
+    }
+  ],
+  "missing": [
+    "lgtwgt2022yr2_csv.zip",
+    "lgtwgt2023yr2_csv.zip",
+    "lgtwgt2024yr2_csv.zip",
+    "lgtrw2024yr2_csv.zip",
+    "lgtwgt2024yr3_csv.zip"
+  ]
+}

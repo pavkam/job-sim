@@ -1,14 +1,15 @@
 // In which kind of household people live, how many women and men in each kind work, and how many who work live with another who does.
 // Run: node scripts/data/households.mjs (RESUME=1 reuses the downloads in data/raw/households)
-import { mkdirSync } from 'node:fs';
+import * as fs from 'node:fs';
 import { parseLine, quote } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
+import { breakOf, coverageLost, editionsFor, editionsOf, KINDS as KIND, markOf } from './lib/households/surveys.ts';
 import { existsSync, readFileSync, readTable, readdirSync, save, writeFileSync } from './lib/tables.mjs';
 
 const READ = '2026-12-30';
 const WHO = 'researcher-2';
 const RAW = 'data/raw/households/';
-mkdirSync(RAW, { recursive: true });
+fs.mkdirSync(RAW, { recursive: true });
 const fetchTo = (url, file) => {
   if (!(process.env.RESUME === '1' && existsSync(RAW + file))) {
     curl(['-sS', '-L', '--fail', '--max-time', '500', '-A', 'Mozilla/5.0 (data research)', '-o', RAW + file, url]);
@@ -17,70 +18,59 @@ const fetchTo = (url, file) => {
 };
 const round = (x, n = 4) => Number(x.toPrecision(n));
 const median = (list) => [...list].sort((a, b) => a - b)[Math.floor((list.length - 1) / 2)];
-const taxonomy = readTable('data/taxonomy/countries.csv').filter((c) => c.iso3 !== 'WLD');
+/** It came onto the map after this was first read. The ILO counts 374 people of this age there and marks most of its numbers as unreliable. */
+const LEFT_OUT = new Set(['WLD', 'TKL']);
+const taxonomy = readTable('data/taxonomy/countries.csv').filter((c) => !LEFT_OUT.has(c.iso3));
 const COUNTRIES = new Set(taxonomy.map((c) => c.iso3));
-const KIND = { O: 'alone', C: 'couple', K: 'couple_children', L: 'parent_alone', E: 'wider' };
-const SEX = { F: 'women', M: 'men', T: 'all' };
 const facts = [];
 const checks = [];
 const check = (iso, indicator, category, kind, source, second, difference, result, note, year = '', compared = '') =>
   checks.push([iso, indicator, category, kind, source, second, difference, result, WHO, READ, note, year, compared]);
 
-// ---- the two tables of the ILO, people aged 25 to 54
-const read = (id, use) => {
-  const [head, ...lines] = fetchTo('https://rplumber.ilo.org/data/indicator/?id=' + id + '&format=.csv&timefrom=2010', id + '.csv').replace(/^\uFEFF/, '').trim().split(/\r?\n/);
+// ---- the two tables of the ILO, people aged 25 to 54. Each survey and year stays by itself, with the marks of the ILO (lib/households/surveys.ts)
+const read = (id) => {
+  const [head, ...lines] = fetchTo('https://rplumber.ilo.org/data/indicator/?id=' + id + '&format=.csv&timefrom=2010', id + '.csv').replace(/^\u{feff}/u, '').trim().split(/\r?\n/);
   const names = parseLine(head);
-  for (const line of lines) {
-    if (id !== 'GED_PEPR_SEX_HHT_CHL_RT_A' || line.includes('CHL_AGET6_TOTAL')) {
-      const r = Object.fromEntries(parseLine(line).map((x, i) => [names[i], x]));
-      if (r.obs_value !== '') {
-        use(r.ref_area === 'KOS' ? 'XKX' : r.ref_area, r.time + '|' + r.source, r);
-      }
-    }
-  }
+  return lines.map((line) => Object.fromEntries(parseLine(line).map((x, i) => [names[i], x])));
 };
-const people = {};
-read('GED_TWAP_HHT_NB_A', (iso, key, r) => {
-  ((people[iso] ??= {})[key] ??= {})[r.classif1.replace('HHT_AGGREGATE_', '')] = Number(r.obs_value);
-});
-const working = {};
-read('GED_PEPR_SEX_HHT_CHL_RT_A', (iso, key, r) => {
-  const kind = KIND[r.classif1.replace('HHT_AGGREGATE_', '')];
-  const sex = SEX[r.sex.slice(4)];
-  if (kind && sex) {
-    ((working[iso] ??= {})[key] ??= {})[sex + '|' + kind] = Number(r.obs_value) / 100;
-  }
-});
+const editions = editionsOf(read('GED_TWAP_HHT_NB_A'), read('GED_PEPR_SEX_HHT_CHL_RT_A'));
+const words = (...list) => list.filter((one) => one !== '').join('. ');
 // Two who live as a couple, one woman and one man: of those of them who work, how many have a partner who works, if the one had nothing to do with the other
 const both = (women, men) => (2 * women * men) / (women + men);
 const guess = {};
 const skipped = [];
-for (const [iso, by] of Object.entries(people)) {
-  // Some surveys don't tell who is married to whom, and show nobody alone or in a couple.
-  const key = Object.keys(by).sort().reverse().find((k) => Object.keys(KIND).every((x) => by[k][x] > 0) && by[k].O + by[k].C + by[k].K > 0.1 * by[k].TOTAL && ['women|couple_children', 'men|couple_children', 'women|couple', 'men|couple', 'all|alone', 'all|parent_alone', 'all|wider'].every((x) => working[iso]?.[k]?.[x] !== undefined));
-  if (!COUNTRIES.has(iso) || !key) {
+const marked = [];
+for (const iso of new Set(editions.map(({ iso3 }) => iso3))) {
+  const { now, before } = editionsFor(editions, iso);
+  if (!COUNTRIES.has(iso) || !now) {
     skipped.push(iso);
     continue;
   }
-  const [year, survey] = key.split('|');
-  const total = Object.keys(KIND).reduce((a, k) => a + by[key][k], 0);
+  const year = String(now.year);
+  const { survey } = now;
+  const lost = breakOf(now, before);
+  const by = Object.fromEntries(Object.entries(now.people).map(([k, { value }]) => [k, value]));
+  const w = Object.fromEntries(Object.entries(now.atWork).map(([k, { value }]) => [k.replace(/[A-Z]$/, (one) => KIND[one]), value]));
+  if (lost !== '' || [...Object.values(now.people), ...Object.values(now.atWork)].some(({ status }) => status !== '')) {
+    marked.push({ ...now, ...(lost !== '' && { lost: round(coverageLost(now, before), 3), before }) });
+  }
+  const total = Object.keys(KIND).reduce((a, k) => a + by[k], 0);
   for (const [k, kind] of Object.entries(KIND)) {
-    facts.push([iso, 'household_kind', kind, round(by[key][k] / total), 'share', year, 'ilo_household_people', 'GED_TWAP_HHT_NB, ' + survey + ', HHT_AGGREGATE_' + k + ', ' + year, 'measured', 'm_household_kind', 'People aged 25 to 54, at work or not']);
-    check(iso, 'household_kind', kind, 'total', '', '', '', 'agrees', 'The five kinds add up to 1. We found no second source');
+    facts.push([iso, 'household_kind', kind, round(by[k] / total), 'share', year, 'ilo_household_people', 'GED_TWAP_HHT_NB, ' + survey + ', HHT_AGGREGATE_' + k + ', ' + year, 'measured', 'm_household_kind', words('People aged 25 to 54, at work or not', markOf(now.people[k]), lost)]);
+    check(iso, 'household_kind', kind, 'total', '', '', '', 'agrees', words('The five kinds add up to 1. We found no second source', markOf(now.people[k]), lost && 'Survey ' + survey + ', which stands for far fewer people than before'));
     for (const sex of ['women', 'men']) {
-      const share = working[iso][key][sex + '|' + kind];
+      const share = w[sex + '|' + kind];
       if (share !== undefined) {
-        facts.push([iso, 'at_work_by_household_kind', sex + '|' + kind, round(share), 'share', year, 'ilo_household_work', 'GED_PEPR_SEX_HHT_CHL_RT, ' + survey + ', ' + (sex === 'women' ? 'SEX_F' : 'SEX_M') + ', HHT_AGGREGATE_' + k + ', ' + year, 'measured', '', 'Aged 25 to 54']);
-        check(iso, 'at_work_by_household_kind', sex + '|' + kind, 'range', '', '', '', 'no_second_source', 'Between 0 and 1. We found no second source');
+        facts.push([iso, 'at_work_by_household_kind', sex + '|' + kind, round(share), 'share', year, 'ilo_household_work', 'GED_PEPR_SEX_HHT_CHL_RT, ' + survey + ', ' + (sex === 'women' ? 'SEX_F' : 'SEX_M') + ', HHT_AGGREGATE_' + k + ', ' + year, 'measured', '', words('Aged 25 to 54', markOf(now.atWork[sex + '|' + k]), lost)]);
+        check(iso, 'at_work_by_household_kind', sex + '|' + kind, 'range', '', '', '', 'no_second_source', words('Between 0 and 1. We found no second source', markOf(now.atWork[sex + '|' + k]), lost && 'Survey ' + survey + ', which stands for far fewer people than before'));
       }
     }
   }
-  const w = working[iso][key];
-  const atWork = Object.fromEntries(Object.entries(KIND).map(([k, kind]) => [kind, by[key][k] * w['all|' + kind]]));
+  const atWork = Object.fromEntries(Object.entries(KIND).map(([k, kind]) => [kind, by[k] * w['all|' + kind]]));
   const other = { alone: 0, parent_alone: 0, couple: both(w['women|couple'], w['men|couple']), couple_children: both(w['women|couple_children'], w['men|couple_children']), wider: w['all|wider'] };
   const value = Object.keys(other).reduce((a, k) => a + atWork[k] * other[k], 0) / Object.values(atWork).reduce((a, b) => a + b, 0);
   guess[iso] = { value, year, pair: other.couple_children };
-  facts.push([iso, 'other_earner_share', '', round(value), 'share', year, 'ilo_household_work', 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, ' + survey + ', ' + year, 'estimated', 'm_other_earner', 'For the household budget. No rule reads it yet. Rather too low: those who work often live with others who work']);
+  facts.push([iso, 'other_earner_share', '', round(value), 'share', year, 'ilo_household_work', 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, ' + survey + ', ' + year, 'estimated', 'm_other_earner', words('For the household budget. No rule reads it yet. Rather too low: those who work often live with others who work', lost)]);
 }
 // ---- a test of the guess: Eurostat counts in how many couples with children one or both work
 const ISO = { BE: 'BEL', BG: 'BGR', CZ: 'CZE', DK: 'DNK', DE: 'DEU', EE: 'EST', IE: 'IRL', EL: 'GRC', ES: 'ESP', FR: 'FRA', HR: 'HRV', IT: 'ITA', CY: 'CYP', LV: 'LVA', LT: 'LTU', LU: 'LUX', HU: 'HUN', MT: 'MLT', NL: 'NLD', AT: 'AUT', PL: 'POL', PT: 'PRT', RO: 'ROU', SI: 'SVN', SK: 'SVK', FI: 'FIN', SE: 'SWE', NO: 'NOR', IS: 'ISL', CH: 'CHE', RS: 'SRB', MK: 'MKD', ME: 'MNE', BA: 'BIH', TR: 'TUR' };
@@ -169,4 +159,7 @@ if (formulas.length > 0) {
 console.log(JSON.stringify({ countries: Object.keys(guess).length, filled: filled.length, skipped, old: Object.entries(guess).filter(([, g]) => g.year < '2018').length, tested: test.length, middle: round(median(off), 3), lowest: round(Math.min(...off), 3), highest: round(Math.max(...off), 3), above: off.filter((x) => x > 0).length }));
 console.log(test.sort((a, b) => a[2] - a[1] - (b[2] - b[1])).map((t) => t[0] + ' ' + t[1].toFixed(2) + '/' + t[2].toFixed(2)).join(' '));
 console.log(['IND', 'PAK', 'EGY', 'NGA', 'BRA', 'USA', 'ROU', 'DEU', 'YEM', 'CHN', 'JPN', 'RUS', 'QAT', 'SGP', 'PHL'].map((i) => i + ' ' + facts.find((f) => f[0] === i && f[1] === 'other_earner_share')?.[3] + ' ' + (guess[i]?.year ?? 'filled')).join(', '));
+// What a person should look at twice, and the surveys that can't be used: the tests read it
+fs.writeFileSync('scripts/data/lib/households/marked.json', JSON.stringify({ source: 'ILO, GED_TWAP_HHT_NB_A and GED_PEPR_SEX_HHT_CHL_RT_A, people aged 25 to 54 in thousands, CC BY 4.0', read: READ, marked, refused: ['FIN', 'NOR'].map((iso) => editions.filter(({ iso3 }) => iso3 === iso).sort((a, b) => b.year - a.year)[0]) }, null, 1) + '\n');
+console.log(marked.map(({ iso3, lost }) => iso3 + (lost ? ' ' + lost : '')).join(', '));
 await save();

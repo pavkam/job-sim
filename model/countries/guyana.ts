@@ -639,6 +639,7 @@ export const guyana = countryModel({
           },
           ' 2024',
         ),
+        note: "People aged 25 to 54, at work or not. Handle with care: this edition (BA:1214, 2024) stands for 110,680 people, the one of 2021 (BA:1214) for 263,528 people. We don't know why",
       },
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
@@ -676,6 +677,7 @@ export const guyana = countryModel({
           },
           ' 2024',
         ),
+        note: "Aged 25 to 54. Handle with care: this edition (BA:1214, 2024) stands for 110,680 people, the one of 2021 (BA:1214) for 263,528 people. We don't know why",
       },
     ),
     otherEarner: estimatedBy(method.otherEarner),

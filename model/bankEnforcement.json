@@ -12,7 +12,12 @@
       }
     },
     "read": "2027-01-02",
-    "how": "Read by eye: the tables are pictures in the PDF"
+    "how": "Transcribed from the tables in the PDF",
+    "review": {
+      "by": "lead",
+      "date": "2027-01-02",
+      "scope": "Pages 24, 25, 28 and 29. Independently compared the 2023 Q3 loan counts, simple and weighted means, medians, zero counts and hidden cells for all 27 member states."
+    }
   },
   "period": "2023Q3",
   "corporate": {

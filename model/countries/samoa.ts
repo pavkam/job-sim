@@ -701,6 +701,10 @@ export const samoa = countryModel({
           },
           ' 2017',
         ),
+        note: {
+          'women.alone': 'Aged 25 to 54. The ILO marks it as unreliable (U)',
+          rest: 'Aged 25 to 54',
+        },
       },
     ),
     otherEarner: estimatedBy(method.otherEarner),

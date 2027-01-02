@@ -597,6 +597,10 @@ export const sudan = countryModel({
           },
           ' 2011',
         ),
+        note: words('Aged 25 to ', {
+          rest: '54',
+          'men.alone women.alone': '54. The ILO marks it as unreliable (U)',
+        }),
       },
     ),
     otherEarner: estimatedBy(method.otherEarner),

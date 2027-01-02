@@ -375,10 +375,16 @@
     min-height: auto;
   }
 
+  .body:has(.farm) .business {
+    --farm-room: calc(1.5rem + var(--space-1));
+  }
+
   .business {
     --row: clamp(
       18px,
-      calc((100cqh - 3.5rem - 2rem - 2 * var(--space-2) - 4px) / var(--rows)),
+      calc(
+        (100cqh - 3.5rem - 2rem - 2 * var(--space-2) - 4px - var(--farm-room, 0px)) / var(--rows)
+      ),
       36px
     );
   }
@@ -437,6 +443,32 @@
 .change small {
   color: var(--on-deep-soft);
   font-size: var(--text-s);
+}
+
+.farm {
+  flex: none;
+  color: var(--on-deep);
+  font-size: var(--text-s);
+  line-height: 1.5;
+}
+.farm summary {
+  cursor: pointer;
+  font-weight: var(--weight-strong);
+}
+.farm p,
+.farm dl {
+  margin: var(--space-1) 0;
+  max-width: 64ch;
+}
+.farm dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-1);
+  font-variant-numeric: tabular-nums;
+}
+.farm dd {
+  margin: 0;
+  text-align: right;
 }
 
 .theft {

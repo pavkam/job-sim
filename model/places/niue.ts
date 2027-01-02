@@ -128,6 +128,10 @@ export const niue = placeOnMap({
           },
           ' 2017',
         ),
+        note: words('People aged 25 to 54, at work or ', {
+          parent_alone: 'not. The ILO marks it as unreliable (U)',
+          rest: 'not',
+        }),
       },
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
@@ -165,6 +169,11 @@ export const niue = placeOnMap({
           },
           ' 2017',
         ),
+        note: words('Aged 25 to ', {
+          rest: '54',
+          'men.parent_alone women.alone women.parent_alone':
+            '54. The ILO marks it as unreliable (U)',
+        }),
       },
     ),
     otherEarner: estimatedBy(method.otherEarner),

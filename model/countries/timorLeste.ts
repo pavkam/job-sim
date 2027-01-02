@@ -683,6 +683,10 @@ export const timorLeste = countryModel({
           },
           ' 2016',
         ),
+        note: words('People aged 25 to 54, at work or ', {
+          alone: 'not. The ILO marks it as unreliable (U)',
+          rest: 'not',
+        }),
       },
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
@@ -713,6 +717,10 @@ export const timorLeste = countryModel({
           },
           ' 2016',
         ),
+        note: {
+          'men.alone': 'Aged 25 to 54. The ILO marks it as unreliable (U)',
+          rest: 'Aged 25 to 54',
+        },
       },
     ),
     otherEarner: estimatedBy(method.otherEarner),

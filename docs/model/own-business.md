@@ -55,6 +55,20 @@ In [trying.test.ts](../../src/engine/proofs/trying.test.ts), on 60 drawn kinds o
 - **TR7. 20,000 people drawn one by one last as long as the rule says**, after 3, 12 and 60 months, and are there and earn as much. The same by a road of its own.
 - **TR8. It says where it has nothing to say**: where all are alike, or a start costs nothing. **TR9. The table above is what the rule gives.**
 
+## Against what people earn
+
+[A US survey](../research/self_employed_income.md) says how far apart earnings are, and how they move for the same people. It tests the rule. No number of the rule was chosen or changed by it. Earnings against the one in the middle, who work for themselves all year and at least 35 hours a week, 2023, and the smallest case above with other numbers for how far apart people are and how long it takes to find out:
+
+| | Lowest tenth ends at | Highest tenth begins at | Nothing or a loss | Stays and earns over a quarter less a year later |
+| --- | --- | --- | --- | --- |
+| survey | 0 | 5.2 | 18% | 46% (by heads, 2022–23) |
+| rule, 0.4 apart, one year | 0.86 | 1.26 | 0.1% | 0 |
+| rule, 0.9 apart, three years | 0.58 | 1.48 | 2.7% | 0 |
+
+**The rule misses both.** It speaks of one kind of business and the survey of all together, so part of the distance is between kinds. That can't explain who earns nothing, or that so many fall: in the rule somebody sells the same each month. What is missing is good and bad years, hours, money put in, and costs that run on. A wider spread of ability would hide that and not explain it. So the rule may say how many own businesses there are and what they bring together, as it says above, and not how far apart their owners are or how safe the income is. The survey can't tell ability from luck or learning either.
+
+**What starting costs, by sector.** [Insee's survey of 2018](https://www.insee.fr/fr/statistiques/4770853), which leaves out people under the simple tax rules for the smallest (micro-entrepreneurs), finds at least €16,000 in 59% of starts in hotels and restaurants, 56% in industry and 36% in all. In the American facts that the rule has, businesses with a staff begin with most money in hotels and restaurants too ($81,900), and with more in factories ($38,700) than in most others. Only the order can be compared. For people who work alone, factories are in the middle there.
+
 ## The way there
 
 [tryingNow.ts](../../src/engine/model/tryingNow.ts) takes the same kind of business month by month. It knows how many don't know yet how good they are, and how many know, in steps of a twentieth of the spread. All of it is counted as more or fewer than in a quiet run. People take this month for what lasts. What an average seller earns is where starting is just worth it, unless nobody starts, or all start who can: then it follows from the customers and who is there.
@@ -83,7 +97,7 @@ The small case again, with 5 who start in a quiet month and 811 there. How many 
 | what each earns at the start | the accounts ([who earns what](equations.md#who-earns-what-in-a-kind-of-business)) | there |
 | $K$ | what people say that they began with, by kind of business. Known for the USA, asked from research for others | a range |
 | what it is worth to be one's own master | **follows**: it is what makes a try worth just $K$ at the start. Where own work brings less than a job, it has to be much, or a job is out of reach | nothing to choose |
-| how much people differ in what they sell | how far apart the self-employed earn, by country | asked from research |
+| how much people differ in what they sell | open. How far apart the self-employed earn is [known for the United States](#against-what-people-earn), but it mixes ability with luck, hours and money | one value and a range, marked |
 | how much people differ in how they like it | theory leaves it open: [a year's pay](../research/choosing_work.md) | one value and a range, marked |
 | who has no choice | [a survey](../research/no_choice.md) in the USA, and an estimate for Germany | there, others lack it |
 | how long until people know how good they are | theory leaves it open | one value and a range, marked |
@@ -133,7 +147,7 @@ The rule for all kinds of business at once is [startingOwn.ts](../../src/engine/
 
 That is for six kinds of business each. With what a start really costs there, and all kinds and months, the lowest in the United States is 0.45 of what they earn at one end and just below 0 at the other, in wholesale and mining. So the case below zero is no matter for poor countries only, and a run has to be able to go there.
 
-**Where it can run.** What it costs to start is known by kind of business for the United States only, and how far apart earnings are (1667) for no country yet. Nothing is filled in inside the engine: a country without both keeps today's way into informal work, and its run says so. The United States come first. Nobody starts there in a kind of business for which nobody knows what a start costs.
+**Where it can run.** What it costs to start is known by kind of business for the United States only, and how far apart earnings are only for the United States, where it is [a test](#against-what-people-earn) and no input. Nothing is filled in inside the engine: a country without both keeps today's way into informal work, and its run says so. The United States come first. Nobody starts there in a kind of business for which nobody knows what a start costs.
 
 ## Who likes it, and who has no choice
 

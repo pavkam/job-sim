@@ -588,8 +588,17 @@ export const employersClose: readonly Check[] = [
     'differs_open',
     'researcher-1',
     '2026-12-31',
-    'All kinds together: {a}% a year are recorded as closed. The numbers of last year, of this year and of the new ones ask for {b}%. So the register misses many',
-  ).with(['a', 'b'], { BEL: [1.3, 4.4], EST: [6.5, '12.0'], GRC: [1.8, 3.6], ROU: [5.4, 8.7] }),
+    'All kinds together: {a}% a year are recorded as having lost their last employee, whether or not the firm went on. The change in their number and the new ones give {b}%. Firms between the two by year: {years}. This is a difference between two counts and no number of missed closings. Nobody has explained it, and no kind of business is scaled by it',
+  ).with(['a', 'b', 'years'], {
+    BEL: [1.3, 4.4, '2021: 8,859, 2022: 1,476, 2023: 9,288'],
+    EST: [6.5, '12.0', '2021: 3,783, 2022: 6,282, 2023: 4,237'],
+    GRC: [
+      1.8,
+      3.6,
+      '2022: 5,529, 2023: 7,174. The series breaks in 2021, so that year is left out',
+    ],
+    ROU: [5.4, 8.7, '2021: −8,728, 2022: 18,153, 2023: 46,025'],
+  }),
   check(
     'range',
     'differs_explained',

@@ -23,6 +23,28 @@ export const childCareByState: readonly Check[] = [
       SWE: [0.814, -1.5, 2021, 1.02],
     }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2021. OECD PF3.1 care without preschool over this amount plus the household CP12401 basket. Removed imputed rent before applying the per mille weight.',
+    from.oecdFamilyPf31,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BEL: [0.65, 0, 2021, 0.65, 2021],
+    DEU: [0.567, 0, 2021, 0.567, 2021],
+    DNK: [0.528, 0, 2021, 0.528, 2021],
+    FIN: [0.725, 0, 2021, 0.725, 2021],
+    FRA: [0.867, 0, 2021, 0.867, 2021],
+    HUN: [0.775, 0, 2021, 0.775, 2021],
+    ISL: [0.962, 0, 2021, 0.962, 2021],
+    ITA: [0.375, 0, 2021, 0.375, 2021],
+    LTU: [0.847, 0, 2021, 0.847, 2021],
+    LVA: [0.794, 0, 2021, 0.794, 2021],
+    NLD: [0.618, 0, 2021, 0.618, 2021],
+    SVK: [0.656, 0, 2021, 0.656, 2021],
+    SWE: [0.802, 0, 2021, 0.802, 2021],
+  }),
+  check(
     'second_source',
     'differs_explained',
     'researcher-1',
@@ -56,4 +78,12 @@ export const childCareByState: readonly Check[] = [
   )
     .own()
     .with(['value', 'off', 'compared'], { USA: [62.6, -2.8, 60.9] }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2021. PF3.1 excluding preschool times BEA A191RC, divided by SAS plus nonemployer sales for NAICS 6244 in the same year, million dollars.',
+    from.oecdFamilyPf31,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { USA: [0.233, 0, 2021, 0.233, 2021] }),
 ];

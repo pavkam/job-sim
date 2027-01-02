@@ -6,7 +6,7 @@ Status 2026-12-29. Everything here was worked out from microdata opened in this 
 
 ## 1. Software developers against office clerks
 
-US, people laid off 2017-2025 (Displaced Worker Supplements of January 2020-2026, 282 software and IT professionals, 611 office clerks and secretaries), and people at work in the same surveys. Pay from BLS OEWS 2025 (`data/facts/labour_oews.csv`), savings from the Survey of Consumer Finances 2022.
+US, people laid off 2017-2025 (Displaced Worker Supplements of January 2020-2026, 282 software and IT professionals, 611 office clerks and secretaries), and people at work in the same surveys. Pay from BLS OEWS 2025 (`data/facts/labour_oews.csv`), savings from the Survey of Consumer Finances 2022. The model itself has had savings, shares and home loans [from the survey of 2025](us_finances_2025.md) since 2 January 2027.
 
 | | Software and IT professionals | Office clerks and secretaries | All |
 | --- | --- | --- | --- |

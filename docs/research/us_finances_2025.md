@@ -1,6 +1,6 @@
 # Which US family figures can move to 2025 together?
 
-The [Federal Reserve's 9 October 2026 release](https://www.federalreserve.gov/newsevents/pressreleases/other20261009a.htm) contains the fields needed for both [ownership by income](wealth.md) and [family finances by occupation](cohorts.md). On 1 January 2027 fresh downloads of the [2022](https://www.federalreserve.gov/econres/files/scfp2022excel.zip) and [2025](https://www.federalreserve.gov/econres/files/scfp2025excel.zip) public extracts matched the files used for households short of money byte for byte. The results here are checks. The model still reads the older ownership and employee records.
+The [Federal Reserve's 9 October 2026 release](https://www.federalreserve.gov/newsevents/pressreleases/other20261009a.htm) contains the fields needed for both [ownership by income](wealth.md) and [family finances by occupation](cohorts.md). On 1 January 2027 fresh downloads of the [2022](https://www.federalreserve.gov/econres/files/scfp2022excel.zip) and [2025](https://www.federalreserve.gov/econres/files/scfp2025excel.zip) public extracts matched the files used for households short of money byte for byte. On 2 January 2027 both tables of the model moved to 2025 together, by [one script](../../scripts/data/us_finances.mjs) with [one calculation](../../scripts/data/lib/scf/survey.ts). A test keeps the [figures of both years](../../scripts/data/lib/scf/us.json) as they are written here.
 
 The two files have the same 362 headings. The earlier one has 4,595 public family records and the later one 4,360. Each family (YY1) has five versions for missing answers. All five are present in both years. Use WGT throughout, keeping the five versions together for uncertainty. Total weights sum to 131.31 million and 134.96 million families. The [survey guide and standard error instructions](https://www.federalreserve.gov/econres/scfindex.htm) explain why treating the five versions as independent would overstate precision.
 
@@ -15,7 +15,14 @@ We reproduced all ten 2022 values at the stored precision. [The existing method]
 
 In 2025 the lower half, next four tenths and highest tenth give 31.26%, 77.21% and 96.71%. These round to the [published groups](https://www.federalreserve.gov/publications/october-2026-changes-in-us-family-finances-from-2022-to-2025.htm). The published analysis uses the internal file. These groups are a check on the totals and cannot verify each tenth.
 
-Reversing the file order within tied incomes changes one 2025 tenth by 1.08 percentage points and one 2022 tenth by 1.19. Allocating each tie's ownership share proportionately across a cutoff gives 27.69% for the third tenth in 2025, against 28.22% above. Forming tenths in each imputation and averaging gives 27.83%. Decide the tie convention for both years together and show the sensitivity.
+Reversing the file order within tied incomes changes one 2025 tenth by 1.08 percentage points and one 2022 tenth by 1.19. Allocating each tie's ownership share proportionately across a cutoff gives 27.69% for the third tenth in 2025, against 28.22% above. Forming tenths in each imputation and averaging gives 27.83%. The model now uses the proportionate shares, which don't depend on the order of the file:
+
+| Survey year | Lowest tenth | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Highest tenth |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2022 | 10.4% | 22.6% | 33.9% | 49.4% | 54.6% | 65.7% | 73.7% | 83.7% | 90.9% | 94.9% |
+| 2025, in the model | 9.0% | 22.4% | 27.7% | 45.3% | 52.2% | 64.3% | 77.6% | 80.7% | 85.9% | 96.7% |
+
+The ranges beside the facts come from drawing whole families anew 200 times, each with its five versions. They are rough. The survey's own replicate weights stand in another file and also count how the families were chosen.
 
 ## Employee families
 

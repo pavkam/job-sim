@@ -1033,7 +1033,7 @@ export const businessesClose: readonly Check[] = [
     'differs_open',
     'researcher-1',
     '2026-12-31',
-    'All kinds together: 3.1% a year are recorded as closed. The numbers of last year, of this year and of the new ones ask for 6.5%. So the register misses many',
+    'All kinds together: 3.1% a year are recorded as closed. The change in their number and the new ones give 6.5%. Firms between the two by year: 2022: 36,772, 2023: 25,516. The series breaks in 2021, so that year is left out. This is a difference between two counts and no number of missed closings. Nobody has explained it, and no kind of business is scaled by it',
   ).of({ GRC: 'whole' }),
   check(
     'range',

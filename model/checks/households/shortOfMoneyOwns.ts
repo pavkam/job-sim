@@ -1,4 +1,5 @@
 import { check, type Check } from '../../kit/check';
+import * as from from '../../sources';
 
 export const shortOfMoneyOwns: readonly Check[] = [
   check('range', 'no_second_source', 'researcher-1', '2026-12-30', 'Only two surveys to learn from')
@@ -222,4 +223,28 @@ export const shortOfMoneyOwns: readonly Check[] = [
   check('range', 'no_second_source', 'researcher-1', '2026-12-30', 'No second source read')
     .own()
     .of({ 'MEX USA': 'whole' }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Weighted household extract. Liquid assets below one month of income, denominator specific to this amount.',
+    from.inegiEnfih,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { MEX: [0.712, 0, 2019, 0.712, 2019] }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Weighted household extract. Liquid assets below one month of income, denominator specific to this amount.',
+    from.fedScf2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { USA: [0.0988, 0, 2025, 0.0988, 2025] }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Rebuilt the world estimate from income and the mean of the US and Mexican gaps, retaining the spending proxy.',
+    from.wbGdpPersonPpp,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { WLD: [0.327, 0, 2025, 0.327, 2025] }),
 ];

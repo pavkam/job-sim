@@ -676,6 +676,7 @@ export const rwanda = countryModel({
           },
           ' 2025',
         ),
+        note: "People aged 25 to 54, at work or not. Handle with care: this edition (BA:1590, 2025) stands for 560,165 people, the one of 2018 (BA:1590) for 3,143,598 people. We don't know why",
       },
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
@@ -713,6 +714,7 @@ export const rwanda = countryModel({
           },
           ' 2025',
         ),
+        note: "Aged 25 to 54. Handle with care: this edition (BA:1590, 2025) stands for 560,165 people, the one of 2018 (BA:1590) for 3,143,598 people. We don't know why",
       },
     ),
     otherEarner: estimatedBy(method.otherEarner),

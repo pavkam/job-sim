@@ -237,4 +237,20 @@ export const becomesShortOfMoney: readonly Check[] = [
   )
     .own()
     .with(['value', 'off', 'year', 'compared'], { USA: [0.184, -6.1, 2009, 0.173] }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'SCF 2007–09. Six liquid asset classes, one month of income, all five records per family and the 2009 weight. Inverted the two-year transition, including exits.',
+    from.fedScfPanel2009,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { USA: [0.131, 0, 2009, 0.131, 2009] }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'SCF 2007–09. Six liquid asset classes, one month of income, all five records per family and the 2009 weight. Inverted the two-year transition, including exits. US proxy.',
+    from.fedScfPanel2009,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { WLD: [0.131, 0, 2009, 0.131, 2009] }),
 ];

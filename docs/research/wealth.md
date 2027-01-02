@@ -31,15 +31,15 @@ Facts: `data/facts/wealth.csv` (178 rows), with first checks in `data/checks/wea
 - United States: 5.9 from the Fed. The balance sheets at the OECD come to 6.6. They also count churches, clubs and charities, which may not explain it all. The check is open.
 - Brazil, Turkey and Mexico: see [wealth_more.md](wealth_more.md).
 
-**`equity_share_by_band`, US only.** This is the share of families in each tenth of usual income that own any shares, directly, in funds or in retirement accounts. It comes from the Survey of Consumer Finances 2022 (HEQUITY by NORMINC, weighted; method `m_equity_share_by_band`).
+**`equity_share_by_band`, US only.** This is the share of families in each tenth of usual income that own any shares, directly, in funds or in retirement accounts. It comes from the Survey of Consumer Finances 2025 (HEQUITY by NORMINC, weighted; method `m_equity_share_by_band`). Families that report exactly the same income are shared out in proportion where a cut falls among them.
 
 | Income tenth | d1 | d2 | d3 | d4 | d5 | d6 | d7 | d8 | d9 | d10 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Own shares | 10% | 23% | 34% | 49% | 54% | 66% | 74% | 84% | 91% | 95% |
+| Own shares | 9% | 22% | 28% | 45% | 52% | 64% | 78% | 81% | 86% | 97% |
 
-The [2025 Survey of Consumer Finances](https://www.federalreserve.gov/publications/october-2026-changes-in-us-family-finances-from-2022-to-2025.htm) reports that 56% of US families owned shares, down from 58% in 2022. Ownership was 31% in the lower half of usual income, 77% in the next four tenths and 97% in the top tenth. Median real net worth rose 2% overall to $215,900 but fell 23% to $33,000 among families under 35. These groups cannot replace individual tenths. The [figures by occupation](cohorts.md) and this table still use 2022. Update both from the same survey release.
+The [2025 Survey of Consumer Finances](https://www.federalreserve.gov/publications/october-2026-changes-in-us-family-finances-from-2022-to-2025.htm) reports that 56% of US families owned shares, down from 58% in 2022. Ownership was 31% in the lower half of usual income, 77% in the next four tenths and 97% in the top tenth. Median real net worth rose 2% overall to $215,900 but fell 23% to $33,000 among families under 35. These groups cannot confirm individual tenths. This table and the [figures by occupation](cohorts.md) moved to the survey of 2025 together on 2 January 2027, with one script, `scripts/data/us_finances.mjs`.
 
-[The 2025 survey check](us_finances_2025.md) reproduces the 2022 tenths and reports the newer ones alongside the employee calculation. It also checks how much ties in reported income matter.
+[The 2025 survey check](us_finances_2025.md) reproduces the 2022 tenths, sets both years side by side and shows how much ties in reported income matter.
 
 **Effects:**
 - `wealth_effect_housing`: 0.03, range 0.024 to 0.072, high-income countries, confidence medium.
@@ -54,7 +54,7 @@ The [2025 Survey of Consumer Finances](https://www.federalreserve.gov/publicatio
 ## How it was checked
 
 - **Range and totals:** every share is between 0 and 1, and the six shares of each country add up to 1. All pass.
-- **Share ownership against the Fed's own publication.** The Federal Reserve Bulletin of October 2023, box 2 (pp. 20 and 21), gives the shares of families owning stock by usual income. All four agree to within one point:
+- **Share ownership of 2022, in the model until January 2027, against the Fed's own publication.** The Federal Reserve Bulletin of October 2023, box 2 (pp. 20 and 21), gives the shares of families owning stock by usual income. All four agree to within one point:
 
   | Group | Bulletin | Ours |
   |---|---|---|

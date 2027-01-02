@@ -13,6 +13,14 @@ export const childCareSales: readonly Check[] = [
     .own()
     .with(['value', 'off', 'compared'], { USA: [71, -2.7, 69.1] }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2022. SAS revenue plus nonemployer receipts converted from thousands to millions, 6244 over 623 and 624.',
+    from.censusSas2022,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { USA: [0.118, 0, 2022, 0.118, 2022] }),
+  check(
     'range',
     'no_second_source',
     'researcher-1',
@@ -21,4 +29,12 @@ export const childCareSales: readonly Check[] = [
   )
     .own()
     .of({ WLD: 'whole' }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    '2022. SAS revenue plus nonemployer receipts converted from thousands to millions, 6244 over 623 and 624. US proxy.',
+    from.censusSas2022,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { WLD: [0.118, 0, 2022, 0.118, 2022] }),
 ];

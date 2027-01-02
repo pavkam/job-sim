@@ -6,7 +6,7 @@ import { nationalRent, traceRent } from './lib/national-cases.mjs';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { toCsv } from './lib/csv.mjs';
-import { rentCaps } from './lib/rent-caps.mjs';
+import { compareRent, rentCaps } from './lib/rent-caps.mjs';
 import { curl } from './lib/download.mjs';
 import { existsSync, readFileSync, readTable, save, writeFileSync } from './lib/tables.mjs';
 
@@ -25,7 +25,9 @@ const median = (list) => {
 };
 const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&#39;|\u2019/g, "'").replace(/\(.*?\)/g, '').replace(/^the /i, '').toLowerCase().trim();
 
-const countries = readTable('data/taxonomy/countries.csv');
+// The UN table was matched before these six additions. A newer list changes the donor medians.
+const addedLater = new Set(['GIB','GLP','GUF','MTQ','REU','TKL']);
+const countries = readTable('data/taxonomy/countries.csv').filter(p=>!addedLater.has(p.iso3));
 const level = new Map(countries.map((r) => [r.iso3, r.income_level]));
 const iso = new Map(countries.map((r) => [plain(r.name), r.iso3]));
 Object.entries({ 'China, Hong Kong SAR': 'HKG', 'China, Macao SAR': 'MAC', Czechia: 'CZE', Eswatini: 'SWZ', 'Viet Nam': 'VNM', 'Cabo Verde': 'CPV', "Democratic People's Republic of Korea": 'PRK', 'United Republic of Tanzania': 'TZA', 'United Kingdom of Great Britain and Northern Ireland': 'GBR', 'State of Palestine': 'PSE', 'Republic of Moldova': 'MDA', Türkiye: 'TUR' }).forEach(([k, v]) => iso.set(plain(k), v));
@@ -96,7 +98,9 @@ for (const r of paid) {
   (paidOf.get(r.iso3) ?? paidOf.set(r.iso3, {}).get(r.iso3))[r.category] = Number(r.value);
 }
 const kind = new Map(readTable('data/facts/labour_buys.csv').filter((r) => r.indicator === 'spending_share_by_band' && r.category.endsWith('|rent') && r.value.trim() !== '').map((r) => [r.iso3 + r.category.split('|')[0], Number(r.value)]));
-const places = [...new Set([...kind.keys()].map((k) => k.slice(0, 3)))].filter((c) => c !== 'WLD').sort();
+// Tenancy has its own support. Keep the 16 profiles whose cash spending limits were retired.
+const previous = readTable('data/facts/economy_rent_fill.csv');
+const places = [...new Set([...known,...previous].filter(p=>p.indicator==='home_tenure_share').map(p=>p.iso3))].sort();
 
 const rich = (c) => level.get(c) === 'High income';
 /** How many times the average share of tenants each fifth has: the middle country among the richer or the poorer ones. */
@@ -163,6 +167,8 @@ for (const c of places) {
       put({ iso3: c, indicator: 'actual_rent_share_by_income', category: q, value: r4(Math.min(want, cap)), year, locator: 'Filled: ' + pct(t) + ' tenants in this fifth, times ' + pct(COST[i]) + ' of spending', method_id: 'm_actual_rent_filled', note: want > cap ? 'Cut to all that this fifth spends on rent, with the rent that owners save.' : '' }, 'At most what this fifth spends on rents in all, ' + pct(cap) + '.');
     });
   }
+  // A tenancy observation alone is no evidence for a price rule or annual moves on the map.
+  if (!limits){continue;}
   if (!moved.some((r) => r.iso3 === c)) {
     put({ iso3: c, indicator: 'tenants_moved_share', category: '', value: r4(movedMid), year: '2024', locator: 'Filled: the middle of ' + moved.length + ' countries', method_id: 'm_tenants_moved_filled', note: '' }, 'Between 0 and 100%. An estimate has no second source.');
   }
@@ -196,4 +202,4 @@ console.log('open', checks.filter((c) => c.result === 'differs_open').map((c) =>
 const show = (c) => c + ' ' + FIFTHS.map((q) => pct(facts.find((f) => f.iso3 === c && f.indicator === 'actual_rent_share_by_income' && f.category === q)?.value ?? NaN)).join(' ');
 console.log(['IND', 'CHN', 'NGA', 'KEN', 'IDN', 'CHE', 'QAT', 'ZAF'].map(show).join('\n'));
 console.log('by the middle:', places.filter((c) => !census.has(c) && !total.has(c)).join(' '));
-await save();
+if(process.argv.includes('--verify')){compareRent(previous,facts);}else {await save();}

@@ -679,6 +679,10 @@ export const tonga = countryModel({
           },
           ' 2025',
         ),
+        note: {
+          'men.parent_alone': 'Aged 25 to 54. The ILO marks it as unreliable (U)',
+          rest: 'Aged 25 to 54',
+        },
       },
     ),
     otherEarner: estimatedBy(method.otherEarner),

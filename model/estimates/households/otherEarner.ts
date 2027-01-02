@@ -10,22 +10,22 @@ const listIloHouseholdWork = guesses(
   'share',
   from.iloHouseholdWork,
   'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BA:15715, {year}',
-  { error: noneKnown, note: note.otherEarnerShare5, method: method.otherEarner },
+  { error: noneKnown, note: note.otherEarnerShare8, method: method.otherEarner },
 );
 const listIloHouseholdWorkOtherEarnerFilled = guesses(
   'share',
   from.iloHouseholdWork,
   'The middle one of 41 places',
-  { error: noneKnown, note: note.otherEarnerShare3, method: method.otherEarnerFilled },
+  { error: noneKnown, note: note.otherEarnerShare6, method: method.otherEarnerFilled },
 );
 
 const shared = listIloHouseholdWorkOtherEarnerFilled.of(0.5705, 2025, {
   at: 'The middle one of 8 places',
-  note: note.otherEarnerShare4,
+  note: note.otherEarnerShare7,
 });
 const shared2 = listIloHouseholdWorkOtherEarnerFilled.of(0.6703, 2025, {
   at: 'The middle one of 25 places',
-  note: note.otherEarnerShare2,
+  note: note.otherEarnerShare5,
 });
 const shared3 = listIloHouseholdWorkOtherEarnerFilled.of(0.6446, 2025, {
   at: 'The middle one of 15 places',
@@ -33,7 +33,7 @@ const shared3 = listIloHouseholdWorkOtherEarnerFilled.of(0.6446, 2025, {
 });
 const shared4 = listIloHouseholdWorkOtherEarnerFilled.of(0.6107, 2025, {
   at: 'The middle one of 19 places',
-  note: note.otherEarnerShare,
+  note: note.otherEarnerShare4,
 });
 const shared5 = listIloHouseholdWorkOtherEarnerFilled.of(0.4501, 2025, {
   at: 'The middle one of 6 places',
@@ -41,7 +41,7 @@ const shared5 = listIloHouseholdWorkOtherEarnerFilled.of(0.4501, 2025, {
 });
 const shared6 = listIloHouseholdWorkOtherEarnerFilled.of(0.65, 2025, {
   at: 'The middle one of 16 places',
-  note: 'Filled. The middle one of 16 places of the same income level in Africa. No rule reads it yet',
+  note: note.otherEarnerShare3,
 });
 const shared7 = listIloHouseholdWorkOtherEarnerFilled.of(0.6107, 2025, {
   at: 'The middle one of 38 places',
@@ -87,7 +87,7 @@ export const otherEarner = {
   }),
   BHS: listIloHouseholdWorkOtherEarnerFilled.of(0.6232, 2025, {
     at: 'The middle one of 11 places',
-    note: 'Filled. The middle one of 11 places of the same income level in Americas. No rule reads it yet',
+    note: note.otherEarnerShare,
   }),
   BIH: listIloHouseholdWork.of(0.4734, 2014, {
     at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BA:493, 2014',
@@ -111,6 +111,7 @@ export const otherEarner = {
   }),
   BWA: listIloHouseholdWork.of(0.3674, 2024, {
     at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BX:15710, 2024',
+    note: "For the household budget. No rule reads it yet. Rather too low: those who work often live with others who work. Handle with care: this edition (BX:15710, 2024) stands for 139,983 people, the one of 2021 (BX:15710) for 862,934 people. We don't know why",
   }),
   CAN: listIloHouseholdWork.of(0.6683, 2011, {
     at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, AA:976, 2011',
@@ -202,9 +203,11 @@ export const otherEarner = {
   }),
   GTM: listIloHouseholdWork.of(0.5782, 2025, {
     at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BA:660, 2025',
+    note: "For the household budget. No rule reads it yet. Rather too low: those who work often live with others who work. Handle with care: this edition (BA:660, 2025) stands for 854,303 people, the one of 2022 (BA:660) for 5,713,350 people. We don't know why",
   }),
   GUY: listIloHouseholdWork.of(0.4695, 2024, {
     at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BA:1214, 2024',
+    note: "For the household budget. No rule reads it yet. Rather too low: those who work often live with others who work. Handle with care: this edition (BA:1214, 2024) stands for 110,680 people, the one of 2021 (BA:1214) for 263,528 people. We don't know why",
   }),
   HKG: listIloHouseholdWorkOtherEarnerFilled.of(0.6587, 2025),
   HND: listIloHouseholdWork.of(0.5355, 2024, {
@@ -250,6 +253,7 @@ export const otherEarner = {
   KAZ: shared,
   KEN: listIloHouseholdWork.of(0.6083, 2021, {
     at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BX:3465, 2021',
+    note: "For the household budget. No rule reads it yet. Rather too low: those who work often live with others who work. Handle with care: this edition (BX:3465, 2021) stands for 1,175,220 people, the one of 2019 (BX:3465) for 13,144,378 people. We don't know why",
   }),
   KGZ: shared7,
   KHM: listIloHouseholdWork.of(0.8695, 2025, {
@@ -275,6 +279,7 @@ export const otherEarner = {
   LSO: shared4,
   LTU: listIloHouseholdWork.of(0.4246, 2025, {
     at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BA:185, 2025',
+    note: "For the household budget. No rule reads it yet. Rather too low: those who work often live with others who work. Handle with care: this edition (BA:185, 2025) stands for 192,149 people, the one of 2010 (BA:2245) for 1,244,306 people. We don't know why",
   }),
   LUX: listIloHouseholdWork.of(0.6138, 2014, {
     at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BA:2261, 2014',
@@ -288,6 +293,7 @@ export const otherEarner = {
   MDA: shared,
   MDG: listIloHouseholdWork.of(0.5572, 2022, {
     at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BX:220, 2022',
+    note: "For the household budget. No rule reads it yet. Rather too low: those who work often live with others who work. Handle with care: this edition (BX:220, 2022) stands for 795,024 people, the one of 2015 (BA:7423) for 6,527,011 people. We don't know why",
   }),
   MDV: listIloHouseholdWork.of(0.6483, 2019, {
     at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BB:704, 2019',
@@ -364,6 +370,7 @@ export const otherEarner = {
   }),
   POL: listIloHouseholdWork.of(0.5965, 2025, {
     at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BA:432, 2025',
+    note: "For the household budget. No rule reads it yet. Rather too low: those who work often live with others who work. Handle with care: this edition (BA:432, 2025) stands for 3,418,732 people, the one of 2019 (BA:2241) for 13,689,757 people. We don't know why",
   }),
   PRI: listIloHouseholdWork.of(0.4845, 2020, {
     at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, AA:1553, 2020',
@@ -382,6 +389,7 @@ export const otherEarner = {
   RUS: shared2,
   RWA: listIloHouseholdWork.of(0.7235, 2025, {
     at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BA:1590, 2025',
+    note: "For the household budget. No rule reads it yet. Rather too low: those who work often live with others who work. Handle with care: this edition (BA:1590, 2025) stands for 560,165 people, the one of 2018 (BA:1590) for 3,143,598 people. We don't know why",
   }),
   SDN: listIloHouseholdWork.of(0.3992, 2011, {
     at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BA:1603, 2011',
@@ -441,6 +449,7 @@ export const otherEarner = {
   }),
   TUN: listIloHouseholdWork.of(0.2808, 2022, {
     at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BA:743, 2022',
+    note: "For the household budget. No rule reads it yet. Rather too low: those who work often live with others who work. Handle with care: this edition (BA:743, 2022) stands for 9,647 people, the one of 2017 (BA:743) for 3,636,708 people. We don't know why",
   }),
   TUR: listIloHouseholdWork.of(0.4879, 2025, {
     at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BA:622, 2025',
@@ -462,7 +471,7 @@ export const otherEarner = {
   UZB: shared7,
   VCT: listIloHouseholdWorkOtherEarnerFilled.of(0.6049, 2025, {
     at: 'The middle one of 15 places',
-    note: 'Filled. The middle one of 15 places of the same income level in Americas. No rule reads it yet',
+    note: note.otherEarnerShare2,
   }),
   VEN: listIloHouseholdWork.of(0.6789, 2017, {
     at: 'GED_TWAP_HHT_NB and GED_PEPR_SEX_HHT_CHL_RT, BA:382, 2017',

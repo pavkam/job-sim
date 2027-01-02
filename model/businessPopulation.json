@@ -1,0 +1,1662 @@
+{
+  "from": {
+    "sources": ["eurostat_bd_size", "eurostat_bd_salge1_size"],
+    "tables": ["bd_size", "bd_salge1_size", "bd_l_form", "bd_salge1_l_form"],
+    "read": "2027-01-02"
+  },
+  "covers": "B-S_X_O_S94, all sizes and ages. Each row: active in the year, opened in the next, active in the next, recorded as closed in the year",
+  "cells": 791,
+  "rows": {
+    "businesses": [
+      {
+        "iso3": "ALB",
+        "year": 2022,
+        "before": 120587,
+        "opened": 13346,
+        "after": 125737,
+        "closed": 565,
+        "flags": "p"
+      },
+      {
+        "iso3": "ALB",
+        "year": 2023,
+        "before": 125737,
+        "opened": 15521,
+        "after": 127634,
+        "closed": 809
+      },
+      {
+        "iso3": "AUT",
+        "year": 2021,
+        "before": 589615,
+        "opened": 36294,
+        "after": 583947,
+        "closed": 34906
+      },
+      {
+        "iso3": "AUT",
+        "year": 2022,
+        "before": 583947,
+        "opened": 37576,
+        "after": 602763,
+        "closed": 32255
+      },
+      {
+        "iso3": "AUT",
+        "year": 2023,
+        "before": 602763,
+        "opened": 39554,
+        "after": 628058,
+        "closed": 34840
+      },
+      {
+        "iso3": "BEL",
+        "year": 2021,
+        "before": 843146,
+        "opened": 80387,
+        "after": 888925,
+        "closed": 31950
+      },
+      {
+        "iso3": "BEL",
+        "year": 2022,
+        "before": 888925,
+        "opened": 74552,
+        "after": 905376,
+        "closed": 36490
+      },
+      {
+        "iso3": "BEL",
+        "year": 2023,
+        "before": 905376,
+        "opened": 74529,
+        "after": 931405,
+        "closed": 41770
+      },
+      {
+        "iso3": "BGR",
+        "year": 2021,
+        "before": 382086,
+        "opened": 39445,
+        "after": 394135,
+        "closed": 31715
+      },
+      {
+        "iso3": "BGR",
+        "year": 2022,
+        "before": 394135,
+        "opened": 43353,
+        "after": 404257,
+        "closed": 32846
+      },
+      {
+        "iso3": "BGR",
+        "year": 2023,
+        "before": 404257,
+        "opened": 43315,
+        "after": 415087,
+        "closed": 32125,
+        "flags": "p"
+      },
+      {
+        "iso3": "CYP",
+        "year": 2021,
+        "before": 83062,
+        "opened": 8619,
+        "after": 87707,
+        "closed": 4136
+      },
+      {
+        "iso3": "CYP",
+        "year": 2022,
+        "before": 87707,
+        "opened": 8797,
+        "after": 90964,
+        "closed": 4534
+      },
+      {
+        "iso3": "CYP",
+        "year": 2023,
+        "before": 90964,
+        "opened": 9152,
+        "after": 94381,
+        "closed": 5170
+      },
+      {
+        "iso3": "CZE",
+        "year": 2021,
+        "before": 1254110,
+        "opened": 116705,
+        "after": 1292436,
+        "closed": 70821
+      },
+      {
+        "iso3": "CZE",
+        "year": 2022,
+        "before": 1292436,
+        "opened": 120109,
+        "after": 1323079,
+        "closed": 86608
+      },
+      {
+        "iso3": "CZE",
+        "year": 2023,
+        "before": 1323079,
+        "opened": 130621,
+        "after": 1366927,
+        "closed": 103080,
+        "flags": "p"
+      },
+      {
+        "iso3": "DEU",
+        "year": 2021,
+        "before": 3145703,
+        "opened": 252479,
+        "after": 3164855,
+        "closed": 219659
+      },
+      {
+        "iso3": "DEU",
+        "year": 2022,
+        "before": 3164855,
+        "opened": 268936,
+        "after": 3190747,
+        "closed": 232089
+      },
+      {
+        "iso3": "DEU",
+        "year": 2023,
+        "before": 3190747,
+        "opened": 252090,
+        "after": 3240939,
+        "closed": 252237,
+        "flags": "b"
+      },
+      {
+        "iso3": "DNK",
+        "year": 2021,
+        "before": 291188,
+        "opened": 28219,
+        "after": 380208,
+        "closed": 31030
+      },
+      {
+        "iso3": "DNK",
+        "year": 2022,
+        "before": 380208,
+        "opened": 27825,
+        "after": 383161,
+        "closed": 34652
+      },
+      {
+        "iso3": "DNK",
+        "year": 2023,
+        "before": 383161,
+        "opened": 27175,
+        "after": 379306,
+        "closed": 32059
+      },
+      {
+        "iso3": "EA21",
+        "year": 2021,
+        "before": 24380348,
+        "opened": 2670643,
+        "after": 25455400,
+        "closed": 1793393
+      },
+      {
+        "iso3": "EA21",
+        "year": 2022,
+        "before": 25455400,
+        "opened": 2747907,
+        "after": 26073882,
+        "closed": 1958527
+      },
+      {
+        "iso3": "EA21",
+        "year": 2023,
+        "before": 26073882,
+        "opened": 2790380,
+        "after": 26811356,
+        "closed": 2073233
+      },
+      {
+        "iso3": "EST",
+        "year": 2021,
+        "before": 136867,
+        "opened": 25591,
+        "after": 153907,
+        "closed": 12158,
+        "flags": "b"
+      },
+      {
+        "iso3": "EST",
+        "year": 2022,
+        "before": 153907,
+        "opened": 23544,
+        "after": 165163,
+        "closed": 13712
+      },
+      {
+        "iso3": "EST",
+        "year": 2023,
+        "before": 165163,
+        "opened": 20302,
+        "after": 168518,
+        "closed": 18528
+      },
+      {
+        "iso3": "GRC",
+        "year": 2021,
+        "before": 880349,
+        "opened": 90224,
+        "after": 917441,
+        "closed": 18687,
+        "flags": "b"
+      },
+      {
+        "iso3": "GRC",
+        "year": 2022,
+        "before": 917441,
+        "opened": 78754,
+        "after": 932549,
+        "closed": 26874
+      },
+      {
+        "iso3": "GRC",
+        "year": 2023,
+        "before": 932549,
+        "opened": 88028,
+        "after": 964851,
+        "closed": 30210
+      },
+      {
+        "iso3": "ESP",
+        "year": 2021,
+        "before": 3416248,
+        "opened": 301406,
+        "after": 3487503,
+        "closed": 250227,
+        "flags": "b"
+      },
+      {
+        "iso3": "ESP",
+        "year": 2022,
+        "before": 3487503,
+        "opened": 319085,
+        "after": 3503285,
+        "closed": 299847
+      },
+      {
+        "iso3": "ESP",
+        "year": 2023,
+        "before": 3503285,
+        "opened": 334789,
+        "after": 3552872,
+        "closed": 273103
+      },
+      {
+        "iso3": "EU27",
+        "year": 2021,
+        "before": 31506700,
+        "opened": 3430956,
+        "after": 32591380,
+        "closed": 2437036
+      },
+      {
+        "iso3": "EU27",
+        "year": 2022,
+        "before": 32591380,
+        "opened": 3496918,
+        "after": 33311582,
+        "closed": 2634249
+      },
+      {
+        "iso3": "EU27",
+        "year": 2023,
+        "before": 33311582,
+        "opened": 3541482,
+        "after": 34188564,
+        "closed": 2689394
+      },
+      {
+        "iso3": "FIN",
+        "year": 2021,
+        "before": 429231,
+        "opened": 39567,
+        "after": 442264,
+        "closed": 28939,
+        "flags": "b"
+      },
+      {
+        "iso3": "FIN",
+        "year": 2022,
+        "before": 442264,
+        "opened": 40835,
+        "after": 453742,
+        "closed": 28107
+      },
+      {
+        "iso3": "FIN",
+        "year": 2023,
+        "before": 453742,
+        "opened": 58653,
+        "after": 478708,
+        "closed": 31273
+      },
+      {
+        "iso3": "FRA",
+        "year": 2021,
+        "before": 4827641,
+        "opened": 742324,
+        "after": 5202687,
+        "closed": 522427,
+        "flags": "b"
+      },
+      {
+        "iso3": "FRA",
+        "year": 2022,
+        "before": 5202687,
+        "opened": 760349,
+        "after": 5382659,
+        "closed": 524241,
+        "flags": "b"
+      },
+      {
+        "iso3": "FRA",
+        "year": 2023,
+        "before": 5382659,
+        "opened": 799108,
+        "after": 5615765,
+        "closed": 558767
+      },
+      {
+        "iso3": "HRV",
+        "year": 2021,
+        "before": 217553,
+        "opened": 26222,
+        "after": 227408,
+        "closed": 14399
+      },
+      {
+        "iso3": "HRV",
+        "year": 2022,
+        "before": 227408,
+        "opened": 30110,
+        "after": 240684,
+        "closed": 16308
+      },
+      {
+        "iso3": "HRV",
+        "year": 2023,
+        "before": 240684,
+        "opened": 29900,
+        "after": 252125,
+        "closed": 16347
+      },
+      {
+        "iso3": "HUN",
+        "year": 2021,
+        "before": 949587,
+        "opened": 91951,
+        "after": 976964,
+        "closed": 69064
+      },
+      {
+        "iso3": "HUN",
+        "year": 2022,
+        "before": 976964,
+        "opened": 85054,
+        "after": 901708,
+        "closed": 151481
+      },
+      {
+        "iso3": "HUN",
+        "year": 2023,
+        "before": 901708,
+        "opened": 77744,
+        "after": 905324,
+        "closed": 83423,
+        "flags": "p"
+      },
+      {
+        "iso3": "IRL",
+        "year": 2021,
+        "before": 368864,
+        "opened": 47540,
+        "after": 389654,
+        "closed": 28750
+      },
+      {
+        "iso3": "IRL",
+        "year": 2022,
+        "before": 389654,
+        "opened": 47542,
+        "after": 401359,
+        "closed": 33705
+      },
+      {
+        "iso3": "IRL",
+        "year": 2023,
+        "before": 401359,
+        "opened": 44418,
+        "after": 410205,
+        "closed": 43496,
+        "flags": "p"
+      },
+      {
+        "iso3": "ISL",
+        "year": 2021,
+        "before": 44278,
+        "opened": 5176,
+        "after": 44981,
+        "closed": 4665,
+        "flags": "e"
+      },
+      {
+        "iso3": "ISL",
+        "year": 2022,
+        "before": 44981,
+        "opened": 5153,
+        "after": 45954,
+        "closed": 4153,
+        "flags": "e"
+      },
+      {
+        "iso3": "ISL",
+        "year": 2023,
+        "before": 45954,
+        "opened": 5314,
+        "after": 47585,
+        "closed": 3931,
+        "flags": "ep"
+      },
+      {
+        "iso3": "ITA",
+        "year": 2021,
+        "before": 4462146,
+        "opened": 361886,
+        "after": 4579525,
+        "closed": 266496,
+        "flags": "b"
+      },
+      {
+        "iso3": "ITA",
+        "year": 2022,
+        "before": 4579525,
+        "opened": 359220,
+        "after": 4616886,
+        "closed": 254408
+      },
+      {
+        "iso3": "ITA",
+        "year": 2023,
+        "before": 4616886,
+        "opened": 368276,
+        "after": 4639890,
+        "closed": 298764,
+        "flags": "p"
+      },
+      {
+        "iso3": "LTU",
+        "year": 2021,
+        "before": 300186,
+        "opened": 60163,
+        "after": 329361,
+        "closed": 37566
+      },
+      {
+        "iso3": "LTU",
+        "year": 2022,
+        "before": 329361,
+        "opened": 70228,
+        "after": 357723,
+        "closed": 43547
+      },
+      {
+        "iso3": "LTU",
+        "year": 2023,
+        "before": 357723,
+        "opened": 64848,
+        "after": 371281,
+        "closed": 45064,
+        "flags": "p"
+      },
+      {
+        "iso3": "LUX",
+        "year": 2021,
+        "before": 41841,
+        "opened": 4747,
+        "after": 45021,
+        "closed": 2862,
+        "flags": "b"
+      },
+      {
+        "iso3": "LUX",
+        "year": 2022,
+        "before": 45021,
+        "opened": 4370,
+        "after": 48813,
+        "closed": 2831,
+        "flags": "b"
+      },
+      {
+        "iso3": "LUX",
+        "year": 2023,
+        "before": 48813,
+        "opened": 4208,
+        "after": 49737,
+        "closed": 3797,
+        "flags": "b"
+      },
+      {
+        "iso3": "LVA",
+        "year": 2021,
+        "before": 138359,
+        "opened": 20800,
+        "after": 145441,
+        "closed": 16421
+      },
+      {
+        "iso3": "LVA",
+        "year": 2022,
+        "before": 145441,
+        "opened": 18847,
+        "after": 146256,
+        "closed": 14243
+      },
+      {
+        "iso3": "LVA",
+        "year": 2023,
+        "before": 146256,
+        "opened": 21259,
+        "after": 152706,
+        "closed": 13782
+      },
+      {
+        "iso3": "MKD",
+        "year": 2021,
+        "before": 65735,
+        "opened": 6393,
+        "after": 66577,
+        "closed": 5197
+      },
+      {
+        "iso3": "MKD",
+        "year": 2022,
+        "before": 66577,
+        "opened": 6260,
+        "after": 67482,
+        "closed": 4191,
+        "flags": "b"
+      },
+      {
+        "iso3": "MKD",
+        "year": 2023,
+        "before": 67482,
+        "opened": 6439,
+        "after": 68934,
+        "closed": 4175,
+        "flags": "b"
+      },
+      {
+        "iso3": "MLT",
+        "year": 2021,
+        "before": 52095,
+        "opened": 7372,
+        "after": 51506,
+        "closed": 5126,
+        "flags": "b"
+      },
+      {
+        "iso3": "MLT",
+        "year": 2022,
+        "before": 51506,
+        "opened": 9669,
+        "after": 56436,
+        "closed": 5343
+      },
+      {
+        "iso3": "MLT",
+        "year": 2023,
+        "before": 56436,
+        "opened": 8564,
+        "after": 59496,
+        "closed": 6337
+      },
+      {
+        "iso3": "NLD",
+        "year": 2021,
+        "before": 2052683,
+        "opened": 204660,
+        "after": 2204281,
+        "closed": 83036
+      },
+      {
+        "iso3": "NLD",
+        "year": 2022,
+        "before": 2204281,
+        "opened": 216777,
+        "after": 2303028,
+        "closed": 137731
+      },
+      {
+        "iso3": "NLD",
+        "year": 2023,
+        "before": 2303028,
+        "opened": 197710,
+        "after": 2424297,
+        "closed": 111286
+      },
+      {
+        "iso3": "NOR",
+        "year": 2021,
+        "before": 419952,
+        "opened": 52831,
+        "after": 432438,
+        "closed": 44530,
+        "flags": "b"
+      },
+      {
+        "iso3": "NOR",
+        "year": 2022,
+        "before": 432438,
+        "opened": 55886,
+        "after": 472200,
+        "closed": 44458,
+        "flags": "b"
+      },
+      {
+        "iso3": "NOR",
+        "year": 2023,
+        "before": 472200,
+        "opened": 51078,
+        "after": 471666,
+        "closed": 24166,
+        "flags": "b"
+      },
+      {
+        "iso3": "POL",
+        "year": 2021,
+        "before": 2665170,
+        "opened": 327059,
+        "after": 2675865,
+        "closed": 337223
+      },
+      {
+        "iso3": "POL",
+        "year": 2022,
+        "before": 2675865,
+        "opened": 314632,
+        "after": 2746431,
+        "closed": 292942
+      },
+      {
+        "iso3": "POL",
+        "year": 2023,
+        "before": 2746431,
+        "opened": 317162,
+        "after": 2821170,
+        "closed": 281312
+      },
+      {
+        "iso3": "PRT",
+        "year": 2021,
+        "before": 1231887,
+        "opened": 222462,
+        "after": 1329175,
+        "closed": 128526,
+        "flags": "b"
+      },
+      {
+        "iso3": "PRT",
+        "year": 2022,
+        "before": 1329175,
+        "opened": 236244,
+        "after": 1404910,
+        "closed": 156043
+      },
+      {
+        "iso3": "PRT",
+        "year": 2023,
+        "before": 1404910,
+        "opened": 236498,
+        "after": 1470937,
+        "closed": 176685,
+        "flags": "p"
+      },
+      {
+        "iso3": "ROU",
+        "year": 2021,
+        "before": 934417,
+        "opened": 117500,
+        "after": 974968,
+        "closed": 66926
+      },
+      {
+        "iso3": "ROU",
+        "year": 2022,
+        "before": 974968,
+        "opened": 126537,
+        "after": 1022431,
+        "closed": 59221
+      },
+      {
+        "iso3": "ROU",
+        "year": 2023,
+        "before": 1022431,
+        "opened": 119531,
+        "after": 1030603,
+        "closed": 65182
+      },
+      {
+        "iso3": "SRB",
+        "year": 2021,
+        "before": 213099,
+        "opened": 23711,
+        "after": 205316,
+        "closed": 12650,
+        "flags": "b"
+      },
+      {
+        "iso3": "SRB",
+        "year": 2022,
+        "before": 205316,
+        "opened": 26319,
+        "after": 210715,
+        "closed": 27908
+      },
+      {
+        "iso3": "SRB",
+        "year": 2023,
+        "before": 210715,
+        "opened": 24416,
+        "after": 214350,
+        "closed": 18734
+      },
+      {
+        "iso3": "SWE",
+        "year": 2021,
+        "before": 1031880,
+        "opened": 78879,
+        "after": 835539,
+        "closed": 68579,
+        "flags": "b"
+      },
+      {
+        "iso3": "SWE",
+        "year": 2022,
+        "before": 835539,
+        "opened": 74854,
+        "after": 860890,
+        "closed": 50818,
+        "flags": "b"
+      },
+      {
+        "iso3": "SWE",
+        "year": 2023,
+        "before": 860890,
+        "opened": 78869,
+        "after": 873878,
+        "closed": 51105
+      },
+      {
+        "iso3": "SVN",
+        "year": 2021,
+        "before": 185655,
+        "opened": 21833,
+        "after": 194876,
+        "closed": 12311
+      },
+      {
+        "iso3": "SVN",
+        "year": 2022,
+        "before": 194876,
+        "opened": 21133,
+        "after": 202054,
+        "closed": 14818,
+        "flags": "b"
+      },
+      {
+        "iso3": "SVN",
+        "year": 2023,
+        "before": 202054,
+        "opened": 20745,
+        "after": 208069,
+        "closed": 15357
+      },
+      {
+        "iso3": "SVK",
+        "year": 2021,
+        "before": 595131,
+        "opened": 76622,
+        "after": 635781,
+        "closed": 43096
+      },
+      {
+        "iso3": "SVK",
+        "year": 2022,
+        "before": 635781,
+        "opened": 77986,
+        "after": 664228,
+        "closed": 48555
+      },
+      {
+        "iso3": "SVK",
+        "year": 2023,
+        "before": 664228,
+        "opened": 74434,
+        "after": 682029,
+        "closed": 64295,
+        "flags": "p"
+      },
+      {
+        "iso3": "TUR",
+        "year": 2021,
+        "before": 3513272,
+        "opened": 605907,
+        "after": 3706578,
+        "closed": 419037
+      },
+      {
+        "iso3": "TUR",
+        "year": 2022,
+        "before": 3706578,
+        "opened": 585467,
+        "after": 3788414,
+        "closed": 478136
+      },
+      {
+        "iso3": "TUR",
+        "year": 2023,
+        "before": 3788414,
+        "opened": 628495,
+        "after": 3966943,
+        "closed": 468440
+      }
+    ],
+    "employers": [
+      {
+        "iso3": "AUT",
+        "year": 2021,
+        "before": 242197,
+        "opened": 18861,
+        "after": 250007,
+        "closed": 15260
+      },
+      {
+        "iso3": "AUT",
+        "year": 2022,
+        "before": 250007,
+        "opened": 18278,
+        "after": 249472,
+        "closed": 18712
+      },
+      {
+        "iso3": "AUT",
+        "year": 2023,
+        "before": 249472,
+        "opened": 16031,
+        "after": 246040,
+        "closed": 20439
+      },
+      {
+        "iso3": "BEL",
+        "year": 2021,
+        "before": 206057,
+        "opened": 7813,
+        "after": 202607,
+        "closed": 2404
+      },
+      {
+        "iso3": "BEL",
+        "year": 2022,
+        "before": 202607,
+        "opened": 7618,
+        "after": 206517,
+        "closed": 2232
+      },
+      {
+        "iso3": "BEL",
+        "year": 2023,
+        "before": 206517,
+        "opened": 7354,
+        "after": 201480,
+        "closed": 3103
+      },
+      {
+        "iso3": "BGR",
+        "year": 2021,
+        "before": 182596,
+        "opened": 16318,
+        "after": 185214,
+        "closed": 16140
+      },
+      {
+        "iso3": "BGR",
+        "year": 2022,
+        "before": 185214,
+        "opened": 15836,
+        "after": 186770,
+        "closed": 15915
+      },
+      {
+        "iso3": "BGR",
+        "year": 2023,
+        "before": 186770,
+        "opened": 16368,
+        "after": 189338,
+        "closed": 8180,
+        "flags": "p"
+      },
+      {
+        "iso3": "CYP",
+        "year": 2021,
+        "before": 54577,
+        "opened": 4165,
+        "after": 58039,
+        "closed": 1806
+      },
+      {
+        "iso3": "CYP",
+        "year": 2022,
+        "before": 58039,
+        "opened": 3885,
+        "after": 60311,
+        "closed": 1670
+      },
+      {
+        "iso3": "CYP",
+        "year": 2023,
+        "before": 60311,
+        "opened": 3856,
+        "after": 62862,
+        "closed": 2004
+      },
+      {
+        "iso3": "CZE",
+        "year": 2021,
+        "before": 249909,
+        "opened": 19439,
+        "after": 252847,
+        "closed": 16121
+      },
+      {
+        "iso3": "CZE",
+        "year": 2022,
+        "before": 252847,
+        "opened": 15417,
+        "after": 237471,
+        "closed": 27939
+      },
+      {
+        "iso3": "CZE",
+        "year": 2023,
+        "before": 237471,
+        "opened": 21345,
+        "after": 243453,
+        "closed": 17739,
+        "flags": "p"
+      },
+      {
+        "iso3": "DEU",
+        "year": 2021,
+        "before": 2017922,
+        "opened": 131671,
+        "after": 2014398,
+        "closed": 118192
+      },
+      {
+        "iso3": "DEU",
+        "year": 2022,
+        "before": 2014398,
+        "opened": 122470,
+        "after": 1990767,
+        "closed": 119291
+      },
+      {
+        "iso3": "DEU",
+        "year": 2023,
+        "before": 1990767,
+        "opened": 131617,
+        "after": 2117805,
+        "closed": 115082,
+        "flags": "b"
+      },
+      {
+        "iso3": "DNK",
+        "year": 2021,
+        "before": 137561,
+        "opened": 14723,
+        "after": 138934,
+        "closed": 8875
+      },
+      {
+        "iso3": "DNK",
+        "year": 2022,
+        "before": 138934,
+        "opened": 7154,
+        "after": 138654,
+        "closed": 9255
+      },
+      {
+        "iso3": "DNK",
+        "year": 2023,
+        "before": 138654,
+        "opened": 6939,
+        "after": 138996,
+        "closed": 8808
+      },
+      {
+        "iso3": "EST",
+        "year": 2021,
+        "before": 79632,
+        "opened": 16257,
+        "after": 87663,
+        "closed": 4443
+      },
+      {
+        "iso3": "EST",
+        "year": 2022,
+        "before": 87663,
+        "opened": 12598,
+        "after": 88158,
+        "closed": 5821
+      },
+      {
+        "iso3": "EST",
+        "year": 2023,
+        "before": 88158,
+        "opened": 12866,
+        "after": 90440,
+        "closed": 6347
+      },
+      {
+        "iso3": "GRC",
+        "year": 2021,
+        "before": 340946,
+        "opened": 17650,
+        "after": 352500,
+        "closed": 3604,
+        "flags": "b"
+      },
+      {
+        "iso3": "GRC",
+        "year": 2022,
+        "before": 352500,
+        "opened": 17585,
+        "after": 358285,
+        "closed": 6271
+      },
+      {
+        "iso3": "GRC",
+        "year": 2023,
+        "before": 358285,
+        "opened": 21422,
+        "after": 366144,
+        "closed": 6389
+      },
+      {
+        "iso3": "ESP",
+        "year": 2021,
+        "before": 1550955,
+        "opened": 181912,
+        "after": 1588931,
+        "closed": 118888,
+        "flags": "b"
+      },
+      {
+        "iso3": "ESP",
+        "year": 2022,
+        "before": 1588931,
+        "opened": 150121,
+        "after": 1598233,
+        "closed": 130889,
+        "flags": "b"
+      },
+      {
+        "iso3": "ESP",
+        "year": 2023,
+        "before": 1598233,
+        "opened": 149889,
+        "after": 1602185,
+        "closed": 142079
+      },
+      {
+        "iso3": "FIN",
+        "year": 2021,
+        "before": 123331,
+        "opened": 13714,
+        "after": 127232,
+        "closed": 13099,
+        "flags": "b"
+      },
+      {
+        "iso3": "FIN",
+        "year": 2022,
+        "before": 127232,
+        "opened": 14789,
+        "after": 126781,
+        "closed": 15192
+      },
+      {
+        "iso3": "FIN",
+        "year": 2023,
+        "before": 126781,
+        "opened": 13420,
+        "after": 123340,
+        "closed": 18995
+      },
+      {
+        "iso3": "FRA",
+        "year": 2021,
+        "before": 1405071,
+        "opened": 145021,
+        "after": 1459322,
+        "closed": 98436,
+        "flags": "b"
+      },
+      {
+        "iso3": "FRA",
+        "year": 2022,
+        "before": 1459322,
+        "opened": 132624,
+        "after": 1461727,
+        "closed": 119364,
+        "flags": "b"
+      },
+      {
+        "iso3": "FRA",
+        "year": 2023,
+        "before": 1461727,
+        "opened": 133347,
+        "after": 1453935,
+        "closed": 130510
+      },
+      {
+        "iso3": "HRV",
+        "year": 2021,
+        "before": 139550,
+        "opened": 16437,
+        "after": 144847,
+        "closed": 11011
+      },
+      {
+        "iso3": "HRV",
+        "year": 2022,
+        "before": 144847,
+        "opened": 16890,
+        "after": 150564,
+        "closed": 10893
+      },
+      {
+        "iso3": "HRV",
+        "year": 2023,
+        "before": 150564,
+        "opened": 17067,
+        "after": 157255,
+        "closed": 10419
+      },
+      {
+        "iso3": "HUN",
+        "year": 2021,
+        "before": 271304,
+        "opened": 34759,
+        "after": 281173,
+        "closed": 25781
+      },
+      {
+        "iso3": "HUN",
+        "year": 2022,
+        "before": 281173,
+        "opened": 38823,
+        "after": 292002,
+        "closed": 31037
+      },
+      {
+        "iso3": "HUN",
+        "year": 2023,
+        "before": 292002,
+        "opened": 25195,
+        "after": 288350,
+        "closed": 31101
+      },
+      {
+        "iso3": "IRL",
+        "year": 2021,
+        "before": 207342,
+        "opened": 23255,
+        "after": 216554,
+        "closed": 14274
+      },
+      {
+        "iso3": "IRL",
+        "year": 2022,
+        "before": 216554,
+        "opened": 23016,
+        "after": 221080,
+        "closed": 16803
+      },
+      {
+        "iso3": "IRL",
+        "year": 2023,
+        "before": 221080,
+        "opened": 24027,
+        "after": 228841,
+        "closed": 19881,
+        "flags": "p"
+      },
+      {
+        "iso3": "ISL",
+        "year": 2021,
+        "before": 21213,
+        "opened": 3335,
+        "after": 22404,
+        "closed": 2419,
+        "flags": "e"
+      },
+      {
+        "iso3": "ISL",
+        "year": 2022,
+        "before": 22404,
+        "opened": 3219,
+        "after": 23065,
+        "closed": 2537,
+        "flags": "e"
+      },
+      {
+        "iso3": "ISL",
+        "year": 2023,
+        "before": 23065,
+        "opened": 3099,
+        "after": 24047,
+        "closed": 3088,
+        "flags": "ep"
+      },
+      {
+        "iso3": "ITA",
+        "year": 2021,
+        "before": 1544421,
+        "opened": 127557,
+        "after": 1562747,
+        "closed": 120881,
+        "flags": "b"
+      },
+      {
+        "iso3": "ITA",
+        "year": 2022,
+        "before": 1562747,
+        "opened": 124051,
+        "after": 1554371,
+        "closed": 115263
+      },
+      {
+        "iso3": "ITA",
+        "year": 2023,
+        "before": 1554371,
+        "opened": 118056,
+        "after": 1554936,
+        "closed": 108807,
+        "flags": "p"
+      },
+      {
+        "iso3": "LTU",
+        "year": 2021,
+        "before": 84711,
+        "opened": 6320,
+        "after": 86587,
+        "closed": 5924
+      },
+      {
+        "iso3": "LTU",
+        "year": 2022,
+        "before": 86587,
+        "opened": 6410,
+        "after": 88459,
+        "closed": 5885
+      },
+      {
+        "iso3": "LTU",
+        "year": 2023,
+        "before": 88459,
+        "opened": 6922,
+        "after": 89570,
+        "closed": 5155,
+        "flags": "p"
+      },
+      {
+        "iso3": "LUX",
+        "year": 2021,
+        "before": 24732,
+        "opened": 1927,
+        "after": 24992,
+        "closed": 1768
+      },
+      {
+        "iso3": "LUX",
+        "year": 2022,
+        "before": 24992,
+        "opened": 1744,
+        "after": 24868,
+        "closed": 1764,
+        "flags": "b"
+      },
+      {
+        "iso3": "LUX",
+        "year": 2023,
+        "before": 24868,
+        "opened": 1776,
+        "after": 24696,
+        "closed": 1936,
+        "flags": "b"
+      },
+      {
+        "iso3": "LVA",
+        "year": 2021,
+        "before": 80480,
+        "opened": 5382,
+        "after": 76547,
+        "closed": 7348
+      },
+      {
+        "iso3": "LVA",
+        "year": 2022,
+        "before": 76547,
+        "opened": 4873,
+        "after": 76890,
+        "closed": 3019
+      },
+      {
+        "iso3": "LVA",
+        "year": 2023,
+        "before": 76890,
+        "opened": 6673,
+        "after": 80236,
+        "closed": 2875
+      },
+      {
+        "iso3": "MKD",
+        "year": 2021,
+        "before": 61121,
+        "opened": 5891,
+        "after": 61684,
+        "closed": 5110
+      },
+      {
+        "iso3": "MKD",
+        "year": 2022,
+        "before": 61684,
+        "opened": 5757,
+        "after": 62077,
+        "closed": 3814,
+        "flags": "b"
+      },
+      {
+        "iso3": "MKD",
+        "year": 2023,
+        "before": 62077,
+        "opened": 5403,
+        "after": 62372,
+        "closed": 3197,
+        "flags": "b"
+      },
+      {
+        "iso3": "MLT",
+        "year": 2021,
+        "before": 17459,
+        "opened": 2288,
+        "after": 17930,
+        "closed": 1557,
+        "flags": "b"
+      },
+      {
+        "iso3": "MLT",
+        "year": 2022,
+        "before": 17930,
+        "opened": 2043,
+        "after": 18383,
+        "closed": 1282
+      },
+      {
+        "iso3": "MLT",
+        "year": 2023,
+        "before": 18383,
+        "opened": 1796,
+        "after": 19185,
+        "closed": 793
+      },
+      {
+        "iso3": "NLD",
+        "year": 2021,
+        "before": 319786,
+        "opened": 28418,
+        "after": 325700,
+        "closed": 24847
+      },
+      {
+        "iso3": "NLD",
+        "year": 2022,
+        "before": 325700,
+        "opened": 25150,
+        "after": 322394,
+        "closed": 26907
+      },
+      {
+        "iso3": "NLD",
+        "year": 2023,
+        "before": 322394,
+        "opened": 24431,
+        "after": 320342,
+        "closed": 25697
+      },
+      {
+        "iso3": "NOR",
+        "year": 2021,
+        "before": 150626,
+        "opened": 18070,
+        "after": 150410,
+        "closed": 17498,
+        "flags": "b"
+      },
+      {
+        "iso3": "NOR",
+        "year": 2022,
+        "before": 150410,
+        "opened": 13756,
+        "after": 147868,
+        "closed": 15364,
+        "flags": "b"
+      },
+      {
+        "iso3": "NOR",
+        "year": 2023,
+        "before": 147868,
+        "opened": 13460,
+        "after": 146323,
+        "closed": 16519,
+        "flags": "b"
+      },
+      {
+        "iso3": "POL",
+        "year": 2021,
+        "before": 847451,
+        "opened": 103468,
+        "after": 851145,
+        "closed": 108759
+      },
+      {
+        "iso3": "POL",
+        "year": 2022,
+        "before": 851145,
+        "opened": 88217,
+        "after": 839065,
+        "closed": 109786
+      },
+      {
+        "iso3": "POL",
+        "year": 2023,
+        "before": 839065,
+        "opened": 85640,
+        "after": 830087,
+        "closed": 104424
+      },
+      {
+        "iso3": "PRT",
+        "year": 2021,
+        "before": 377905,
+        "opened": 37233,
+        "after": 392232,
+        "closed": 23481,
+        "flags": "b"
+      },
+      {
+        "iso3": "PRT",
+        "year": 2022,
+        "before": 392232,
+        "opened": 40983,
+        "after": 407855,
+        "closed": 25804
+      },
+      {
+        "iso3": "PRT",
+        "year": 2023,
+        "before": 407855,
+        "opened": 39937,
+        "after": 419741,
+        "closed": 31042,
+        "flags": "p"
+      },
+      {
+        "iso3": "ROU",
+        "year": 2021,
+        "before": 480484,
+        "opened": 76566,
+        "after": 531087,
+        "closed": 34691
+      },
+      {
+        "iso3": "ROU",
+        "year": 2022,
+        "before": 531087,
+        "opened": 74680,
+        "after": 563842,
+        "closed": 23772
+      },
+      {
+        "iso3": "ROU",
+        "year": 2023,
+        "before": 563842,
+        "opened": 58906,
+        "after": 550909,
+        "closed": 25814
+      },
+      {
+        "iso3": "SWE",
+        "year": 2021,
+        "before": 327698,
+        "opened": 45644,
+        "after": 344652,
+        "closed": 14948,
+        "flags": "b"
+      },
+      {
+        "iso3": "SWE",
+        "year": 2022,
+        "before": 344652,
+        "opened": 40339,
+        "after": 350945,
+        "closed": 29796,
+        "flags": "b"
+      },
+      {
+        "iso3": "SWE",
+        "year": 2023,
+        "before": 350945,
+        "opened": 35708,
+        "after": 350835,
+        "closed": 34793
+      },
+      {
+        "iso3": "SVN",
+        "year": 2021,
+        "before": 72860,
+        "opened": 6582,
+        "after": 75857,
+        "closed": 5172
+      },
+      {
+        "iso3": "SVN",
+        "year": 2022,
+        "before": 75857,
+        "opened": 6926,
+        "after": 76976,
+        "closed": 5951,
+        "flags": "b"
+      },
+      {
+        "iso3": "SVN",
+        "year": 2023,
+        "before": 76976,
+        "opened": 6306,
+        "after": 76834,
+        "closed": 6313
+      },
+      {
+        "iso3": "SVK",
+        "year": 2021,
+        "before": 137068,
+        "opened": 13334,
+        "after": 139924,
+        "closed": 10917
+      },
+      {
+        "iso3": "SVK",
+        "year": 2022,
+        "before": 139924,
+        "opened": 13037,
+        "after": 140828,
+        "closed": 12006
+      },
+      {
+        "iso3": "SVK",
+        "year": 2023,
+        "before": 140828,
+        "opened": 12822,
+        "after": 141326,
+        "closed": 13644,
+        "flags": "p"
+      },
+      {
+        "iso3": "TUR",
+        "year": 2021,
+        "before": 1833205,
+        "opened": 301076,
+        "after": 1954047,
+        "closed": 203212
+      },
+      {
+        "iso3": "TUR",
+        "year": 2022,
+        "before": 1954047,
+        "opened": 277642,
+        "after": 2020586,
+        "closed": 229424
+      },
+      {
+        "iso3": "TUR",
+        "year": 2023,
+        "before": 2020586,
+        "opened": 281549,
+        "after": 2078471,
+        "closed": 230246
+      }
+    ]
+  },
+  "byForm": {
+    "compared": 779,
+    "equal": 779,
+    "sums": 773,
+    "sumsEqual": 770,
+    "sumsOffByOne": 3
+  }
+}

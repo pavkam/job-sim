@@ -467,6 +467,12 @@ export const afghanistan = countryModel({
         },
       },
       2020,
+      {
+        note: {
+          'women.alone': 'Aged 25 to 54. The ILO marks it as unreliable (U)',
+          rest: 'Aged 25 to 54',
+        },
+      },
     ),
     otherEarner: estimatedBy(method.otherEarner),
     online: by.households.online.of(0.1609, 2024),

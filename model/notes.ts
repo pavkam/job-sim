@@ -971,15 +971,22 @@ export const pensionReplacement2 =
   'The pension of a man on the average wage who worked a full career from 22 and retires at the normal age, as a share of his last gross pay. Someone who leaves early after a layoff usually gets less.';
 export const householdKind = 'People aged 25 to 54, at work or not';
 export const atWorkByHouseholdKind = 'Aged 25 to 54';
+export const atWorkByHouseholdKind2 = 'Aged 25 to 54. The ILO marks it as unreliable (U)';
 export const otherEarnerShare =
-  'Filled. The middle one of 19 places of the same income level in Africa. No rule reads it yet';
+  'Filled. The middle one of 11 places of the same income level in Americas. No rule reads it yet';
 export const otherEarnerShare2 =
-  'Filled. The middle one of 25 places of the same income level in Europe and Central Asia. No rule reads it yet';
+  'Filled. The middle one of 15 places of the same income level in Americas. No rule reads it yet';
 export const otherEarnerShare3 =
-  'Filled. The middle one of 41 places of the same income level. No rule reads it yet';
+  'Filled. The middle one of 16 places of the same income level in Africa. No rule reads it yet';
 export const otherEarnerShare4 =
-  'Filled. The middle one of 8 places of the same income level in Europe and Central Asia. No rule reads it yet';
+  'Filled. The middle one of 19 places of the same income level in Africa. No rule reads it yet';
 export const otherEarnerShare5 =
+  'Filled. The middle one of 25 places of the same income level in Europe and Central Asia. No rule reads it yet';
+export const otherEarnerShare6 =
+  'Filled. The middle one of 41 places of the same income level. No rule reads it yet';
+export const otherEarnerShare7 =
+  'Filled. The middle one of 8 places of the same income level in Europe and Central Asia. No rule reads it yet';
+export const otherEarnerShare8 =
   'For the household budget. No rule reads it yet. Rather too low: those who work often live with others who work';
 export const gini =
   'Estimated, not measured; donors have values from different years, reference year 2025';
@@ -1856,6 +1863,9 @@ export const agreementCoverage =
   'Share of employees whose pay an agreement of unions and employers sets';
 export const cannotPayAMonthOfBasics =
   'People whose household could not pay an unexpected bill from its own money. The bill is about a month at the poverty line of the country';
+export const householdWealth = 'Before debts';
+export const householdWealth2 =
+  'Homes without the land under them, which is not published, so the true number is higher';
 export const actualRentShare =
   'Rents at the market price and reduced ones. Rents that owners would pay to themselves are left out.';
 export const publicDebtHeldAbroad =
@@ -2023,9 +2033,6 @@ export const mustLeaveMonths =
   'The Commission reported incomplete notification by 21 May 2026. Estimated protection for eligible holders during permit validity. Count unemployment cumulatively, notify the authorities and allow six months after more than two years holding a permit. National protection may last longer. No departure is implied.';
 export const mustLeaveMonths2 =
   'We have no national confirmation on file. Estimated protection for eligible holders during permit validity. Count unemployment cumulatively, notify the authorities and allow six months after more than two years holding a permit. National protection may last longer. No departure is implied.';
-export const householdWealth = 'Before debts';
-export const householdWealth2 =
-  'Homes without the land under them, which is not published, so the true number is higher';
 export const wealthByAsset =
   'Dwellings and all land of households, including a little land that is not under homes';
 export const wealthByAsset2 =

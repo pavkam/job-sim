@@ -5247,6 +5247,15 @@ export const fedCardReport2026 = source({
   read: '2026-12-30',
   licence: 'Public domain (US government work)',
 });
+export const fedChanges2025 = source({
+  id: 'fed_changes_2025',
+  title:
+    'Changes in U.S. Family Finances from 2022 to 2025: Evidence from the Survey of Consumer Finances',
+  publisher: 'Board of Governors of the Federal Reserve System',
+  url: 'https://www.federalreserve.gov/publications/october-2026-changes-in-us-family-finances-from-2022-to-2025.htm',
+  read: '2027-01-02',
+  licence: 'Public domain (US government work)',
+});
 export const fcaMlar = source({
   id: 'fca_mlar',
   title: 'Mortgage lenders and administrators statistics, detailed tables',
@@ -12085,6 +12094,81 @@ export const eurostatCompanyCreditors = source({
     'Financial balance sheets by counterpart, quarterly and annual (nasq_10_f_bs, nasq_10_f_cp, nasa_10_f_bs)',
   publisher: 'Eurostat',
   url: 'https://ec.europa.eu/eurostat/databrowser/view/nasq_10_f_cp/default/table',
+  read: '2027-01-02',
+  licence: 'CC BY 4.0',
+});
+export const deInsolvencyCode = source({
+  id: 'de_insolvency_code',
+  title: 'Insolvency Code (Insolvenzordnung, in German)',
+  publisher: 'Federal Ministry of Justice, Germany',
+  url: 'https://www.gesetze-im-internet.de/inso/InsO.pdf',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const deSocialCode3 = source({
+  id: 'de_social_code_3',
+  title: 'Social Code, Book III, § 165 to § 169, § 324 and § 358 (in German)',
+  publisher: 'Federal Ministry of Justice, Germany',
+  url: 'https://www.gesetze-im-internet.de/sgb_3/BJNR059500997.html',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const usCode11507 = source({
+  id: 'us_code_11_507',
+  title: '11 U.S. Code § 507, priorities',
+  publisher: 'Legal Information Institute, Cornell Law School',
+  url: 'https://www.law.cornell.edu/uscode/text/11/507',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const usCourtsPriority2025 = source({
+  id: 'us_courts_priority_2025',
+  title: 'Instructions for bankruptcy forms for non-individuals, April 2025',
+  publisher: 'United States Courts',
+  url: 'https://www.uscourts.gov/sites/default/files/2025-04/instructions-non-individuals-2025-04v2-instructions.pdf',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const krWageGuarantee = source({
+  id: 'kr_wage_guarantee',
+  title:
+    'Wage Claim Guarantee Act, as amended by Act 21376, in force from 20 August 2026 (in Korean)',
+  publisher: 'Ministry of Government Legislation, Republic of Korea',
+  url: 'https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283451&efYd=20260820&chrClsCd=010202&ancYnChk=0',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const krLabourStandards = source({
+  id: 'kr_labour_standards',
+  title: 'Labor Standards Act, Article 38, version of 1 January 2027 (in Korean)',
+  publisher: 'Ministry of Government Legislation, Republic of Korea',
+  url: 'https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1025036901',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const krRetirementAct = source({
+  id: 'kr_retirement_act',
+  title:
+    'Act on the Guarantee of Employees’ Retirement Benefits, Article 12, version of 18 September 2026 (in Korean)',
+  publisher: 'Ministry of Government Legislation, Republic of Korea',
+  url: 'https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025036929',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const ptWageFund2015 = source({
+  id: 'pt_wage_fund_2015',
+  title: 'Decree-Law 59/2015 on the wage guarantee fund (in Portuguese)',
+  publisher:
+    'Diário da República, as published by the Commission for Equality in Labour and Employment',
+  url: 'https://cite.gov.pt/documents/14333/148796/DecLei_59_2015.pdf',
+  read: '2027-01-02',
+  licence: 'quoted for single figures from a law or an official page',
+});
+export const eurostatFarmLabour = source({
+  id: 'eurostat_farm_labour',
+  title: 'Farms by share of family labour (ef_lf_fam)',
+  publisher: 'Eurostat',
+  url: 'https://ec.europa.eu/eurostat/databrowser/view/ef_lf_fam/default/table',
   read: '2027-01-02',
   licence: 'CC BY 4.0',
 });

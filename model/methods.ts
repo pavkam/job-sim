@@ -171,7 +171,7 @@ export const cohortFromScfClass: Method = {
   explanation:
     'The Federal Reserve survey of family finances publishes the occupation of the head of the family in only three classes: managerial or professional; technical, sales or services; and other work with the hands. We take families whose head works for someone else and is 25 to 64, and work out the figure for each class. Each cohort gets the figure of the class most of its people belong to, so all cohorts of a class show the same number. This is an estimate: inside a class, software developers and teachers surely differ, but the public data cannot show it.',
   formula: 'value(cohort) = value(SCF class of the cohort)',
-  inputs: ['scf_2022'],
+  inputs: ['fed_scf_2025'],
   maths: {
     tex: String.raw`x_c = x_{k(c)}`,
     where: [
@@ -1415,7 +1415,7 @@ export const businessTurnover: Method = {
   id: 'm_business_turnover',
   title: 'How many businesses open and close in a normal year',
   explanation:
-    "Of 100 businesses that were open at some time in the year, how many opened in it and how many closed for good.\n\nA business that was sold, merged or split up has not closed, and one that rests for less than two years hasn't either. The number has no reasons: an owner who retires is in it, as is one who ran out of money.\n\nWe take the mean of years without a slump. So this is what goes on all the time, and what a slump adds comes on top. In a kind of business made of several branches we add up the branches first. Where a statistics office keeps one branch secret, we take the whole section less its other branches, and else leave the number out. Fewer than 100 businesses are left out too.",
+    "Of 100 businesses that were open at some time in the year, how many opened in it and how many closed for good.\n\nA business that was sold, merged or split up has not closed, and one that rests for less than two years hasn't either. The number has no reasons: an owner who retires is in it, as is one who ran out of money.\n\nWe take the mean of years without a slump. So this is what goes on all the time, and what a slump adds comes on top. In a kind of business made of several branches we add up the branches first. Where a statistics office keeps one branch secret, we take the whole section less its other branches, and else leave the number out. Fewer than 100 businesses are left out too.\n\nHow many close is left out for Albania. Its register records 0.6% a year, and the change in the number of businesses would give 8.8%. We don't know which is nearer, so we show neither. Its openings stay.",
   formula: 'closed (or opened) in the year / all active in the year, mean of the years',
   inputs: [],
   maths: {
@@ -6635,10 +6635,10 @@ export const equityShareByBand: Method = {
   id: 'm_equity_share_by_band',
   title: 'Share of households that own shares in each tenth of income',
   explanation:
-    "From the Survey of Consumer Finances 2022, families are ranked by their usual income and cut into ten groups of equal weight. In each group we count the families that own any shares, directly, in funds, or in retirement and managed accounts (the survey's own flag HEQUITY), using the survey weights. The survey file holds each family five times, as five imputations; counting all five with their weights gives the survey's own estimate, and a share does not depend on how the weights are scaled.",
+    "From the Survey of Consumer Finances 2025, families of every age are ranked by their usual income and cut into ten groups of equal weight. Many families report exactly the same income. Where a cut falls among them, each side gets its part of all of them, so that the order of the file doesn't matter. In each group we count the families that own any shares, directly, in funds, or in retirement and managed accounts (the survey's own flag HEQUITY), using the survey weights. The survey file holds each family five times, as five imputations; counting all five with their weights gives the survey's own estimate, and a share does not depend on how the weights are scaled.",
   formula:
     'share(band) = sum of weights of families with HEQUITY = 1 in the band / sum of weights in the band',
-  inputs: ['SCF 2022 HEQUITY', 'NORMINC', 'WGT'],
+  inputs: ['SCF 2025 HEQUITY', 'NORMINC', 'WGT'],
   maths: {
     tex: String.raw`e_b = \dfrac{\sum_{i \in b,\, \text{shares}} w_i}{\sum_{i \in b} w_i}`,
     where: [
@@ -6845,6 +6845,26 @@ export const householdWealth: Method = {
       'w: what households own, in years of GDP [household_wealth]',
       'A_k: what they own of one kind, before debts',
       'Y: GDP of the same year',
+    ],
+  },
+};
+export const householdWealthNearest: Method = {
+  id: 'm_household_wealth_nearest',
+  title: 'What all households own, from the five countries most alike',
+  explanation:
+    "For this country we found no published total of what households own. We look for the five countries with a published total that are closest in two things: what the country makes for each person, at local prices, and what households owe against GDP. We take the middle one of the five.\n\nTried on 35 countries as if we didn't know them, it was off by 33% in the average case, against 51% when we took the middle of all countries. Nine in ten lay within 1.82 times as much or as little in the harder of two trials, and the range is at least that wide.\n\nThe same trial failed for the kinds of things that people own, such as homes or shares. So we leave those empty, and nothing here can tell how much people lose when prices of shares or homes fall.",
+  formula:
+    'wealth = median(wealth of the 5 nearest); distance = root of the sum of squares of log(income) and log(debt), each over its standard deviation',
+  inputs: ['household_wealth', 'gdp_ppp', 'population', 'mortgage_debt', 'consumer_debt'],
+  maths: {
+    tex: String.raw`w = \operatorname{median}(w_1, \dots, w_5), \quad d_j = \sqrt{\left(\frac{\ln y_j - \ln y}{s_y}\right)^2 + \left(\frac{\ln b_j - \ln b}{s_b}\right)^2}`,
+    where: [
+      'w: what households own, in years of GDP [household_wealth]',
+      'w_1, \\dots, w_5: the same in the five countries with the smallest distance',
+      'd_j: how far country j is from this one',
+      'y: GDP of a person at local prices',
+      'b: what households owe, against GDP',
+      's_y, s_b: how widely the logarithms of the two are spread among the countries with a published total',
     ],
   },
 };

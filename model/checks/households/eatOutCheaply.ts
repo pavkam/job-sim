@@ -2186,6 +2186,27 @@ export const eatOutCheaply: readonly Check[] = [
       },
     }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'ONS 3.1E5. Computed the share of items 11.1.3–5 in those items and 11.1.1 separately in FYE 2024 and 2025, then averaged the two shares. Both tenths use the same fifth.',
+    from.onsFamilySpending,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    GBR: {
+      d1: [0.425, 0, 2024, 0.425, 2024],
+      d2: [0.425, 0, 2024, 0.425, 2024],
+      d3: [0.442, 0, 2024, 0.442, 2024],
+      d4: [0.442, 0, 2024, 0.442, 2024],
+      d5: [0.378, 0, 2024, 0.378, 2024],
+      d6: [0.378, 0, 2024, 0.378, 2024],
+      d7: [0.367, 0, 2024, 0.367, 2024],
+      d8: [0.367, 0, 2024, 0.367, 2024],
+      d9: [0.325, 0, 2024, 0.325, 2024],
+      d10: [0.325, 0, 2024, 0.325, 2024],
+    },
+  }),
+  check(
     'source_reread',
     'differs_explained',
     'researcher-1',

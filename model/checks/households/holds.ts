@@ -20,6 +20,39 @@ export const holds: readonly Check[] = [
   )
     .own()
     .of({ 'AUS CAN CHE CHL COL GBR IDN IND IRL ISL ISR JPN KOR NZL RUS SGP TWN': 'whole' }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'OECD S1M, DF_T{a}R_A {b}. Units and currency matched to national accounts. Rebuilt the six amounts before debts and divided this component by their total.',
+    from.oecdHouseholdAccounts,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a', 'b'], {
+    AUS: {
+      bonds: [0.0003411, 0, 2024, 0.0003411, 2024, 710, 2024],
+      business_unlisted: [0.06202, 0, 2024, 0.06202, 2024, 710, 2024],
+      deposits: [0.09358, 0, 2024, 0.09358, 2024, 710, 2024],
+      equity_listed: [0.01792, 0, 2024, 0.01792, 2024, 710, 2024],
+      housing: [0.6031, 0, 2024, 0.6031, 2024, 710, 2024],
+      pensions: [0.223, 0, 2024, 0.223, 2024, 710, 2024],
+    },
+    CAN: {
+      bonds: [0.007767, 0, 2025, 0.007767, 2025, 720, 2025],
+      business_unlisted: [0.09193, 0, 2025, 0.09193, 2025, 720, 2025],
+      deposits: [0.1143, 0, 2025, 0.1143, 2025, 720, 2025],
+      equity_listed: [0.1988, 0, 2025, 0.1988, 2025, 720, 2025],
+      housing: [0.4321, 0, 2025, 0.4321, 2025, 720, 2025],
+      pensions: [0.1551, 0, 2025, 0.1551, 2025, 720, 2025],
+    },
+    GBR: {
+      bonds: [0.001614, 0, 2024, 0.001614, 2024, 720, 2024],
+      business_unlisted: [0.04202, 0, 2024, 0.04202, 2024, 720, 2024],
+      deposits: [0.1728, 0, 2024, 0.1728, 2024, 720, 2024],
+      equity_listed: [0.04423, 0, 2024, 0.04423, 2024, 720, 2024],
+      housing: [0.5057, 0, 2024, 0.5057, 2024, 720, 2024],
+      pensions: [0.2336, 0, 2024, 0.2336, 2024, 720, 2024],
+    },
+  }),
   check('total', 'agrees', 'researcher-1', '2026-12-30', 'The six shares add up to 1.0000')
     .own()
     .of({
@@ -277,9 +310,217 @@ export const holds: readonly Check[] = [
   )
     .own()
     .of({ 'BRA MEX TUR': every(6) }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'OECD S1M, DF_T720R_Q 2025-Q4. Units and currency matched to national accounts. Home estimate based on 28 directly observed ratios. Applied the median listed share. Rebuilt the six amounts before debts and divided this component by their total.',
+    from.oecdHouseholdSheets,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    BRA: {
+      bonds: [0.07721, 0, 2025, 0.07721, 2025],
+      business_unlisted: [0.09092, 0, 2025, 0.09092, 2025],
+      deposits: [0.06301, 0, 2025, 0.06301, 2025],
+      equity_listed: [0.06751, 0, 2025, 0.06751, 2025],
+      housing: [0.6315, 0, 2025, 0.6315, 2025],
+      pensions: [0.06985, 0, 2025, 0.06985, 2025],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'OECD S1M, DF_T{a}R_A {b}. Units and currency matched to national accounts. Home estimate based on {c} directly observed ratios. Applied the median listed share. Rebuilt the six amounts before debts and divided this component by their total.',
+    from.oecdHouseholdAccounts,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a', 'b', 'c'], {
+    CHE: {
+      bonds: [0.02243, 0, 2025, 0.02243, 2025, 720, 2025, 22],
+      business_unlisted: [0.0815, 0, 2025, 0.0815, 2025, 720, 2025, 22],
+      deposits: [0.192, 0, 2025, 0.192, 2025, 720, 2025, 22],
+      equity_listed: [0.1084, 0, 2025, 0.1084, 2025, 720, 2025, 22],
+      housing: [0.3488, 0, 2025, 0.3488, 2025, 720, 2025, 22],
+      pensions: [0.2469, 0, 2025, 0.2469, 2025, 720, 2025, 22],
+    },
+    CHL: {
+      bonds: [0.001462, 0, 2025, 0.001462, 2025, 720, 2025, 27],
+      business_unlisted: [0.1168, 0, 2025, 0.1168, 2025, 720, 2025, 27],
+      deposits: [0.07671, 0, 2025, 0.07671, 2025, 720, 2025, 27],
+      equity_listed: [0.05208, 0, 2025, 0.05208, 2025, 720, 2025, 27],
+      housing: [0.483, 0, 2025, 0.483, 2025, 720, 2025, 27],
+      pensions: [0.2699, 0, 2025, 0.2699, 2025, 720, 2025, 27],
+    },
+    IDN: {
+      bonds: [0.01846, 0, 2023, 0.01846, 2023, 710, 2023, 28],
+      business_unlisted: [0.04071, 0, 2023, 0.04071, 2023, 710, 2023, 28],
+      deposits: [0.08644, 0, 2023, 0.08644, 2023, 710, 2023, 28],
+      equity_listed: [0.02049, 0, 2023, 0.02049, 2023, 710, 2023, 28],
+      housing: [0.8172, 0, 2023, 0.8172, 2023, 710, 2023, 28],
+      pensions: [0.01667, 0, 2023, 0.01667, 2023, 710, 2023, 28],
+    },
+    IND: {
+      bonds: [0.0248, 0, 2020, 0.0248, 2020, 720, 2020, 28],
+      business_unlisted: [0.007452, 0, 2020, 0.007452, 2020, 720, 2020, 28],
+      deposits: [0.2237, 0, 2020, 0.2237, 2020, 720, 2020, 28],
+      equity_listed: [0.02547, 0, 2020, 0.02547, 2020, 720, 2020, 28],
+      housing: [0.6006, 0, 2020, 0.6006, 2020, 720, 2020, 28],
+      pensions: [0.118, 0, 2020, 0.118, 2020, 720, 2020, 28],
+    },
+    ISL: {
+      bonds: [0.0132, 0, 2025, 0.0132, 2025, 720, 2025, 22],
+      business_unlisted: [0.03587, 0, 2025, 0.03587, 2025, 720, 2025, 22],
+      deposits: [0.07369, 0, 2025, 0.07369, 2025, 720, 2025, 22],
+      equity_listed: [0.01806, 0, 2025, 0.01806, 2025, 720, 2025, 22],
+      housing: [0.4293, 0, 2025, 0.4293, 2025, 720, 2025, 22],
+      pensions: [0.4299, 0, 2025, 0.4299, 2025, 720, 2025, 22],
+    },
+    NZL: {
+      bonds: [0.001677, 0, 2024, 0.001677, 2024, 720, 2024, 27],
+      business_unlisted: [0.3054, 0, 2024, 0.3054, 2024, 720, 2024, 27],
+      deposits: [0.1014, 0, 2024, 0.1014, 2024, 720, 2024, 27],
+      equity_listed: [0.1537, 0, 2024, 0.1537, 2024, 720, 2024, 27],
+      housing: [0.3765, 0, 2024, 0.3765, 2024, 720, 2024, 27],
+      pensions: [0.06125, 0, 2024, 0.06125, 2024, 720, 2024, 27],
+    },
+    RUS: {
+      bonds: [0.006509, 0, 2019, 0.006509, 2019, 720, 2019, 22],
+      business_unlisted: [0.0586, 0, 2019, 0.0586, 2019, 720, 2019, 22],
+      deposits: [0.1334, 0, 2019, 0.1334, 2019, 720, 2019, 22],
+      equity_listed: [0.0295, 0, 2019, 0.0295, 2019, 720, 2019, 22],
+      housing: [0.7558, 0, 2019, 0.7558, 2019, 720, 2019, 22],
+      pensions: [0.01612, 0, 2019, 0.01612, 2019, 720, 2019, 22],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'OECD S1M, DF_T720R_A {a}. Units and currency matched to national accounts. Home estimate based on {b} directly observed ratios. Rebuilt the six amounts before debts and divided this component by their total.',
+    from.oecdHouseholdAccounts,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a', 'b'], {
+    COL: {
+      bonds: [0.02628, 0, 2025, 0.02628, 2025, 2025, 28],
+      business_unlisted: [0.03194, 0, 2025, 0.03194, 2025, 2025, 28],
+      deposits: [0.06231, 0, 2025, 0.06231, 2025, 2025, 28],
+      equity_listed: [0.01544, 0, 2025, 0.01544, 2025, 2025, 28],
+      housing: [0.7014, 0, 2025, 0.7014, 2025, 2025, 28],
+      pensions: [0.1626, 0, 2025, 0.1626, 2025, 2025, 28],
+    },
+    IRL: {
+      bonds: [0.0007212, 0, 2024, 0.0007212, 2024, 2024, 22],
+      business_unlisted: [0.05046, 0, 2024, 0.05046, 2024, 2024, 22],
+      deposits: [0.1523, 0, 2024, 0.1523, 2024, 2024, 22],
+      equity_listed: [0.01104, 0, 2024, 0.01104, 2024, 2024, 22],
+      housing: [0.5898, 0, 2024, 0.5898, 2024, 2024, 22],
+      pensions: [0.1957, 0, 2024, 0.1957, 2024, 2024, 22],
+    },
+    ISR: {
+      bonds: [0.03473, 0, 2024, 0.03473, 2024, 2024, 22],
+      business_unlisted: [0.03646, 0, 2024, 0.03646, 2024, 2024, 22],
+      deposits: [0.09971, 0, 2024, 0.09971, 2024, 2024, 22],
+      equity_listed: [0.06088, 0, 2024, 0.06088, 2024, 2024, 22],
+      housing: [0.4614, 0, 2024, 0.4614, 2024, 2024, 22],
+      pensions: [0.3069, 0, 2024, 0.3069, 2024, 2024, 22],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'OECD S1M, DF_T720R_A {a}. Units and currency matched to national accounts. Applied the median listed share. Rebuilt the six amounts before debts and divided this component by their total.',
+    from.oecdHouseholdAccounts,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear', 'a'], {
+    JPN: {
+      bonds: [0.01494, 0, 2024, 0.01494, 2024, 2024],
+      business_unlisted: [0.08039, 0, 2024, 0.08039, 2024, 2024],
+      deposits: [0.3262, 0, 2024, 0.3262, 2024, 2024],
+      equity_listed: [0.05319, 0, 2024, 0.05319, 2024, 2024],
+      housing: [0.3662, 0, 2024, 0.3662, 2024, 2024],
+      pensions: [0.1591, 0, 2024, 0.1591, 2024, 2024],
+    },
+    KOR: {
+      bonds: [0.0112, 0, 2025, 0.0112, 2025, 2025],
+      business_unlisted: [0.07669, 0, 2025, 0.07669, 2025, 2025],
+      deposits: [0.1672, 0, 2025, 0.1672, 2025, 2025],
+      equity_listed: [0.02537, 0, 2025, 0.02537, 2025, 2025],
+      housing: [0.6168, 0, 2025, 0.6168, 2025, 2025],
+      pensions: [0.1028, 0, 2025, 0.1028, 2025, 2025],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'OECD S1M, DF_T710R_A 2025. Units and currency matched to national accounts. Rebuilt the six amounts before debts and divided this component by their total.',
+    from.oecdHouseholdSheets,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    MEX: {
+      bonds: [0.0001466, 0, 2025, 0.0001466, 2025],
+      business_unlisted: [0.01018, 0, 2025, 0.01018, 2025],
+      deposits: [0.07567, 0, 2025, 0.07567, 2025],
+      equity_listed: [0.1059, 0, 2025, 0.1059, 2025],
+      housing: [0.6519, 0, 2025, 0.6519, 2025],
+      pensions: [0.1562, 0, 2025, 0.1562, 2025],
+    },
+  }),
   check('total', 'agrees', 'researcher-2', '2026-12-31', 'The six kinds add up to one')
     .own()
     .of({ 'SGP TWN': 'whole' }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'M700981 fourth quarter. Bonds included with securities and assigned no second share. Rebuilt the six amounts before debts and divided this component by their total.',
+    from.singstatHouseholdSheet,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    SGP: {
+      bonds: [0, null, 2025, 0, 2025],
+      business_unlisted: [0.01199, 0, 2025, 0.01199, 2025],
+      deposits: [0.1899, 0, 2025, 0.1899, 2025],
+      equity_listed: [0.0996, 0, 2025, 0.0996, 2025],
+      housing: [0.4288, 0, 2025, 0.4288, 2025],
+      pensions: [0.2697, 0, 2025, 0.2697, 2025],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'OECD S1M, DF_T710R_A 2025. Units and currency matched to national accounts. Home estimate based on 28 directly observed ratios. Applied the median listed share. Rebuilt the six amounts before debts and divided this component by their total.',
+    from.oecdHouseholdSheets,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    TUR: {
+      bonds: [0.005426, 0, 2025, 0.005426, 2025],
+      business_unlisted: [0.01585, 0, 2025, 0.01585, 2025],
+      deposits: [0.09494, 0, 2025, 0.09494, 2025],
+      equity_listed: [0.03301, 0, 2025, 0.03301, 2025],
+      housing: [0.8364, 0, 2025, 0.8364, 2025],
+      pensions: [0.01435, 0, 2025, 0.01435, 2025],
+    },
+  }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'DGBAS table 4 and four current-price GDP quarters. Converted 100 million to millions. Unsplit overseas assets excluded. Rebuilt the six amounts before debts and divided this component by their total.',
+    from.dgbasNationalWealth,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    TWN: {
+      bonds: [0.003493, 0, 2024, 0.003493, 2024],
+      business_unlisted: [0.06546, 0, 2024, 0.06546, 2024],
+      deposits: [0.2605, 0, 2024, 0.2605, 2024],
+      equity_listed: [0.1408, 0, 2024, 0.1408, 2024],
+      housing: [0.3067, 0, 2024, 0.3067, 2024],
+      pensions: [0.2231, 0, 2024, 0.2231, 2024],
+    },
+  }),
   check(
     'second_source',
     'differs_open',
@@ -290,6 +531,23 @@ export const holds: readonly Check[] = [
   )
     .own()
     .with(['value', 'off'], { USA: { bonds: [0.01138, -48.2] } }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Fed DFA 2026:Q3. All five non-overlapping wealth groups in millions of dollars, including pension claims. Rebuilt the six amounts before debts and divided this component by their total.',
+    from.fedDfa,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    USA: {
+      bonds: [0.027774, 0, 2026, 0.027774, 2026],
+      business_unlisted: [0.086037, 0, 2026, 0.086037, 2026],
+      deposits: [0.09932, 0, 2026, 0.09932, 2026],
+      equity_listed: [0.33487, 0, 2026, 0.33487, 2026],
+      housing: [0.25604, 0, 2026, 0.25604, 2026],
+      pensions: [0.19596, 0, 2026, 0.19596, 2026],
+    },
+  }),
   check(
     'second_source',
     'differs_explained',

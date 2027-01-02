@@ -4,14 +4,15 @@
 //  wealth_by_asset, Europe: Eurostat nasa_10_f_bs (financial assets of households and NPISH, S14_S15, non-consolidated)
 //    and nama_10_nfa_bs (dwellings N111N and land N211N of S14_S15), national currency, newest year with both.
 //  wealth_by_asset, USA: Federal Reserve Distributional Financial Accounts (dfa-networth-levels-detail.csv), newest quarter, all households.
-//  equity_share_by_band, USA: Survey of Consumer Finances 2022 summary extract (SCFP2022.csv): HEQUITY by tenth of usual income (NORMINC), weighted by WGT.
+//  equity_share_by_band, USA: Survey of Consumer Finances 2025, by lib/scf/facts.mjs, which us_finances.mjs uses too.
 //  household_wealth, both: the six kinds together over GDP of the same year. Run wealth_more.mjs after it, which checks the American one.
-// Second sources: the SCF 2022 for the US asset mix; the Federal Reserve Bulletin of October 2023, box 2, for share ownership.
+// Second sources: the SCF 2022 for the US asset mix; the Federal Reserve's publication of October 2026, box 3, for share ownership.
 import { mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { toCsv, parseLine } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
 import { existsSync, readFileSync, save, writeFileSync } from './lib/tables.mjs';
+import { byTenth, survey } from './lib/scf/facts.mjs';
 
 const UA = 'Mozilla/5.0 (compatible; open-data-research/1.0)';
 const RAW = 'data/raw/wealth';
@@ -173,7 +174,7 @@ const usGdp = JSON.parse(readFileSync(usGdpPath, 'utf8'))[1].find((r) => r.value
 const yearEnd = usGdp.date + ':Q4';
 addLevel('USA', Number(usGdp.date), Object.fromEntries(ASSETS.map((a) => [a, dfaSum(yearEnd, DFA[a])])), usGdp.value / 1e6, 'fed_dfa', 'DFA dfa-networth-levels-detail.csv, ' + yearEnd + ', the six kinds of wealth_by_asset, over World Bank NY.GDP.MKTP.CN, ' + usGdp.date, 'Before debts. With the promises of pensions');
 
-// 3. SCF 2022: second source for the US mix, and share ownership by tenth of usual income
+// 3. SCF 2022: second source for the US mix
 const scfLines = readFileSync(RAW + '/SCFP2022.csv', 'utf8').split(/\r?\n/).filter(Boolean);
 const sh = parseLine(scfLines[0]).map((s) => s.replace(/"/g, ''));
 const sc = (n) => {
@@ -210,37 +211,13 @@ for (const a of ASSETS) {
     { second_source_id: 'fed_scf_2022', second_value: round(other), difference_pct: Number(diff.toFixed(1)) });
 }
 
-// Tenths of usual income (NORMINC), each family weighted by WGT
-const fam = scf.map((r) => ({ inc: r('NORMINC'), w: r('WGT'), eq: r('HEQUITY') })).sort((a, b) => a.inc - b.inc);
-const W = fam.reduce((s, f) => s + f.w, 0);
-const owners = new Array(10).fill(0);
-const weight = new Array(10).fill(0);
-let cum = 0;
-for (const f of fam) {
-  const band = Math.min(9, Math.floor((10 * (cum + f.w / 2)) / W));
-  cum += f.w;
-  owners[band] += f.w * (f.eq > 0 ? 1 : 0);
-  weight[band] += f.w;
-}
-const share = owners.map((o, i) => o / weight[i]);
-const allShare = owners.reduce((s, o) => s + o, 0) / W;
-// Federal Reserve Bulletin, October 2023, box 2: families with direct or indirect holdings of stock, 2022, by percentile of usual income
-const BULLETIN = { bottom_half: 0.34, upper_middle: 0.78, top_tenth: 0.95, all: 0.58 };
-const group = (from, to) => owners.slice(from, to).reduce((s, o) => s + o, 0) / weight.slice(from, to).reduce((s, w) => s + w, 0);
-const ours = { bottom_half: group(0, 5), upper_middle: group(5, 9), top_tenth: group(9, 10) };
-for (let i = 0; i < 10; i++) {
-  const band = 'd' + (i + 1);
-  facts.push({ iso3: 'USA', indicator: 'equity_share_by_band', category: band, value: round(share[i]), unit: 'share', year: 2022, source_id: 'fed_scf_2022', locator: 'SCF 2022 summary extract SCFP2022.csv: HEQUITY > 0, weighted by WGT, tenth ' + (i + 1) + ' of usual income NORMINC', quality: 'measured', method_id: 'm_equity_share_by_band', note: 'Shares held directly, in funds, or in retirement and managed accounts' });
-  check('USA', 'equity_share_by_band', band, 'range', share[i] >= 0 && share[i] <= 1 ? 'agrees' : 'differs_open', 'A share between 0 and 1');
-  const g = i < 5 ? 'bottom_half' : i < 9 ? 'upper_middle' : 'top_tenth';
-  const diff = (100 * (BULLETIN[g] - ours[g])) / ours[g];
-  check('USA', 'equity_share_by_band', band, 'second_source', Math.abs(BULLETIN[g] - ours[g]) <= 0.015 ? 'agrees' : 'differs_open',
-    'Federal Reserve Bulletin Oct 2023 box 2 gives ' + BULLETIN[g] + ' for ' + { bottom_half: 'the bottom half', upper_middle: 'the 50th to 90th percentile', top_tenth: 'the top tenth' }[g] + ' of usual income; our tenths together give ' + ours[g].toFixed(3) + '. All families: bulletin 0.58, ours ' + allShare.toFixed(3),
-    { second_source_id: 'fed_bulletin_2023', second_value: BULLETIN[g], difference_pct: Number(diff.toFixed(1)) });
-}
+// Share ownership by tenth of usual income: from the survey of 2025, with the same code as the table of cohorts (us_finances.mjs)
+const tenths = byTenth(survey(2025), 'job-shock-dev', '2027-01-02');
+facts.push(...tenths.facts);
+checks.push(...tenths.checks);
 
 const FACT_COLS = ['iso3', 'indicator', 'category', 'value', 'unit', 'year', 'source_id', 'locator', 'quality', 'method_id', 'note'];
-const CHECK_COLS = ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'];
+const CHECK_COLS = ['iso3', 'indicator', 'category', 'check', 'second_source_id', 'second_value', 'second_year', 'compared_value', 'difference_pct', 'result', 'checked_by', 'checked_on', 'note'];
 writeFileSync('data/facts/wealth.csv', toCsv(FACT_COLS, facts));
 writeFileSync('data/checks/wealth.csv', toCsv(CHECK_COLS, checks));
 const NAMED = { methods: ['method_id', 'title', 'explanation', 'formula', 'inputs'], formulas: ['method_id', 'formula_tex', 'where', 'numbers_tex', 'values'] };
@@ -253,5 +230,5 @@ writeFileSync('data/formulas/wealth.csv', toCsv(NAMED.formulas, [{ method_id: 'm
 console.log(facts.filter((f) => f.indicator === 'household_wealth').map((f) => f.iso3 + ' ' + f.year + ' ' + f.value).join(', '));
 console.log(facts.length + ' facts; Europe without a full year: ' + skipped.join(' ') + '; US quarter ' + lastQ);
 console.log('US mix ' + ASSETS.map((a) => a + ' ' + (us22[a] / usAll).toFixed(3) + '/' + (scfTot[a] / scfAll).toFixed(3)).join(', '));
-console.log('equity by tenth ' + share.map((s) => s.toFixed(3)).join(' ') + '; groups ' + JSON.stringify(ours) + ' all ' + allShare.toFixed(3));
+console.log('equity by tenth ' + tenths.facts.map(({ value }) => value.toFixed(3)).join(' '));
 await save();

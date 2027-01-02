@@ -740,6 +740,7 @@ export const botswana = countryModel({
           },
           ' 2024',
         ),
+        note: "People aged 25 to 54, at work or not. Handle with care: this edition (BX:15710, 2024) stands for 139,983 people, the one of 2021 (BX:15710) for 862,934 people. We don't know why",
       },
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
@@ -776,6 +777,11 @@ export const botswana = countryModel({
             'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2024',
+        ),
+        note: words(
+          'Aged 25 to 54. ',
+          { 'men.parent_alone': 'The ILO marks it as unreliable (U). Handle', rest: 'Handle' },
+          " with care: this edition (BX:15710, 2024) stands for 139,983 people, the one of 2021 (BX:15710) for 862,934 people. We don't know why",
         ),
       },
     ),

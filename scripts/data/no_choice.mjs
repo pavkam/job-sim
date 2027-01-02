@@ -132,10 +132,7 @@ fifths(under, p => p.mean / Math.sqrt(p.size)).forEach((group, i) => home('  fif
 // By the level of schooling that the work asks for, 1 to 4 as in kindsOfWork.ts. The survey names occupations by the American list. Which
 // level each belongs to is ours, from its title. Whatever isn't named here is level 2.
 const within = (code, spans) => spans.some(([from, to = from]) => code >= from && code <= to);
-const SIMPLE = [[4030], [4055], [4130, 4140], [4160], [4220, 4230], [4251, 4255], [4530], [5510], [5530], [6040, 6050], [6260], [6600], [6730], [6950], [7610], [8950], [9350], [9610, 9645], [9720, 9760]];
-const DIPLOMA = [[310], [335, 340], [500, 540], [600], [725, 726], [810], [830], [860, 960], [1050], [1541, 1560], [1900, 1980], [2015, 2025], [2050, 2060], [2145, 2180], [2440], [2555], [2633], [2635, 2636], [2721, 2723], [2755], [2770], [2905, 2920], [3200], [3220], [3300, 3550], [3610, 3646], [3750], [3820], [4000], [4621, 4622], [4710, 4820], [4840, 4850], [4920], [5000], [5250], [5710, 5730], [6010], [6200], [6660], [7700], [9030, 9040], [9310]];
-const SHOPS = [[4720, 4760]];
-const DEGREE = [[10, 1530], [1600, 1860], [2001, 2014], [2040], [2100, 2105], [2205, 2435], [2600, 2865], [3000, 3270], [4930]];
+import { SIMPLE, DIPLOMA, SHOPS, DEGREE } from './lib/households/occupation-bands.mjs';
 const levelOf = ({ occupation: code }) => (within(code, SHOPS) ? 2 : within(code, SIMPLE) ? 1 : within(code, DIPLOMA) ? 3 : within(code, DEGREE) ? 4 : 2);
 const named = working.filter(p => p.occupation > 0);
 const LEVELS = [1, 2, 3, 4];

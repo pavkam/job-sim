@@ -369,6 +369,45 @@ export const shortOfMoney: readonly Check[] = [
     .own()
     .of({ 'AUS CAN CHL GBR JPN KOR NZL': 'whole' }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'OECD PL_25, liquid assets below three months of poverty income. Recomputed the shift from US families in 2022.',
+    from.oecdWealth,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    AUS: [0.345, 0, 2020, 0.345, 2020],
+    AUT: [0.2, 0, 2021, 0.2, 2021],
+    BEL: [0.299, 0, 2020, 0.299, 2020],
+    CAN: [0.303, 0, 2023, 0.303, 2023],
+    CHL: [0.505, 0, 2021, 0.505, 2021],
+    CZE: [0.265, 0, 2021, 0.265, 2021],
+    DEU: [0.298, 0, 2021, 0.298, 2021],
+    DNK: [0.211, 0, 2022, 0.211, 2022],
+    ESP: [0.32, 0, 2021, 0.32, 2021],
+    EST: [0.369, 0, 2021, 0.369, 2021],
+    FIN: [0.326, 0, 2019, 0.326, 2019],
+    FRA: [0.312, 0, 2020, 0.312, 2020],
+    GBR: [0.351, 0, 2017, 0.351, 2017],
+    GRC: [0.468, 0, 2021, 0.468, 2021],
+    HRV: [0.773, 0, 2020, 0.773, 2020],
+    HUN: [0.451, 0, 2020, 0.451, 2020],
+    IRL: [0.418, 0, 2020, 0.418, 2020],
+    ITA: [0.279, 0, 2020, 0.279, 2020],
+    JPN: [0.179, 0, 2019, 0.179, 2019],
+    KOR: [0.139, 0, 2023, 0.139, 2023],
+    LTU: [0.686, 0, 2021, 0.686, 2021],
+    LUX: [0.294, 0, 2021, 0.294, 2021],
+    LVA: [0.523, 0, 2020, 0.523, 2020],
+    NLD: [0.0874, 0, 2023, 0.0874, 2023],
+    NOR: [0.194, 0, 2022, 0.194, 2022],
+    NZL: [0.447, 0, 2018, 0.447, 2018],
+    POL: [0.427, 0, 2016, 0.427, 2016],
+    PRT: [0.354, 0, 2020, 0.354, 2020],
+    SVK: [0.401, 0, 2021, 0.401, 2021],
+    SVN: [0.558, 0, 2021, 0.558, 2021],
+  }),
+  check(
     'range',
     'differs_open',
     'researcher-1',
@@ -432,6 +471,14 @@ export const shortOfMoney: readonly Check[] = [
     .own()
     .of({ MEX: 'whole' }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Weighted household extract. Liquid assets below one month of income, denominator specific to this amount.',
+    from.inegiEnfih,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { MEX: [0.847, 0, 2019, 0.847, 2019] }),
+  check(
     'second_source',
     'agrees',
     'researcher-1',
@@ -441,4 +488,12 @@ export const shortOfMoney: readonly Check[] = [
   )
     .own()
     .with(['value', 'off', 'year'], { USA: [0.4, 9.4, 2010] }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'Weighted household extract. Liquid assets below one month of income, denominator specific to this amount.',
+    from.fedScf2025,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], { USA: [0.437, 0, 2025, 0.437, 2025] }),
 ];

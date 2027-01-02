@@ -1,0 +1,3778 @@
+{
+  "source": "ILO, GED_TWAP_HHT_NB_A and GED_PEPR_SEX_HHT_CHL_RT_A, people aged 25 to 54 in thousands, CC BY 4.0",
+  "read": "2026-12-30",
+  "marked": [
+    {
+      "iso3": "AFG",
+      "survey": "BA:15715",
+      "year": 2020,
+      "people": {
+        "TOTAL": {
+          "value": 8174.59,
+          "status": ""
+        },
+        "O": {
+          "value": 2.21,
+          "status": ""
+        },
+        "C": {
+          "value": 101.023,
+          "status": ""
+        },
+        "K": {
+          "value": 4408.962,
+          "status": ""
+        },
+        "L": {
+          "value": 37.839,
+          "status": ""
+        },
+        "E": {
+          "value": 3624.556,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.4512,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.40724,
+          "status": ""
+        },
+        "all|C": {
+          "value": 0.46706000000000003,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.46470999999999996,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.48416,
+          "status": ""
+        },
+        "all|E": {
+          "value": 0.43402,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.7580800000000001,
+          "status": ""
+        },
+        "men|O": {
+          "value": 0.41677,
+          "status": ""
+        },
+        "men|C": {
+          "value": 0.69674,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.78084,
+          "status": ""
+        },
+        "men|L": {
+          "value": 0.8651800000000001,
+          "status": ""
+        },
+        "men|E": {
+          "value": 0.732,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.15297,
+          "status": ""
+        },
+        "women|O": {
+          "value": 0.37778,
+          "status": "U"
+        },
+        "women|C": {
+          "value": 0.17021,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.15345,
+          "status": ""
+        },
+        "women|L": {
+          "value": 0.41704,
+          "status": ""
+        },
+        "women|E": {
+          "value": 0.14731,
+          "status": ""
+        }
+      }
+    },
+    {
+      "iso3": "ARM",
+      "survey": "BB:173",
+      "year": 2023,
+      "people": {
+        "TOTAL": {
+          "value": 836.352,
+          "status": ""
+        },
+        "O": {
+          "value": 16.233,
+          "status": ""
+        },
+        "C": {
+          "value": 34.297,
+          "status": ""
+        },
+        "K": {
+          "value": 245.885,
+          "status": ""
+        },
+        "L": {
+          "value": 20.573,
+          "status": ""
+        },
+        "E": {
+          "value": 519.365,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.7321599999999999,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.85043,
+          "status": ""
+        },
+        "all|C": {
+          "value": 0.7701600000000001,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.7432899999999999,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.67159,
+          "status": ""
+        },
+        "all|E": {
+          "value": 0.72309,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.8601000000000001,
+          "status": ""
+        },
+        "men|O": {
+          "value": 0.76749,
+          "status": ""
+        },
+        "men|C": {
+          "value": 0.87421,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.8918200000000001,
+          "status": ""
+        },
+        "men|L": {
+          "value": 0.7511,
+          "status": "U"
+        },
+        "men|E": {
+          "value": 0.8473999999999999,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.6317900000000001,
+          "status": ""
+        },
+        "women|O": {
+          "value": 0.9090600000000001,
+          "status": ""
+        },
+        "women|C": {
+          "value": 0.70318,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.62098,
+          "status": ""
+        },
+        "women|L": {
+          "value": 0.66798,
+          "status": ""
+        },
+        "women|E": {
+          "value": 0.61988,
+          "status": ""
+        }
+      }
+    },
+    {
+      "iso3": "BWA",
+      "survey": "BX:15710",
+      "year": 2024,
+      "people": {
+        "TOTAL": {
+          "value": 139.983,
+          "status": ""
+        },
+        "O": {
+          "value": 27.279,
+          "status": ""
+        },
+        "C": {
+          "value": 9.36,
+          "status": ""
+        },
+        "K": {
+          "value": 30.724,
+          "status": ""
+        },
+        "L": {
+          "value": 15.917,
+          "status": ""
+        },
+        "E": {
+          "value": 56.704,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.6779000000000001,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.88511,
+          "status": ""
+        },
+        "all|C": {
+          "value": 0.7398,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.71596,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.8171299999999999,
+          "status": ""
+        },
+        "all|E": {
+          "value": 0.50829,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.7247199999999999,
+          "status": ""
+        },
+        "men|O": {
+          "value": 0.90224,
+          "status": ""
+        },
+        "men|C": {
+          "value": 0.75677,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.8708199999999999,
+          "status": ""
+        },
+        "men|L": {
+          "value": 0.88673,
+          "status": "U"
+        },
+        "men|E": {
+          "value": 0.48882,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.63939,
+          "status": ""
+        },
+        "women|O": {
+          "value": 0.85749,
+          "status": ""
+        },
+        "women|C": {
+          "value": 0.72222,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.5663199999999999,
+          "status": ""
+        },
+        "women|L": {
+          "value": 0.8056399999999999,
+          "status": ""
+        },
+        "women|E": {
+          "value": 0.5228,
+          "status": ""
+        }
+      },
+      "lost": 0.838,
+      "before": {
+        "iso3": "BWA",
+        "survey": "BX:15710",
+        "year": 2021,
+        "people": {
+          "TOTAL": {
+            "value": 862.934,
+            "status": ""
+          },
+          "O": {
+            "value": 151.726,
+            "status": ""
+          },
+          "C": {
+            "value": 54.736,
+            "status": ""
+          },
+          "K": {
+            "value": 174.718,
+            "status": ""
+          },
+          "L": {
+            "value": 84.512,
+            "status": ""
+          },
+          "E": {
+            "value": 397.242,
+            "status": ""
+          }
+        },
+        "atWork": {
+          "all|TOTAL": {
+            "value": 0.64976,
+            "status": ""
+          },
+          "all|O": {
+            "value": 0.8509099999999999,
+            "status": ""
+          },
+          "all|C": {
+            "value": 0.6955899999999999,
+            "status": ""
+          },
+          "all|K": {
+            "value": 0.66968,
+            "status": ""
+          },
+          "all|L": {
+            "value": 0.76717,
+            "status": ""
+          },
+          "all|E": {
+            "value": 0.53287,
+            "status": ""
+          },
+          "men|TOTAL": {
+            "value": 0.7358,
+            "status": ""
+          },
+          "men|O": {
+            "value": 0.84938,
+            "status": ""
+          },
+          "men|C": {
+            "value": 0.85465,
+            "status": ""
+          },
+          "men|K": {
+            "value": 0.80187,
+            "status": ""
+          },
+          "men|L": {
+            "value": 0.89763,
+            "status": ""
+          },
+          "men|E": {
+            "value": 0.59602,
+            "status": ""
+          },
+          "women|TOTAL": {
+            "value": 0.58051,
+            "status": ""
+          },
+          "women|O": {
+            "value": 0.85381,
+            "status": ""
+          },
+          "women|C": {
+            "value": 0.52913,
+            "status": ""
+          },
+          "women|K": {
+            "value": 0.54271,
+            "status": ""
+          },
+          "women|L": {
+            "value": 0.7443000000000001,
+            "status": ""
+          },
+          "women|E": {
+            "value": 0.49054000000000003,
+            "status": ""
+          }
+        }
+      }
+    },
+    {
+      "iso3": "COK",
+      "survey": "BB:14048",
+      "year": 2016,
+      "people": {
+        "TOTAL": {
+          "value": 4.47,
+          "status": ""
+        },
+        "O": {
+          "value": 0.349,
+          "status": ""
+        },
+        "C": {
+          "value": 0.722,
+          "status": ""
+        },
+        "K": {
+          "value": 1.296,
+          "status": ""
+        },
+        "L": {
+          "value": 0.131,
+          "status": ""
+        },
+        "E": {
+          "value": 1.972,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.8856100000000001,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.9890000000000001,
+          "status": ""
+        },
+        "all|C": {
+          "value": 0.8927700000000001,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.88567,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.92378,
+          "status": ""
+        },
+        "all|E": {
+          "value": 0.86212,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.94175,
+          "status": ""
+        },
+        "men|O": {
+          "value": 1,
+          "status": ""
+        },
+        "men|C": {
+          "value": 0.86221,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.96776,
+          "status": ""
+        },
+        "men|L": {
+          "value": 1,
+          "status": "U"
+        },
+        "men|E": {
+          "value": 0.93696,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.83329,
+          "status": ""
+        },
+        "women|O": {
+          "value": 0.9613200000000001,
+          "status": "U"
+        },
+        "women|C": {
+          "value": 0.92171,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.8037099999999999,
+          "status": ""
+        },
+        "women|L": {
+          "value": 0.9147799999999999,
+          "status": ""
+        },
+        "women|E": {
+          "value": 0.8000700000000001,
+          "status": ""
+        }
+      }
+    },
+    {
+      "iso3": "CYP",
+      "survey": "BA:36",
+      "year": 2020,
+      "people": {
+        "TOTAL": {
+          "value": 28.568,
+          "status": ""
+        },
+        "O": {
+          "value": 3.885,
+          "status": ""
+        },
+        "C": {
+          "value": 5.253,
+          "status": ""
+        },
+        "K": {
+          "value": 15.858,
+          "status": ""
+        },
+        "L": {
+          "value": 1.604,
+          "status": ""
+        },
+        "E": {
+          "value": 1.968,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.81465,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.84815,
+          "status": ""
+        },
+        "all|C": {
+          "value": 0.8175100000000001,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.82366,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.68062,
+          "status": ""
+        },
+        "all|E": {
+          "value": 0.77754,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.8950100000000001,
+          "status": ""
+        },
+        "men|O": {
+          "value": 0.84832,
+          "status": ""
+        },
+        "men|C": {
+          "value": 0.85933,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.93125,
+          "status": ""
+        },
+        "men|L": {
+          "value": 0.91268,
+          "status": "U"
+        },
+        "men|E": {
+          "value": 0.8322400000000001,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.73524,
+          "status": ""
+        },
+        "women|O": {
+          "value": 0.84777,
+          "status": ""
+        },
+        "women|C": {
+          "value": 0.7758700000000001,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.7242000000000001,
+          "status": ""
+        },
+        "women|L": {
+          "value": 0.63079,
+          "status": ""
+        },
+        "women|E": {
+          "value": 0.7225100000000001,
+          "status": ""
+        }
+      }
+    },
+    {
+      "iso3": "FSM",
+      "survey": "BB:14055",
+      "year": 2014,
+      "people": {
+        "TOTAL": {
+          "value": 34.375,
+          "status": ""
+        },
+        "O": {
+          "value": 0.546,
+          "status": ""
+        },
+        "C": {
+          "value": 0.764,
+          "status": ""
+        },
+        "K": {
+          "value": 8.641,
+          "status": ""
+        },
+        "L": {
+          "value": 0.452,
+          "status": ""
+        },
+        "E": {
+          "value": 23.972,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.64362,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.81459,
+          "status": ""
+        },
+        "all|C": {
+          "value": 0.57709,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.70798,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.67392,
+          "status": ""
+        },
+        "all|E": {
+          "value": 0.61807,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.7955500000000001,
+          "status": ""
+        },
+        "men|O": {
+          "value": 0.82975,
+          "status": ""
+        },
+        "men|C": {
+          "value": 0.73096,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.9044199999999999,
+          "status": ""
+        },
+        "men|L": {
+          "value": 0.8584099999999999,
+          "status": "U"
+        },
+        "men|E": {
+          "value": 0.75598,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.49831000000000003,
+          "status": ""
+        },
+        "women|O": {
+          "value": 0.6679,
+          "status": "U"
+        },
+        "women|C": {
+          "value": 0.44049,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.51932,
+          "status": ""
+        },
+        "women|L": {
+          "value": 0.62942,
+          "status": ""
+        },
+        "women|E": {
+          "value": 0.48814,
+          "status": ""
+        }
+      }
+    },
+    {
+      "iso3": "GTM",
+      "survey": "BA:660",
+      "year": 2025,
+      "people": {
+        "TOTAL": {
+          "value": 854.303,
+          "status": ""
+        },
+        "O": {
+          "value": 35.266,
+          "status": ""
+        },
+        "C": {
+          "value": 45.396,
+          "status": ""
+        },
+        "K": {
+          "value": 406.361,
+          "status": ""
+        },
+        "L": {
+          "value": 70.167,
+          "status": ""
+        },
+        "E": {
+          "value": 297.112,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.72768,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.89605,
+          "status": ""
+        },
+        "all|C": {
+          "value": 0.79053,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.71517,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.75006,
+          "status": ""
+        },
+        "all|E": {
+          "value": 0.70993,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.95308,
+          "status": ""
+        },
+        "men|O": {
+          "value": 0.94312,
+          "status": ""
+        },
+        "men|C": {
+          "value": 0.97444,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.97474,
+          "status": ""
+        },
+        "men|L": {
+          "value": 0.9502299999999999,
+          "status": ""
+        },
+        "men|E": {
+          "value": 0.91565,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.55058,
+          "status": ""
+        },
+        "women|O": {
+          "value": 0.78336,
+          "status": ""
+        },
+        "women|C": {
+          "value": 0.61051,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.46424,
+          "status": ""
+        },
+        "women|L": {
+          "value": 0.72543,
+          "status": ""
+        },
+        "women|E": {
+          "value": 0.56831,
+          "status": ""
+        }
+      },
+      "lost": 0.85,
+      "before": {
+        "iso3": "GTM",
+        "survey": "BA:660",
+        "year": 2022,
+        "people": {
+          "TOTAL": {
+            "value": 5713.35,
+            "status": ""
+          },
+          "O": {
+            "value": 145.664,
+            "status": ""
+          },
+          "C": {
+            "value": 297.226,
+            "status": ""
+          },
+          "K": {
+            "value": 2888.103,
+            "status": ""
+          },
+          "L": {
+            "value": 407.067,
+            "status": ""
+          },
+          "E": {
+            "value": 1975.29,
+            "status": ""
+          }
+        },
+        "atWork": {
+          "all|TOTAL": {
+            "value": 0.6764100000000001,
+            "status": ""
+          },
+          "all|O": {
+            "value": 0.85188,
+            "status": ""
+          },
+          "all|C": {
+            "value": 0.6853100000000001,
+            "status": ""
+          },
+          "all|K": {
+            "value": 0.6723300000000001,
+            "status": ""
+          },
+          "all|L": {
+            "value": 0.68784,
+            "status": ""
+          },
+          "all|E": {
+            "value": 0.6657299999999999,
+            "status": ""
+          },
+          "men|TOTAL": {
+            "value": 0.94703,
+            "status": ""
+          },
+          "men|O": {
+            "value": 0.92989,
+            "status": ""
+          },
+          "men|C": {
+            "value": 0.9323999999999999,
+            "status": ""
+          },
+          "men|K": {
+            "value": 0.9620399999999999,
+            "status": ""
+          },
+          "men|L": {
+            "value": 0.98488,
+            "status": ""
+          },
+          "men|E": {
+            "value": 0.9228799999999999,
+            "status": ""
+          },
+          "women|TOTAL": {
+            "value": 0.46857,
+            "status": ""
+          },
+          "women|O": {
+            "value": 0.7294499999999999,
+            "status": ""
+          },
+          "women|C": {
+            "value": 0.48412999999999995,
+            "status": ""
+          },
+          "women|K": {
+            "value": 0.39195,
+            "status": ""
+          },
+          "women|L": {
+            "value": 0.65618,
+            "status": ""
+          },
+          "women|E": {
+            "value": 0.49077,
+            "status": ""
+          }
+        }
+      }
+    },
+    {
+      "iso3": "GUY",
+      "survey": "BA:1214",
+      "year": 2024,
+      "people": {
+        "TOTAL": {
+          "value": 110.68,
+          "status": ""
+        },
+        "O": {
+          "value": 19.05,
+          "status": ""
+        },
+        "C": {
+          "value": 25.159,
+          "status": ""
+        },
+        "K": {
+          "value": 22.526,
+          "status": ""
+        },
+        "L": {
+          "value": 7.481,
+          "status": ""
+        },
+        "E": {
+          "value": 36.465,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.6837300000000001,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.75737,
+          "status": ""
+        },
+        "all|C": {
+          "value": 0.67494,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.64267,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.71784,
+          "status": ""
+        },
+        "all|E": {
+          "value": 0.6696899999999999,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.8337399999999999,
+          "status": ""
+        },
+        "men|O": {
+          "value": 0.81904,
+          "status": ""
+        },
+        "men|C": {
+          "value": 0.88385,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.90743,
+          "status": ""
+        },
+        "men|L": {
+          "value": 0.89581,
+          "status": ""
+        },
+        "men|E": {
+          "value": 0.77155,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.52515,
+          "status": ""
+        },
+        "women|O": {
+          "value": 0.60044,
+          "status": ""
+        },
+        "women|C": {
+          "value": 0.46981,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.45380000000000004,
+          "status": ""
+        },
+        "women|L": {
+          "value": 0.66475,
+          "status": ""
+        },
+        "women|E": {
+          "value": 0.5508,
+          "status": ""
+        }
+      },
+      "lost": 0.58,
+      "before": {
+        "iso3": "GUY",
+        "survey": "BA:1214",
+        "year": 2021,
+        "people": {
+          "TOTAL": {
+            "value": 263.528,
+            "status": ""
+          },
+          "O": {
+            "value": 14.051,
+            "status": ""
+          },
+          "C": {
+            "value": 18.227,
+            "status": ""
+          },
+          "K": {
+            "value": 104.669,
+            "status": ""
+          },
+          "L": {
+            "value": 16.532,
+            "status": ""
+          },
+          "E": {
+            "value": 110.049,
+            "status": ""
+          }
+        },
+        "atWork": {
+          "all|TOTAL": {
+            "value": 0.55873,
+            "status": ""
+          },
+          "all|O": {
+            "value": 0.6288,
+            "status": ""
+          },
+          "all|C": {
+            "value": 0.5563,
+            "status": ""
+          },
+          "all|K": {
+            "value": 0.55415,
+            "status": ""
+          },
+          "all|L": {
+            "value": 0.59119,
+            "status": ""
+          },
+          "all|E": {
+            "value": 0.54967,
+            "status": ""
+          },
+          "men|TOTAL": {
+            "value": 0.7264499999999999,
+            "status": ""
+          },
+          "men|O": {
+            "value": 0.6439,
+            "status": ""
+          },
+          "men|C": {
+            "value": 0.7493500000000001,
+            "status": ""
+          },
+          "men|K": {
+            "value": 0.7726999999999999,
+            "status": ""
+          },
+          "men|L": {
+            "value": 0.70465,
+            "status": ""
+          },
+          "men|E": {
+            "value": 0.6941299999999999,
+            "status": ""
+          },
+          "women|TOTAL": {
+            "value": 0.41455,
+            "status": ""
+          },
+          "women|O": {
+            "value": 0.5917600000000001,
+            "status": ""
+          },
+          "women|C": {
+            "value": 0.37996,
+            "status": ""
+          },
+          "women|K": {
+            "value": 0.35462000000000005,
+            "status": ""
+          },
+          "women|L": {
+            "value": 0.56452,
+            "status": ""
+          },
+          "women|E": {
+            "value": 0.4292,
+            "status": ""
+          }
+        }
+      }
+    },
+    {
+      "iso3": "KEN",
+      "survey": "BX:3465",
+      "year": 2021,
+      "people": {
+        "TOTAL": {
+          "value": 1175.22,
+          "status": ""
+        },
+        "O": {
+          "value": 87.804,
+          "status": ""
+        },
+        "C": {
+          "value": 36.886,
+          "status": ""
+        },
+        "K": {
+          "value": 562.01,
+          "status": ""
+        },
+        "L": {
+          "value": 110.553,
+          "status": ""
+        },
+        "E": {
+          "value": 377.966,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.78688,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.88447,
+          "status": ""
+        },
+        "all|C": {
+          "value": 0.67313,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.78525,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.87021,
+          "status": ""
+        },
+        "all|E": {
+          "value": 0.75334,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.8910399999999999,
+          "status": ""
+        },
+        "men|O": {
+          "value": 0.90619,
+          "status": ""
+        },
+        "men|C": {
+          "value": 0.89885,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.94719,
+          "status": ""
+        },
+        "men|L": {
+          "value": 0.8682599999999999,
+          "status": ""
+        },
+        "men|E": {
+          "value": 0.7923300000000001,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.6983,
+          "status": ""
+        },
+        "women|O": {
+          "value": 0.8093600000000001,
+          "status": ""
+        },
+        "women|C": {
+          "value": 0.37615000000000004,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.6329699999999999,
+          "status": ""
+        },
+        "women|L": {
+          "value": 0.8705200000000001,
+          "status": ""
+        },
+        "women|E": {
+          "value": 0.72359,
+          "status": ""
+        }
+      },
+      "lost": 0.911,
+      "before": {
+        "iso3": "KEN",
+        "survey": "BX:3465",
+        "year": 2019,
+        "people": {
+          "TOTAL": {
+            "value": 13144.378,
+            "status": ""
+          },
+          "O": {
+            "value": 1540.947,
+            "status": ""
+          },
+          "C": {
+            "value": 684.831,
+            "status": ""
+          },
+          "K": {
+            "value": 6679.421,
+            "status": ""
+          },
+          "L": {
+            "value": 1262.343,
+            "status": ""
+          },
+          "E": {
+            "value": 2976.837,
+            "status": ""
+          }
+        },
+        "atWork": {
+          "all|TOTAL": {
+            "value": 0.81432,
+            "status": ""
+          },
+          "all|O": {
+            "value": 0.90313,
+            "status": ""
+          },
+          "all|C": {
+            "value": 0.7486700000000001,
+            "status": ""
+          },
+          "all|K": {
+            "value": 0.80681,
+            "status": ""
+          },
+          "all|L": {
+            "value": 0.88267,
+            "status": ""
+          },
+          "all|E": {
+            "value": 0.77131,
+            "status": ""
+          },
+          "men|TOTAL": {
+            "value": 0.89591,
+            "status": ""
+          },
+          "men|O": {
+            "value": 0.91106,
+            "status": ""
+          },
+          "men|C": {
+            "value": 0.91053,
+            "status": ""
+          },
+          "men|K": {
+            "value": 0.92502,
+            "status": ""
+          },
+          "men|L": {
+            "value": 0.88835,
+            "status": ""
+          },
+          "men|E": {
+            "value": 0.8029999999999999,
+            "status": ""
+          },
+          "women|TOTAL": {
+            "value": 0.73976,
+            "status": ""
+          },
+          "women|O": {
+            "value": 0.87738,
+            "status": ""
+          },
+          "women|C": {
+            "value": 0.57294,
+            "status": ""
+          },
+          "women|K": {
+            "value": 0.6911400000000001,
+            "status": ""
+          },
+          "women|L": {
+            "value": 0.8818,
+            "status": ""
+          },
+          "women|E": {
+            "value": 0.74774,
+            "status": ""
+          }
+        }
+      }
+    },
+    {
+      "iso3": "LTU",
+      "survey": "BA:185",
+      "year": 2025,
+      "people": {
+        "TOTAL": {
+          "value": 192.149,
+          "status": ""
+        },
+        "O": {
+          "value": 76.343,
+          "status": ""
+        },
+        "C": {
+          "value": 15.88,
+          "status": ""
+        },
+        "K": {
+          "value": 59.366,
+          "status": ""
+        },
+        "L": {
+          "value": 24.628,
+          "status": ""
+        },
+        "E": {
+          "value": 15.932,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.86574,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.8601800000000001,
+          "status": ""
+        },
+        "all|C": {
+          "value": 0.86102,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.90483,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.83167,
+          "status": ""
+        },
+        "all|E": {
+          "value": 0.80413,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.8781300000000001,
+          "status": ""
+        },
+        "men|O": {
+          "value": 0.86262,
+          "status": ""
+        },
+        "men|C": {
+          "value": 0.85855,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.9329500000000001,
+          "status": ""
+        },
+        "men|L": {
+          "value": 0.97136,
+          "status": ""
+        },
+        "men|E": {
+          "value": 0.7419100000000001,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.85264,
+          "status": ""
+        },
+        "women|O": {
+          "value": 0.8554200000000001,
+          "status": ""
+        },
+        "women|C": {
+          "value": 0.86318,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.87693,
+          "status": ""
+        },
+        "women|L": {
+          "value": 0.80683,
+          "status": ""
+        },
+        "women|E": {
+          "value": 0.8613599999999999,
+          "status": ""
+        }
+      },
+      "lost": 0.846,
+      "before": {
+        "iso3": "LTU",
+        "survey": "BA:2245",
+        "year": 2010,
+        "people": {
+          "TOTAL": {
+            "value": 1244.306,
+            "status": ""
+          },
+          "O": {
+            "value": 151.23,
+            "status": ""
+          },
+          "C": {
+            "value": 136.614,
+            "status": ""
+          },
+          "K": {
+            "value": 508.38,
+            "status": ""
+          },
+          "L": {
+            "value": 87.301,
+            "status": ""
+          },
+          "E": {
+            "value": 360.782,
+            "status": ""
+          }
+        },
+        "atWork": {
+          "all|TOTAL": {
+            "value": 0.7460800000000001,
+            "status": ""
+          },
+          "all|O": {
+            "value": 0.67601,
+            "status": ""
+          },
+          "all|C": {
+            "value": 0.7497199999999999,
+            "status": ""
+          },
+          "all|K": {
+            "value": 0.7877299999999999,
+            "status": ""
+          },
+          "all|L": {
+            "value": 0.7433299999999999,
+            "status": ""
+          },
+          "all|E": {
+            "value": 0.7160500000000001,
+            "status": ""
+          },
+          "men|TOTAL": {
+            "value": 0.72809,
+            "status": ""
+          },
+          "men|O": {
+            "value": 0.61544,
+            "status": ""
+          },
+          "men|C": {
+            "value": 0.7498699999999999,
+            "status": ""
+          },
+          "men|K": {
+            "value": 0.79381,
+            "status": ""
+          },
+          "men|L": {
+            "value": 0.7976800000000001,
+            "status": ""
+          },
+          "men|E": {
+            "value": 0.67411,
+            "status": ""
+          },
+          "women|TOTAL": {
+            "value": 0.76203,
+            "status": ""
+          },
+          "women|O": {
+            "value": 0.74919,
+            "status": ""
+          },
+          "women|C": {
+            "value": 0.74959,
+            "status": ""
+          },
+          "women|K": {
+            "value": 0.78176,
+            "status": ""
+          },
+          "women|L": {
+            "value": 0.73555,
+            "status": ""
+          },
+          "women|E": {
+            "value": 0.75522,
+            "status": ""
+          }
+        }
+      }
+    },
+    {
+      "iso3": "MDG",
+      "survey": "BX:220",
+      "year": 2022,
+      "people": {
+        "TOTAL": {
+          "value": 795.024,
+          "status": ""
+        },
+        "O": {
+          "value": 222.942,
+          "status": ""
+        },
+        "C": {
+          "value": 208.704,
+          "status": ""
+        },
+        "K": {
+          "value": 64.182,
+          "status": ""
+        },
+        "L": {
+          "value": 2.598,
+          "status": "U"
+        },
+        "E": {
+          "value": 296.599,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.84709,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.93655,
+          "status": ""
+        },
+        "all|C": {
+          "value": 0.84024,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.7520399999999999,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.51347,
+          "status": "U"
+        },
+        "all|E": {
+          "value": 0.8081499999999999,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.89701,
+          "status": ""
+        },
+        "men|O": {
+          "value": 0.9214100000000001,
+          "status": ""
+        },
+        "men|C": {
+          "value": 0.9220099999999999,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.80089,
+          "status": ""
+        },
+        "men|E": {
+          "value": 0.87604,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.7916,
+          "status": ""
+        },
+        "women|O": {
+          "value": 0.9587699999999999,
+          "status": ""
+        },
+        "women|C": {
+          "value": 0.7521599999999999,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.70625,
+          "status": ""
+        },
+        "women|E": {
+          "value": 0.74264,
+          "status": ""
+        }
+      },
+      "lost": 0.878,
+      "before": {
+        "iso3": "MDG",
+        "survey": "BA:7423",
+        "year": 2015,
+        "people": {
+          "TOTAL": {
+            "value": 6527.011,
+            "status": ""
+          },
+          "O": {
+            "value": 183.329,
+            "status": ""
+          },
+          "C": {
+            "value": 646.776,
+            "status": ""
+          },
+          "K": {
+            "value": 3765.784,
+            "status": ""
+          },
+          "L": {
+            "value": 444.483,
+            "status": ""
+          },
+          "E": {
+            "value": 1486.639,
+            "status": ""
+          }
+        },
+        "atWork": {
+          "all|TOTAL": {
+            "value": 0.9445399999999999,
+            "status": ""
+          },
+          "all|O": {
+            "value": 0.9276099999999999,
+            "status": ""
+          },
+          "all|C": {
+            "value": 0.9499599999999999,
+            "status": ""
+          },
+          "all|K": {
+            "value": 0.95166,
+            "status": ""
+          },
+          "all|L": {
+            "value": 0.9706600000000001,
+            "status": ""
+          },
+          "all|E": {
+            "value": 0.9184300000000001,
+            "status": ""
+          },
+          "men|TOTAL": {
+            "value": 0.98104,
+            "status": ""
+          },
+          "men|O": {
+            "value": 0.9604,
+            "status": ""
+          },
+          "men|C": {
+            "value": 0.9906999999999999,
+            "status": ""
+          },
+          "men|K": {
+            "value": 0.99328,
+            "status": ""
+          },
+          "men|L": {
+            "value": 0.9926600000000001,
+            "status": ""
+          },
+          "men|E": {
+            "value": 0.9418000000000001,
+            "status": ""
+          },
+          "women|TOTAL": {
+            "value": 0.9107,
+            "status": ""
+          },
+          "women|O": {
+            "value": 0.8575,
+            "status": ""
+          },
+          "women|C": {
+            "value": 0.88539,
+            "status": ""
+          },
+          "women|K": {
+            "value": 0.91093,
+            "status": ""
+          },
+          "women|L": {
+            "value": 0.9633799999999999,
+            "status": ""
+          },
+          "women|E": {
+            "value": 0.90049,
+            "status": ""
+          }
+        }
+      }
+    },
+    {
+      "iso3": "MDV",
+      "survey": "BB:704",
+      "year": 2019,
+      "people": {
+        "TOTAL": {
+          "value": 165.391,
+          "status": ""
+        },
+        "O": {
+          "value": 2.893,
+          "status": ""
+        },
+        "C": {
+          "value": 4.446,
+          "status": ""
+        },
+        "K": {
+          "value": 38.593,
+          "status": ""
+        },
+        "L": {
+          "value": 6.276,
+          "status": ""
+        },
+        "E": {
+          "value": 113.183,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.69207,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.91196,
+          "status": ""
+        },
+        "all|C": {
+          "value": 0.7389,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.7325,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.5134000000000001,
+          "status": ""
+        },
+        "all|E": {
+          "value": 0.68073,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.90268,
+          "status": ""
+        },
+        "men|O": {
+          "value": 0.98489,
+          "status": ""
+        },
+        "men|C": {
+          "value": 0.9334600000000001,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.94497,
+          "status": ""
+        },
+        "men|L": {
+          "value": 1,
+          "status": "U"
+        },
+        "men|E": {
+          "value": 0.88166,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.53428,
+          "status": ""
+        },
+        "women|O": {
+          "value": 0.74461,
+          "status": ""
+        },
+        "women|C": {
+          "value": 0.57146,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.53998,
+          "status": ""
+        },
+        "women|L": {
+          "value": 0.50479,
+          "status": ""
+        },
+        "women|E": {
+          "value": 0.5310900000000001,
+          "status": ""
+        }
+      }
+    },
+    {
+      "iso3": "MLI",
+      "survey": "BB:16232",
+      "year": 2022,
+      "people": {
+        "TOTAL": {
+          "value": 4338.693,
+          "status": ""
+        },
+        "O": {
+          "value": 15.878,
+          "status": ""
+        },
+        "C": {
+          "value": 38.382,
+          "status": ""
+        },
+        "K": {
+          "value": 1583.095,
+          "status": ""
+        },
+        "L": {
+          "value": 97.305,
+          "status": ""
+        },
+        "E": {
+          "value": 2604.033,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.6683,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.96783,
+          "status": ""
+        },
+        "all|C": {
+          "value": 0.76347,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.67251,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.7826099999999999,
+          "status": ""
+        },
+        "all|E": {
+          "value": 0.65823,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.9231199999999999,
+          "status": ""
+        },
+        "men|O": {
+          "value": 1,
+          "status": ""
+        },
+        "men|C": {
+          "value": 0.9304000000000001,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.93527,
+          "status": ""
+        },
+        "men|L": {
+          "value": 0.96892,
+          "status": ""
+        },
+        "men|E": {
+          "value": 0.9143899999999999,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.46031,
+          "status": ""
+        },
+        "women|O": {
+          "value": 0.84431,
+          "status": "U"
+        },
+        "women|C": {
+          "value": 0.54492,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.45236,
+          "status": ""
+        },
+        "women|L": {
+          "value": 0.76185,
+          "status": ""
+        },
+        "women|E": {
+          "value": 0.44466,
+          "status": ""
+        }
+      }
+    },
+    {
+      "iso3": "NER",
+      "survey": "BB:13367",
+      "year": 2014,
+      "people": {
+        "TOTAL": {
+          "value": 3770.497,
+          "status": ""
+        },
+        "O": {
+          "value": 21.964,
+          "status": ""
+        },
+        "C": {
+          "value": 54.315,
+          "status": ""
+        },
+        "K": {
+          "value": 1960.565,
+          "status": ""
+        },
+        "L": {
+          "value": 101.559,
+          "status": ""
+        },
+        "E": {
+          "value": 1632.094,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.80128,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.8579000000000001,
+          "status": ""
+        },
+        "all|C": {
+          "value": 0.7108,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.83492,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.83719,
+          "status": ""
+        },
+        "all|E": {
+          "value": 0.7608799999999999,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.9426300000000001,
+          "status": ""
+        },
+        "men|O": {
+          "value": 0.8107899999999999,
+          "status": ""
+        },
+        "men|C": {
+          "value": 0.96556,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.97687,
+          "status": ""
+        },
+        "men|L": {
+          "value": 1,
+          "status": "U"
+        },
+        "men|E": {
+          "value": 0.89121,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.6873900000000001,
+          "status": ""
+        },
+        "women|O": {
+          "value": 0.94367,
+          "status": "U"
+        },
+        "women|C": {
+          "value": 0.54486,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.68814,
+          "status": ""
+        },
+        "women|L": {
+          "value": 0.82635,
+          "status": ""
+        },
+        "women|E": {
+          "value": 0.6759900000000001,
+          "status": ""
+        }
+      }
+    },
+    {
+      "iso3": "NIU",
+      "survey": "AA:1497",
+      "year": 2017,
+      "people": {
+        "TOTAL": {
+          "value": 0.539,
+          "status": ""
+        },
+        "O": {
+          "value": 0.032,
+          "status": ""
+        },
+        "C": {
+          "value": 0.056,
+          "status": ""
+        },
+        "K": {
+          "value": 0.195,
+          "status": ""
+        },
+        "L": {
+          "value": 0.014,
+          "status": "U"
+        },
+        "E": {
+          "value": 0.242,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.87198,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.9375,
+          "status": ""
+        },
+        "all|C": {
+          "value": 0.89286,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.85641,
+          "status": ""
+        },
+        "all|L": {
+          "value": 1,
+          "status": "U"
+        },
+        "all|E": {
+          "value": 0.8636400000000001,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.9160299999999999,
+          "status": ""
+        },
+        "men|O": {
+          "value": 0.9090900000000001,
+          "status": ""
+        },
+        "men|C": {
+          "value": 0.89286,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.95699,
+          "status": ""
+        },
+        "men|L": {
+          "value": 1,
+          "status": "U"
+        },
+        "men|E": {
+          "value": 0.88288,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.83032,
+          "status": ""
+        },
+        "women|O": {
+          "value": 1,
+          "status": "U"
+        },
+        "women|C": {
+          "value": 0.89286,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.76471,
+          "status": ""
+        },
+        "women|L": {
+          "value": 1,
+          "status": "U"
+        },
+        "women|E": {
+          "value": 0.84733,
+          "status": ""
+        }
+      }
+    },
+    {
+      "iso3": "POL",
+      "survey": "BA:432",
+      "year": 2025,
+      "people": {
+        "TOTAL": {
+          "value": 3418.732,
+          "status": ""
+        },
+        "O": {
+          "value": 685.471,
+          "status": ""
+        },
+        "C": {
+          "value": 475.048,
+          "status": ""
+        },
+        "K": {
+          "value": 1475.088,
+          "status": ""
+        },
+        "L": {
+          "value": 418.074,
+          "status": ""
+        },
+        "E": {
+          "value": 365.051,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.8929,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.91254,
+          "status": ""
+        },
+        "all|C": {
+          "value": 0.9048099999999999,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.89301,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.89004,
+          "status": ""
+        },
+        "all|E": {
+          "value": 0.84331,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.93875,
+          "status": ""
+        },
+        "men|O": {
+          "value": 0.91086,
+          "status": ""
+        },
+        "men|C": {
+          "value": 0.94616,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.9596899999999999,
+          "status": ""
+        },
+        "men|L": {
+          "value": 0.96649,
+          "status": ""
+        },
+        "men|E": {
+          "value": 0.8871899999999999,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.84926,
+          "status": ""
+        },
+        "women|O": {
+          "value": 0.91486,
+          "status": ""
+        },
+        "women|C": {
+          "value": 0.86863,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.82931,
+          "status": ""
+        },
+        "women|L": {
+          "value": 0.85089,
+          "status": ""
+        },
+        "women|E": {
+          "value": 0.79762,
+          "status": ""
+        }
+      },
+      "lost": 0.75,
+      "before": {
+        "iso3": "POL",
+        "survey": "BA:2241",
+        "year": 2019,
+        "people": {
+          "TOTAL": {
+            "value": 13689.757,
+            "status": ""
+          },
+          "O": {
+            "value": 1360.57,
+            "status": ""
+          },
+          "C": {
+            "value": 1929.281,
+            "status": ""
+          },
+          "K": {
+            "value": 7069.591,
+            "status": ""
+          },
+          "L": {
+            "value": 965.955,
+            "status": ""
+          },
+          "E": {
+            "value": 2364.361,
+            "status": ""
+          }
+        },
+        "atWork": {
+          "all|TOTAL": {
+            "value": 0.84517,
+            "status": ""
+          },
+          "all|O": {
+            "value": 0.87374,
+            "status": ""
+          },
+          "all|C": {
+            "value": 0.87496,
+            "status": ""
+          },
+          "all|K": {
+            "value": 0.84533,
+            "status": ""
+          },
+          "all|L": {
+            "value": 0.82112,
+            "status": ""
+          },
+          "all|E": {
+            "value": 0.8138,
+            "status": ""
+          },
+          "men|TOTAL": {
+            "value": 0.92104,
+            "status": ""
+          },
+          "men|O": {
+            "value": 0.86134,
+            "status": ""
+          },
+          "men|C": {
+            "value": 0.9093800000000001,
+            "status": ""
+          },
+          "men|K": {
+            "value": 0.94658,
+            "status": ""
+          },
+          "men|L": {
+            "value": 0.94029,
+            "status": ""
+          },
+          "men|E": {
+            "value": 0.88897,
+            "status": ""
+          },
+          "women|TOTAL": {
+            "value": 0.7752899999999999,
+            "status": ""
+          },
+          "women|O": {
+            "value": 0.89045,
+            "status": ""
+          },
+          "women|C": {
+            "value": 0.8448,
+            "status": ""
+          },
+          "women|K": {
+            "value": 0.74747,
+            "status": ""
+          },
+          "women|L": {
+            "value": 0.7764,
+            "status": ""
+          },
+          "women|E": {
+            "value": 0.7433299999999999,
+            "status": ""
+          }
+        }
+      }
+    },
+    {
+      "iso3": "RWA",
+      "survey": "BA:1590",
+      "year": 2025,
+      "people": {
+        "TOTAL": {
+          "value": 560.165,
+          "status": ""
+        },
+        "O": {
+          "value": 44.911,
+          "status": ""
+        },
+        "C": {
+          "value": 25.111,
+          "status": ""
+        },
+        "K": {
+          "value": 347.329,
+          "status": ""
+        },
+        "L": {
+          "value": 45.764,
+          "status": ""
+        },
+        "E": {
+          "value": 97.049,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.87119,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.9122100000000001,
+          "status": ""
+        },
+        "all|C": {
+          "value": 0.86401,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.8856,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.8622799999999999,
+          "status": ""
+        },
+        "all|E": {
+          "value": 0.8067,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.91816,
+          "status": ""
+        },
+        "men|O": {
+          "value": 0.9214100000000001,
+          "status": ""
+        },
+        "men|C": {
+          "value": 0.90054,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.9373,
+          "status": ""
+        },
+        "men|L": {
+          "value": 0.90704,
+          "status": ""
+        },
+        "men|E": {
+          "value": 0.8337300000000001,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.8282599999999999,
+          "status": ""
+        },
+        "women|O": {
+          "value": 0.8819499999999999,
+          "status": ""
+        },
+        "women|C": {
+          "value": 0.8165399999999999,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.83304,
+          "status": ""
+        },
+        "women|L": {
+          "value": 0.85476,
+          "status": ""
+        },
+        "women|E": {
+          "value": 0.7898999999999999,
+          "status": ""
+        }
+      },
+      "lost": 0.822,
+      "before": {
+        "iso3": "RWA",
+        "survey": "BA:1590",
+        "year": 2018,
+        "people": {
+          "TOTAL": {
+            "value": 3143.598,
+            "status": ""
+          },
+          "O": {
+            "value": 130.264,
+            "status": ""
+          },
+          "C": {
+            "value": 93.107,
+            "status": ""
+          },
+          "K": {
+            "value": 2093.195,
+            "status": ""
+          },
+          "L": {
+            "value": 223.857,
+            "status": ""
+          },
+          "E": {
+            "value": 603.174,
+            "status": ""
+          }
+        },
+        "atWork": {
+          "all|TOTAL": {
+            "value": 0.68628,
+            "status": ""
+          },
+          "all|O": {
+            "value": 0.8333799999999999,
+            "status": ""
+          },
+          "all|C": {
+            "value": 0.7217100000000001,
+            "status": ""
+          },
+          "all|K": {
+            "value": 0.68727,
+            "status": ""
+          },
+          "all|L": {
+            "value": 0.7561100000000001,
+            "status": ""
+          },
+          "all|E": {
+            "value": 0.61972,
+            "status": ""
+          },
+          "men|TOTAL": {
+            "value": 0.7791,
+            "status": ""
+          },
+          "men|O": {
+            "value": 0.8645900000000001,
+            "status": ""
+          },
+          "men|C": {
+            "value": 0.83615,
+            "status": ""
+          },
+          "men|K": {
+            "value": 0.78704,
+            "status": ""
+          },
+          "men|L": {
+            "value": 0.8151,
+            "status": ""
+          },
+          "men|E": {
+            "value": 0.69068,
+            "status": ""
+          },
+          "women|TOTAL": {
+            "value": 0.60763,
+            "status": ""
+          },
+          "women|O": {
+            "value": 0.73468,
+            "status": ""
+          },
+          "women|C": {
+            "value": 0.5841299999999999,
+            "status": ""
+          },
+          "women|K": {
+            "value": 0.59023,
+            "status": ""
+          },
+          "women|L": {
+            "value": 0.7477800000000001,
+            "status": ""
+          },
+          "women|E": {
+            "value": 0.5752,
+            "status": ""
+          }
+        }
+      }
+    },
+    {
+      "iso3": "SDN",
+      "survey": "BA:1603",
+      "year": 2011,
+      "people": {
+        "TOTAL": {
+          "value": 7806.788,
+          "status": ""
+        },
+        "O": {
+          "value": 9.238,
+          "status": ""
+        },
+        "C": {
+          "value": 250.258,
+          "status": ""
+        },
+        "K": {
+          "value": 4582.592,
+          "status": ""
+        },
+        "L": {
+          "value": 193.312,
+          "status": ""
+        },
+        "E": {
+          "value": 2771.387,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.54496,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.7894199999999999,
+          "status": ""
+        },
+        "all|C": {
+          "value": 0.616,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.55671,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.63631,
+          "status": ""
+        },
+        "all|E": {
+          "value": 0.51193,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.8690000000000001,
+          "status": ""
+        },
+        "men|O": {
+          "value": 1,
+          "status": "U"
+        },
+        "men|C": {
+          "value": 0.9326399999999999,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.92159,
+          "status": ""
+        },
+        "men|L": {
+          "value": 0.73397,
+          "status": ""
+        },
+        "men|E": {
+          "value": 0.7794,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.25348,
+          "status": ""
+        },
+        "women|O": {
+          "value": 0.69025,
+          "status": "U"
+        },
+        "women|C": {
+          "value": 0.20097,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.22449000000000002,
+          "status": ""
+        },
+        "women|L": {
+          "value": 0.61298,
+          "status": ""
+        },
+        "women|E": {
+          "value": 0.26485,
+          "status": ""
+        }
+      }
+    },
+    {
+      "iso3": "SEN",
+      "survey": "BB:15959",
+      "year": 2022,
+      "people": {
+        "TOTAL": {
+          "value": 3488.853,
+          "status": ""
+        },
+        "O": {
+          "value": 73.32,
+          "status": ""
+        },
+        "C": {
+          "value": 16.31,
+          "status": ""
+        },
+        "K": {
+          "value": 512.981,
+          "status": ""
+        },
+        "L": {
+          "value": 102.945,
+          "status": ""
+        },
+        "E": {
+          "value": 2783.296,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.66217,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.9694499999999999,
+          "status": ""
+        },
+        "all|C": {
+          "value": 0.5852,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.73378,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.76223,
+          "status": ""
+        },
+        "all|E": {
+          "value": 0.63762,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.87466,
+          "status": ""
+        },
+        "men|O": {
+          "value": 0.9932599999999999,
+          "status": ""
+        },
+        "men|C": {
+          "value": 0.94589,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.9484600000000001,
+          "status": ""
+        },
+        "men|L": {
+          "value": 0.97357,
+          "status": "U"
+        },
+        "men|E": {
+          "value": 0.8541200000000001,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.51745,
+          "status": ""
+        },
+        "women|O": {
+          "value": 0.85688,
+          "status": ""
+        },
+        "women|C": {
+          "value": 0.41113,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.5895600000000001,
+          "status": ""
+        },
+        "women|L": {
+          "value": 0.74984,
+          "status": ""
+        },
+        "women|E": {
+          "value": 0.48837,
+          "status": ""
+        }
+      }
+    },
+    {
+      "iso3": "TLS",
+      "survey": "BA:3050",
+      "year": 2016,
+      "people": {
+        "TOTAL": {
+          "value": 310.134,
+          "status": ""
+        },
+        "O": {
+          "value": 1.523,
+          "status": "U"
+        },
+        "C": {
+          "value": 4.788,
+          "status": ""
+        },
+        "K": {
+          "value": 153.36,
+          "status": ""
+        },
+        "L": {
+          "value": 4.722,
+          "status": ""
+        },
+        "E": {
+          "value": 145.741,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.82284,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.8686799999999999,
+          "status": "U"
+        },
+        "all|C": {
+          "value": 0.8728100000000001,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.88157,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.9601900000000001,
+          "status": ""
+        },
+        "all|E": {
+          "value": 0.7544799999999999,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.89754,
+          "status": ""
+        },
+        "men|O": {
+          "value": 0.81768,
+          "status": "U"
+        },
+        "men|C": {
+          "value": 0.7822499999999999,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.97237,
+          "status": ""
+        },
+        "men|L": {
+          "value": 1,
+          "status": ""
+        },
+        "men|E": {
+          "value": 0.82595,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.75016,
+          "status": ""
+        },
+        "women|C": {
+          "value": 0.96466,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.7979999999999999,
+          "status": ""
+        },
+        "women|L": {
+          "value": 0.93704,
+          "status": ""
+        },
+        "women|E": {
+          "value": 0.68036,
+          "status": ""
+        }
+      }
+    },
+    {
+      "iso3": "TON",
+      "survey": "BB:16119",
+      "year": 2025,
+      "people": {
+        "TOTAL": {
+          "value": 28.962,
+          "status": ""
+        },
+        "O": {
+          "value": 0.53,
+          "status": ""
+        },
+        "C": {
+          "value": 0.64,
+          "status": ""
+        },
+        "K": {
+          "value": 10.606,
+          "status": ""
+        },
+        "L": {
+          "value": 0.756,
+          "status": ""
+        },
+        "E": {
+          "value": 16.43,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.6950799999999999,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.77141,
+          "status": ""
+        },
+        "all|C": {
+          "value": 0.72711,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.7406900000000001,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.7873399999999999,
+          "status": ""
+        },
+        "all|E": {
+          "value": 0.65768,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.83963,
+          "status": ""
+        },
+        "men|O": {
+          "value": 0.80363,
+          "status": ""
+        },
+        "men|C": {
+          "value": 0.85515,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.8908499999999999,
+          "status": ""
+        },
+        "men|L": {
+          "value": 0.96307,
+          "status": "U"
+        },
+        "men|E": {
+          "value": 0.80144,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.57796,
+          "status": ""
+        },
+        "women|O": {
+          "value": 0.67755,
+          "status": ""
+        },
+        "women|C": {
+          "value": 0.61985,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.60219,
+          "status": ""
+        },
+        "women|L": {
+          "value": 0.74533,
+          "status": ""
+        },
+        "women|E": {
+          "value": 0.54985,
+          "status": ""
+        }
+      }
+    },
+    {
+      "iso3": "TUN",
+      "survey": "BA:743",
+      "year": 2022,
+      "people": {
+        "TOTAL": {
+          "value": 9.647,
+          "status": ""
+        },
+        "O": {
+          "value": 0.038,
+          "status": "U"
+        },
+        "C": {
+          "value": 0.598,
+          "status": ""
+        },
+        "K": {
+          "value": 7.236,
+          "status": ""
+        },
+        "L": {
+          "value": 0.164,
+          "status": ""
+        },
+        "E": {
+          "value": 1.612,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.44301,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.88996,
+          "status": "U"
+        },
+        "all|C": {
+          "value": 0.39131,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.44055,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.37618,
+          "status": ""
+        },
+        "all|E": {
+          "value": 0.46958,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.90201,
+          "status": ""
+        },
+        "men|C": {
+          "value": 0.8299,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.94768,
+          "status": ""
+        },
+        "men|E": {
+          "value": 0.73384,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.16852,
+          "status": ""
+        },
+        "women|C": {
+          "value": 0.08096,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.14676,
+          "status": ""
+        },
+        "women|L": {
+          "value": 0.23626999999999998,
+          "status": "U"
+        },
+        "women|E": {
+          "value": 0.29135,
+          "status": ""
+        }
+      },
+      "lost": 0.997,
+      "before": {
+        "iso3": "TUN",
+        "survey": "BA:743",
+        "year": 2017,
+        "people": {
+          "TOTAL": {
+            "value": 3636.708,
+            "status": ""
+          },
+          "O": {
+            "value": 88.818,
+            "status": ""
+          },
+          "C": {
+            "value": 342.08,
+            "status": ""
+          },
+          "K": {
+            "value": 2668.148,
+            "status": ""
+          },
+          "L": {
+            "value": 131.607,
+            "status": ""
+          },
+          "E": {
+            "value": 406.055,
+            "status": ""
+          }
+        },
+        "atWork": {
+          "all|TOTAL": {
+            "value": 0.5670499999999999,
+            "status": ""
+          },
+          "all|O": {
+            "value": 0.67601,
+            "status": ""
+          },
+          "all|C": {
+            "value": 0.5995199999999999,
+            "status": ""
+          },
+          "all|K": {
+            "value": 0.57758,
+            "status": ""
+          },
+          "all|L": {
+            "value": 0.33917,
+            "status": ""
+          },
+          "all|E": {
+            "value": 0.52056,
+            "status": ""
+          },
+          "men|TOTAL": {
+            "value": 0.90928,
+            "status": ""
+          },
+          "men|O": {
+            "value": 0.8179099999999999,
+            "status": ""
+          },
+          "men|C": {
+            "value": 0.9087900000000001,
+            "status": ""
+          },
+          "men|K": {
+            "value": 0.93538,
+            "status": ""
+          },
+          "men|L": {
+            "value": 0.60476,
+            "status": ""
+          },
+          "men|E": {
+            "value": 0.79271,
+            "status": ""
+          },
+          "women|TOTAL": {
+            "value": 0.28131,
+            "status": ""
+          },
+          "women|O": {
+            "value": 0.43638,
+            "status": ""
+          },
+          "women|C": {
+            "value": 0.31596,
+            "status": ""
+          },
+          "women|K": {
+            "value": 0.27172999999999997,
+            "status": ""
+          },
+          "women|L": {
+            "value": 0.30349,
+            "status": ""
+          },
+          "women|E": {
+            "value": 0.2809,
+            "status": ""
+          }
+        }
+      }
+    },
+    {
+      "iso3": "TUV",
+      "survey": "AA:1732",
+      "year": 2022,
+      "people": {
+        "TOTAL": {
+          "value": 2.587,
+          "status": ""
+        },
+        "O": {
+          "value": 0.046,
+          "status": ""
+        },
+        "C": {
+          "value": 0.071,
+          "status": ""
+        },
+        "K": {
+          "value": 0.603,
+          "status": ""
+        },
+        "L": {
+          "value": 0.029,
+          "status": ""
+        },
+        "E": {
+          "value": 1.838,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.58794,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.63044,
+          "status": ""
+        },
+        "all|C": {
+          "value": 0.60563,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.63184,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.6551699999999999,
+          "status": ""
+        },
+        "all|E": {
+          "value": 0.57073,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.67193,
+          "status": ""
+        },
+        "men|O": {
+          "value": 0.6579,
+          "status": ""
+        },
+        "men|C": {
+          "value": 0.72973,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.73776,
+          "status": ""
+        },
+        "men|L": {
+          "value": 0.66667,
+          "status": "U"
+        },
+        "men|E": {
+          "value": 0.65063,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.49920000000000003,
+          "status": ""
+        },
+        "women|O": {
+          "value": 0.5,
+          "status": "U"
+        },
+        "women|C": {
+          "value": 0.47058999999999995,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.53628,
+          "status": ""
+        },
+        "women|L": {
+          "value": 0.6470600000000001,
+          "status": ""
+        },
+        "women|E": {
+          "value": 0.48412999999999995,
+          "status": ""
+        }
+      }
+    },
+    {
+      "iso3": "WLF",
+      "survey": "BB:16123",
+      "year": 2019,
+      "people": {
+        "TOTAL": {
+          "value": 3.985,
+          "status": ""
+        },
+        "O": {
+          "value": 0.095,
+          "status": ""
+        },
+        "C": {
+          "value": 0.342,
+          "status": ""
+        },
+        "K": {
+          "value": 1.702,
+          "status": ""
+        },
+        "L": {
+          "value": 0.082,
+          "status": ""
+        },
+        "E": {
+          "value": 1.764,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.7023199999999999,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.8646699999999999,
+          "status": ""
+        },
+        "all|C": {
+          "value": 0.74735,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.7340800000000001,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.8238599999999999,
+          "status": ""
+        },
+        "all|E": {
+          "value": 0.64859,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.8825700000000001,
+          "status": ""
+        },
+        "men|O": {
+          "value": 0.8990699999999999,
+          "status": ""
+        },
+        "men|C": {
+          "value": 0.94435,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.90098,
+          "status": ""
+        },
+        "men|E": {
+          "value": 0.84828,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.55928,
+          "status": ""
+        },
+        "women|O": {
+          "value": 0.8190000000000001,
+          "status": "U"
+        },
+        "women|C": {
+          "value": 0.6000800000000001,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.5815400000000001,
+          "status": ""
+        },
+        "women|L": {
+          "value": 0.81147,
+          "status": ""
+        },
+        "women|E": {
+          "value": 0.5028,
+          "status": ""
+        }
+      }
+    },
+    {
+      "iso3": "WSM",
+      "survey": "BA:1794",
+      "year": 2017,
+      "people": {
+        "TOTAL": {
+          "value": 52.281,
+          "status": ""
+        },
+        "O": {
+          "value": 0.419,
+          "status": ""
+        },
+        "C": {
+          "value": 0.832,
+          "status": ""
+        },
+        "K": {
+          "value": 15.191,
+          "status": ""
+        },
+        "L": {
+          "value": 0.926,
+          "status": ""
+        },
+        "E": {
+          "value": 34.913,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.61596,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.65685,
+          "status": ""
+        },
+        "all|C": {
+          "value": 0.62899,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.6369400000000001,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.46130000000000004,
+          "status": ""
+        },
+        "all|E": {
+          "value": 0.61013,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.77931,
+          "status": ""
+        },
+        "men|O": {
+          "value": 0.7625,
+          "status": ""
+        },
+        "men|C": {
+          "value": 0.75226,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.83473,
+          "status": ""
+        },
+        "men|L": {
+          "value": 0.75064,
+          "status": ""
+        },
+        "men|E": {
+          "value": 0.75836,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.45598999999999995,
+          "status": ""
+        },
+        "women|O": {
+          "value": 0.31241,
+          "status": "U"
+        },
+        "women|C": {
+          "value": 0.51464,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.46142000000000005,
+          "status": ""
+        },
+        "women|L": {
+          "value": 0.30061,
+          "status": ""
+        },
+        "women|E": {
+          "value": 0.45817,
+          "status": ""
+        }
+      }
+    },
+    {
+      "iso3": "YEM",
+      "survey": "BA:13360",
+      "year": 2014,
+      "people": {
+        "TOTAL": {
+          "value": 6268.841,
+          "status": ""
+        },
+        "O": {
+          "value": 14.617,
+          "status": ""
+        },
+        "C": {
+          "value": 122.599,
+          "status": ""
+        },
+        "K": {
+          "value": 3003.311,
+          "status": ""
+        },
+        "L": {
+          "value": 67.306,
+          "status": ""
+        },
+        "E": {
+          "value": 3061.009,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.41569,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.47537,
+          "status": ""
+        },
+        "all|C": {
+          "value": 0.53192,
+          "status": ""
+        },
+        "all|K": {
+          "value": 0.44303,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.32777999999999996,
+          "status": ""
+        },
+        "all|E": {
+          "value": 0.38587000000000005,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.80463,
+          "status": ""
+        },
+        "men|O": {
+          "value": 0.58194,
+          "status": ""
+        },
+        "men|C": {
+          "value": 0.84408,
+          "status": ""
+        },
+        "men|K": {
+          "value": 0.85737,
+          "status": ""
+        },
+        "men|L": {
+          "value": 0.75507,
+          "status": ""
+        },
+        "men|E": {
+          "value": 0.7524599999999999,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.052009999999999994,
+          "status": ""
+        },
+        "women|O": {
+          "value": 0.09137,
+          "status": "U"
+        },
+        "women|C": {
+          "value": 0.09521,
+          "status": ""
+        },
+        "women|K": {
+          "value": 0.04982,
+          "status": ""
+        },
+        "women|L": {
+          "value": 0.20954,
+          "status": ""
+        },
+        "women|E": {
+          "value": 0.04745,
+          "status": ""
+        }
+      }
+    }
+  ],
+  "refused": [
+    {
+      "iso3": "FIN",
+      "survey": "BA:2486",
+      "year": 2020,
+      "people": {
+        "TOTAL": {
+          "value": 2016.48,
+          "status": ""
+        },
+        "O": {
+          "value": 1124.668,
+          "status": ""
+        },
+        "L": {
+          "value": 881.352,
+          "status": ""
+        },
+        "E": {
+          "value": 9.899,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.8354600000000001,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.8205100000000001,
+          "status": ""
+        },
+        "all|L": {
+          "value": 0.85628,
+          "status": ""
+        },
+        "all|E": {
+          "value": 0.70777,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.85943,
+          "status": ""
+        },
+        "men|O": {
+          "value": 0.8144199999999999,
+          "status": ""
+        },
+        "men|L": {
+          "value": 0.9288299999999999,
+          "status": ""
+        },
+        "men|E": {
+          "value": 0.7578499999999999,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.8104600000000001,
+          "status": ""
+        },
+        "women|O": {
+          "value": 0.82781,
+          "status": ""
+        },
+        "women|L": {
+          "value": 0.7935899999999999,
+          "status": ""
+        },
+        "women|E": {
+          "value": 0.56724,
+          "status": "U"
+        }
+      }
+    },
+    {
+      "iso3": "NOR",
+      "survey": "BA:2250",
+      "year": 2024,
+      "people": {
+        "TOTAL": {
+          "value": 2244.748,
+          "status": ""
+        },
+        "O": {
+          "value": 2244.748,
+          "status": ""
+        }
+      },
+      "atWork": {
+        "all|TOTAL": {
+          "value": 0.8370799999999999,
+          "status": ""
+        },
+        "all|O": {
+          "value": 0.8370799999999999,
+          "status": ""
+        },
+        "men|TOTAL": {
+          "value": 0.8590399999999999,
+          "status": ""
+        },
+        "men|O": {
+          "value": 0.8590399999999999,
+          "status": ""
+        },
+        "women|TOTAL": {
+          "value": 0.8142,
+          "status": ""
+        },
+        "women|O": {
+          "value": 0.8142,
+          "status": ""
+        }
+      }
+    }
+  ]
+}

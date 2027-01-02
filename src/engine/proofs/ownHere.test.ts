@@ -153,7 +153,21 @@ describe('what people own against what they want to own, in a run (1658)', () =>
   it('OH3 a country whose wants nobody knows names what is missing', async () => {
     const all = await library.all();
     const without = all.filter(country => wantsLack(country).length > 0);
-    expect(all.length - without.length).toBe(48);
+    const covered = all.filter(country => wantsLack(country).length === 0);
+    // Each new estimate supplies a total only. The rule must still reject every missing total.
+    expect(covered.map(c => c.iso3)).toEqual(
+      all.filter(c => factOf(c, 'household_wealth') !== undefined).map(c => c.iso3),
+    );
+    const withComposition = covered.filter(c =>
+      Object.keys(c.facts).some(k => k.startsWith('wealth_by_asset:')),
+    );
+    expect(withComposition).toHaveLength(48);
+    expect(
+      covered
+        .filter(c => !withComposition.includes(c))
+        .map(c => c.iso3)
+        .sort(),
+    ).toEqual('ALB ARE CHN CRI HKG KAZ MKD MUS MYS SAU THA'.split(' '));
     const country = without[0]!;
     const lack = wantsLack(country)[0]!;
     await expect(

@@ -666,6 +666,7 @@ export const guatemala = countryModel({
           },
           ' 2025',
         ),
+        note: "People aged 25 to 54, at work or not. Handle with care: this edition (BA:660, 2025) stands for 854,303 people, the one of 2022 (BA:660) for 5,713,350 people. We don't know why",
       },
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
@@ -703,6 +704,7 @@ export const guatemala = countryModel({
           },
           ' 2025',
         ),
+        note: "Aged 25 to 54. Handle with care: this edition (BA:660, 2025) stands for 854,303 people, the one of 2022 (BA:660) for 5,713,350 people. We don't know why",
       },
     ),
     otherEarner: estimatedBy(method.otherEarner),

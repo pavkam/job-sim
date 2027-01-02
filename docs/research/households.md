@@ -27,6 +27,8 @@ Places where more than half of the workers come from abroad, such as Qatar, Kuwa
 
 [Eurostat's household labour table](https://ec.europa.eu/eurostat/databrowser/view/lfst_hhindws/default/table) supplies all 200 cells checked on 1 January 2027. For 2024 and 2025 take population and employment by sex at ages 25–54 for a single adult or a couple with or without resident children and for other households. The five population groups add to the published total within 200 people in each country and year, consistent with rounding to hundreds.
 
+The shares below use the [published totals for both sexes](../../scripts/data/lib/households/under18.json). Summing separately rounded counts for men and women can change the last digit, as it does for Sweden in 2024 and Denmark and Finland in 2025.
+
 Each group share below is a percentage of all people aged 25–54. Employment is the percentage working among women or men in the group. These are individuals. We cannot tell which partners both work.
 
 | Country and year | In a couple with children | Working, women / men | Lone parents | Working, women / men |
@@ -35,10 +37,10 @@ Each group share below is a percentage of all people aged 25–54. Employment is
 | Denmark 2024 | 31.37 | 86.6 / 94.9 | 5.94 | 73.4 / 91.7 |
 | Finland 2024 | 33.56 | 82 / 91.5 | 3.47 | 75.4 / 86.3 |
 | Norway 2024 | 35.39 | 87.5 / 93.6 | 4.3 | 60.3 / 90.1 |
-| Sweden 2024 | 41.73 | 88 / 95.4 | 1.96 | 81.3 / 89.6 |
+| Sweden 2024 | 41.73 | 88 / 95.4 | 1.97 | 81.3 / 89.6 |
 | Germany 2025 | 33.51 | 78.5 / 93 | 3.87 | 74.5 / 84.7 |
-| Denmark 2025 | 25.15 | 87 / 95.2 | 5.46 | 72.4 / 91.2 |
-| Finland 2025 | 33.44 | 80.9 / 90.3 | 3.66 | 75.5 / 82.3 |
+| Denmark 2025 | 25.15 | 87 / 95.2 | 5.47 | 72.4 / 91.2 |
+| Finland 2025 | 33.43 | 80.9 / 90.3 | 3.66 | 75.5 / 82.3 |
 | Norway 2025 | 35.95 | 87.5 / 93.8 | 3.85 | 62.9 / 68.6 |
 | Sweden 2025 | 40.11 | 85.2 / 94 | 2.18 | 79.6 / 85.6 |
 

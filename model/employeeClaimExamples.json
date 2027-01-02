@@ -1,0 +1,206 @@
+{
+  "about": "Dated rules for what workers are owed when an employer fails. Examples for comparing laws. No run reads them, and a country that is not here is unclassified.",
+  "read": "2027-01-02",
+  "countries": [
+    {
+      "iso3": "DEU",
+      "currency": "EUR",
+      "status": "read at the source",
+      "shows": "Severance can leave a claim in the estate and nothing from the fund",
+      "ranks": [
+        {
+          "claim": "wages for work done",
+          "class": "ordinary",
+          "when": "for work before the proceeding opens. The day is that on which we read the law, not when the rule began",
+          "source": "de_insolvency_code",
+          "where": "§ 108(3) and § 38",
+          "from": "2027-01-02"
+        },
+        {
+          "claim": "severance",
+          "class": "ordinary",
+          "when": "promised before the proceeding opens. A social plan made later is a cost of the proceeding, within the limits of § 123",
+          "source": "de_insolvency_code",
+          "where": "§ 38",
+          "from": "2027-01-02"
+        }
+      ],
+      "fund": {
+        "payer": "employers, by a monthly levy (§ 358)",
+        "events": [
+          "proceeding opened",
+          "petition refused for lack of assets",
+          "business ended without a petition"
+        ],
+        "covers": [
+          {
+            "kinds": ["wages for work done"],
+            "monthsAtMost": 3,
+            "monthlyAtMost": "unknown"
+          }
+        ],
+        "askWithin": 2,
+        "recovers": "in their place",
+        "source": "de_social_code_3",
+        "where": "§ 165(1), § 166(1) no. 1, § 167(1), § 169, § 324(3), § 358(1)",
+        "note": "Pays net wages. The gross wage counts up to the monthly ceiling for contributions, which we have not read for 2027. Claims because the job ended, such as severance, are left out",
+        "from": "2027-01-02"
+      }
+    },
+    {
+      "iso3": "USA",
+      "currency": "USD",
+      "status": "read at the source",
+      "shows": "Wages and severance share one limit for each worker",
+      "ranks": [
+        {
+          "claim": "wages for work done",
+          "class": "preferred",
+          "from": "2025-04-01",
+          "until": "2028-03-31",
+          "upTo": 17150,
+          "earnedIn": "180 days before the earlier of petition and closure",
+          "together": "wages and severance",
+          "when": "earned in the 180 days before the petition or the end of the business, whichever came first",
+          "source": "us_code_11_507",
+          "where": "11 U.S.C. § 507(a)(4). Amount: instructions of the courts, page 13",
+          "amountSource": "us_courts_priority_2025",
+          "rest": "ordinary"
+        },
+        {
+          "claim": "severance",
+          "class": "preferred",
+          "from": "2025-04-01",
+          "until": "2028-03-31",
+          "upTo": 17150,
+          "earnedIn": "180 days before the earlier of petition and closure",
+          "together": "wages and severance",
+          "when": "earned in the same 180 days",
+          "source": "us_code_11_507",
+          "where": "11 U.S.C. § 507(a)(4)",
+          "amountSource": "us_courts_priority_2025",
+          "rest": "ordinary"
+        }
+      ],
+      "fund": null,
+      "fundNote": "No general federal wage fund was found. That is no proof that there is none"
+    },
+    {
+      "iso3": "KOR",
+      "currency": "KRW",
+      "status": "read at the source",
+      "shows": "The last wages come before pledges, and the fund covers more months than that rank",
+      "ranks": [
+        {
+          "claim": "wages for work done",
+          "class": "before pledges",
+          "from": "2027-01-01",
+          "monthsAtMost": 3,
+          "when": "the last three months. The day is that of the version we read, not when the rule began",
+          "source": "kr_labour_standards",
+          "where": "Art. 38(2) no. 1",
+          "rest": "unclassified"
+        },
+        {
+          "claim": "severance",
+          "class": "before pledges",
+          "from": "2026-09-18",
+          "earnedIn": "last three years of service",
+          "when": "retirement benefits of the last three years. The day is that of the version we read. Use only the amount earned in that period. Months of pay do not establish years of service",
+          "source": "kr_retirement_act",
+          "where": "Art. 12(2)"
+        }
+      ],
+      "fund": {
+        "payer": "employers, by a charge, with a part from the state",
+        "events": ["rehabilitation opened", "bankruptcy declared", "found unable to pay"],
+        "from": "2026-08-20",
+        "covers": [
+          {
+            "kinds": ["wages for work done"],
+            "monthsAtMost": 6,
+            "monthlyAtMost": "unknown"
+          },
+          {
+            "kinds": ["severance"],
+            "totalAtMost": "unknown"
+          }
+        ],
+        "recovers": "in their place",
+        "source": "kr_wage_guarantee",
+        "where": "Art. 5, 7(1) and (2) no. 1, 8 and 9, and the addendum to Act 21376, Art. 1 and 2",
+        "note": "Holds where the court or the minister decided on or after 20 August 2026. Retirement benefits are covered for the last three years. A decree sets limits by age, on a page closed to our reader"
+      }
+    },
+    {
+      "iso3": "PRT",
+      "currency": "EUR",
+      "status": "fund read at the source, rank not",
+      "shows": "The fund stands in the same rank as the rest of the workers’ claims",
+      "ranks": [
+        {
+          "claim": "wages for work done",
+          "class": "unclassified",
+          "when": "The preference on the building where the work was done is in Labour Code art. 333, on a site closed to our reader",
+          "where": "docs/research/employee_claims_europe.md"
+        },
+        {
+          "claim": "severance",
+          "class": "unclassified",
+          "when": "as for wages",
+          "where": "docs/research/employee_claims_europe.md"
+        }
+      ],
+      "fund": {
+        "payer": "employers and the state",
+        "events": ["declared insolvent", "revitalisation opened", "out-of-court recovery accepted"],
+        "from": "2015-05-04",
+        "covers": [
+          {
+            "kinds": ["wages for work done", "pay instead of notice", "severance"],
+            "monthsAtMost": 6,
+            "monthlyAtMost": "unknown"
+          }
+        ],
+        "askWithin": 12,
+        "askSince": "job ended",
+        "recovers": "in their place",
+        "source": "pt_wage_fund_2015",
+        "where": "Annex, art. 1 to 5 and 8",
+        "note": "Each month is paid up to three times the minimum wage. The worker asks within a year after the job ended, not after the failure. The fund decides within 30 days of a complete request, which says nothing of the day of payment. As published in 2015, in force from the first working day of May: later changes were not looked up"
+      }
+    },
+    {
+      "iso3": "MLT",
+      "currency": "EUR",
+      "status": "not read again: closed to our reader",
+      "shows": "Two limits for one worker: what comes first in the estate, and what the fund pays",
+      "ranks": [
+        {
+          "claim": "wages for work done",
+          "class": "unclassified",
+          "when": "see the research note",
+          "where": "docs/research/employee_claims_europe.md"
+        }
+      ],
+      "fund": null,
+      "fundNote": "See the research note"
+    },
+    {
+      "iso3": "CAN",
+      "currency": "CAD",
+      "status": "not read again: closed to our reader",
+      "shows": "The fund pays severance that has no charge on the estate",
+      "ranks": [
+        {
+          "claim": "severance",
+          "class": "unclassified",
+          "when": "see the research note",
+          "where": "docs/research/employee_claims_elsewhere.md"
+        }
+      ],
+      "fund": null,
+      "fundNote": "See the research note"
+    }
+  ]
+}

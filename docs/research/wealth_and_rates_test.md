@@ -1,6 +1,6 @@
 # Can countries with similar incomes and debts fill missing figures?
 
-Only the **total value of household assets** passed the test set before calculation on 1 January 2027. Neither the asset mix nor the speed at which loans change rate passed. The test uses the same country records available to the model. The results describe gaps and possible estimates. No inputs were filled here.
+Only the **total value of household assets** passed the test set before calculation on 1 January 2027. Neither the asset mix nor the speed at which loans change rate passed. The test uses the same country records available to the model. The results describe gaps and possible estimates. Eleven totals were filled from it on 2 January 2027, see the end. Nothing else was.
 
 ## The comparison
 
@@ -32,3 +32,21 @@ Only two eligible countries report the remaining company repricing measure, too 
 The five nearest reduce the mean error in total wealth by 30.8% and 37.0%. They beat the benchmark for 24 of 35 countries and 11 of the 15 outside the euro. Dropping any one error from the first average still gives an improvement between 28% and 36%. In nine tenths of cases the observed amount lies within a factor of about 1.74 of the estimate in the first test and 1.82 in the second. These are sample errors. Some misses are larger, particularly Romania when every donor uses the euro.
 
 Among 129 missing totals with positive predictors, 33 lie inside both donor ranges (about $25,902 to $163,354 per person at purchasing power parity and 10.75% to 112.15% debt to GDP). For 22 of those, the debt itself was filled from country medians. That leaves **ALB ARE CHN CRI HKG KAZ MKD MUS MYS SAU THA** with a separately sourced debt total. Check each observation's scope, year and reuse terms before entering any estimate. Show the five sources and a range at least as wide as dividing and multiplying by 1.82. Keep current published totals and known components. A household asset total alone cannot say how much a family loses when share prices fall.
+
+[The calculation](../../scripts/data/lib/wealth/nearest.ts) was written again on 2 January 2027 and a test holds both trials as they stand here. The estimates are in the model with [their five countries](../../scripts/data/lib/wealth/nearest.json), in years of GDP:
+
+| Place | Estimate | From | To | The five |
+| --- | ---: | ---: | ---: | --- |
+| ALB | 2.92 | 0.936 | 5.31 | MEX LVA HUN ROU BGR |
+| ARE | 3.3 | 1.81 | 6.01 | AUT SVN CZE ITA LTU |
+| CHN | 3.79 | 2.08 | 6.9 | CYP GRC PRT SVK JPN |
+| CRI | 2.63 | 1.45 | 4.79 | BGR GRC LVA MEX HRV |
+| HKG | 5.59 | 3.07 | 10.2 | DNK NLD SWE USA AUS |
+| KAZ | 1.9 | 1.04 | 3.55 | LVA HUN BGR POL LTU |
+| MKD | 2.63 | 1.45 | 4.79 | MEX BGR GRC LVA HRV |
+| MUS | 2.6 | 1.43 | 4.73 | BGR GRC HRV SVK LVA |
+| MYS | 3.79 | 2.08 | 6.9 | CYP PRT JPN SVK GRC |
+| SAU | 5.02 | 2.76 | 9.14 | AUT ITA MLT DEU CZE |
+| THA | 3.79 | 2.08 | 6.9 | CYP PRT GRC SVK JPN |
+
+The range is the factor of 1.82 both ways, made wider where one of the five lies beyond it, as Romania does for Albania. All debts come from the IMF's one series (2022 for Mauritius, 2023 for Thailand, 2024 for the others), and only its split into home loans and other loans is ours. That split doesn't matter here, since both parts are added. None of the eleven has any asset share, so the rules that need to know what people own stay off there. Mainland China, Hong Kong and the Gulf states are unlike the mostly European countries they are filled from, in ways that income and debt don't show.

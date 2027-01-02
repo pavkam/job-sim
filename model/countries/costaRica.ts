@@ -713,6 +713,7 @@ export const costaRica = countryModel({
     becomesShortOfMoney: estimatedBy(method.becomesShortElsewhere),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
+    owns: estimatedBy(method.householdWealthNearest),
     rent: by.households.rent.oecdRentsPaid.of(0.0283, 2021, {
       at: 'Actual rentals for housing (CP041, COICOP 1999), over final consumption of households and those that serve them (P3, S1M), current prices, 2021',
     }),

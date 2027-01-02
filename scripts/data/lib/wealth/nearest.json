@@ -1,0 +1,380 @@
+{
+  "calculated": "2027-01-02",
+  "tests": [
+    {
+      "onlyEuro": false,
+      "countries": 35,
+      "middle": 0.412,
+      "five": 0.285,
+      "better": 24,
+      "nineTenths": 1.74
+    },
+    {
+      "onlyEuro": true,
+      "countries": 15,
+      "middle": 0.429,
+      "five": 0.27,
+      "better": 11,
+      "nineTenths": 1.82
+    }
+  ],
+  "donors": [
+    {
+      "iso3": "AUS",
+      "income": 72198,
+      "debt": 1.1215,
+      "owned": 7.3,
+      "euro": false
+    },
+    {
+      "iso3": "AUT",
+      "income": 77597,
+      "debt": 0.44013,
+      "owned": 3.302,
+      "euro": true
+    },
+    {
+      "iso3": "BEL",
+      "income": 74816,
+      "debt": 0.57346,
+      "owned": 5.799,
+      "euro": true
+    },
+    {
+      "iso3": "BGR",
+      "income": 44675,
+      "debt": 0.25898,
+      "owned": 2.924,
+      "euro": true
+    },
+    {
+      "iso3": "CAN",
+      "income": 66783,
+      "debt": 1.0007,
+      "owned": 6.42,
+      "euro": false
+    },
+    {
+      "iso3": "HRV",
+      "income": 51538,
+      "debt": 0.303,
+      "owned": 2.54,
+      "euro": true
+    },
+    {
+      "iso3": "CYP",
+      "income": 48813,
+      "debt": 0.59606,
+      "owned": 4.519,
+      "euro": true
+    },
+    {
+      "iso3": "CZE",
+      "income": 60344,
+      "debt": 0.30838,
+      "owned": 3.148,
+      "euro": false
+    },
+    {
+      "iso3": "DNK",
+      "income": 84733,
+      "debt": 0.85163,
+      "owned": 4.621,
+      "euro": false
+    },
+    {
+      "iso3": "EST",
+      "income": 52466,
+      "debt": 0.38399,
+      "owned": 2.582,
+      "euro": true
+    },
+    {
+      "iso3": "FIN",
+      "income": 66193,
+      "debt": 0.63305,
+      "owned": 3.426,
+      "euro": true
+    },
+    {
+      "iso3": "FRA",
+      "income": 63974,
+      "debt": 0.60515,
+      "owned": 5.489,
+      "euro": true
+    },
+    {
+      "iso3": "DEU",
+      "income": 76387,
+      "debt": 0.49929,
+      "owned": 5.018,
+      "euro": true
+    },
+    {
+      "iso3": "GRC",
+      "income": 45458,
+      "debt": 0.38833,
+      "owned": 2.626,
+      "euro": true
+    },
+    {
+      "iso3": "HUN",
+      "income": 49839,
+      "debt": 0.17005,
+      "owned": 3.554,
+      "euro": false
+    },
+    {
+      "iso3": "ITA",
+      "income": 62967,
+      "debt": 0.36107,
+      "owned": 5.469,
+      "euro": true
+    },
+    {
+      "iso3": "JPN",
+      "income": 55422,
+      "debt": 0.65071,
+      "owned": 5.62,
+      "euro": false
+    },
+    {
+      "iso3": "LVA",
+      "income": 46682,
+      "debt": 0.19364,
+      "owned": 1.705,
+      "euro": true
+    },
+    {
+      "iso3": "LTU",
+      "income": 57407,
+      "debt": 0.22023,
+      "owned": 1.897,
+      "euro": true
+    },
+    {
+      "iso3": "LUX",
+      "income": 156657,
+      "debt": 0.61867,
+      "owned": 3.75,
+      "euro": true
+    },
+    {
+      "iso3": "MLT",
+      "income": 72347,
+      "debt": 0.4874,
+      "owned": 5.661,
+      "euro": true
+    },
+    {
+      "iso3": "MEX",
+      "income": 25902,
+      "debt": 0.16713,
+      "owned": 2.98,
+      "euro": false
+    },
+    {
+      "iso3": "NLD",
+      "income": 86665,
+      "debt": 0.93604,
+      "owned": 5.595,
+      "euro": true
+    },
+    {
+      "iso3": "NOR",
+      "income": 104044,
+      "debt": 0.88616,
+      "owned": 2.763,
+      "euro": false
+    },
+    {
+      "iso3": "POL",
+      "income": 54591,
+      "debt": 0.2289,
+      "owned": 1.676,
+      "euro": false
+    },
+    {
+      "iso3": "PRT",
+      "income": 50637,
+      "debt": 0.53323,
+      "owned": 3.787,
+      "euro": true
+    },
+    {
+      "iso3": "KOR",
+      "income": 63441,
+      "debt": 0.90141,
+      "owned": 6,
+      "euro": false
+    },
+    {
+      "iso3": "ROU",
+      "income": 51195,
+      "debt": 0.1075,
+      "owned": 0.9359,
+      "euro": false
+    },
+    {
+      "iso3": "SGP",
+      "income": 163354,
+      "debt": 0.44307,
+      "owned": 4.69,
+      "euro": false
+    },
+    {
+      "iso3": "SVK",
+      "income": 49303,
+      "debt": 0.43399,
+      "owned": 2.602,
+      "euro": true
+    },
+    {
+      "iso3": "SVN",
+      "income": 59764,
+      "debt": 0.24307,
+      "owned": 3.625,
+      "euro": true
+    },
+    {
+      "iso3": "ESP",
+      "income": 59964,
+      "debt": 0.43705,
+      "owned": 5.999,
+      "euro": true
+    },
+    {
+      "iso3": "SWE",
+      "income": 73347,
+      "debt": 0.82688,
+      "owned": 4.979,
+      "euro": false
+    },
+    {
+      "iso3": "GBR",
+      "income": 64693,
+      "debt": 0.76176,
+      "owned": 4.47,
+      "euro": false
+    },
+    {
+      "iso3": "USA",
+      "income": 90027,
+      "debt": 0.69354,
+      "owned": 5.899,
+      "euro": false
+    }
+  ],
+  "rows": [
+    {
+      "iso3": "ALB",
+      "income": 28194,
+      "debt": 0.12754,
+      "value": 2.92,
+      "low": 0.936,
+      "high": 5.31,
+      "five": ["MEX", "LVA", "HUN", "ROU", "BGR"],
+      "year": 2024
+    },
+    {
+      "iso3": "ARE",
+      "income": 84730,
+      "debt": 0.24779,
+      "value": 3.3,
+      "low": 1.81,
+      "high": 6.01,
+      "five": ["AUT", "SVN", "CZE", "ITA", "LTU"],
+      "year": 2024
+    },
+    {
+      "iso3": "CHN",
+      "income": 29333,
+      "debt": 0.61404,
+      "value": 3.79,
+      "low": 2.08,
+      "high": 6.9,
+      "five": ["CYP", "GRC", "PRT", "SVK", "JPN"],
+      "year": 2024
+    },
+    {
+      "iso3": "CRI",
+      "income": 33815,
+      "debt": 0.2683,
+      "value": 2.63,
+      "low": 1.45,
+      "high": 4.79,
+      "five": ["BGR", "GRC", "LVA", "MEX", "HRV"],
+      "year": 2024
+    },
+    {
+      "iso3": "HKG",
+      "income": 80523,
+      "debt": 0.87998,
+      "value": 5.59,
+      "low": 3.07,
+      "high": 10.2,
+      "five": ["DNK", "NLD", "SWE", "USA", "AUS"],
+      "year": 2024
+    },
+    {
+      "iso3": "KAZ",
+      "income": 44293,
+      "debt": 0.17061,
+      "value": 1.9,
+      "low": 1.04,
+      "high": 3.55,
+      "five": ["LVA", "HUN", "BGR", "POL", "LTU"],
+      "year": 2024
+    },
+    {
+      "iso3": "MKD",
+      "income": 29683,
+      "debt": 0.27085,
+      "value": 2.63,
+      "low": 1.45,
+      "high": 4.79,
+      "five": ["MEX", "BGR", "GRC", "LVA", "HRV"],
+      "year": 2024
+    },
+    {
+      "iso3": "MUS",
+      "income": 36239,
+      "debt": 0.31446,
+      "value": 2.6,
+      "low": 1.43,
+      "high": 4.73,
+      "five": ["BGR", "GRC", "HRV", "SVK", "LVA"],
+      "year": 2022
+    },
+    {
+      "iso3": "MYS",
+      "income": 41529,
+      "debt": 0.69488,
+      "value": 3.79,
+      "low": 2.08,
+      "high": 6.9,
+      "five": ["CYP", "PRT", "JPN", "SVK", "GRC"],
+      "year": 2024
+    },
+    {
+      "iso3": "SAU",
+      "income": 73849,
+      "debt": 0.35329,
+      "value": 5.02,
+      "low": 2.76,
+      "high": 9.14,
+      "five": ["AUT", "ITA", "MLT", "DEU", "CZE"],
+      "year": 2024
+    },
+    {
+      "iso3": "THA",
+      "income": 26250,
+      "debt": 0.86716,
+      "value": 3.79,
+      "low": 2.08,
+      "high": 6.9,
+      "five": ["CYP", "PRT", "GRC", "SVK", "JPN"],
+      "year": 2023
+    }
+  ]
+}

@@ -745,6 +745,7 @@ export const northMacedonia = countryModel({
     cannotPayAMonthOfBasics: by.households.cannotPayAMonthOfBasics.of(0.458, 2024),
     mortgagesUnpaid: estimatedBy(method.mortgageNplFromBankNpl),
     eatOutCheaply: estimatedBy(method.eatingOutCheapFill),
+    owns: estimatedBy(method.householdWealthNearest),
     rent: by.households.rent.eurostatRentsPaid.of(0.0037, 2023),
     rentByIncome: by.households.rentByIncome.of(
       { q1: 0, q2: 0.008, q3: 0.001, q4: 0.002, q5: 0.003 },

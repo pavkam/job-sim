@@ -717,6 +717,10 @@ export const niger = countryModel({
           },
           ' 2014',
         ),
+        note: words('Aged 25 to ', {
+          rest: '54',
+          'men.parent_alone women.alone': '54. The ILO marks it as unreliable (U)',
+        }),
       },
     ),
     otherEarner: estimatedBy(method.otherEarner),

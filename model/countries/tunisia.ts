@@ -724,6 +724,11 @@ export const tunisia = countryModel({
           },
           ' 2022',
         ),
+        note: words(
+          'People aged 25 to 54, at work or not. ',
+          { alone: 'The ILO marks it as unreliable (U). Handle', rest: 'Handle' },
+          " with care: this edition (BA:743, 2022) stands for 9,647 people, the one of 2017 (BA:743) for 3,636,708 people. We don't know why",
+        ),
       },
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
@@ -745,6 +750,11 @@ export const tunisia = countryModel({
             'women.wider': 'SEX_F, HHT_AGGREGATE_E,',
           },
           ' 2022',
+        ),
+        note: words(
+          'Aged 25 to 54. ',
+          { 'women.parent_alone': 'The ILO marks it as unreliable (U). Handle', rest: 'Handle' },
+          " with care: this edition (BA:743, 2022) stands for 9,647 people, the one of 2017 (BA:743) for 3,636,708 people. We don't know why",
         ),
       },
     ),

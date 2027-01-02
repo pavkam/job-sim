@@ -10,15 +10,15 @@ export const savingsLast = {
   USA: estimated(
     months(
       row(COHORTS)([
-        0.617, 0.617, 0.617, 0.617, 0.895, 0.895, 1.731, 1.731, 0.895, 1.731, 0.617, 0.617, 1.731,
-        0.895, 0.895, 0.895, 0.895, 0.617, 0.617, 1.731, 0.895, 1.731, 1.731, 0.895, 0.895, 0.895,
-        0.895,
+        0.638, 0.638, 0.638, 0.638, 0.771, 0.771, 1.495, 1.495, 0.771, 1.495, 0.638, 0.638, 1.495,
+        0.771, 0.771, 0.771, 0.771, 0.638, 0.638, 1.495, 0.771, 1.495, 1.495, 0.771, 0.771, 0.771,
+        0.771,
       ]),
     ),
     method.cohortFromScfClass,
-    from.scf2022.at(
+    from.fedScf2025.at(
       words(
-        'SCFP2022.csv, family heads aged 25-64 who work for someone else (OCCAT1 1), occupation class OCCAT2 ',
+        'SCFP2025.csv, family heads aged 25-64 who work for someone else (OCCAT1 1), occupation class OCCAT2 ',
         {
           'factory farm_labour drivers labourers builders_drivers builders farm_sellers farm_workers':
             '"other (production, craft, repair, operators, labourers, farm work)",',
@@ -28,17 +28,17 @@ export const savingsLast = {
         },
         ' weight WGT over the five implicates; median of LIQ / (WAGEINC / 12)',
       ),
-      2022,
+      2025,
       words(
-        'Median months of wages held in transaction accounts (checking, savings, money market, call, prepaid), 90% interval ',
+        'Median months of wages held in transaction accounts (checking, savings, money market, call, prepaid), roughly ',
         {
           'factory farm_labour drivers labourers builders_drivers builders farm_sellers farm_workers':
-            '0.56 to 0.71.',
+            '0.51 to 0.77',
           'teachers software health business_pro health_teaching knowledge_other managers':
-            '1.61 to 1.85.',
-          rest: '0.78 to 1.03.',
+            '1.30 to 1.69',
+          rest: '0.70 to 0.97',
         },
-        ' Same for every cohort of the class.',
+        ' by drawing the families anew. Same for every cohort of the class.',
       ),
     ),
   ),

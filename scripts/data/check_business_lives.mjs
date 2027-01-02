@@ -7,6 +7,7 @@ import { keep, records } from '../world/records.mjs';
 import { parseLine } from './lib/csv.mjs';
 import { curl } from './lib/download.mjs';
 import { median } from './lib/fill.mjs';
+import { gapNote, gapsOver } from './lib/populationGap.mjs';
 
 const WHO = 'researcher-1';
 const READ = '2026-12-31';
@@ -39,6 +40,8 @@ mkdirSync(RAW, { recursive: true });
 const loaded = new Map();
 /** Where Eurostat says that a series breaks. */
 const broken = new Set();
+/** Where it says that a number may still change. */
+const provisional = new Set();
 /** One table and year: what|branch|place -> the number. */
 function table(set, year) {
   const name = `${set}_${year}`;
@@ -52,6 +55,7 @@ function table(set, year) {
     const names = parseLine(head);
     const rows = lines.map(line => Object.fromEntries(parseLine(line).map((cell, place) => [names[place], cell])));
     rows.filter(row => row.OBS_FLAG?.includes('b') && (row.age ?? 'TOTAL') === 'TOTAL').forEach(row => broken.add([set, year, row.indic_sbs ?? row.indic_sb, row.nace_r2, row.geo].join('|')));
+    rows.filter(row => row.OBS_FLAG?.includes('p') && (row.age ?? 'TOTAL') === 'TOTAL').forEach(row => provisional.add([set, year, row.indic_sbs ?? row.indic_sb, row.nace_r2, row.geo].join('|')));
     loaded.set(name, new Map(rows.filter(row => row.OBS_VALUE !== '').map(row => [[row.indic_sbs ?? row.indic_sb, row.age ?? 'TOTAL', row.nace_r2, row.geo].join('|'), Number(row.OBS_VALUE)])));
   }
   return loaded.get(name);
@@ -115,33 +119,27 @@ for (const fact of facts) {
   }
 }
 /**
- * Bookkeeping: those of this year are those of last year, less the ones that closed then, plus the ones that opened now. What is left over is
- * how many must have closed. By the total of all kinds, and only between years without a break in the series. Set after a look at Belgium,
- * whose numbers were far below the others: marked where the books ask for half as many again as are recorded, or more.
+ * Bookkeeping: those of this year are those of last year, less the ones that closed then, plus the ones that opened now. What is left over
+ * stays open: it is a difference between two counts and no number of missed closings (lib/populationGap.mjs). By the total of all kinds,
+ * and only between years without a break in the series.
  */
 const ALL = 'B-S_X_O_S94';
-const MISSED = 1.5;
 const placeOf = new Map(facts.map(fact => [fact.iso3, fact.locator.split(', ')[2]]));
-const percent = value => `${(100 * value).toFixed(1)}%`;
 for (const [who, set] of [['businesses', 'bd_size'], ['employers', 'bd_salge1_size']]) {
   const counted = new Set(facts.filter(fact => fact.indicator === `${who}_closing` && fact.source_id === `eurostat_${set}`).map(fact => fact.iso3));
   for (const iso3 of counted) {
     const of = (year, what) => one(set, year, what, 'TOTAL', ALL, placeOf.get(iso3));
-    const isBroken = (year, what) => broken.has([set, year, CODES[set][what], ALL, placeOf.get(iso3)].join('|'));
-    const years = [2022, 2023, 2024].flatMap(year => {
-      const [before, opened, after, closed] = [of(year - 1, 'active'), of(year, 'opened'), of(year, 'active'), of(year - 1, 'closed')];
-      if (isBroken(year - 1, 'active') || isBroken(year, 'opened') || isBroken(year, 'active') || ![before, opened, after, closed].every(Number.isFinite)) {
-        return [];
-      }
-      return [{ asked: (before + opened - after) / before, recorded: closed / before }];
-    });
-    if (years.length > 0) {
-      const [asked, recorded] = [mean(years.map(year => year.asked)), mean(years.map(year => year.recorded))];
-      const isMissed = asked > MISSED * recorded;
+    const hasFlag = (flags, year, what) => flags.has([set, year, CODES[set][what], ALL, placeOf.get(iso3)].join('|'));
+    const gaps = gapsOver([2021, 2022, 2023].map(year => {
+      const four = [[year, 'active'], [year + 1, 'opened'], [year + 1, 'active'], [year, 'closed']];
+      const [before, opened, after, closed] = four.map(([when, what]) => of(when, what));
+      const flags = (four.some(one => hasFlag(broken, ...one)) ? 'b' : '') + (four.some(one => hasFlag(provisional, ...one)) ? 'p' : '');
+      return { year, before, opened, after, closed, flags };
+    }));
+    if (gaps) {
       checks.push({
         iso3, indicator: `${who}_closing`, category: '', second_source_id: '', second_value: '', difference_pct: '', checked_by: WHO, checked_on: READ,
-        check: 'total', result: isMissed ? 'differs_open' : 'agrees',
-        note: `All kinds together: ${percent(recorded)} a year are recorded as closed. The numbers of last year, of this year and of the new ones ask for ${percent(asked)}${isMissed ? '. So the register misses many' : ''}`,
+        check: 'total', result: gaps.isOpen ? 'differs_open' : 'agrees', note: gapNote(who, gaps),
       });
     }
   }

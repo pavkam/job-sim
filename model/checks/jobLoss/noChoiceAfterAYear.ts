@@ -1,4 +1,5 @@
 import { check, every, type Check } from '../../kit/check';
+import * as from from '../../sources';
 
 export const noChoiceAfterAYear: readonly Check[] = [
   check(
@@ -11,6 +12,21 @@ export const noChoiceAfterAYear: readonly Check[] = [
     .own()
     .of({ DEU: every(4) }),
   check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'OECD DEU 2021 and USA 2022. Matched PL_25 through three months and PL_50 thereafter. Applied the normal score difference conditional on the sole earner.',
+    from.oecdWealth,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    DEU: {
+      level1: [0.277, 0, 2021, 0.277, 2021],
+      level2: [0.241, 0, 2021, 0.241, 2021],
+      level3: [0.2, 0, 2021, 0.2, 2021],
+      level4: [0.155, 0, 2021, 0.155, 2021],
+    },
+  }),
+  check(
     'second_source',
     'no_second_source',
     'researcher-2',
@@ -19,4 +35,19 @@ export const noChoiceAfterAYear: readonly Check[] = [
   )
     .own()
     .of({ USA: every(4) }),
+  check(
+    'recalculated',
+    'agrees',
+    'lead',
+    '2027-01-02',
+    'SIPP 2023 and 2024. Sole earners below the stated months of household need in bank balances over all eligible workers in this job group.',
+    from.censusSipp2024,
+  ).with(['value', 'off', 'year', 'saw', 'sawYear'], {
+    USA: {
+      level1: [0.277, 0, 2023, 0.277, 2023],
+      level2: [0.25, 0, 2023, 0.25, 2023],
+      level3: [0.216, 0, 2023, 0.216, 2023],
+      level4: [0.176, 0, 2023, 0.176, 2023],
+    },
+  }),
 ];

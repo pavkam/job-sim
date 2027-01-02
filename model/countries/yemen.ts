@@ -595,6 +595,10 @@ export const yemen = countryModel({
           },
           ' 2014',
         ),
+        note: {
+          'women.alone': 'Aged 25 to 54. The ILO marks it as unreliable (U)',
+          rest: 'Aged 25 to 54',
+        },
       },
     ),
     otherEarner: estimatedBy(method.otherEarner),

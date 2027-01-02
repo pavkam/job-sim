@@ -100,7 +100,7 @@ All three are counted against the start. In a growing economy people save at the
 
 **No new number is needed.** In the formula $k$ is also what people spend in a year of one more dollar that they own. Studies measured that: 3.2 cents of a dollar in shares, 1 to 5, and 3 cents of a dollar in homes, 2.4 to 7.2 ([the records](../../model/effects/wealth.ts)). They are of rich countries, most of the United States.
 
-**What each wants to own is read from the country**, for 48 of them. All others stay on today's rule, and the run says so. For each tenth of the people, $w_b$ is what it owns after debts over its income after taxes. A dollar of pay goes to the tenths as pay does today, a dollar from the state as those do, a dollar of profit as profit does:
+**The rule now has enough inputs in 59 countries.** The original 48 have the asset breakdown. Eleven more have an estimated total with no breakdown. The results below describe the original group unless stated otherwise. The remaining countries stay on today's rule. For each tenth of the people, $w_b$ is what it owns after debts over its income after taxes. A dollar of pay goes to the tenths as pay does today, a dollar from the state as those do, a dollar of profit as profit does:
 
 $$
 w_{\text{pay}} = \sum_b s_b^{\text{pay}}\,w_b, \qquad w_{\text{profit}} = \sum_b s_b^{\text{profit}}\,w_b
@@ -119,7 +119,7 @@ So all of it adds up to what households own today. **That people own at the star
 | Brazil | 4.0 | 3.1 | 4.0 | 4.3 | 87 / 87 / 86 |
 | Turkey | 3.5 | 2.5 | 3.5 | 4.0 | 89 / 89 / 87 |
 
-In the middle of the 48 countries: 4.8, 3.2, 4.6 and 6.5. The invented case above has 2 and 8, so **it makes too much of who gets the dollar and too little of how much everybody saves of a new one.**
+In the middle of the original 48 countries, the four figures are 4.8, 3.2, 4.6 and 6.5. The invented case above has 2 and 8, so **it makes too much of who gets the dollar and too little of how much everybody saves of a new one.**
 
 *What is weak in it.* The tenths of wealth are ordered by wealth and those of income by income, so taking them for the same people makes the difference between them too large. Between the poorest four tenths and the richest the split of wealth is ours, and for countries without a survey all of it is. The sources of income of many countries are the middle of similar ones. The code is `wantsToOwn.ts`, its proofs WO1 to WO4.
 
@@ -142,7 +142,7 @@ $$
 
 1. Without a shock nothing moves, to the last bit, and with the switch off neither.
 2. What is owned more and what is owed more or built agree every month, but for the named line of what nobody gets.
-3. **Nobody spends less because they earn more**: $(k + g)\,w < 1$. It holds in all 48 countries at 0.032 and up to $k = 0.05$, with growth (WO3). At 0.072 it fails for profit by who owns: in the United States without growth, and with it in Australia, New Zealand, South Korea, Spain and Taiwan too. So the upper end of homes can't be used for all that people own. No cap is built in: a run where it fails stops and says so.
+3. **Nobody spends less because they earn more**: $(k + g)\,w < 1$. It holds in all 59 countries at 0.032 and up to $k = 0.05$, with growth (WO3). At 0.072 it fails for profit by who owns: in the United States without growth, and with it in Australia, New Zealand, South Korea, Spain and Taiwan too. So the upper end of homes can't be used for all that people own. No cap is built in: a run where it fails stops and says so.
 4. If pay and profit want the same years, moving a dollar between them moves no spending.
 5. What was saved in a slump that is over is spent again, at $k$ a year.
 6. A state that buys less for good lowers GDP in the end by its cut over the part of a dollar that it takes, where no bank answers.
@@ -226,7 +226,7 @@ That its bank believes something wrong about its rate isn't the cause: [with the
 
 ### What came
 
-*The rule is in the engine, switched off* ([ownHere.ts](../../src/engine/model/ownHere.ts)). Of the limits, 1 and 2 are proven in runs of six countries, at both ends of the bank's rate and of who gets the profit, with a state that answers what it owes and without (OH1 to OH4), limit 1 against the same run without the rule, 3 for all 48 countries, 4 to 7 in the smallest economy, beside the engine (`ownBook.test.ts`). **4 to 7 are neither passed nor failed yet in a run.**
+*The rule is in the engine, switched off* ([ownHere.ts](../../src/engine/model/ownHere.ts)). Of the limits, 1 and 2 are proven in runs of six countries, at both ends of the bank's rate and of who gets the profit, with a state that answers what it owes and without (OH1 to OH4), limit 1 against the same run without the rule, 3 for all 59 countries as of 2 January 2027, 4 to 7 in the smallest economy, beside the engine (`ownBook.test.ts`). **4 to 7 are neither passed nor failed yet in a run.**
 
 **One book, not two.** $k$ is the same for everybody, so two books always add up to one. What a new dollar of each kind sets aside at first still goes by who gets it.
 

@@ -1,0 +1,74 @@
+{
+  "source": "Survey of Consumer Finances, public extracts of 2022 and 2025, public domain",
+  "read": "2027-01-02",
+  "years": {
+    "2022": {
+      "rows": 22975,
+      "families": 4595,
+      "weight": 131306389,
+      "owners": 0.57988,
+      "tenths": {
+        "ties shared": [
+          0.10403, 0.22637, 0.33901, 0.49411, 0.54574, 0.65742, 0.73733, 0.83709, 0.90852, 0.94922
+        ],
+        "by middle": [
+          0.10237, 0.2323, 0.33853, 0.48921, 0.54316, 0.65891, 0.73902, 0.83769, 0.9084, 0.94919
+        ],
+        "by middle, file turned round": [
+          0.10618, 0.2212, 0.33775, 0.50111, 0.54664, 0.65697, 0.73472, 0.836, 0.90872, 0.94937
+        ]
+      },
+      "classes": [
+        {
+          "liquid_savings_months": 1.731,
+          "equity_holding_share": 0.815,
+          "mortgage_share": 0.616
+        },
+        {
+          "liquid_savings_months": 0.895,
+          "equity_holding_share": 0.598,
+          "mortgage_share": 0.434
+        },
+        {
+          "liquid_savings_months": 0.617,
+          "equity_holding_share": 0.523,
+          "mortgage_share": 0.45
+        }
+      ]
+    },
+    "2025": {
+      "rows": 21800,
+      "families": 4360,
+      "weight": 134963691,
+      "owners": 0.56185,
+      "tenths": {
+        "ties shared": [
+          0.08967, 0.22387, 0.27686, 0.45329, 0.52211, 0.64348, 0.77599, 0.80741, 0.85869, 0.9671
+        ],
+        "by middle": [
+          0.0904, 0.21774, 0.28219, 0.44887, 0.52369, 0.6456, 0.77808, 0.80769, 0.85697, 0.96713
+        ],
+        "by middle, file turned round": [
+          0.08957, 0.22756, 0.27138, 0.45554, 0.52571, 0.64016, 0.77377, 0.81208, 0.85561, 0.96714
+        ]
+      },
+      "classes": [
+        {
+          "liquid_savings_months": 1.495,
+          "equity_holding_share": 0.751,
+          "mortgage_share": 0.573
+        },
+        {
+          "liquid_savings_months": 0.771,
+          "equity_holding_share": 0.599,
+          "mortgage_share": 0.436
+        },
+        {
+          "liquid_savings_months": 0.638,
+          "equity_holding_share": 0.557,
+          "mortgage_share": 0.471
+        }
+      ]
+    }
+  }
+}

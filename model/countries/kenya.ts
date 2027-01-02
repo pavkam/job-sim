@@ -748,6 +748,7 @@ export const kenya = countryModel({
           },
           ' 2021',
         ),
+        note: "People aged 25 to 54, at work or not. Handle with care: this edition (BX:3465, 2021) stands for 1,175,220 people, the one of 2019 (BX:3465) for 13,144,378 people. We don't know why",
       },
     ),
     atWorkByHousehold: by.households.atWorkByHousehold.of(
@@ -785,6 +786,7 @@ export const kenya = countryModel({
           },
           ' 2021',
         ),
+        note: "Aged 25 to 54. Handle with care: this edition (BX:3465, 2021) stands for 1,175,220 people, the one of 2019 (BX:3465) for 13,144,378 people. We don't know why",
       },
     ),
     otherEarner: estimatedBy(method.otherEarner),

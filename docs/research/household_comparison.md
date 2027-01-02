@@ -10,6 +10,22 @@ Re-reading the ILO [population](https://rplumber.ilo.org/data/indicator/?id=GED_
 
 Madagascar has two very different surveys. In 2015 BA:7423 covers 6,527,011 people, 57.70% in couples with children and 6.81% in lone-parent homes. Employment among women and men respectively is 91.09% and 99.33% for the former, 96.34% and 99.27% for the latter. In 2022 BX:220 covers 795,024, with just 64,182 and 2,598 in these groups. The latter count and the combined 51.35% employed carry the ILO's U flag. The sex split is missing. Keep 2015 for historical comparison only. The change in survey coverage remains unexplained.
 
+[The reader](../../scripts/data/lib/households/surveys.ts) keeps every survey and year apart, with the marks of the ILO, and never fills a gap in one from another. Each number that the ILO marks, and each number of a country whose newest edition stands for less than half the people of an earlier one, now says so in its note. That holds for nine countries, and for more than Madagascar the cause may be the same survey in another year:
+
+| Country | Newest edition | People aged 25–54 | Fullest earlier edition | People |
+| --- | --- | ---: | --- | ---: |
+| BWA | BX:15710, 2024 | 139,983 | BX:15710, 2021 | 862,934 |
+| GTM | BA:660, 2025 | 854,303 | BA:660, 2022 | 5,713,350 |
+| GUY | BA:1214, 2024 | 110,680 | BA:1214, 2021 | 263,528 |
+| KEN | BX:3465, 2021 | 1,175,220 | BX:3465, 2019 | 13,144,378 |
+| LTU | BA:185, 2025 | 192,149 | BA:2245, 2010 | 1,244,306 |
+| MDG | BX:220, 2022 | 795,024 | BA:7423, 2015 | 6,527,011 |
+| POL | BA:432, 2025 | 3,418,732 | BA:2241, 2019 | 13,689,757 |
+| RWA | BA:1590, 2025 | 560,165 | BA:1590, 2018 | 3,143,598 |
+| TUN | BA:743, 2022 | 9,647 | BA:743, 2017 | 3,636,708 |
+
+Tunisia's is the gravest: the model's shares rest on an edition that stands for 9,647 people. No value was changed here. Whether these countries should go back to an earlier year needs a decision of its own.
+
 The [ILO](https://ilostat.ilo.org/databases/gend/description/) identifies children by relationship at any age and restricts the nuclear-family labour measures to heads and spouses. [Eurostat](https://ec.europa.eu/eurostat/documents/d/microdata/eu-labour-force-survey-database-user-guide#page=65) uses children under 18. Comparing its [age-matched counts](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfst_hhindws?lang=en&freq=A&age=Y25-54&unit=THS_PER&wstatus=POP&wstatus=EMP&time=2024&time=2025) with the stored ILO observations for the same country and year in 2024–25 gives **lower shares in both groups in all 22 countries**, including all 13 with no flags. Median gaps are 18.83 points for couples with children and 2.39 for lone parents. Employment rates look closer, with median absolute gaps of 1.21 and 0.57 points for women and men in couples with children. Keep the [Nordic figures](households.md#four-nordic-countries-and-a-check-against-germany) separate.
 
 [Japan's 2020 census, table 19-2](https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032201221&fileKind=0) counts 46,032,105 ordinary private household members aged 25–54. Of these 23,049,038 (50.07%) live in couple-and-child homes and 4,536,046 (9.85%) in lone-parent homes. **1,369,881 men live in mother-and-child homes and 200,207 women in father-and-child homes.** They can be the grown children. Employment excluding unknown status is 94.31% for men and 74.47% for women in the first group, 80.76% and 82.15% in the second. Counting unknowns in the denominator gives 84.49%, 66.63%, 71.47% and 69.56%.

@@ -1,0 +1,1417 @@
+{
+  "from": {
+    "sources": ["eurostat_farm_labour", "eurostat_farm_form"],
+    "tables": ["ef_lf_fam", "ef_m_farmleg"],
+    "read": "2027-01-02"
+  },
+  "unit": "euros of standard output",
+  "frame": "Farms above the threshold of the survey (ABVTH), all types, ages and legal forms",
+  "prices": {
+    "2020": "2015 to 2019",
+    "2023": "2018 to 2022"
+  },
+  "rows": [
+    {
+      "iso3": "BEL",
+      "year": 2020,
+      "all": {
+        "value": 8403897560
+      },
+      "byLabour": {
+        "none": {
+          "value": 2727668860
+        },
+        "underHalf": {
+          "value": 408404520
+        },
+        "overHalf": {
+          "value": 3929392770
+        },
+        "all": {
+          "value": 1338431410
+        }
+      },
+      "byForm": {
+        "value": 8403897560
+      }
+    },
+    {
+      "iso3": "BEL",
+      "year": 2023,
+      "all": {
+        "value": 9284554740
+      },
+      "byLabour": {
+        "none": {
+          "value": 3339491890
+        },
+        "underHalf": {
+          "value": 454566620
+        },
+        "overHalf": {
+          "value": 4072850240
+        },
+        "all": {
+          "value": 1417645990
+        }
+      },
+      "byForm": {
+        "value": 9284554740
+      }
+    },
+    {
+      "iso3": "BGR",
+      "year": 2020,
+      "all": {
+        "value": 4003243010
+      },
+      "byLabour": {
+        "none": {
+          "value": 2211267360
+        },
+        "underHalf": {
+          "value": 732089080
+        },
+        "overHalf": {
+          "value": 611032250
+        },
+        "all": {
+          "value": 448854320
+        }
+      },
+      "byForm": {
+        "value": 4003243010
+      }
+    },
+    {
+      "iso3": "BGR",
+      "year": 2023,
+      "all": {
+        "value": 4541285860
+      },
+      "byLabour": {
+        "none": {
+          "value": 2712055710
+        },
+        "underHalf": {
+          "value": 760192880
+        },
+        "overHalf": {
+          "value": 646539960
+        },
+        "all": {
+          "value": 422497310
+        }
+      },
+      "byForm": {
+        "value": 4541285860
+      }
+    },
+    {
+      "iso3": "CZE",
+      "year": 2020,
+      "all": {
+        "value": 5536848820
+      },
+      "byLabour": {
+        "none": {
+          "value": 4386552130
+        },
+        "underHalf": {
+          "value": 326063620
+        },
+        "overHalf": {
+          "value": 216239950
+        },
+        "all": {
+          "value": 607993120
+        }
+      },
+      "byForm": {
+        "value": 5536848820
+      }
+    },
+    {
+      "iso3": "CZE",
+      "year": 2023,
+      "all": {
+        "value": 6552523900
+      },
+      "byLabour": {
+        "none": {
+          "value": 5214330000
+        },
+        "underHalf": {
+          "value": 322873310
+        },
+        "overHalf": {
+          "value": 279462100
+        },
+        "all": {
+          "value": 735858490
+        }
+      },
+      "byForm": {
+        "value": 6552523900
+      }
+    },
+    {
+      "iso3": "DNK",
+      "year": 2020,
+      "all": {
+        "value": 10099959420
+      },
+      "byLabour": {
+        "none": {
+          "value": 2339591250
+        },
+        "underHalf": {
+          "value": 5531117430
+        },
+        "overHalf": {
+          "value": 1945240350
+        },
+        "all": {
+          "value": 284010390
+        }
+      },
+      "byForm": {
+        "value": 10099959420
+      }
+    },
+    {
+      "iso3": "DNK",
+      "year": 2023,
+      "all": {
+        "value": 10758796890
+      },
+      "byLabour": {
+        "none": {
+          "value": 2949015260
+        },
+        "underHalf": {
+          "value": 5451382170
+        },
+        "overHalf": {
+          "value": 2079532280
+        },
+        "all": {
+          "value": 278867180
+        }
+      },
+      "byForm": {
+        "value": 10758796890
+      }
+    },
+    {
+      "iso3": "DEU",
+      "year": 2020,
+      "all": {
+        "value": 46909194530
+      },
+      "byLabour": {
+        "none": {
+          "value": 17946448010
+        },
+        "underHalf": {
+          "value": 7567705420
+        },
+        "overHalf": {
+          "value": 18018851750
+        },
+        "all": {
+          "value": 3376189350
+        }
+      },
+      "byForm": {
+        "value": 46621418800
+      }
+    },
+    {
+      "iso3": "DEU",
+      "year": 2023,
+      "all": {
+        "value": 50334299320
+      },
+      "byLabour": {
+        "none": {
+          "value": 20237875390
+        },
+        "underHalf": {
+          "value": 8424461650
+        },
+        "overHalf": {
+          "value": 16978674070
+        },
+        "all": {
+          "value": 4693288210
+        }
+      },
+      "byForm": {
+        "value": 50334299320
+      }
+    },
+    {
+      "iso3": "EST",
+      "year": 2020,
+      "all": {
+        "value": 843319360
+      },
+      "byLabour": {
+        "none": {
+          "value": 689207840
+        },
+        "underHalf": {
+          "value": 26504360
+        },
+        "overHalf": {
+          "value": 34345970
+        },
+        "all": {
+          "value": 93261190
+        }
+      },
+      "byForm": {
+        "value": 842915910
+      }
+    },
+    {
+      "iso3": "EST",
+      "year": 2023,
+      "all": {
+        "value": 1033359850
+      },
+      "byLabour": {
+        "none": {
+          "value": 865708570
+        },
+        "underHalf": {
+          "value": 32366510
+        },
+        "overHalf": {
+          "value": 44001080
+        },
+        "all": {
+          "value": 91283690
+        }
+      },
+      "byForm": {
+        "value": 1033359850
+      }
+    },
+    {
+      "iso3": "IRL",
+      "year": 2020,
+      "all": {
+        "value": 6779063820
+      },
+      "byLabour": {
+        "none": {
+          "value": 2047795190
+        },
+        "underHalf": {
+          "value": 265871410
+        },
+        "overHalf": {
+          "value": 4245870520
+        },
+        "all": {
+          "value": 219526690
+        }
+      },
+      "byForm": {
+        "value": 6850754710
+      }
+    },
+    {
+      "iso3": "IRL",
+      "year": 2023,
+      "all": {
+        "value": 10260501890
+      },
+      "byLabour": {
+        "none": {
+          "value": 3906819250
+        },
+        "underHalf": {
+          "value": 564090520
+        },
+        "overHalf": {
+          "value": 5473037130
+        },
+        "all": {
+          "value": 316554990
+        }
+      },
+      "byForm": {
+        "value": 8520298740
+      }
+    },
+    {
+      "iso3": "GRC",
+      "year": 2020,
+      "all": {
+        "value": 7673129660
+      },
+      "byLabour": {
+        "none": {
+          "value": 409920750
+        },
+        "underHalf": {
+          "value": 673271920
+        },
+        "overHalf": {
+          "value": 5354572840
+        },
+        "all": {
+          "value": 1235364160
+        }
+      },
+      "byForm": {
+        "value": 7673129660
+      }
+    },
+    {
+      "iso3": "GRC",
+      "year": 2023,
+      "all": {
+        "value": 8277536640
+      },
+      "byLabour": {
+        "none": {
+          "value": 594898400
+        },
+        "underHalf": {
+          "value": 690009460
+        },
+        "overHalf": {
+          "value": 5881483690
+        },
+        "all": {
+          "value": 1111145080
+        }
+      },
+      "byForm": {
+        "value": 8277536640
+      }
+    },
+    {
+      "iso3": "ESP",
+      "year": 2020,
+      "all": {
+        "value": 46609376760
+      },
+      "byLabour": {
+        "none": {
+          "value": 19210327900
+        },
+        "underHalf": {
+          "value": 7584260650
+        },
+        "overHalf": {
+          "value": 7687080320
+        },
+        "all": {
+          "value": 12127707880
+        }
+      },
+      "byForm": {
+        "value": 45315508920
+      }
+    },
+    {
+      "iso3": "ESP",
+      "year": 2023,
+      "all": {
+        "value": 45812584580
+      },
+      "byLabour": {
+        "none": {
+          "value": 19615329170
+        },
+        "underHalf": {
+          "value": 6261561740
+        },
+        "overHalf": {
+          "value": 8547136670
+        },
+        "all": {
+          "value": 11388557010
+        }
+      },
+      "byForm": {
+        "value": 45653398600
+      }
+    },
+    {
+      "iso3": "FRA",
+      "year": 2020,
+      "all": {
+        "value": 63888374770
+      },
+      "byLabour": {
+        "none": {
+          "value": 47438841240
+        },
+        "underHalf": {
+          "value": 2966697180
+        },
+        "overHalf": {
+          "value": 11106495560
+        },
+        "all": {
+          "value": 2376340790
+        }
+      },
+      "byForm": {
+        "value": 64325067060
+      }
+    },
+    {
+      "iso3": "FRA",
+      "year": 2023,
+      "all": {
+        "value": 69795874680
+      },
+      "byLabour": {
+        "none": {
+          "value": 53161826920
+        },
+        "underHalf": {
+          "value": 2964728590
+        },
+        "overHalf": {
+          "value": 11264307960
+        },
+        "all": {
+          "value": 2405011210
+        }
+      },
+      "byForm": {
+        "value": 69795874680
+      }
+    },
+    {
+      "iso3": "HRV",
+      "year": 2020,
+      "all": {
+        "value": 1961421980
+      },
+      "byLabour": {
+        "none": {
+          "value": 621772630
+        },
+        "underHalf": {
+          "value": 64990430
+        },
+        "overHalf": {
+          "value": 587231160
+        },
+        "all": {
+          "value": 687427770
+        }
+      },
+      "byForm": {
+        "value": 1961421980
+      }
+    },
+    {
+      "iso3": "HRV",
+      "year": 2023,
+      "all": {
+        "value": 2232970030
+      },
+      "byLabour": {
+        "none": {
+          "value": 730583780
+        },
+        "underHalf": {
+          "value": 80823670
+        },
+        "overHalf": {
+          "value": 653967740
+        },
+        "all": {
+          "value": 767594850
+        }
+      },
+      "byForm": {
+        "value": 2232970030
+      }
+    },
+    {
+      "iso3": "ITA",
+      "year": 2020,
+      "all": {
+        "value": 56303458130
+      },
+      "byLabour": {
+        "none": {
+          "value": 4911102560
+        },
+        "underHalf": {
+          "value": 16920148070
+        },
+        "overHalf": {
+          "value": 20064040170
+        },
+        "all": {
+          "value": 14408167340
+        }
+      },
+      "byForm": {
+        "value": 56303458130
+      }
+    },
+    {
+      "iso3": "ITA",
+      "year": 2023,
+      "all": {
+        "value": 58116854550
+      },
+      "byLabour": {
+        "none": {
+          "value": 3312230010
+        },
+        "underHalf": {
+          "value": 13691052380
+        },
+        "overHalf": {
+          "value": 13403928380
+        },
+        "all": {
+          "value": 27709643780
+        }
+      },
+      "byForm": {
+        "value": 58116854550
+      }
+    },
+    {
+      "iso3": "CYP",
+      "year": 2020,
+      "all": {
+        "value": 858375930
+      },
+      "byLabour": {
+        "none": {
+          "value": 447755000
+        },
+        "underHalf": {
+          "value": 116334190
+        },
+        "overHalf": {
+          "value": 183699620
+        },
+        "all": {
+          "value": 110587130
+        }
+      },
+      "byForm": {
+        "value": 858375930
+      }
+    },
+    {
+      "iso3": "CYP",
+      "year": 2023,
+      "all": {
+        "value": 851766500
+      },
+      "byLabour": {
+        "none": {
+          "value": null,
+          "flag": "C"
+        },
+        "underHalf": {
+          "value": null,
+          "flag": "C"
+        },
+        "overHalf": {
+          "value": null,
+          "flag": "C"
+        },
+        "all": {
+          "value": null,
+          "flag": "C"
+        }
+      },
+      "byForm": {
+        "value": 851766500
+      }
+    },
+    {
+      "iso3": "LVA",
+      "year": 2020,
+      "all": {
+        "value": 1337999930
+      },
+      "byLabour": {
+        "none": {
+          "value": 252641150
+        },
+        "underHalf": {
+          "value": 433134010
+        },
+        "overHalf": {
+          "value": 280179230
+        },
+        "all": {
+          "value": 372045530
+        }
+      },
+      "byForm": {
+        "value": 1337999930
+      }
+    },
+    {
+      "iso3": "LVA",
+      "year": 2023,
+      "all": {
+        "value": 1759954710
+      },
+      "byLabour": {
+        "none": {
+          "value": 304764560
+        },
+        "underHalf": {
+          "value": 642766500
+        },
+        "overHalf": {
+          "value": 381757450
+        },
+        "all": {
+          "value": 430666200
+        }
+      },
+      "byForm": {
+        "value": 1759954710
+      }
+    },
+    {
+      "iso3": "LTU",
+      "year": 2020,
+      "all": {
+        "value": 2262190250
+      },
+      "byLabour": {
+        "none": {
+          "value": 509574730
+        },
+        "underHalf": {
+          "value": 559039330
+        },
+        "overHalf": {
+          "value": 231704520
+        },
+        "all": {
+          "value": 961871680
+        }
+      },
+      "byForm": {
+        "value": 2262685410
+      }
+    },
+    {
+      "iso3": "LTU",
+      "year": 2023,
+      "all": {
+        "value": 2755802090
+      },
+      "byLabour": {
+        "none": {
+          "value": 640094120
+        },
+        "underHalf": {
+          "value": 671881210
+        },
+        "overHalf": {
+          "value": 299410750
+        },
+        "all": {
+          "value": 1144416010
+        }
+      },
+      "byForm": {
+        "value": 2755802090
+      }
+    },
+    {
+      "iso3": "LUX",
+      "year": 2020,
+      "all": {
+        "value": 323879710
+      },
+      "byLabour": {
+        "none": {
+          "value": 30936280
+        },
+        "underHalf": {
+          "value": 49545340
+        },
+        "overHalf": {
+          "value": 160084940
+        },
+        "all": {
+          "value": 83313150
+        }
+      },
+      "byForm": {
+        "value": 323879710
+      }
+    },
+    {
+      "iso3": "LUX",
+      "year": 2023,
+      "all": {
+        "value": null,
+        "flag": "C"
+      },
+      "byLabour": {
+        "none": {
+          "value": null,
+          "flag": "C"
+        },
+        "underHalf": {
+          "value": null,
+          "flag": "C"
+        },
+        "overHalf": {
+          "value": null,
+          "flag": "C"
+        },
+        "all": {
+          "value": null,
+          "flag": "C"
+        }
+      },
+      "byForm": {
+        "value": null,
+        "flag": "C"
+      }
+    },
+    {
+      "iso3": "HUN",
+      "year": 2020,
+      "all": {
+        "value": 7032938660
+      },
+      "byLabour": {
+        "none": {
+          "value": 3472509380
+        },
+        "underHalf": {
+          "value": 835276580
+        },
+        "overHalf": {
+          "value": 467886560
+        },
+        "all": {
+          "value": 2257266130
+        }
+      },
+      "byForm": {
+        "value": 6977248260
+      }
+    },
+    {
+      "iso3": "HUN",
+      "year": 2023,
+      "all": {
+        "value": 7902481480
+      },
+      "byLabour": {
+        "none": {
+          "value": 3935212000
+        },
+        "underHalf": {
+          "value": 929124150
+        },
+        "overHalf": {
+          "value": 643380860
+        },
+        "all": {
+          "value": 2394764470
+        }
+      },
+      "byForm": {
+        "value": 7902481480
+      }
+    },
+    {
+      "iso3": "MLT",
+      "year": 2020,
+      "all": {
+        "value": 80373660
+      },
+      "byLabour": {
+        "none": {
+          "value": 8441730
+        },
+        "underHalf": {
+          "value": 4219200
+        },
+        "overHalf": {
+          "value": 35454810
+        },
+        "all": {
+          "value": 32257920
+        }
+      },
+      "byForm": {
+        "value": 80373660
+      }
+    },
+    {
+      "iso3": "MLT",
+      "year": 2023,
+      "all": {
+        "value": 94195770
+      },
+      "byLabour": {
+        "none": {
+          "value": 6788670
+        },
+        "underHalf": {
+          "value": 3716360
+        },
+        "overHalf": {
+          "value": 52530820
+        },
+        "all": {
+          "value": 31159920
+        }
+      },
+      "byForm": {
+        "value": 94195770
+      }
+    },
+    {
+      "iso3": "NLD",
+      "year": 2020,
+      "all": {
+        "value": 24868891010
+      },
+      "byLabour": {
+        "none": {
+          "value": 7379070810
+        },
+        "underHalf": {
+          "value": 3207231630
+        },
+        "overHalf": {
+          "value": 12189769830
+        },
+        "all": {
+          "value": 2092818740
+        }
+      },
+      "byForm": {
+        "value": 24868891010
+      }
+    },
+    {
+      "iso3": "NLD",
+      "year": 2023,
+      "all": {
+        "value": 27538549490
+      },
+      "byLabour": {
+        "none": {
+          "value": 8890745970
+        },
+        "underHalf": {
+          "value": 3632761820
+        },
+        "overHalf": {
+          "value": 13192821450
+        },
+        "all": {
+          "value": 1822220250
+        }
+      },
+      "byForm": {
+        "value": 27538549490
+      }
+    },
+    {
+      "iso3": "AUT",
+      "year": 2020,
+      "all": {
+        "value": 6611994860
+      },
+      "byLabour": {
+        "none": {
+          "value": 701849180
+        },
+        "underHalf": {
+          "value": 805559800
+        },
+        "overHalf": {
+          "value": 3122338970
+        },
+        "all": {
+          "value": 1982246900
+        }
+      },
+      "byForm": {
+        "value": 6611994860
+      }
+    },
+    {
+      "iso3": "AUT",
+      "year": 2023,
+      "all": {
+        "value": 7347821100
+      },
+      "byLabour": {
+        "none": {
+          "value": 852636310
+        },
+        "underHalf": {
+          "value": 659166350
+        },
+        "overHalf": {
+          "value": 4542417320
+        },
+        "all": {
+          "value": 1293601120
+        }
+      },
+      "byForm": {
+        "value": 7347821100
+      }
+    },
+    {
+      "iso3": "POL",
+      "year": 2020,
+      "all": {
+        "value": 26421585490
+      },
+      "byLabour": {
+        "none": {
+          "value": 2330903590
+        },
+        "underHalf": {
+          "value": 3296247640
+        },
+        "overHalf": {
+          "value": 9571308340
+        },
+        "all": {
+          "value": 11223125920
+        }
+      },
+      "byForm": {
+        "value": 26421585490
+      }
+    },
+    {
+      "iso3": "POL",
+      "year": 2023,
+      "all": {
+        "value": 32546472450
+      },
+      "byLabour": {
+        "none": {
+          "value": 2594433060
+        },
+        "underHalf": {
+          "value": 3791394110
+        },
+        "overHalf": {
+          "value": 11604223870
+        },
+        "all": {
+          "value": 14556421410
+        }
+      },
+      "byForm": {
+        "value": 32546472450
+      }
+    },
+    {
+      "iso3": "PRT",
+      "year": 2020,
+      "all": {
+        "value": 6865751620
+      },
+      "byLabour": {
+        "none": {
+          "value": 3470752910
+        },
+        "underHalf": {
+          "value": 828345050
+        },
+        "overHalf": {
+          "value": 2022876070
+        },
+        "all": {
+          "value": 543777600
+        }
+      },
+      "byForm": {
+        "value": 6865751620
+      }
+    },
+    {
+      "iso3": "PRT",
+      "year": 2023,
+      "all": {
+        "value": 8162975630
+      },
+      "byLabour": {
+        "none": {
+          "value": 4188312660
+        },
+        "underHalf": {
+          "value": 980850300
+        },
+        "overHalf": {
+          "value": 2618908400
+        },
+        "all": {
+          "value": 374904270
+        }
+      },
+      "byForm": {
+        "value": 8162975630
+      }
+    },
+    {
+      "iso3": "ROU",
+      "year": 2020,
+      "all": {
+        "value": 10569932840
+      },
+      "byLabour": {
+        "none": {
+          "value": 4154371480
+        },
+        "underHalf": {
+          "value": 447642310
+        },
+        "overHalf": {
+          "value": 1932186120
+        },
+        "all": {
+          "value": 4035732940
+        }
+      },
+      "byForm": {
+        "value": 10646063550
+      }
+    },
+    {
+      "iso3": "ROU",
+      "year": 2023,
+      "all": {
+        "value": 12822282330
+      },
+      "byLabour": {
+        "none": {
+          "value": 4866270830
+        },
+        "underHalf": {
+          "value": 598490780
+        },
+        "overHalf": {
+          "value": 4563079290
+        },
+        "all": {
+          "value": 2794441430
+        }
+      },
+      "byForm": {
+        "value": 12822282330
+      }
+    },
+    {
+      "iso3": "SVN",
+      "year": 2020,
+      "all": {
+        "value": 1097205640
+      },
+      "byLabour": {
+        "none": {
+          "value": 107818570
+        },
+        "underHalf": {
+          "value": 25192360
+        },
+        "overHalf": {
+          "value": 717158460
+        },
+        "all": {
+          "value": 247036260
+        }
+      },
+      "byForm": {
+        "value": 1119681940
+      }
+    },
+    {
+      "iso3": "SVN",
+      "year": 2023,
+      "all": {
+        "value": 1191451630
+      },
+      "byLabour": {
+        "none": {
+          "value": 119346520
+        },
+        "underHalf": {
+          "value": 22291860
+        },
+        "overHalf": {
+          "value": 395545390
+        },
+        "all": {
+          "value": 654267860
+        }
+      },
+      "byForm": {
+        "value": 1191451630
+      }
+    },
+    {
+      "iso3": "SVK",
+      "year": 2020,
+      "all": {
+        "value": 1992286810
+      },
+      "byLabour": {
+        "none": {
+          "value": 1670658660
+        },
+        "underHalf": {
+          "value": 84196570
+        },
+        "overHalf": {
+          "value": 114856850
+        },
+        "all": {
+          "value": 122574720
+        }
+      },
+      "byForm": {
+        "value": 1992286810
+      }
+    },
+    {
+      "iso3": "SVK",
+      "year": 2023,
+      "all": {
+        "value": 2252716210
+      },
+      "byLabour": {
+        "none": {
+          "value": 1881278260
+        },
+        "underHalf": {
+          "value": 89791160
+        },
+        "overHalf": {
+          "value": 167934620
+        },
+        "all": {
+          "value": 113712180
+        }
+      },
+      "byForm": {
+        "value": 2252716210
+      }
+    },
+    {
+      "iso3": "FIN",
+      "year": 2020,
+      "all": {
+        "value": 3376944910
+      },
+      "byLabour": {
+        "none": {
+          "value": 1121729070
+        },
+        "underHalf": {
+          "value": 377765330
+        },
+        "overHalf": {
+          "value": 1527791690
+        },
+        "all": {
+          "value": 349658810
+        }
+      },
+      "byForm": {
+        "value": 3274667040
+      }
+    },
+    {
+      "iso3": "FIN",
+      "year": 2023,
+      "all": {
+        "value": 3567193320
+      },
+      "byLabour": {
+        "none": {
+          "value": 1297881770
+        },
+        "underHalf": {
+          "value": 314767710
+        },
+        "overHalf": {
+          "value": 1377877630
+        },
+        "all": {
+          "value": 576666220
+        }
+      },
+      "byForm": {
+        "value": 3567193320
+      }
+    },
+    {
+      "iso3": "SWE",
+      "year": 2020,
+      "all": {
+        "value": 5821425590
+      },
+      "byLabour": {
+        "none": {
+          "value": 2388576590
+        },
+        "underHalf": {
+          "value": 678891740
+        },
+        "overHalf": {
+          "value": 1138750950
+        },
+        "all": {
+          "value": 1615206300
+        }
+      },
+      "byForm": {
+        "value": 5644437760
+      }
+    },
+    {
+      "iso3": "SWE",
+      "year": 2023,
+      "all": {
+        "value": 6096738460
+      },
+      "byLabour": {
+        "none": {
+          "value": 2674153620
+        },
+        "underHalf": {
+          "value": 616948940
+        },
+        "overHalf": {
+          "value": 1166380500
+        },
+        "all": {
+          "value": 1639255390
+        }
+      },
+      "byForm": {
+        "value": 6115290430
+      }
+    },
+    {
+      "iso3": "ISL",
+      "year": 2020,
+      "all": {
+        "value": 501944350
+      },
+      "byLabour": {
+        "none": {
+          "value": 334697270
+        },
+        "underHalf": {
+          "value": 29823490
+        },
+        "overHalf": {
+          "value": 54123950
+        },
+        "all": {
+          "value": 83299640
+        }
+      },
+      "byForm": {
+        "value": 501944350
+      }
+    },
+    {
+      "iso3": "NOR",
+      "year": 2020,
+      "all": {
+        "value": 3789268100
+      },
+      "byLabour": {
+        "none": {
+          "value": 660393690
+        },
+        "underHalf": {
+          "value": 554149740
+        },
+        "overHalf": {
+          "value": 2311202810
+        },
+        "all": {
+          "value": 263521860
+        }
+      },
+      "byForm": {
+        "value": 3789268100
+      }
+    },
+    {
+      "iso3": "NOR",
+      "year": 2023,
+      "all": {
+        "value": 3983909790
+      },
+      "byLabour": {
+        "none": {
+          "value": 767055000
+        },
+        "underHalf": {
+          "value": 520188830
+        },
+        "overHalf": {
+          "value": 2437933110
+        },
+        "all": {
+          "value": 258732840
+        }
+      },
+      "byForm": {
+        "value": 3983909790
+      }
+    },
+    {
+      "iso3": "SRB",
+      "year": 2023,
+      "all": {
+        "value": 5647532390
+      },
+      "byLabour": {
+        "none": {
+          "value": 729709410
+        },
+        "underHalf": {
+          "value": 270294470
+        },
+        "overHalf": {
+          "value": 1534479090
+        },
+        "all": {
+          "value": 3113049420
+        }
+      },
+      "byForm": {
+        "value": 5647532390
+      }
+    }
+  ]
+}
