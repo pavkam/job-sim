@@ -48,4 +48,4 @@ The comparison supports testing this as an estimate for the 66 other hosts with 
 
 ## Still open
 - **Singapore, Hong Kong, the United Kingdom, Korea, Mexico, China, India and others** have no matching last-owner distribution in our records. Their first owners stand in `owns_companies_in`, from the IMF.
-- **The American bureau (BEA)** has both sides of American ownership. Its table server refuses programs, so a person has to fetch those tables.
+- **US ownership.** BEA lists separate position and income series. The [three workbook paths and the permitted interactive pages](us_ownership_sources.md) have different access rules. The catalogues identify the needed release. We still need the values.

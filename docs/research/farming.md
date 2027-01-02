@@ -1,5 +1,7 @@
 # Farming: who does the work, what is eaten at home, and the capital behind a worker
 
+The [source review](collective_sources.md) identifies the files behind 204 farm figures and the limits on renewing them.
+
 Asked for by the model architect, for two kinds of farming: the farm that hires hands and sells what it grows, and the farm household that works with its own hands and eats part of the harvest (Singh, Squire and Strauss 1986). Script: `scripts/data/farming.mjs`.
 
 | Fact | Countries | Source | Who reads it |

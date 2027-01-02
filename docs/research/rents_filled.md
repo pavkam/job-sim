@@ -3,7 +3,7 @@
 **What there is.** 40 countries publish tenants by fifth of income, 36 what tenants pay. The rest had nothing.
 
 **What stands there now** (`scripts/data/economy_rent_fill.mjs`), all but the first marked as estimates
-- *How many rent*: the last census that a country reported to the UN, for 91 more places, and surveys for Brazil (23.8% in 2025) and India (13.1% in 2018). For 102 places it is the middle census of the same level of income. In the 37 countries with both, survey and census are mostly within 6 points. Colombia, Estonia, Luxembourg, Malta, New Zealand and Poland are not, and those checks stay open.
+- *How many rent*: the last census that a country reported to the UN, for 91 more places, and surveys for Brazil (23.8% in 2025) and [India](national_sources.md) (13.1% in 2018 for all hired dwellings, including any with a reduced rent). For 102 places it is the middle census of the same level of income. In the 37 countries with both, survey and census are mostly within 6 points. Colombia, Estonia, Luxembourg, Malta, New Zealand and Poland are not, and those checks stay open.
 - *Who rents*: in rich countries 1.4 times the average in the poorest fifth and 0.6 times in the richest. In poorer ones all fifths rent about as much, but we know only three of them.
 - *What they pay*: tenants times what rent takes per tenant elsewhere. Tried on the 30 countries that publish both, the middle error is 0.8 points of spending. A plain middle value would be 2.8 points off.
 - *Tenants who move in a year*: 12%, the middle of 32 countries, nearly all in Europe.

@@ -36,7 +36,7 @@ The test for the code: a fall in the oil price should first cut the state's inco
 - `informal_share` 0.928 (ILO) agrees with the statistics bureau's 93.0%.
 - The federation account for 2025 adds four quarters. The third-quarter report could not be found, so its totals are worked back from the changes in the fourth-quarter report. All quarters are provisional.
 - Home ownership counts households, so it is high because of the countryside.
-- **Could not be opened:** the Labour Act itself and the Lagos Tenancy Law itself (only quoted texts); the statistics bureau's own foreign trade report (only reports of it); the IMF staff report (refuses scripts); figures of the national cash transfer programme; the central bank's third-quarter 2025 report.
+- We checked the [2011 Lagos Tenancy Law and federal deficit rule](../stored_sources.md) on 2 January 2027. The rent limits depend on location and tenant status. The Labour Act and the statistics bureau’s foreign trade report were available only in accounts of them. The IMF staff report, national cash transfer figures and the central bank’s third-quarter 2025 report remain unverified.
 
 ## 5. Table for the code
 

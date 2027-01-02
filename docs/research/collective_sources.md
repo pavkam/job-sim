@@ -1,0 +1,22 @@
+# Farm files, work permits and a regional debt target
+
+Checked 1–2 January 2027. The [access inventory](source_access.md) counts literal prefixes. We also tested the exact paths formed by the three farm file names, both forms of the permit link and the June 2026 Caribbean report. The status below is for each site's rules file. No request for the blocked data followed.
+
+## Agriculture in 204 observations
+
+The FAO bulk server returned 403. The [FAO data terms](https://www.fao.org/contact-us/terms/db-terms-of-use/en/) allow reuse under CC BY 4.0 with attribution and conditions on individual datasets. The [developer portal](https://www.fao.org/statistics/highlights-archive/highlights-detail/faostat-launches-a-new-api-developer-portal-to-make-data-access-easier/en) describes a separate route. Its [published specification](https://www.fao.org/faostat/en/docs/redoc-static.html) declares bearer authentication for the data service. We found no anonymous extraction there that would reproduce these series.
+
+- **175 capital amounts, 2021–23.** The [farm calculation](farming.md) needs the current US dollar net stock of agriculture, forestry and fishing in millions from Investment CapitalStock and same-year workers in thousands from Employment Indicators Agriculture. Multiply the first by 1,000 before dividing. Preserve each flag. [FAO’s capital report](https://www.fao.org/statistics/highlights-archive/highlights-detail/agricultural-investments-and-capital-stock.-global-and-regional-trends-%282013-2023%29/) describes the coverage. The employment series is an ILO estimate. The same ILO series can check the denominator used, with no independent evidence for the stock. Both USDA productivity catalogue hosts returned 403 on the policy check. A productivity index would not supply this dollar stock.
+- **29 household shares, 2005–22.** Rural Livelihoods Indicators measures the household average share of crop value used at home. A national harvest share weights large farms more heavily. Household food spending also has a different denominator. Reproduce the same survey, weights and crop valuation or keep the gap. The source also supplies 14 earlier-survey comparisons and 11 labour comparisons.
+
+For all three files use only a permitted, dated local release or an independently published series matching the measure. A new endpoint carrying the same release is still a single source. There is no verified replacement for the full set.
+
+## Work permits in 25 countries
+
+Both `/eli/dir/2024/1233/oj` and its `/eng` form had status 202 at EUR-Lex. The [Commission overview](https://home-affairs.ec.europa.eu/policies/migration-and-asylum/legal-migration-and-resettlement/work/single-permit-residence-and-work_en) excludes Ireland and Denmark. The [European Parliament record](https://oeil.europarl.europa.eu/oeil/en/procedure-file/pdf?reference=2022%2F0131%28COD%29#page=8) describes the cumulative unemployment period during a valid permit. Ordinarily it is three months, rising to six after holding a single permit for more than two years. [Notification, longer protection and special cases](https://oeil.europarl.europa.eu/oeil/en/procedure-document-summary/pdf?id=1780548#page=2) matter. The period protects against withdrawal solely for unemployment. It cannot establish an automatic departure date.
+
+The [Commission’s notice about Directive 2024/1233](https://ec.europa.eu/commission/presscorner/detail/lv/inf_26_1380) records incomplete notification by 17 members by 21 May 2026. Start national checks with Austria, Belgium, Bulgaria, Cyprus, Finland, France, Germany, Hungary, Latvia, Lithuania, Luxembourg, Malta, the Netherlands, Poland, Portugal, Slovenia and Sweden. The notice describes that deadline only. Keep the 25 three-month entries labelled as estimates pending country evidence.
+
+## Six members of the Eastern Caribbean Currency Union
+
+The central bank’s report host returned 403. [Saint Lucia’s debt strategy](https://www.finance.gov.lc/resources/download/2193#page=9) and [Antigua and Barbuda’s budget](https://ab.gov.ag/pdf/budget/2023_Budget_Statement.pdf#page=14) describe a regional aim of public debt at 60% of GDP by 2035. The six records for Antigua and Barbuda, Dominica, Grenada, Saint Kitts and Nevis, Saint Lucia and Saint Vincent and the Grenadines each carry a limit and a flag. Keep the 12 entries together. Both publications discuss the same goal. Local enforcement or a current annual cap would require separate evidence.
